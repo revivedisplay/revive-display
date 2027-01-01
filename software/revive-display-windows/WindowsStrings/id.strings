@@ -1,0 +1,184 @@
+/* Revive Display for Windows: Bahasa Indonesia. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "Buka Drive iMac di PC Ini";
+
+/* App.cs */
+"Show in Taskbar" = "Tampilkan di Taskbar";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "Laptop ini tetap berjalan dengan penutup tertutup, di layar iMac (dengan papan ketik dan mouse iMac).";
+
+/* App.cs */
+"Screen Shown on the iMac" = "Layar yang Ditampilkan di iMac";
+
+/* App.cs */
+"Connect to Address…" = "Sambungkan ke Alamat…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "Suara PC Ini di iMac";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "Semuanya ke iMac (berfungsi tanpa melihat layar)";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "Sama, jika Win+Alt+F1 sudah dipakai";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "Duplikat atau perluas layar (Windows)";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "Buat Drive Revive Display…";
+
+/* App.cs */
+"(main)" = "(utama)";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "Siaga · Win+Alt+F1 menyambungkan";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "Revive Display mati. Tekan Windows Alt F1 untuk menyambung lagi.";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "Kata sandi salah untuk %@. Coba lagi:";
+
+/* App.cs */
+"%@ needs its password:" = "%@ memerlukan kata sandinya:";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "Komputer lain memerlukannya untuk menggunakan %@. PC ini menyimpannya, terenkripsi untuk akun Windows Anda.";
+
+/* App.cs */
+"Check for updates to see what's new." = "Periksa pembaruan untuk melihat apa yang baru.";
+
+/* App.cs */
+"No release published yet." = "Belum ada rilis yang diterbitkan.";
+
+/* App.cs */
+"Couldn't check for updates." = "Tidak dapat memeriksa pembaruan.";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "Versi Anda: %@. Tidak ada yang diinstal kecuali Anda memilihnya.";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "Kata sandi baru untuk %@ (kosong: tanpa kata sandi):";
+
+/* App.cs */
+"Type it again:" = "Ketik lagi:";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "Kata sandi AirPlay untuk %@ (kosong: tidak ada). iPhone, iPad, dan Mac memintanya sekali.";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "Kode AirPlay 4 digit untuk %@ (kosong: tidak ada):";
+
+/* App.cs */
+"The code is 4 digits." = "Kodenya 4 digit.";
+
+/* App.cs */
+"Network" = "Jaringan";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "Alamat iMac (kosong: cari dengan sendirinya):";
+
+/* App.cs */
+"OK" = "OK";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "Buat Drive Revive Display";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "Drive Revive Display memulai iMac sebagai layar: colokkan ke iMac dan tahan Option saat startup.";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "Drive (stik USB, kartu SD, drive eksternal). Semua yang ada di dalamnya akan dihapus:";
+
+/* DriveMaker.cs */
+"Refresh" = "Segarkan";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Image Revive Display (.img):";
+
+/* DriveMaker.cs */
+"Choose…" = "Pilih…";
+
+/* DriveMaker.cs */
+"Name" = "Nama";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Jaringan Wi-Fi";
+
+/* DriveMaker.cs */
+"Display password" = "Kata sandi layar";
+
+/* DriveMaker.cs */
+"AirPlay password" = "Kata sandi AirPlay";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Saya telah mencadangkan data di perangkat ini dan saya setuju bahwa kehilangan data apa pun adalah tanggung jawab saya sendiri.";
+
+/* DriveMaker.cs */
+"Make Drive" = "Buat Drive";
+
+/* DriveMaker.cs */
+"Erase Drive" = "Hapus Drive";
+
+/* DriveMaker.cs */
+"Close" = "Tutup";
+
+/* DriveMaker.cs */
+"Cancelled." = "Dibatalkan.";
+
+/* DriveMaker.cs */
+"Done." = "Selesai.";
+
+/* DriveMaker.cs */
+"Stopped." = "Dihentikan.";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "Pilih image Revive Display (.img) terlebih dahulu.";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "Semua yang ada di %@ akan dihapus.";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "Colokkan drive ke iMac, nyalakan iMac dan tahan tombol Option, lalu pilih Revive Display.";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "Drive Revive Display sudah siap";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "%@ dihapus kembali menjadi drive kosong (bernama “Untitled”). Semua yang ada di dalamnya dihapus.";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "Menghapus drive…";
+
+/* DriveMaker.cs */
+"Preparing…" = "Menyiapkan…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "Menulis Revive Display…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "Menambahkan pengaturan Anda…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "Pengaturan tidak dapat ditambahkan (ketikkan di iMac).";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "Revive Display tidak tertulis dengan benar (pemeriksaan gagal).";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "Log Anda dikirim ke pengembang. Anda dapat menambahkan catatan (apa yang terjadi, apa yang Anda harapkan):";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "Terlalu banyak terkirim dalam satu jam terakhir. Silakan coba lagi nanti.";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "Revive Display, pengaturannya, kata sandi yang disimpan, dan log-nya dihapus dari PC ini. Tidak ada hal lain yang disentuh.";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "Revive Display telah dihapus dari PC ini.";

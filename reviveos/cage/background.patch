@@ -1,0 +1,205 @@
+diff -ruN orig/cage-0.2.0/background.c cage-0.2.0/background.c
+--- orig/cage-0.2.0/background.c	1970-01-01 01:00:00
++++ cage-0.2.0/background.c	2026-12-19 02:34:39
+@@ -0,0 +1,96 @@
++/* Revive Display: a picture under every window, from CAGE_BACKGROUND (a PNG), stretched over all outputs. */
++#include <drm_fourcc.h>
++#include <png.h>
++#include <stdlib.h>
++#include <wlr/interfaces/wlr_buffer.h>
++#include <wlr/types/wlr_output_layout.h>
++#include <wlr/types/wlr_scene.h>
++#include <wlr/util/log.h>
++
++#include "background.h"
++
++struct bg_buffer {
++	struct wlr_buffer base;
++	void *data;
++	size_t stride;
++};
++
++static struct wlr_scene_buffer *bg_node;
++
++static void
++bg_destroy(struct wlr_buffer *wlr_buffer)
++{
++	struct bg_buffer *buffer = wl_container_of(wlr_buffer, buffer, base);
++	free(buffer->data);
++	free(buffer);
++}
++
++static bool
++bg_begin_data_ptr_access(struct wlr_buffer *wlr_buffer, uint32_t flags, void **data, uint32_t *format, size_t *stride)
++{
++	struct bg_buffer *buffer = wl_container_of(wlr_buffer, buffer, base);
++	if (flags & WLR_BUFFER_DATA_PTR_ACCESS_WRITE) {
++		return false;
++	}
++	*data = buffer->data;
++	*format = DRM_FORMAT_XRGB8888;
++	*stride = buffer->stride;
++	return true;
++}
++
++static void
++bg_end_data_ptr_access(struct wlr_buffer *wlr_buffer)
++{
++}
++
++static const struct wlr_buffer_impl bg_impl = {
++	.destroy = bg_destroy,
++	.begin_data_ptr_access = bg_begin_data_ptr_access,
++	.end_data_ptr_access = bg_end_data_ptr_access,
++};
++
++void
++background_create(struct cg_server *server)
++{
++	const char *path = getenv("CAGE_BACKGROUND");
++	if (!path || !*path) {
++		return;
++	}
++	png_image image = {.version = PNG_IMAGE_VERSION};
++	if (!png_image_begin_read_from_file(&image, path)) {
++		wlr_log(WLR_ERROR, "background %s: %s", path, image.message);
++		return;
++	}
++	image.format = PNG_FORMAT_BGRA; /* in memory B, G, R, A: XRGB8888 on little-endian */
++	struct bg_buffer *buffer = calloc(1, sizeof(*buffer));
++	buffer->stride = PNG_IMAGE_ROW_STRIDE(image) * PNG_IMAGE_PIXEL_COMPONENT_SIZE(image.format);
++	buffer->data = malloc(PNG_IMAGE_SIZE(image));
++	if (!buffer->data || !png_image_finish_read(&image, NULL, buffer->data, 0, NULL)) {
++		wlr_log(WLR_ERROR, "background %s: %s", path, image.message);
++		png_image_free(&image);
++		free(buffer->data);
++		free(buffer);
++		return;
++	}
++	wlr_buffer_init(&buffer->base, &bg_impl, image.width, image.height);
++	bg_node = wlr_scene_buffer_create(&server->scene->tree, &buffer->base);
++	wlr_buffer_drop(&buffer->base);
++	if (bg_node) {
++		wlr_scene_node_lower_to_bottom(&bg_node->node);
++		wlr_log(WLR_INFO, "background %s (%ux%u)", path, image.width, image.height);
++	}
++}
++
++void
++background_position(struct cg_server *server)
++{
++	if (!bg_node) {
++		return;
++	}
++	struct wlr_box box = {0};
++	wlr_output_layout_get_box(server->output_layout, NULL, &box);
++	wlr_scene_node_set_position(&bg_node->node, box.x, box.y);
++	if (box.width > 0 && box.height > 0) {
++		wlr_scene_buffer_set_dest_size(bg_node, box.width, box.height);
++	}
++}
+diff -ruN orig/cage-0.2.0/background.h cage-0.2.0/background.h
+--- orig/cage-0.2.0/background.h	1970-01-01 01:00:00
++++ cage-0.2.0/background.h	2026-12-19 02:34:39
+@@ -0,0 +1,11 @@
++#ifndef CG_BACKGROUND_H
++#define CG_BACKGROUND_H
++
++#include "server.h"
++
++/* Revive Display: a picture under every window (CAGE_BACKGROUND=<file.png>), so cage never shows an empty black
++ * screen while its first window is still starting (the boot logo went black for a moment before "Ready"). */
++void background_create(struct cg_server *server);
++void background_position(struct cg_server *server);
++
++#endif
+diff -ruN orig/cage-0.2.0/cage.c cage-0.2.0/cage.c
+--- orig/cage-0.2.0/cage.c	2024-10-06 15:24:22
++++ cage-0.2.0/cage.c	2026-12-19 03:04:25
+@@ -52,6 +52,7 @@
+ #endif
+ 
+ #include "idle_inhibit_v1.h"
++#include "background.h"
+ #include "output.h"
+ #include "seat.h"
+ #include "server.h"
+@@ -291,7 +292,8 @@
+ #ifdef DEBUG
+ 	wlr_log_init(WLR_DEBUG, NULL);
+ #else
+-	wlr_log_init(WLR_ERROR, NULL);
++	/* Revive Display: CAGE_DEBUG=1 for the full log (screen hand-over checks) */
++	wlr_log_init(getenv("CAGE_DEBUG") ? WLR_DEBUG : WLR_ERROR, NULL);
+ #endif
+ 
+ 	/* Wayland requires XDG_RUNTIME_DIR to be set. */
+@@ -361,6 +363,7 @@
+ 	}
+ 
+ 	server.scene_output_layout = wlr_scene_attach_output_layout(server.scene, server.output_layout);
++	background_create(&server);
+ 
+ 	struct wlr_compositor *compositor = wlr_compositor_create(server.wl_display, 6, server.renderer);
+ 	if (!compositor) {
+diff -ruN orig/cage-0.2.0/meson.build cage-0.2.0/meson.build
+--- orig/cage-0.2.0/meson.build	2024-10-06 15:24:22
++++ cage-0.2.0/meson.build	2026-12-19 02:34:39
+@@ -111,6 +111,7 @@
+ endif
+ 
+ cage_sources = [
++  'background.c',
+   'cage.c',
+   'idle_inhibit_v1.c',
+   'output.c',
+@@ -145,6 +146,8 @@
+     wlroots,
+     xkbcommon,
+     math,
++    dependency('libpng'),
++    dependency('libdrm').partial_dependency(compile_args: true, includes: true),
+   ],
+   install: true,
+ )
+diff -ruN orig/cage-0.2.0/output.c cage-0.2.0/output.c
+--- orig/cage-0.2.0/output.c	2024-10-06 15:24:22
++++ cage-0.2.0/output.c	2026-12-19 02:52:11
+@@ -33,6 +33,7 @@
+ #include <wlr/util/log.h>
+ #include <wlr/util/region.h>
+ 
++#include "background.h"
+ #include "output.h"
+ #include "seat.h"
+ #include "server.h"
+@@ -203,6 +204,7 @@
+ {
+ 	struct cg_server *server = wl_container_of(listener, server, output_layout_change);
+ 
++	background_position(server);
+ 	view_position_all(server);
+ 	update_output_manager_config(server);
+ }
+@@ -323,6 +325,21 @@
+ 	if (!wlr_xcursor_manager_load(server->seat->xcursor_manager, wlr_output->scale)) {
+ 		wlr_log(WLR_ERROR, "Cannot load XCursor theme for output '%s' with scale %f", wlr_output->name,
+ 			wlr_output->scale);
++	}
++
++	/* Revive Display: the first frame is already the picture (the background), not an empty black buffer that
++	 * wlroots would add for the mode switch. The output goes where the automatic layout puts it: right of the
++	 * outputs before it (a 5K panel is two tiles side by side). */
++	int x = 0;
++	struct cg_output *other;
++	wl_list_for_each (other, &server->outputs, link) {
++		if (other != output && other->wlr_output->enabled) {
++			x += other->wlr_output->width;
++		}
++	}
++	wlr_scene_output_set_position(output->scene_output, x, 0);
++	if (!wlr_scene_output_build_state(output->scene_output, &state, NULL)) {
++		wlr_log(WLR_DEBUG, "No first picture for output %s", wlr_output->name);
+ 	}
+ 
+ 	wlr_log(WLR_DEBUG, "Enabling new output %s", wlr_output->name);

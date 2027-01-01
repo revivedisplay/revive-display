@@ -1,0 +1,402 @@
+/* Install Revive Display: 简体中文. Translated from en.lproj (keys = English). %@ = a name or text filled in. */
+
+/* main.swift */
+"1. Click the monitor icon in the menu bar and choose Restart as Display." = "1. 点按菜单栏中的显示器图标，然后选取重新启动为显示器。";
+
+/* main.swift */
+"1. The drive is ejected: unplug it and plug it into the iMac." = "1. 驱动器已推出：请将它拔下，然后插到 iMac 上。";
+
+/* main.swift */
+"2. Start the iMac and hold the Option key until the start-up disks appear, then pick Revive Display." = "2. 启动 iMac 并按住选项键，直到出现启动磁盘，然后选择 Revive Display。";
+
+/* main.swift */
+"2. The iMac starts Revive Display. If macOS starts instead, restart and hold the Option key, then pick Revive Display." = "2. iMac 会启动 Revive Display。如果启动的是 macOS，请重新启动并按住选项键，然后选择 Revive Display。";
+
+/* main.swift */
+"2. When the iMac starts, hold the Option key until the start-up disks appear, then pick Revive Display (needed once)." = "2. iMac 启动时，请按住选项键，直到出现启动磁盘，然后选择 Revive Display（只需一次）。";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on the iMac starts Revive Display by itself while the drive is plugged in." = "3. Revive Display 会自行完成设置。从此以后，只要驱动器插着，iMac 就会自动启动 Revive Display。";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on this iMac starts Revive Display by itself." = "3. Revive Display 会自行完成设置。从此以后，这台 iMac 会自动启动 Revive Display。";
+
+/* main.swift */
+"Adding the Revive Display menu…" = "正在添加 Revive Display 菜单…";
+
+/* main.swift */
+"Adding the start-up files and your settings…" = "正在添加启动文件和你的设置…";
+
+/* main.swift */
+"AirPlay password" = "AirPlay 密码";
+
+/* main.swift */
+"Asked once on each Mac that connects. Empty: no password." = "每台连接的 Mac 会询问一次。留空：不设密码。";
+
+/* main.swift */
+"Back" = "返回";
+
+/* main.swift */
+"Back to macOS: hold Option at start-up and pick macOS." = "回到 macOS：启动时按住选项键，然后选择 macOS。";
+
+/* main.swift */
+"Checking what was written…" = "正在检查写入的内容…";
+
+/* main.swift */
+"Checking…" = "正在检查…";
+
+/* main.swift */
+"Confirm" = "确认";
+
+/* main.swift */
+"Continue" = "继续";
+
+/* main.swift */
+"Copy" = "拷贝";
+
+/* main.swift */
+"Cut" = "剪切";
+
+/* main.swift */
+"Display password" = "显示器密码";
+
+/* main.swift */
+"Display password: %@   AirPlay password: %@" = "显示器密码：%@   AirPlay 密码：%@";
+
+/* main.swift */
+"Done." = "完成。";
+
+/* main.swift */
+"Edit" = "编辑";
+
+/* main.swift */
+"Everything can be undone: Remove Revive Display… in the menu deletes it and gives macOS the space back." = "一切都可以撤销：在菜单中选择移除 Revive Display…，就会将其删除，并把空间还给 macOS。";
+
+/* main.swift */
+"Everything on this drive is erased." = "此驱动器上的所有内容都会被抹掉。";
+
+/* main.swift */
+"External drive (USB stick, SD card, external disk):" = "外置驱动器（USB 闪存盘、SD 卡、外置磁盘）：";
+
+/* main.swift */
+"How the display shows up on your Macs and for AirPlay." = "显示器在你的 Mac 上和 AirPlay 中显示的名称。";
+
+/* main.swift */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "我已备份此设备上的数据，并同意任何数据丢失由我自行负责。";
+
+/* main.swift */
+"Install" = "安装";
+
+/* main.swift */
+"Install Revive Display" = "安装 Revive Display";
+
+/* main.swift */
+"Installer, version %@" = "安装器，版本 %@";
+
+/* main.swift */
+"Installing Revive Display" = "正在安装 Revive Display";
+
+/* main.swift */
+"iPhones, iPads and Macs ask for it once. Empty: no password." = "iPhone、iPad 和 Mac 会询问一次。留空：不设密码。";
+
+/* main.swift */
+"Leave empty to connect with an Ethernet cable or a Thunderbolt cable." = "留空则使用以太网线缆或 Thunderbolt 线缆连接。";
+
+/* main.swift */
+"macOS gives 15 GB of its free space to Revive Display. This is done without deleting anything, but any change to a disk can go wrong (power cut, a failing disk, a damaged file system)." = "macOS 会让出 15 GB 的可用空间给 Revive Display。这个过程不会删除任何内容，但对磁盘所做的任何更改都有可能出错（断电、磁盘故障、文件系统损坏）。";
+
+/* main.swift */
+"macOS's disk was put back as it was." = "macOS 的磁盘已恢复原样。";
+
+/* main.swift */
+"Making room…" = "正在腾出空间…";
+
+/* main.swift */
+"Name" = "名称";
+
+/* main.swift */
+"No backup yet? Quit the installer, make a Time Machine backup, then start again." = "还没有备份？请退出安装器，先做一份 时间机器 备份，然后重新开始。";
+
+/* main.swift */
+"none" = "无";
+
+/* main.swift */
+"None found. Plug one in: it shows up here." = "未找到。插入一个后，它会显示在这里。";
+
+/* main.swift */
+"Not possible: %@" = "无法进行：%@";
+
+/* main.swift */
+"optional" = "可选";
+
+/* main.swift */
+"Paste" = "粘贴";
+
+/* main.swift */
+"Please wait until it is finished. Stopping now could leave the disk half done." = "请等待完成。现在停止可能会让磁盘处于半完成状态。";
+
+/* main.swift */
+"Preparing…" = "正在准备…";
+
+/* main.swift */
+"Quit" = "退出";
+
+/* main.swift */
+"Quit Installer" = "退出安装器";
+
+/* main.swift */
+"Ready to install" = "准备安装";
+
+/* main.swift */
+"Revive Display %@ goes onto: %@" = "Revive Display %@ 将安装到：%@";
+
+/* main.swift */
+"Revive Display is being installed" = "Revive Display 正在安装";
+
+/* main.swift */
+"Revive Display is installed" = "Revive Display 已安装";
+
+/* main.swift */
+"Revive Display turns this iMac into a display for another Mac." = "Revive Display 把这台 iMac 变成另一台 Mac 的显示器。";
+
+/* main.swift */
+"Revive Display was not installed" = "Revive Display 未安装";
+
+/* main.swift */
+"Select All" = "全选";
+
+/* main.swift */
+"set" = "已设置";
+
+/* main.swift */
+"Settings" = "设置";
+
+/* main.swift */
+"Settings (all optional, can be changed later)" = "设置（全部可选，以后可以更改）";
+
+/* main.swift */
+"Settings for: %@" = "设置适用于：%@";
+
+/* main.swift */
+"Show passwords" = "显示密码";
+
+/* main.swift */
+"Show the Log" = "显示日志";
+
+/* main.swift */
+"The installer puts Revive Display either on this iMac's own disk, next to macOS (15 GB; macOS, your apps and your files stay as they are), or on an external drive: a USB stick, an SD card or an external disk." = "安装器会把 Revive Display 装到这台 iMac 自己的磁盘上，与 macOS 并存（15 GB；macOS、你的 App 和你的文件都保持原样），或者装到外置驱动器上：USB 闪存盘、SD 卡或外置磁盘。";
+
+/* main.swift */
+"The Revive Display menu (the monitor icon in the menu bar) is added: Restart as Display, Check for Updates, Remove Revive Display." = "会添加 Revive Display 菜单（菜单栏中的显示器图标）：重新启动为显示器、检查更新、移除 Revive Display。";
+
+/* main.swift */
+"This iMac's disk, next to macOS" = "这台 iMac 的磁盘，与 macOS 并存";
+
+/* main.swift */
+"this iMac's disk, next to macOS" = "这台 iMac 的磁盘，与 macOS 并存";
+
+/* main.swift */
+"This iMac: %@. It gets the 5K settings." = "这台 iMac：%@。它将使用 5K 设置。";
+
+/* main.swift */
+"This iMac: %@. It gets the settings for its screen." = "这台 iMac：%@。它将使用适合其屏幕的设置。";
+
+/* main.swift */
+"This Mac (%@) is not an iMac. You can still put Revive Display onto an external drive here and start an iMac from it." = "这台 Mac（%@）不是 iMac。你仍然可以在这里把 Revive Display 装到外置驱动器上，再用它启动 iMac。";
+
+/* main.swift */
+"This Mac is not an Intel iMac." = "这台 Mac 不是 Intel iMac。";
+
+/* main.swift */
+"To remove Revive Display: Revive Display menu ▸ Remove Revive Display…" = "移除 Revive Display：Revive Display 菜单 ▸ 移除 Revive Display…";
+
+/* main.swift */
+"Too small: Revive Display needs at least 16 GB." = "空间太小：Revive Display 至少需要 16 GB。";
+
+/* main.swift */
+"Uses 15 GB of macOS's free space. macOS, your apps and your files stay as they are." = "使用 macOS 的 15 GB 可用空间。macOS、你的 App 和你的文件都保持原样。";
+
+/* main.swift */
+"Waiting for the administrator password…" = "正在等待管理员密码…";
+
+/* main.swift */
+"Welcome" = "欢迎";
+
+/* main.swift */
+"Where" = "位置";
+
+/* main.swift */
+"Where should Revive Display go?" = "要把 Revive Display 装到哪里？";
+
+/* main.swift */
+"Wi-Fi network" = "Wi-Fi 网络";
+
+/* main.swift */
+"Wi-Fi network name" = "Wi-Fi 网络名称";
+
+/* main.swift */
+"Wi-Fi password" = "Wi-Fi 密码";
+
+/* main.swift */
+"Wi-Fi: %@" = "Wi-Fi：%@";
+
+/* main.swift */
+"Wi-Fi: none (Ethernet cable or Thunderbolt cable)" = "Wi-Fi：无（以太网线缆或 Thunderbolt 线缆）";
+
+/* main.swift */
+"Writing Revive Display…" = "正在写入 Revive Display…";
+
+/* main.swift */
+"You can type the Wi-Fi and the passwords in beforehand, so the iMac is ready without an Ethernet cable." = "你可以事先填好 Wi-Fi 和密码，这样 iMac 无需以太网线缆即可就绪。";
+
+/* main.swift */
+"You'll be asked for an administrator password. Leave the iMac on until this is finished." = "系统会要求你输入管理员密码。在完成之前，请让 iMac 保持开机。";
+
+/* main.swift */
+"Cancel" = "取消";
+
+/* main.swift */
+"Clean Up" = "清理";
+
+/* main.swift */
+"Clean Up removes what may be left: the Revive Display menu, its settings and its files." = "清理会移除可能剩下的内容：Revive Display 菜单、它的设置和它的文件。";
+
+/* main.swift */
+"Cleaning up…" = "正在清理…";
+
+/* main.swift */
+"Deleting the Revive Display partitions…" = "正在删除 Revive Display 分区…";
+
+/* main.swift */
+"Done" = "完成";
+
+/* main.swift */
+"Erase %@?" = "要抹掉“%@”吗？";
+
+/* main.swift */
+"Erasing the drive…" = "正在抹掉驱动器…";
+
+/* main.swift */
+"Everything it added is cleaned up. macOS, your apps and your files were not touched." = "它添加的所有内容都已清理。macOS、你的 App 和你的文件都没有被改动。";
+
+/* main.swift */
+"Everything Revive Display added is cleaned up too: the Revive Display menu, its login item and settings, the start-up entries and its saved files." = "Revive Display 添加的所有内容也会一并清理：Revive Display 菜单、它的登录项和设置、启动项以及它保存的文件。";
+
+/* main.swift */
+"Giving macOS its space back…" = "正在把空间还给 macOS…";
+
+/* main.swift */
+"No Revive Display found on this Mac's disk or on a plugged-in drive." = "在这台 Mac 的磁盘或已接入的驱动器上没有找到 Revive Display。";
+
+/* main.swift */
+"Remove" = "移除";
+
+/* main.swift */
+"Remove Revive Display" = "移除 Revive Display";
+
+/* main.swift */
+"Remove Revive Display from this iMac?" = "要从这台 iMac 上移除 Revive Display 吗？";
+
+/* main.swift */
+"Remove Revive Display…" = "移除 Revive Display…";
+
+/* main.swift */
+"Removing Revive Display" = "正在移除 Revive Display";
+
+/* main.swift */
+"Revive Display and its partitions are deleted and macOS gets its space back. macOS, your apps and your files are not touched." = "Revive Display 及其分区会被删除，空间会还给 macOS。macOS、你的 App 和你的文件都不会被改动。";
+
+/* main.swift */
+"Revive Display is removed" = "Revive Display 已移除";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display 未移除";
+
+/* main.swift */
+"Takes Revive Display off this iMac or off a drive, and cleans up everything it added." = "从这台 iMac 或驱动器上移除 Revive Display，并清理它添加的所有内容。";
+
+/* main.swift */
+"The drive is empty now and called Untitled. Everything Revive Display added to this Mac is cleaned up too." = "驱动器现在是空的，名为 Untitled。Revive Display 添加到这台 Mac 的所有内容也已清理。";
+
+/* main.swift */
+"The drive is erased back to an empty drive (called Untitled). Everything on it is deleted." = "驱动器会被抹掉，恢复为空驱动器（名为 Untitled）。上面的所有内容都会被删除。";
+
+/* main.swift */
+"This iMac starts macOS as before." = "这台 iMac 会像以前一样启动 macOS。";
+
+/* main.swift */
+"This iMac's disk" = "这台 iMac 的磁盘";
+
+/* main.swift */
+"the disk check stopped (%@)" = "磁盘检查已中止（%@）";
+"the disk check stopped (code %@)" = "磁盘检查已中止（代码 %@）";
+"Install Revive Display OS" = "Install Revive Display OS";
+"Install the New Version" = "安装新版本";
+"It's the monitor icon in the menu bar." = "就是菜单栏中的显示器图标。";
+"Remove the current version first…" = "先移除当前版本…";
+"Removes the installed Revive Display, then you can install this version. Your settings are typed in again in the next step." = "移除已安装的 Revive Display，然后就可以安装这个版本。设置要在下一步重新输入。";
+"Revive Display itself stays as it is: it gets its updates from the Revive Display app on your Mac." = "Revive Display 本身保持不变：它的更新来自你 Mac 上的 Revive Display App。";
+"Revive Display turns this iMac into a display for your Mac or PC." = "Revive Display 把这台 iMac 变成你的 Mac 或 PC 的显示器。";
+"The Revive Display menu is updated" = "Revive Display 菜单已更新";
+"Update only the menu in macOS" = "只更新 macOS 中的菜单";
+"macOS's disk could not be put back completely. Click Show the Log: the last lines say what to do." = "macOS 的磁盘未能完全恢复原样。请点按“显示日志”：最后几行说明了该怎么做。";
+
+/* main.swift */
+"If you forgot the iMac's password, or paired computers can't connect any more: removes the password and the list of paired computers." = "如果你忘记了 iMac 的密码，或者已配对的电脑无法再连接：会删除密码和已配对电脑的列表。";
+
+/* main.swift */
+"No Revive Display disk was found. Plug in the drive Revive Display is on, or run the installer on the iMac itself, then try again." = "没有找到 Revive Display 磁盘。请接上装有 Revive Display 的驱动器，或者在 iMac 本机上运行安装器，然后再试一次。";
+
+/* main.swift */
+"Password and pairing are reset" = "密码和配对已重置";
+
+/* main.swift */
+"Password and pairing were not reset" = "密码和配对没有重置";
+
+/* main.swift */
+"Reset" = "重置";
+
+/* main.swift */
+"Reset Password and Pairing…" = "重置密码和配对…";
+
+/* main.swift */
+"Reset the password and pairing?" = "要重置密码和配对吗？";
+
+/* main.swift */
+"Restart the iMac. When it starts, it has no password, the list of paired computers is empty and every computer can connect again. Set a new password in the Revive Display menu." = "请重新启动 iMac。启动后，它没有密码，已配对电脑的列表是空的，所有电脑又都可以连接。请在 Revive Display 菜单里设置新密码。";
+
+/* main.swift */
+"The next time the iMac starts, its password is removed, the list of paired computers is cleared and Only Paired Computers May Connect is switched off. The iMac will accept every computer again until you set a new password. Nothing else changes." = "iMac 下次启动时，它的密码会被删除，已配对电脑的列表会被清空，“仅已配对的电脑可以连接”会被关闭。在你设置新密码之前，iMac 会再次接受所有电脑。其他一切都不会改变。";
+
+/* SendLog.swift */
+"Send the Log to the Developer…" = "发送日志给开发者…";
+
+/* SendLog.swift */
+"Send the log to the developer?" = "将日志发送给开发者？";
+
+/* SendLog.swift */
+"The installer's log and the list of this Mac's disks go to the developer, to find the problem. What happened? (optional)" = "安装器的日志和此 Mac 的磁盘列表将发送给开发者，用于查找问题。发生了什么？（可选）";
+
+/* SendLog.swift */
+"Send" = "发送";
+
+/* SendLog.swift */
+"Sending the log…" = "正在发送日志…";
+
+/* SendLog.swift */
+"Log sent. Thank you! The developer will look into it." = "日志已发送。谢谢！开发者会查看。";
+
+/* SendLog.swift */
+"Couldn't send the log. %@" = "无法发送日志。%@";
+
+/* SendLog.swift */
+"The file \"%@\" is selected in Finder. You can send it to info@revivedisplay.com." = "文件“%@”已在访达中选中。你可以把它发送到 info@revivedisplay.com。";
+
+/* SendLog.swift */
+"The log couldn't be collected." = "无法收集日志。";
+
+/* SendLog.swift */
+"The server answered %@." = "服务器返回了 %@。";
+
+/* SendLog.swift */
+"Too many sent in the last hour. Try again later." = "过去一小时内发送次数过多。请稍后再试。";

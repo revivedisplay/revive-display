@@ -1,0 +1,65 @@
+#!/bin/sh
+# revive-disk-allow <address>: the drives (Samba share "Disks") open only for this one Mac: the one connected to
+# Revive Display's settings (revive-control calls this when a Mac connects, after the Revive Display password if one is
+# set). Everyone else is refused, also on Wi-Fi. Also writes /run/reviveos/authorized (see revive-auth).
+# Until a Mac connects (after each start), nobody gets the drives.
+a=${1%%%*}                       # fe80::…%enp4s0 → fe80::…
+a=${a#::ffff:}                   # IPv4 seen through an IPv6 socket
+case "$a" in ''|*[!0-9a-fA-F:.]*) exit 1 ;; 127.*|::1) exit 0 ;; esac      # the iMac itself: not a Mac
+# The same Mac reaches the drives by other addresses too (IPv4 / IPv6, Bonjour picks one): allow every address
+# that belongs to the same network card (same hardware address), and nothing else.
+mac=$(ip neigh show to "$a" 2>/dev/null | sed -n 's/.* lladdr \([0-9a-fA-F:]*\).*/\1/p' | head -n1)
+addrs=$a
+if [ -n "$mac" ]; then
+    addrs=$( { echo "$a"; ip neigh | awk -v m="$mac" '$0 ~ (" lladdr " m " ") {print $1}'; } | sort -u | tr '\n' ' ')
+fi
+mkdir -p /run/reviveos
+# the same addresses may connect at all while a Revive Display password is set (revive-auth: picture, keyboard/mouse)
+printf '%s\n' $addrs > /run/reviveos/authorized
+# ...and this Mac's network cards by hardware address: its other cards are added when it sends them (wakeaddr,
+# revive-control). A Mac with an Ethernet cable and Wi-Fi proved the password on one and sent the picture over the
+# other, was refused, and switched back and forth (14" MacBook, 2026-12-18).
+# Added, never replaced: this is also called again and again while the Mac stays connected (its addresses can
+# change), and replacing the list dropped the other cards its wakeaddr had added (2026-12-18). Cleared at restart.
+{ cat /run/reviveos/authorized-macs 2>/dev/null; printf '%s\n' $mac | tr 'A-F' 'a-f'; } | grep -v '^$' | sort -u \
+    > /run/reviveos/authorized-macs.new && mv /run/reviveos/authorized-macs.new /run/reviveos/authorized-macs
+# Who has the drives stays as it is while another Mac uses them (2026-12-22, iMac3 with two Macs: each asks for the
+# list every 3 s, and the drives went back and forth between them, cut off each time):
+#  - a Mac shows its picture: the drives are that Mac's, others that only wait don't get them
+#  - no picture: they stay with the Mac that has them as long as it is connected
+# Nothing is refused when it isn't clearly another Mac: the picture can come over Wi-Fi and the settings over the
+# Ethernet cable of one and the same Mac (then the picture's network card has no settings connection of its own).
+# The drives open only for a Mac on a DIRECT Thunderbolt or Ethernet cable (Mike, 2026-12-24: drives, camera and
+# microphones only to the cabled Mac; they are not encrypted). A Mac that reaches the iMac through a router or over Wi-Fi
+# gets the picture and the keyboard, never the drives. The password list above is written all the same.
+# A Mac that still has them from before over the network (or whose cable was pulled) loses them here.
+DL=${REVIVE_DIRECT_LINK_BIN:-/usr/lib/reviveos/revive-direct-link}
+if ! "$DL" "$1"; then
+    old=$(cat /run/reviveos/smb-allow.conf 2>/dev/null)
+    case " ${old#hosts allow = } " in
+        *" $a "*)
+            echo "hosts allow = 127.0.0.1" > /run/reviveos/smb-allow.conf
+            smbcontrol smbd reload-config >/dev/null 2>&1 || true
+            smbcontrol smbd close-share Disks >/dev/null 2>&1 || true
+            echo "drives closed: $a is not on a direct cable" ;;
+    esac
+    exit 0
+fi
+. /usr/lib/reviveos/revive-macs        # sets pic, mine, other
+if [ $mine = 0 ]; then
+    [ $other = 1 ] && exit 0
+    if [ -z "$pic" ]; then
+        had=$(sed -n 's/^hosts allow = 127\.0\.0\.1 //p' /run/reviveos/smb-allow.conf 2>/dev/null)
+        still=0; me=0
+        for x in $had; do if is_me "$x"; then me=1; elif has_settings "$x"; then still=1; fi; done
+        [ $me = 0 ] && [ $still = 1 ] && exit 0
+    fi
+fi
+old=$(cat /run/reviveos/smb-allow.conf 2>/dev/null)
+new="hosts allow = 127.0.0.1 ${addrs% }"
+[ "$old" = "$new" ] && exit 0
+echo "$new" > /run/reviveos/smb-allow.conf
+smbcontrol smbd reload-config >/dev/null 2>&1 || true
+# a different Mac that had the drives before loses them now (one Mac at a time)
+case "$old" in *" $a"*|*" $a "*) ;; *) smbcontrol smbd close-share Disks >/dev/null 2>&1 || true ;; esac
+echo "drives now open only for ${addrs% }"

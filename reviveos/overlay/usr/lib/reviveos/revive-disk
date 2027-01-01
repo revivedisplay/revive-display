@@ -1,0 +1,45 @@
+#!/bin/sh
+# Revive Disk: makes a drive of the iMac available to the Mac, unchanged, as
+#   /srv/disks/<name>/<name>.dmg   (Samba share "Disks"; the Revive Display app on the Mac opens it, and macOS
+#                                   mounts and writes the drive itself: APFS, HFS+, exFAT, …)
+# Rules that keep the data safe:
+#   - Revive Display never mounts the drive (no second writer), and skips any drive that is mounted here anyway;
+#   - never the drive Revive Display runs from; on that drive only its macOS partitions (APFS / HFS+), never Revive Display's;
+#   - the iMac's internal disks too (whole), so the Mac sees the iMac's own hard disk and Macintosh HD;
+#   - no write cache on this side (cache=none): when macOS flushes or ejects, the data is on the disk.
+# Runs while the drive is plugged in (revive-disk@.service); unplugging ends it and removes the entry.
+set -u
+dev=/dev/$1
+# Closing a drive (the last share of it ended) makes Linux re-read it: wait for that, or its name isn't known yet.
+udevadm settle --timeout=10 2>/dev/null || true
+rootdisk=$(lsblk -no PKNAME "$(findmnt -no SOURCE /)")
+[ "$1" = "$rootdisk" ] && { echo "$dev: Revive Display runs from it, not passed through (its macOS partitions are)"; exit 0; }
+if [ "$(lsblk -dno TYPE "$dev")" = part ]; then
+    # A partition: only macOS's, only on the disk Revive Display runs from (other disks go whole).
+    parent=$(lsblk -no PKNAME "$dev")
+    [ "$parent" = "$rootdisk" ] || exit 0
+    case "$(lsblk -no FSTYPE "$dev")" in apfs|hfsplus) ;; *) exit 0 ;; esac
+fi
+if lsblk -nro MOUNTPOINT "$dev" | grep -q .; then echo "$dev: mounted on the iMac, not passed through"; exit 0; fi
+if [ "$(lsblk -dno TYPE "$dev")" = part ]; then
+    label=$(lsblk -no LABEL "$dev")
+    [ "$(lsblk -no FSTYPE "$dev")" = apfs ] && [ -z "$label" ] && label="Macintosh HD"
+    name=$(printf '%s' "${label:-macOS}" | tr -c 'A-Za-z0-9 ._-' '_' | sed 's/_*$//')
+else
+    model=$(lsblk -dno MODEL "$dev" | sed 's/ *$//')
+    size=$(lsblk -dno SIZE "$dev")
+    label=$(lsblk -no LABEL "$dev" | grep -v '^EFI$' | grep . | head -n1)
+    name=$(printf '%s' "${label:-${model:-Drive} $size}" | tr -c 'A-Za-z0-9 ._-' '_' | sed 's/_*$//')
+fi
+dir="/srv/disks/$name"
+[ -e "$dir" ] && { name="$name ($1)"; dir="/srv/disks/$name"; }
+mkdir -p "$dir"
+cleanup() { fusermount3 -u "$dir" 2>/dev/null || fusermount3 -uz "$dir" 2>/dev/null; rmdir "$dir" 2>/dev/null; }
+echo "$dev passed through as \"$name\""
+# In the background with "wait": a shell only runs its trap after a foreground child ends, so a stop (shutdown)
+# waited the full 10 s for nbdfuse, which never got the signal (2026-12-18, iMac2: 12 s to switch off).
+nbdfuse "$dir/$name.dmg" [ nbdkit file "$dev" cache=none ] &
+pid=$!
+trap 'kill -TERM $pid 2>/dev/null; wait $pid 2>/dev/null; cleanup; exit 0' INT TERM
+trap cleanup EXIT
+wait $pid

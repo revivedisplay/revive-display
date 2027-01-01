@@ -1,0 +1,79 @@
+#!/bin/sh
+# revive-auth: the Revive Display password. While one is set, a Mac gets nothing (picture, keyboard/mouse, settings,
+# drives) until it has proved it knows the password: the iMac sends a random challenge, the Mac answers with
+# HMAC-SHA256(password, challenge). The password itself never travels for that.
+#
+#   revive-auth has-password            exit 0 if a password is set
+#   revive-auth nonce                   a new random challenge (hex)
+#   revive-auth verify <nonce> <hmac>   exit 0 if the answer is right
+#   revive-auth set <hex>               new password (UTF-8, hex-encoded; empty = no password)
+#   revive-auth set-pin <4 digits|off>  AirPlay code (4 digits; older UxPlay only knows this)
+#   revive-auth set-airpw <hex>         AirPlay password (any text, UTF-8 hex; empty = none). Needs UxPlay 1.72+ (-pw):
+#                                     iPhones / Macs ask for it once, like an Apple TV's "Require password".
+#   revive-auth allowed [addr]          exit 0 if this Mac may connect (no password and no "only paired computers", or it has proved it)
+#   revive-auth wait-allowed [addr]     the same, waiting up to 8 s (the picture can arrive before the proof)
+# The Mac's address defaults to $REMOTE_ADDR (systemd sets it for each connection).
+# Files: /etc/reviveos/password (hex, root only), /etc/reviveos/airplay-pin (root + group revive: UxPlay reads it),
+#        /run/reviveos/authorized (addresses of the Mac that proved it; written by revive-disk-allow).
+PW=/etc/reviveos/password
+PIN=/etc/reviveos/airplay-pin
+AIRPW=/etc/reviveos/airplay-password
+AUTH=/run/reviveos/authorized
+ONLYPAIRED=/etc/reviveos/only-paired       # made by revive-pair set-only on (never without a paired computer)
+
+clean() { a=${1%%%*}; a=${a#::ffff:}; echo "$a"; }
+# A Mac must prove itself while a password is set or "only paired computers" is on (revive-pair, docs/plan-pairing.md).
+# With neither, every Mac may, as before.
+restricted() { [ -s "$PW" ] || [ -e "$ONLYPAIRED" ] || [ "$(cat /etc/reviveos/network-visible 2>/dev/null)" = off ]; }
+allowed() {
+    restricted || return 0
+    a=$(clean "${1:-${REMOTE_ADDR:-}}")
+    [ -n "$a" ] || return 1
+    [ -f "$AUTH" ] && grep -qxF "$a" "$AUTH" && return 0
+    # another network card of the same Mac (its hardware address, revive-disk-allow + wakeaddr)
+    m=$(ip neigh show to "$a" 2>/dev/null | sed -n 's/.* lladdr \([0-9a-fA-F:]*\).*/\1/p' | head -n1 | tr 'A-F' 'a-f')
+    [ -n "$m" ] && [ -f /run/reviveos/authorized-macs ] && grep -qxF "$m" /run/reviveos/authorized-macs
+}
+
+case "$1" in
+    has-password) [ -s "$PW" ] ;;
+    nonce) head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n'; echo ;;
+    verify)
+        [ -s "$PW" ] || exit 0
+        case "$2$3" in *[!0-9a-f]*|'') exit 1 ;; esac
+        want=$(printf %s "$2" | openssl dgst -sha256 -mac HMAC -macopt "hexkey:$(cat "$PW")" -r | cut -d' ' -f1)
+        [ "$want" = "$3" ] ;;
+    set)
+        case "$2" in *[!0-9a-fA-F]*) exit 1 ;; esac
+        mkdir -p /etc/reviveos
+        if [ -z "$2" ]; then rm -f "$PW"; else
+            umask 077; printf '%s\n' "$2" | tr 'A-F' 'a-f' > "$PW.new" && mv "$PW.new" "$PW"
+        fi
+        if [ -n "$2" ]; then echo "password set"; else echo "password removed"; fi ;;
+    set-pin)
+        mkdir -p /etc/reviveos
+        case "$2" in
+            off|'') rm -f "$PIN" ;;
+            [0-9][0-9][0-9][0-9]) umask 027; echo "$2" > "$PIN"; chgrp revive "$PIN" ;;
+            *) exit 1 ;;
+        esac
+        pkill -x uxplay 2>/dev/null       # revive-session starts it again with the new code
+        if [ -s "$PIN" ]; then echo "airplay code set"; else echo "airplay code off"; fi ;;
+    set-airpw)
+        case "$2" in *[!0-9a-fA-F]*) exit 1 ;; esac
+        mkdir -p /etc/reviveos
+        if [ -z "$2" ]; then rm -f "$AIRPW"; else
+            umask 027
+            python3 -c 'import sys; sys.stdout.write(bytes.fromhex(sys.argv[1]).decode("utf-8"))' "$2" > "$AIRPW.new" || exit 1
+            chgrp revive "$AIRPW.new" && mv "$AIRPW.new" "$AIRPW"
+        fi
+        pkill -x uxplay 2>/dev/null       # revive-session starts it again with the new password
+        if [ -s "$AIRPW" ]; then echo "airplay password set"; else echo "airplay password off"; fi ;;
+    allowed) allowed "$2" ;;
+    wait-allowed)
+        i=0
+        while [ $i -lt 16 ]; do allowed "$2" && exit 0; sleep 0.5; i=$((i + 1)); done
+        echo "revive-auth: $(clean "${2:-${REMOTE_ADDR:-?}}") has not proved the Revive Display password or is not a paired computer: refused" >&2
+        exit 1 ;;
+    *) echo "usage: revive-auth has-password|nonce|verify|set|set-pin|set-airpw|allowed|wait-allowed" >&2; exit 2 ;;
+esac

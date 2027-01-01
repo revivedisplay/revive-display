@@ -1,0 +1,37 @@
+#!/bin/bash
+# revive-backlight: the iMac's screen brightness on every model.
+# 5K/4K iMacs (amdgpu, i915) have a native brightness control. The 2012–2013 iMacs with NVIDIA graphics don't: nouveau
+# drives the panel over plain DisplayPort and offers none (/sys/class/backlight empty), but the Mac firmware has one
+# (ACPI _BCM/_BCL), used by Linux only with the start option acpi_backlight=video. Found on an iMac13,2, 2026-12-14.
+# So: no brightness control + firmware control present + option missing → add the option to the start entry Linux
+# was started from (it works from the next start; no restart is forced: an installed iMac would start macOS).
+# A USB stick moves between iMacs: the option is only right with NVIDIA graphics, so on any other iMac it is taken out
+# again (AMD/Intel have their own control, which the option would hide).
+set -u
+nvidia=0
+for d in /sys/bus/pci/devices/*; do
+    [ "$(cat "$d/vendor" 2>/dev/null)" = 0x10de ] && case "$(cat "$d/class" 2>/dev/null)" in 0x03*) nvidia=1;; esac
+done
+root=$(grep -o 'root=PARTUUID=[0-9a-f-]*' /proc/cmdline) || exit 0
+entries() {
+    local esp; esp=$(bootctl --print-esp-path 2>/dev/null)
+    for d in "$esp" /efi /boot/efi /setup; do
+        [ -n "$d" ] && [ -d "$d/loader/entries" ] || continue
+        for e in "$d"/loader/entries/*.conf; do grep -q "^options .*$root" "$e" && echo "$e"; done
+    done | sort -u
+}
+if [ $nvidia = 0 ]; then
+    for e in $(entries); do
+        grep -q " acpi_backlight=video" "$e" && sed -i "/^options /s/ acpi_backlight=video//" "$e" && echo "revive-backlight: $e: option removed (no NVIDIA graphics)"
+    done
+    sync; exit 0
+fi
+ls /sys/class/backlight/* >/dev/null 2>&1 && exit 0                 # has one: nothing to do
+grep -q "acpi_backlight=" /proc/cmdline && exit 0                    # already asked for (firmware had none after all)
+grep -qa "_BCM" /sys/firmware/acpi/tables/DSDT /sys/firmware/acpi/tables/SSDT* 2>/dev/null || exit 0
+for e in $(entries); do
+    grep -q "acpi_backlight=" "$e" && continue
+    cp "$e" "$e.before-backlight" 2>/dev/null
+    sed -i "/^options /s/\$/ acpi_backlight=video/" "$e" && echo "revive-backlight: $e: brightness through the firmware from the next start"
+done
+sync

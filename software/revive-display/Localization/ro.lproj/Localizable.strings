@@ -1,0 +1,835 @@
+/* Revive Display: Română. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* MenuBar.swift */
+"%@ brightness" = "Luminozitate %@";
+
+/* MenuBar.swift */
+"%@ can't pick macOS by itself" = "%@ nu poate alege singur macOS";
+
+/* MenuBar.swift */
+"%@ couldn't join the Wi-Fi" = "%@ nu s-a putut conecta la Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't answer about the Wi-Fi" = "%@ nu a răspuns despre Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't take the change" = "%@ nu a acceptat modificarea";
+
+/* MenuBar.swift */
+"%@ has no password now" = "%@ nu mai are parolă";
+
+/* MenuBar.swift */
+"%@ is on Wi-Fi" = "%@ este pe Wi-Fi";
+
+/* MenuBar.swift */
+"%@ needs a Revive Display update for AirPlay passwords" = "%@ are nevoie de o actualizare Revive Display pentru parolele AirPlay";
+
+/* MenuBar.swift */
+"%@ needs its password. Type it and press Return." = "%@ are nevoie de parola sa. Tasteaz-o și apasă Retur.";
+
+/* MenuBar.swift */
+"%@ starts macOS and stops being a display. To come back: restart it and hold Option, then pick Revive Display." = "%@ pornește macOS și nu mai este afișaj. Ca să revii: repornește-l, ține apăsată tasta Opțiune și alege Revive Display.";
+
+/* MenuBar.swift */
+"%@ starts macOS once and stops being a display. Restart it again from macOS to come back to Revive Display." = "%@ pornește o dată macOS și nu mai este afișaj. Ca să revii la Revive Display, repornește-l din nou din macOS.";
+
+/* MenuBar.swift */
+"%@'s password is set" = "Parola pentru %@ este setată";
+
+/* MenuBar.swift */
+"%@: not connected" = "%@: neconectat";
+
+/* MenuBar.swift */
+"%@\n\nRevive Display must be in Applications for this." = "%@\n\nPentru asta, Revive Display trebuie să fie în dosarul Aplicații.";
+
+/* MenuBar.swift */
+"About 3.5 GB is downloaded and sent to %@. Its name, password, Wi-Fi and settings are kept, and the update can be undone. The picture keeps working until you restart it." = "Se descarcă aproximativ 3,5 GB și se trimit către %@. Numele, parola, rețeaua Wi-Fi și configurările lui se păstrează, iar actualizarea poate fi anulată. Imaginea funcționează în continuare până când îl repornești.";
+
+/* MenuBar.swift */
+"Address %@. AirPlay and Revive Display now work over Wi-Fi too." = "Adresa %@. AirPlay și Revive Display funcționează acum și prin Wi-Fi.";
+
+/* MenuBar.swift */
+"AirPlay" = "AirPlay";
+
+/* MenuBar.swift */
+"AirPlay code saved" = "Codul AirPlay a fost salvat";
+
+/* MenuBar.swift */
+"AirPlay to %@ restarts once to use it." = "AirPlay pe %@ repornește o dată ca să-l folosească.";
+
+/* MenuBar.swift */
+"Buy Me a Coffee…" = "Buy Me a Coffee…";
+
+/* MenuBar.swift */
+"Camera" = "Cameră";
+"Allow the iMac's Camera…" = "Permite camera iMacului…";
+
+/* MenuBar.swift */
+"Cancel" = "Anulează";
+
+/* MenuBar.swift */
+"Change AirPlay Code…" = "Modifică codul AirPlay…";
+
+/* MenuBar.swift */
+"Change AirPlay Password…" = "Modifică parola AirPlay…";
+
+/* MenuBar.swift */
+"Change iMac Password…" = "Modifică parola iMac-ului…";
+
+/* MenuBar.swift */
+"Check Automatically" = "Verifică automat";
+
+/* MenuBar.swift */
+"Check Now" = "Verifică acum";
+
+/* MenuBar.swift */
+"Clamshell Mode" = "Mod cu capacul închis";
+
+/* MenuBar.swift */
+"Connect Now" = "Conectează acum";
+
+/* MenuBar.swift */
+"Connection" = "Conexiune";
+
+/* MenuBar.swift */
+"Couldn't change Open at Login" = "Nu s-a putut modifica Deschide la autentificare";
+
+/* MenuBar.swift */
+"Drives" = "Unități";
+
+/* MenuBar.swift */
+"Follows VoiceOver: ⌘F5 off also turns this off" = "Urmează VoiceOver: dacă dezactivezi VoiceOver cu ⌘F5, se dezactivează și aceasta";
+
+/* MenuBar.swift */
+"iMac" = "iMac";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: %@…" = "Wi-Fi iMac: %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: joining %@…" = "Wi-Fi iMac: se conectează la %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: looking for networks…" = "Wi-Fi iMac: se caută rețele…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi…" = "Wi-Fi iMac…";
+
+/* MenuBar.swift */
+"Look at iMac Wi-Fi in this menu in a minute: it shows the network the iMac is on." = "Peste un minut, uită-te la Wi-Fi iMac în acest meniu: arată rețeaua la care este conectat iMac-ul.";
+
+/* MenuBar.swift */
+"Looking for the iMac…" = "Se caută iMac-ul…";
+
+/* MenuBar.swift */
+"Microphones" = "Microfoane";
+
+/* MenuBar.swift */
+"Mirror displays on/off (macOS)" = "Activează/dezactivează oglindirea monitoarelor (macOS)";
+
+/* MenuBar.swift */
+"No drives on the iMac" = "Nicio unitate pe iMac";
+
+/* MenuBar.swift */
+"Not connected to %@ yet" = "Încă neconectat la %@";
+
+/* MenuBar.swift */
+"Open at Login" = "Deschide la autentificare";
+
+/* MenuBar.swift */
+"Open Releases Page" = "Deschide pagina versiunilor";
+
+/* MenuBar.swift */
+"Open the iMac's Drives on This Mac" = "Deschide unitățile iMac-ului pe acest Mac";
+
+/* MenuBar.swift */
+"Other Macs need it to use %@. This Mac keeps it in its Keychain." = "Celelalte Mac-uri au nevoie de ea ca să folosească %@. Acest Mac o păstrează în portchei.";
+
+/* MenuBar.swift */
+"Quit Revive Display" = "Ieși din Revive Display";
+
+/* MenuBar.swift */
+"Rename" = "Redenumește";
+
+/* MenuBar.swift */
+"Rename %@" = "Redenumește %@";
+
+/* MenuBar.swift */
+"Rename %@…" = "Redenumește %@…";
+
+/* MenuBar.swift */
+"Rename iMac…" = "Redenumește iMac-ul…";
+
+/* MenuBar.swift */
+"Restart" = "Repornește";
+
+/* MenuBar.swift */
+"Restart %@ into macOS?" = "Repornești %@ în macOS?";
+
+/* MenuBar.swift */
+"Restart iMac into macOS…" = "Repornește iMac-ul în macOS…";
+
+/* MenuBar.swift */
+"Restart the iMac and hold the Option key, then pick macOS." = "Repornește iMac-ul și ține apăsată tasta Opțiune, apoi alege macOS.";
+
+/* MenuBar.swift */
+"Revive Display: %@" = "Revive Display: %@";
+
+/* MenuBar.swift */
+"Send Logs To Dev…" = "Trimite jurnalele dezvoltatorului…";
+
+/* MenuBar.swift */
+"Set AirPlay Code…" = "Setează codul AirPlay…";
+
+/* MenuBar.swift */
+"Set AirPlay Password…" = "Setează parola AirPlay…";
+
+/* MenuBar.swift */
+"Set iMac Password…" = "Setează parola iMac-ului…";
+
+/* MenuBar.swift */
+"Shortcuts" = "Scurtături";
+
+/* MenuBar.swift */
+"Show in Dock" = "Afișează în Dock";
+
+/* MenuBar.swift */
+"Sleep iMac Display" = "Pune în repaus afișajul iMac-ului";
+
+/* MenuBar.swift */
+"Sound & Camera" = "Sunet și cameră";
+
+/* MenuBar.swift */
+"Speakers" = "Difuzoare";
+
+/* MenuBar.swift */
+"Spoken Guidance" = "Ghidare vocală";
+
+/* MenuBar.swift */
+"Spoken guidance on." = "Ghidarea vocală este activată.";
+
+/* MenuBar.swift */
+"Standby · ⌘⌥F1 connects" = "Standby · ⌘⌥F1 conectează";
+
+/* MenuBar.swift */
+"Start Revive Display Automatically" = "Pornește Revive Display automat";
+
+/* MenuBar.swift */
+"The Mac keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse). Asks for an administrator password; switched off again when Revive Display stops." = "Mac-ul continuă să funcționeze cu capacul închis, pe ecranul iMac-ului (cu tastatura și mausul iMac-ului). Cere o parolă de administrator; se dezactivează din nou când Revive Display se oprește.";
+
+/* MenuBar.swift */
+"The new name shows for AirPlay, Revive Display, the camera, the sound device and the drives." = "Noul nume apare pentru AirPlay, Revive Display, cameră, dispozitivul de sunet și unități.";
+
+/* MenuBar.swift */
+"Uninstall Revive Display…" = "Dezinstalează Revive Display…";
+
+/* MenuBar.swift */
+"Until then, use an AirPlay code (4 digits)." = "Până atunci, folosește un cod AirPlay (4 cifre).";
+
+/* MenuBar.swift */
+"Update" = "Actualizează";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@?" = "Actualizezi %@ la Revive Display %@?";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@…" = "Actualizează %@ la Revive Display %@…";
+
+/* MenuBar.swift */
+"Update Revive Display to %@…" = "Actualizează Revive Display la %@…";
+
+/* MenuBar.swift */
+"Updates" = "Actualizări";
+
+/* MenuBar.swift */
+"Updates (available)" = "Actualizări (disponibile)";
+
+/* MenuBar.swift */
+"VoiceOver on/off (macOS)" = "Activează/dezactivează VoiceOver (macOS)";
+
+/* MenuBar.swift */
+"Wake iMac Display" = "Trezește afișajul iMac-ului";
+
+/* MenuBar.swift */
+"Wrong password. Type the password for %@ again and press Return." = "Parolă greșită. Tastează din nou parola pentru %@ și apasă Retur.";
+
+/* Password.swift */
+"%@ has a Revive Display password" = "%@ are o parolă Revive Display";
+
+/* Password.swift */
+"%@ joins this network by itself from now on. The password is kept on %@ only." = "De acum, %@ se conectează singur la această rețea. Parola este păstrată doar pe %@.";
+
+/* Password.swift */
+"4 digits. An iPhone, iPad or Mac asks for it the first time it uses AirPlay to %@, then remembers it. Leave empty for no code." = "4 cifre. Un iPhone, iPad sau Mac îl cere prima dată când folosește AirPlay către %@, apoi îl ține minte. Lasă gol dacă nu vrei cod.";
+
+/* Password.swift */
+"AirPlay code for %@" = "Cod AirPlay pentru %@";
+
+/* Password.swift */
+"AirPlay password for %@" = "Parolă AirPlay pentru %@";
+
+/* Password.swift */
+"Change" = "Modifică";
+
+/* Password.swift */
+"Change %@'s password" = "Modifică parola pentru %@";
+
+/* Password.swift */
+"Connect" = "Conectează";
+
+/* Password.swift */
+"Enter it to use %@ as a display. It's kept in your Keychain, so this Mac asks only once." = "Introdu-o ca să folosești %@ ca afișaj. Este păstrată în portchei, așa că acest Mac o cere o singură dată.";
+
+/* Password.swift */
+"iPhones, iPads and Macs ask for it the first time they use AirPlay to %@. Leave both fields empty for no password." = "iPhone-urile, iPad-urile și Mac-urile o cer prima dată când folosesc AirPlay către %@. Lasă ambele câmpuri goale dacă nu vrei parolă.";
+
+/* Password.swift */
+"Join" = "Conectează-te";
+
+/* Password.swift */
+"Network name" = "Numele rețelei";
+
+/* Password.swift */
+"New password" = "Parolă nouă";
+
+/* Password.swift */
+"No networks found" = "Nu au fost găsite rețele";
+
+/* Password.swift */
+"Only Macs that know it can use %@ as a display and open its drives. Leave both fields empty for no password." = "Doar Mac-urile care o cunosc pot folosi %@ ca afișaj și îi pot deschide unitățile. Lasă ambele câmpuri goale dacă nu vrei parolă.";
+
+/* Password.swift */
+"Other…" = "Alta…";
+
+/* Password.swift */
+"Password" = "Parolă";
+
+/* Password.swift */
+"Set" = "Setează";
+
+/* Password.swift */
+"Set a password for %@" = "Setează o parolă pentru %@";
+
+/* Password.swift */
+"Show password" = "Afișează parola";
+
+/* Password.swift */
+"The AirPlay code must be 4 digits" = "Codul AirPlay trebuie să aibă 4 cifre";
+
+/* Password.swift */
+"The two passwords are different" = "Cele două parole sunt diferite";
+
+/* Password.swift */
+"Type it again" = "Tasteaz-o din nou";
+
+/* Password.swift */
+"Wi-Fi for %@" = "Wi-Fi pentru %@";
+
+/* Password.swift */
+"Wi-Fi password" = "Parolă Wi-Fi";
+
+/* Password.swift */
+"Wi-Fi password (empty for an open network)" = "Parolă Wi-Fi (goală pentru o rețea fără parolă)";
+
+/* Password.swift */
+"Wrong password for %@" = "Parolă greșită pentru %@";
+
+/* SendLogs.swift */
+"Couldn't send the logs" = "Jurnalele nu au putut fi trimise";
+
+/* SendLogs.swift */
+"Logs sent. Thank you!" = "Jurnalele au fost trimise. Mulțumim!";
+
+/* SendLogs.swift */
+"Send" = "Trimite";
+
+/* SendLogs.swift */
+"Send logs to the developer?" = "Trimiți jurnalele dezvoltatorului?";
+
+/* SendLogs.swift */
+"The developer will look into it." = "Dezvoltatorul se va uita la problemă.";
+
+/* SendLogs.swift */
+"The file \"%@\" is selected in Finder." = "Fișierul „%@” este selectat în Finder.";
+
+/* SendLogs.swift */
+"The logs couldn't be collected." = "Jurnalele nu au putut fi colectate.";
+
+/* SendLogs.swift */
+"The server answered %@." = "Serverul a răspuns %@.";
+
+/* SendLogs.swift */
+"This Mac's Revive Display log and %@'s report go to the developer, to find the problem. What happened? (optional)" = "Jurnalul Revive Display al acestui Mac și raportul de la %@ ajung la dezvoltator, ca să găsească problema. Ce s-a întâmplat? (opțional)";
+
+/* SendLogs.swift */
+"Too many sent in the last hour. Try again later." = "Prea multe trimiteri în ultima oră. Încearcă din nou mai târziu.";
+
+/* Shortcuts.swift */
+"Everything onto the iMac (again: back)" = "Totul pe iMac (din nou: înapoi)";
+
+/* Shortcuts.swift */
+"The same, on Touch Bar Macs" = "La fel, pe Mac-urile cu Touch Bar";
+
+/* Shortcuts.swift */
+"The same, with media keys" = "La fel, cu tastele media";
+
+/* Uninstall.swift */
+"Everything it added is cleaned up." = "Tot ce a adăugat a fost curățat.";
+
+/* Uninstall.swift */
+"Revive Display is partly removed" = "Revive Display este eliminat parțial";
+
+/* Uninstall.swift */
+"Revive Display is removed from this Mac" = "Revive Display a fost eliminat de pe acest Mac";
+
+/* Uninstall.swift */
+"Revive Display, its sound driver, its camera, its login items, its settings, the saved iMac passwords and its log are removed from this Mac. Nothing else is touched.\n\nYou'll be asked for an administrator password." = "Revive Display, driverul său de sunet, camera, articolele de la autentificare, configurările, parolele iMac salvate și jurnalul său sunt eliminate de pe acest Mac. Nimic altceva nu este atins.\n\nȚi se va cere o parolă de administrator.";
+
+/* Uninstall.swift */
+"The sound driver and the apps are still there: open Uninstall Revive Display… again and type the administrator password." = "Driverul de sunet și aplicațiile sunt încă acolo: deschide din nou Dezinstalează Revive Display… și tastează parola de administrator.";
+
+/* Uninstall.swift */
+"Uninstall" = "Dezinstalează";
+
+/* Uninstall.swift */
+"Uninstall Revive Display?" = "Dezinstalezi Revive Display?";
+
+/* Updates.swift */
+"%@ closed the connection." = "%@ a închis conexiunea.";
+
+/* Updates.swift */
+"%@ has Revive Display %@. Restart it to use it." = "%@ are Revive Display %@. Repornește-l ca să-l folosești.";
+
+/* Updates.swift */
+"%@ is checking and installing the update…" = "%@ verifică și instalează actualizarea…";
+
+/* Updates.swift */
+"%@ is updated to Revive Display %@" = "%@ este actualizat la Revive Display %@";
+
+/* Updates.swift */
+"%@'s password isn't known on this Mac." = "Parola pentru %@ nu este cunoscută pe acest Mac.";
+
+/* Updates.swift */
+"Checking %@…" = "Se verifică %@…";
+
+/* Updates.swift */
+"Checking for updates…" = "Se caută actualizări…";
+
+/* Updates.swift */
+"Connecting to %@…" = "Se conectează la %@…";
+
+/* Updates.swift */
+"Couldn't check for updates. %@" = "Nu s-au putut căuta actualizări. %@";
+
+/* Updates.swift */
+"Couldn't update %@. %@" = "%@ nu a putut fi actualizat. %@";
+
+/* Updates.swift */
+"Couldn't update. %@" = "Actualizarea nu a reușit. %@";
+
+/* Updates.swift */
+"Downloading %@…" = "Se descarcă %@…";
+
+/* Updates.swift */
+"Downloading %@… %@" = "Se descarcă %@… %@";
+
+/* Updates.swift */
+"Installed %@. Reopening…" = "Versiunea %@ a fost instalată. Se redeschide…";
+
+/* Updates.swift */
+"Installing…" = "Se instalează…";
+
+/* Updates.swift */
+"Later" = "Mai târziu";
+
+/* Updates.swift */
+"No update has been published yet." = "Nu a fost publicată încă nicio actualizare.";
+
+/* Updates.swift */
+"Not checked yet." = "Încă neverificat.";
+
+/* Updates.swift */
+"Restart %@ now to use it? Your settings are kept." = "Repornești %@ acum ca s-o folosești? Configurările tale se păstrează.";
+
+/* Updates.swift */
+"Restart Now" = "Repornește acum";
+
+/* Updates.swift */
+"Sending to %@… %@" = "Se trimite la %@… %@";
+
+/* Updates.swift */
+"The download is damaged. Try again." = "Descărcarea este deteriorată. Încearcă din nou.";
+
+/* Updates.swift */
+"The new version didn't pass the check (%@)." = "Noua versiune nu a trecut verificarea (%@).";
+
+/* Updates.swift */
+"The update list can't be read." = "Lista de actualizări nu poate fi citită.";
+
+/* Updates.swift */
+"The update list isn't signed by Revive Display." = "Lista de actualizări nu este semnată de Revive Display.";
+
+/* Updates.swift */
+"Update available: %@" = "Actualizare disponibilă: %@";
+
+/* Updates.swift */
+"You have the latest version." = "Ai cea mai recentă versiune.";
+
+/* main.swift */
+"Automatic (Thunderbolt 3, Ethernet cable, Thunderbolt 2, then Wi-Fi)" = "Automat (Thunderbolt 3, cablu Ethernet, Thunderbolt 2, apoi Wi-Fi)";
+
+/* main.swift */
+"Back to your Mac's own screen." = "Înapoi la ecranul propriu al Mac-ului.";
+
+/* main.swift */
+"Ethernet cable only" = "Doar cablu Ethernet";
+
+/* main.swift */
+"Everything is on %@." = "Totul este pe %@.";
+
+/* main.swift */
+"macOS asks again whether Revive Display may record the screen. If you can't see it: turn on VoiceOver with Command F5, then answer the question." = "macOS întreabă din nou dacă Revive Display poate înregistra ecranul. Dacă nu vezi: activează VoiceOver cu Comandă F5, apoi răspunde la întrebare.";
+
+/* main.swift */
+"No iMac with Revive Display found. Check that the iMac shows Ready and is on the same network, or plug in an Ethernet or Thunderbolt cable, then press Command Option F1 again." = "Nu a fost găsit niciun iMac cu Revive Display. Verifică dacă iMac-ul afișează Gata și este în aceeași rețea sau conectează un cablu Ethernet ori un cablu Thunderbolt, apoi apasă din nou Comandă Opțiune F1.";
+
+/* main.swift */
+"Open Settings" = "Deschide Configurări";
+
+/* main.swift */
+"Revive Display needs Screen Recording" = "Revive Display are nevoie de Înregistrare ecran";
+
+/* main.swift */
+"Searching for your iMac with Revive Display." = "Se caută iMac-ul tău cu Revive Display.";
+
+/* main.swift */
+"Show Revive Display Menu" = "Afișează meniul Revive Display";
+
+/* main.swift */
+"Thunderbolt only" = "Doar Thunderbolt";
+
+/* main.swift */
+"To show your Mac's screen on the iMac, switch on Revive Display in System Settings ▸ Privacy & Security ▸ Screen & System Audio Recording. Revive Display starts by itself once it's allowed (macOS may ask to reopen it).\n\nAlso allow it under Accessibility, so the iMac's keyboard and mouse work." = "Ca să afișezi ecranul Mac-ului pe iMac, activează Revive Display în Configurări sistem ▸ Confidențialitate și securitate ▸ Înregistrare ecran și audio sistem. Revive Display pornește singur după ce este permis (macOS poate cere să fie redeschis).\n\nPermite-l și la Accesibilitate, ca să funcționeze tastatura și mausul iMac-ului.";
+
+/* main.swift */
+"Type your password and press Return (or use Touch ID / your Apple Watch)." = "Tastează parola și apasă Retur (sau folosește Touch ID / Apple Watch).";
+
+/* main.swift */
+"Wi-Fi only" = "Doar Wi-Fi";
+
+/* main.swift */
+"Your Mac is locked" = "Mac-ul tău este blocat";
+
+/* main.swift */
+"Your Mac is locked. Type your password and press Return." = "Mac-ul tău este blocat. Tastează parola și apasă Retur.";
+
+/* MenuBar.swift */
+"Version %@" = "Versiunea %@";
+"The iMac is reachable. Switching to the network picture." = "iMac-ul poate fi accesat. Se trece la imaginea prin rețea.";
+"The Wi-Fi picture is slow. Switching to HDMI." = "Imaginea prin Wi-Fi e lentă. Se trece la HDMI.";
+"The cable is plugged in. Switching to the network picture." = "Cablul este conectat. Se trece la imaginea prin rețea.";
+"%@. If you can't see this message, the mode doesn't work: the old one comes back after 15 seconds." = "%@. Dacă nu vezi acest mesaj, modul nu funcționează: cel vechi revine după 15 secunde.";
+"%d × %d · %d Hz, sharp (looks like %d × %d)" = "%d × %d · %d Hz, clar (arată ca %d × %d)";
+"Go Back" = "Înapoi";
+"Keep" = "Păstrează";
+"Keep this HDMI mode?" = "Păstrezi acest mod HDMI?";
+"Lowest Lag" = "Cea mai mică întârziere";
+"No HDMI screen found (capture card)" = "Nu s-a găsit niciun ecran HDMI (placă de captură)";
+"Which screen is the HDMI capture card?" = "Care ecran este placa de captură HDMI?";
+"Choose Cancel if this is a normal monitor. Revive Display changes the resolution of the screen you choose here and shows the Mac's picture on it." = "Alege Anulează dacă acesta este un monitor obișnuit. Revive Display schimbă rezoluția ecranului pe care îl alegi aici și afișează pe el imaginea Mac-ului.";
+"Use This Screen" = "Folosește acest ecran";
+"Recommended" = "Recomandat";
+"Sharpest" = "Cel mai clar";
+"Continue" = "Continuă";
+"Installing… (your Mac asks for your password)" = "Se instalează… (Mac-ul îți cere parola)";
+"One more step to finish the update. Press Return to continue." = "Încă un pas ca să termini actualizarea. Apasă Retur ca să continui.";
+"One more step to finish the update. Your Mac asks for its password, then for three permissions. The picture stays on the iMac while you do it." = "Încă un pas ca să termini actualizarea. Mac-ul îți cere parola, apoi trei permisiuni. Imaginea rămâne pe iMac cât faci asta.";
+"The update needs your Mac's password to replace the app." = "Actualizarea are nevoie de parola Mac-ului ca să înlocuiască aplicația.";
+"Allow Changes" = "Permite modificările";
+"Allow Changes on the iMac's Drives" = "Permite modificări pe unitățile iMac-ului";
+"Allow changes on the iMac's drives?" = "Permiți modificări pe unitățile iMac-ului?";
+"Automatic (Best Available)" = "Automat (cea mai bună disponibilă)";
+"Brightness" = "Luminozitate";
+"Decoding" = "Decodare";
+"Disconnect" = "Deconectează";
+"Ethernet Cable" = "Cablu Ethernet";
+"Everything is up to date." = "Totul este actualizat.";
+"Graphics Chip" = "Cip grafic";
+"HDMI (Capture Card)" = "HDMI (placă de captură)";
+"HDMI (Capture Card) · %@" = "HDMI (placă de captură) · %@";
+"HDMI Output Mode" = "Mod de ieșire HDMI";
+"Its drives are ejected on this Mac first. It starts Revive Display again and connects by itself." = "Mai întâi unitățile lui sunt ejectate de pe acest Mac. Pornește din nou Revive Display și se conectează singur.";
+"Its drives are ejected on this Mac first. To switch it on again, press its power button." = "Mai întâi unitățile lui sunt ejectate de pe acest Mac. Ca să-l pornești iar, apasă butonul de pornire.";
+"Lock Screen and Wake on the iMac" = "Blochează ecranul și trezește de pe iMac";
+"Picks the best connection by itself: Thunderbolt, Ethernet cable, Wi-Fi, then HDMI." = "Alege singur cea mai bună conexiune: Thunderbolt, cablu Ethernet, Wi-Fi, apoi HDMI.";
+"Processor" = "Procesor";
+"Restart %@?" = "Repornești %@?";
+"Restart iMac…" = "Repornește iMac-ul…";
+"Revive Display App %@ is available." = "Aplicația Revive Display %@ este disponibilă.";
+"Revive Display OS %@ is available for %@." = "Revive Display OS %@ este disponibil pentru %@.";
+"Settings" = "Configurări";
+"Shut Down" = "Închide";
+"Shut down %@?" = "Închizi %@?";
+"Shut Down iMac…" = "Închide iMac-ul…";
+"Sound Delay" = "Întârzierea sunetului";
+"Switch to Network When the Cable Is Plugged In" = "Treci pe rețea când e conectat cablul";
+"The iMac's speakers, for every picture: this app, HDMI and AirPlay." = "Difuzoarele iMac-ului, pentru orice imagine: această aplicație, HDMI și AirPlay.";
+"Then this Mac can write to them. Always eject them (Finder or this menu) before you switch the iMac off, restart it or pull the Ethernet cable. If the connection drops while something is being written, the drive can be damaged." = "Apoi acest Mac poate scrie pe ele. Ejectează-le mereu (din Finder sau din acest meniu) înainte să închizi sau să repornești iMac-ul ori să scoți cablul Ethernet. Dacă legătura cade în timp ce se scrie ceva, unitatea se poate strica.";
+"Thunderbolt" = "Thunderbolt";
+"Update %@ to Revive Display %@" = "Actualizează %@ la Revive Display %@";
+"Volume" = "Volum";
+"While HDMI is the picture, plugging in the Ethernet or Thunderbolt cable to the iMac switches to the network picture by itself." = "Cât timp imaginea vine prin HDMI, dacă conectezi cablul Ethernet sau Thunderbolt la iMac, trece singur la imaginea prin rețea.";
+"While this Mac sleeps or restarts, the iMac shows its lock screen; a key on the iMac's keyboard wakes it (Ethernet cable and Wake for network access needed)." = "Cât timp acest Mac doarme sau repornește, iMac-ul arată ecranul de blocare. O tastă de pe tastatura iMac-ului îl trezește (e nevoie de cablu Ethernet și de Reactivare pentru acces la rețea).";
+"Wi-Fi" = "Wi-Fi";
+"Accessibility" = "Accesibilitate";
+"Done. Connecting to your iMac…" = "Gata. Se conectează la iMac-ul tău…";
+"Local Network" = "Rețea locală";
+"Open…" = "Deschide…";
+"Screen Recording" = "Înregistrare ecran";
+"Set up Revive Display" = "Configurează Revive Display";
+"So it can find your iMac." = "Ca să găsească iMac-ul.";
+"So the iMac's keyboard and mouse work." = "Ca să meargă tastatura și mouse-ul iMac-ului.";
+"So your screen can show on the iMac." = "Ca ecranul tău să apară pe iMac.";
+"Step 1 of 3: Your Mac asks if Revive Display may find devices on your network. Click Allow." = "Pasul 1 din 3: Mac-ul te întreabă dacă Revive Display poate găsi dispozitive în rețeaua ta. Fă clic pe Permite.";
+"Step 2 of 3: Your Mac asks about screen recording. Click Open System Settings, then turn on the switch next to Revive Display." = "Pasul 2 din 3: Mac-ul te întreabă despre înregistrarea ecranului. Fă clic pe Deschide Configurări sistem, apoi activează comutatorul de lângă Revive Display.";
+"Step 3 of 3: Your Mac asks about Accessibility (for the iMac's keyboard and mouse). Click Open System Settings, then turn on the switch next to Revive Display." = "Pasul 3 din 3: Mac-ul te întreabă despre Accesibilitate (pentru tastatura și mouse-ul iMac-ului). Fă clic pe Deschide Configurări sistem, apoi activează comutatorul de lângă Revive Display.";
+"Your Mac has to say yes to three things first. Just follow the line at the bottom." = "Mac-ul trebuie mai întâi să accepte trei lucruri. Urmează doar rândul de jos.";
+"Mirror onto the iMac (again: back)" = "Oglindire pe iMac (din nou: înapoi)";
+"Open Revive Display and connect to the iMac" = "Deschide Revive Display și conectează-te la iMac";
+"Connect and use the iMac as a second display" = "Conectează-te și folosește iMac-ul ca al doilea afișaj";
+"Sound Delay 10 ms later / earlier" = "Sunet cu 10 ms mai târziu / mai devreme";
+"Update Revive Display to %@" = "Actualizează Revive Display la %@";
+"There isn't enough space on %@ for this update. Start macOS on it, open the newest \"Install Revive Display OS\" from revivedisplay.com, remove Revive Display there and install it again. After that, updates work every time." = "Nu e destul spațiu pe %@ pentru această actualizare. Pornește macOS pe el, deschide cel mai nou „Install Revive Display OS” de pe revivedisplay.com, elimină Revive Display de acolo și instalează-l din nou. După aceea, actualizările merg de fiecare dată.";
+"Unpacking %@…" = "Se dezarhivează %@…";
+"Unpacking %@… %@" = "Se dezarhivează %@… %@";
+"%@ didn't wake up. It needs an Ethernet cable and Wake for network access (System Settings ▸ Energy)." = "%@ nu s-a trezit. Are nevoie de un cablu Ethernet și de Reactivare pentru acces la rețea (Configurări sistem ▸ Energie).";
+"Back to HDMI." = "Înapoi la HDMI.";
+"Connected to %@. Press Command F1 to mirror your screen onto it." = "Conectat la %@. Apasă Comandă F1 ca să-ți oglindești ecranul pe el.";
+"Enter Password" = "Introdu parola";
+"No signal from the iMac. Back to HDMI." = "Niciun semnal de la iMac. Înapoi la HDMI.";
+"Nothing is shown on the iMac's screen. Back to HDMI." = "Nu se vede nimic pe ecranul iMac-ului. Înapoi la HDMI.";
+"to wake %@" = "ca să trezești %@";
+"Touch ID or Enter Password" = "Touch ID sau introdu parola";
+"Waking %@" = "Se trezește %@";
+"Waking…" = "Se trezește…";
+"Updated to Revive Display %@." = "Actualizat la Revive Display %@.";
+
+/* MenuBar.swift */
+"Mouse on the iMac" = "Mouse-ul de la iMac";
+
+/* MenuBar.swift */
+"Tracking Speed" = "Viteză urmărire";
+
+/* MenuBar.swift */
+"Scrolling Speed" = "Viteză derulare";
+
+/* MenuBar.swift */
+"Pointer Acceleration" = "Accelerare cursor";
+
+/* MenuBar.swift */
+"Natural Scrolling" = "Derulare naturală";
+
+/* MenuBar.swift */
+"Swap Left and Right Buttons" = "Inversează butoanele stâng și drept";
+
+/* MenuBar.swift */
+"Standard Mouse Settings" = "Configurări standard pentru mouse";
+"%@ is installing the update… %@" = "%@ instalează actualizarea… %@";
+"%@ is installing the update: about %@. This can take 15 minutes. So far: %@" = "%@ instalează actualizarea: cam %@. Poate dura 15 minute. Până acum: %@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable" = "%@ este folosit de un Mac conectat cu un cablu";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable." = "%@ este folosit de un Mac conectat cu un cablu.";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers" = "%@ se conectează doar la computere asociate";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers. This Mac is not paired. Use the Ethernet cable or Thunderbolt cable and choose Pair This Mac." = "%@ se conectează doar la computere asociate. Acest Mac nu este asociat. Folosește cablul Ethernet sau cablul Thunderbolt și alege „Asociază acest Mac”.";
+
+/* MenuBar.swift */
+"%@ only connects with a cable" = "%@ se conectează doar printr-un cablu";
+
+/* MenuBar.swift */
+"%@ only connects with a cable. Use an Ethernet cable or a Thunderbolt cable." = "%@ se conectează doar printr-un cablu. Folosește un cablu Ethernet sau un cablu Thunderbolt.";
+
+/* MenuBar.swift */
+"(this Mac)" = "(acest Mac)";
+
+/* MenuBar.swift */
+"Any computer on the same Wi-Fi or network as the iMac can connect to it, but only when no Mac is connected with a cable. Choose this if your Mac and iMac are not connected by a cable." = "Orice computer din același Wi-Fi sau din aceeași rețea cu iMac-ul se poate conecta la el, dar numai când niciun Mac nu este conectat cu un cablu. Alege asta dacă Mac-ul și iMac-ul tău nu sunt conectate printr-un cablu.";
+
+/* MenuBar.swift */
+"Anyone on my Wi-Fi" = "Oricine de pe Wi-Fi-ul meu";
+
+/* MenuBar.swift */
+"Anyone on the Wi-Fi can connect only when no Mac is connected with a cable." = "Oricine de pe Wi-Fi se poate conecta doar când niciun Mac nu este conectat cu un cablu.";
+
+/* MenuBar.swift */
+"Block Everything Else (Firewall)" = "Blochează tot restul (firewall)";
+
+/* MenuBar.swift */
+"Choose Pair This Mac, then switch on Only Paired Computers." = "Alege „Asociază acest Mac”, apoi activează „Doar computerele asociate”.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to change this." = "Conectează acest Mac la iMac cu un cablu Ethernet sau un cablu Thunderbolt ca să schimbi asta.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to pair it." = "Conectează acest Mac la iMac cu un cablu Ethernet sau un cablu Thunderbolt ca să-l asociezi.";
+
+/* MenuBar.swift */
+"Connection Security" = "Securitatea conexiunii";
+
+/* MenuBar.swift */
+"Every computer on the list has to be paired again. Only paired computers is switched off." = "Fiecare computer din listă trebuie asociat din nou. „Doar computerele asociate” se dezactivează.";
+
+/* MenuBar.swift */
+"Extra protection (off by default)" = "Protecție suplimentară (dezactivată implicit)";
+
+/* MenuBar.swift */
+"It can connect even when only paired computers are allowed." = "Se poate conecta chiar și când sunt permise doar computerele asociate.";
+
+/* MenuBar.swift */
+"It can only connect again if you pair it again." = "Se poate conecta din nou doar dacă îl asociezi din nou.";
+
+/* MenuBar.swift */
+"Off by default. Switch it on and this iMac talks only to the computers on this list." = "Dezactivat implicit. Dacă îl activezi, acest iMac comunică doar cu computerele din această listă.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, the iMac ignores every computer except a Mac plugged in with an Ethernet cable or a Thunderbolt cable. They can't even see it. AirPlay is off too. If you get locked out, hold Control, Option and P for 5 seconds on the iMac." = "Dezactivat implicit. Când este activat, iMac-ul ignoră toate computerele, în afară de un Mac conectat cu un cablu Ethernet sau un cablu Thunderbolt. Acestea nici nu îl pot vedea. AirPlay este dezactivat și el. Dacă rămâi fără acces, ține apăsate Control, Opțiune și P timp de 5 secunde pe iMac.";
+
+/* MenuBar.swift */
+"Only a Mac plugged into the iMac with an Ethernet cable or a Thunderbolt cable can connect. Nobody else on your Wi-Fi or network can see it." = "Doar un Mac conectat la iMac cu un cablu Ethernet sau un cablu Thunderbolt se poate conecta. Nimeni altcineva din Wi-Fi-ul sau din rețeaua ta nu îl poate vedea.";
+
+/* MenuBar.swift */
+"Only Paired Computers May Connect" = "Doar computerele asociate se pot conecta";
+
+/* MenuBar.swift */
+"Only with a cable" = "Doar cu un cablu";
+
+/* MenuBar.swift */
+"Pair This Mac" = "Asociază acest Mac";
+
+/* MenuBar.swift */
+"Pair this Mac first" = "Asociază mai întâi acest Mac";
+
+/* MenuBar.swift */
+"Paired Computers" = "Computere asociate";
+
+/* MenuBar.swift */
+"Plug this Mac into the iMac with an Ethernet cable or a Thunderbolt cable. To let Macs on your Wi-Fi connect, choose Anyone on my Wi-Fi in the iMac menu, under Connection Security." = "Conectează acest Mac la iMac cu un cablu Ethernet sau un cablu Thunderbolt. Ca să se poată conecta Mac-urile din Wi-Fi-ul tău, alege „Oricine de pe Wi-Fi-ul meu” în meniul iMac, la „Securitatea conexiunii”.";
+
+/* MenuBar.swift */
+"This Mac can't pair right now" = "Acest Mac nu se poate asocia acum";
+
+/* MenuBar.swift */
+"This Mac is not paired. With an Ethernet cable or a Thunderbolt cable straight to the iMac, you can pair it now." = "Acest Mac nu este asociat. Cu un cablu Ethernet sau un cablu Thunderbolt direct la iMac, îl poți asocia acum.";
+
+/* MenuBar.swift */
+"This Mac is paired with %@" = "Acest Mac este asociat cu %@";
+
+/* MenuBar.swift */
+"Unpair %@?" = "Anulezi asocierea cu %@?";
+
+/* MenuBar.swift */
+"Unpair %@…" = "Anulează asocierea cu %@…";
+
+/* MenuBar.swift */
+"Unpair all computers?" = "Anulezi asocierea tuturor computerelor?";
+
+/* MenuBar.swift */
+"Unpair All Computers…" = "Anulează asocierea tuturor computerelor…";
+
+/* MenuBar.swift */
+"Who can connect to your iMac?" = "Cine se poate conecta la iMac-ul tău?";
+
+/* MenuBar.swift */
+"You can change this any time in the iMac menu, under Connection Security." = "Poți schimba asta oricând în meniul iMac, la „Securitatea conexiunii”.";
+
+/* Password.swift */
+"OK" = "OK";
+
+/* UpdatesFlow.swift */
+"%@ couldn't be reached. When it is connected, open Updates and update it there." = "%@ nu a putut fi contactat. Când e conectat, deschide Actualizări și actualizează-l de acolo.";
+
+/* Encryption.swift */
+"%@ has a different key than before" = "%@ are o cheie de securitate diferită față de înainte";
+
+/* UpdatesFlow.swift */
+"%@ was not changed." = "%@ nu a fost schimbat.";
+
+/* MenuBar.swift */
+"Connect at Login" = "Conectează la autentificare";
+
+/* Encryption.swift */
+"Don't Connect" = "Nu conecta";
+
+/* Encryption.swift */
+"Encrypted" = "Criptat";
+
+/* Encryption.swift */
+"Forget" = "Uită";
+
+/* MenuBar.swift */
+"Forget the Saved Key…" = "Uită cheia de securitate salvată…";
+
+/* Encryption.swift */
+"Forget the saved key of %@?" = "Uiți cheia de securitate salvată pentru %@?";
+
+/* MenuBar.swift */
+"No iMac is connected. Only Revive Display is updated." = "Niciun iMac nu este conectat. Se actualizează doar Revive Display.";
+
+/* Encryption.swift */
+"Not connected. %@ used encryption before, and this Mac does not connect without it." = "Neconectat. %@ a folosit criptarea înainte, iar acest Mac nu se conectează fără ea.";
+
+/* Encryption.swift */
+"Not connected. The key of %@ has changed." = "Neconectat. Cheia de securitate pentru %@ s-a schimbat.";
+
+/* Encryption.swift */
+"Not encrypted. %@ did not accept an encrypted connection." = "Necriptat. %@ nu a acceptat o conexiune criptată.";
+
+/* Encryption.swift */
+"Not encrypted. Please update the iMac." = "Necriptat. Actualizează iMac-ul, te rog.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, Revive Display connects to your iMac by itself after you log in. When it is off, it waits until you press ⌘⌥F1 or choose Connect Now." = "Dezactivat implicit. Când este activat, Revive Display se conectează singur la iMac-ul tău după ce te autentifici. Când este dezactivat, așteaptă până când apeși ⌘⌥F1 sau alegi Conectează acum.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, a Mac plugged into this iMac with a Thunderbolt cable sees it as a plain display, 1920 × 1080, with no app on that Mac. When Revive Display connects, it takes over with the sharp picture. Works on the 27-inch iMac from late 2015." = "Dezactivat implicit. Când este activat, un Mac conectat la acest iMac cu un cablu Thunderbolt îl vede ca pe un afișaj simplu de 1920 × 1080, fără nicio aplicație pe acel Mac. Când Revive Display se conectează, preia controlul cu imaginea clară. Funcționează pe iMac-ul de 27 de inci de la sfârșitul lui 2015.";
+
+/* Encryption.swift */
+"Saved key: %@. New key: %@." = "Cheie de securitate salvată: %@. Cheie de securitate nouă: %@.";
+
+/* UpdatesFlow.swift */
+"Step 1 of 2: Revive Display app" = "Pasul 1 din 2: aplicația Revive Display";
+
+/* UpdatesFlow.swift */
+"Step 2 of 2: %@" = "Pasul 2 din 2: %@";
+
+/* Encryption.swift */
+"The next connection saves the key that %@ shows then. Do this after the iMac was installed again." = "La următoarea conexiune se salvează cheia de securitate pe care o arată atunci %@. Fă asta după ce iMac-ul a fost instalat din nou.";
+
+/* MenuBar.swift */
+"This Mac remembers the key of every iMac it connects to, and does not connect to an iMac that shows another one." = "Acest Mac ține minte cheia de securitate a fiecărui iMac la care se conectează și nu se conectează la un iMac care arată alta.";
+
+/* Encryption.swift */
+"This happens when the iMac was installed again. It can also mean another computer is pretending to be %@. This Mac did not connect." = "Asta se întâmplă când iMac-ul a fost instalat din nou. Poate însemna și că un alt computer se dă drept %@. Acest Mac nu s-a conectat.";
+
+/* MenuBar.swift */
+"Thunderbolt Display" = "Afișaj Thunderbolt";
+
+/* Encryption.swift */
+"Trust the New Key" = "Ai încredere în noua cheie de securitate";
+
+/* MenuBar.swift */
+"Try Again" = "Încearcă din nou";
+
+/* MenuBar.swift */
+"Update Now" = "Actualizează acum";
+"Drives, camera and microphones need a Thunderbolt or Ethernet cable straight to the iMac" = "Unitățile, camera și microfoanele au nevoie de un cablu Thunderbolt sau un cablu Ethernet conectat direct la iMac";
+"Show Connection Messages" = "Afișează mesajele de conexiune";
+
+/* MenuBar.swift */
+"Restart this Mac to finish the camera update" = "Repornește acest Mac pentru a finaliza actualizarea camerei";

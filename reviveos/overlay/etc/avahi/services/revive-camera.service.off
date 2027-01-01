@@ -1,0 +1,15 @@
+<?xml version="1.0" standalone='no'?>
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+<!-- The FaceTime camera, findable by Bonjour. -->
+<service-group>
+  <name>iMac camera</name>
+  <service>
+    <type>_rtsp._tcp</type>
+    <port>8554</port>
+    <txt-record>path=/camera</txt-record>
+  </service>
+  <service>
+    <type>_revivecamera._tcp</type>
+    <port>47820</port>
+  </service>
+</service-group>

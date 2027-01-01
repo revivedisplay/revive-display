@@ -1,0 +1,12 @@
+[Unit]
+Description=Revive Display: the iMac's screen sleeps after a minute with nothing connected
+After=revive-display.service
+
+[Service]
+ExecStart=/usr/lib/reviveos/revive-idle-sleep
+Restart=always
+RestartSec=5
+TimeoutStopSec=3
+
+[Install]
+WantedBy=multi-user.target

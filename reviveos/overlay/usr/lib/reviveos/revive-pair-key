@@ -1,0 +1,67 @@
+#!/usr/bin/python3
+# revive-pair-key: the way back in from the iMac's own keyboard (docs/plan-pairing.md, "Recovery").
+# Hold Control + Option + P together for 5 seconds on a keyboard plugged into the iMac: "only paired computers" goes
+# off (the list stays), the firewall (Block Everything Else) is switched off and flushed, and the pairing window opens for 120 s, so a Mac on a direct cable can be paired again.
+# It needs no Mac, no screen and no password, and it changes nothing for anyone who does not hold those three keys.
+# A short blink of the backlight says it worked. Both Control and Option keys, left or right, count.
+# REVIVE_PAIRKEY_DEVICES="path path": read these instead of every /dev/input/event* (for tests).
+import os, select, struct, subprocess, sys, time
+
+HOLD = 5.0
+EVENT = struct.Struct("llHHi")                 # struct input_event on 64-bit Linux
+EV_KEY = 1
+CTRL, ALT, P = {29, 97}, {56, 100}, {25}
+BL = "/run/reviveos/backlight/brightness"
+FIREWALL = os.environ.get("REVIVE_FIREWALL_BIN", "/usr/lib/reviveos/revive-firewall")
+PAIR = os.environ.get("REVIVE_PAIR_BIN", "/usr/lib/reviveos/revive-pair")
+
+def log(m): print("revive-pair-key: " + m, flush=True)
+
+def devices():
+    if os.environ.get("REVIVE_PAIRKEY_DEVICES"): return os.environ["REVIVE_PAIRKEY_DEVICES"].split()
+    return ["/dev/input/event%d" % i for i in range(64)]
+
+def blink():
+    try:
+        was = int(open(BL).read()); open(BL, "w").write(str(max(1, was // 4))); time.sleep(0.3); open(BL, "w").write(str(was))
+    except (OSError, ValueError): pass
+
+def trigger():
+    log("held 5 s: only paired computers off, pairing window open for 120 s")
+    subprocess.run([PAIR, "recover"], stdout=subprocess.DEVNULL)
+    subprocess.run([PAIR, "window", "120"], stdout=subprocess.DEVNULL)
+    subprocess.run([FIREWALL, "off"], stdout=subprocess.DEVNULL)     # the firewall too: the rules go and the setting is off
+    blink()
+
+def main():
+    fds, down, start, done = {}, set(), None, False
+    last_scan = -100.0
+    while True:
+        now = time.monotonic()
+        if now - last_scan > 5:
+            last_scan = now
+            for path in devices():
+                if path in fds.values(): continue
+                try: fds[os.open(path, os.O_RDONLY | os.O_NONBLOCK)] = path
+                except OSError: pass
+        ready, _, _ = select.select(list(fds), [], [], 0.2 if start is not None else 1.0)
+        for fd in ready:
+            try: data = os.read(fd, EVENT.size * 64)
+            except BlockingIOError: continue
+            except OSError:                          # the keyboard was unplugged
+                os.close(fd); fds.pop(fd, None); continue
+            if not data:                             # end of a test feed
+                os.close(fd); fds.pop(fd, None); continue
+            for i in range(0, len(data) - EVENT.size + 1, EVENT.size):
+                _, _, typ, code, val = EVENT.unpack_from(data, i)
+                if typ != EV_KEY: continue
+                if val: down.add(code)
+                else: down.discard(code)
+        held = bool(down & CTRL) and bool(down & ALT) and bool(down & P)
+        now = time.monotonic()
+        if not held: start, done = None, False
+        elif start is None: start = now
+        elif not done and now - start >= HOLD: done = True; trigger()
+
+if __name__ == "__main__":
+    main()

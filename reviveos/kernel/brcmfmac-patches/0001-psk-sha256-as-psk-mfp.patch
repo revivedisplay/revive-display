@@ -1,0 +1,65 @@
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c	2026-12-14 01:40:32
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c	2026-12-14 01:54:10
+@@ -2103,10 +2103,28 @@
+ 
+ 	return err;
+ }
++
++/* Revive Display: the BCM43602's last firmware (7.35.177.61, 2015) does not know
++ * WPA2_AUTH_PSK_SHA256 and refuses such a join at once (no authentication is even tried), so WPA2
++ * networks with "PMF required" (AKM 00-0F-AC:6) can't be joined. Firmware of that time set PMF through bits in
++ * "wsec" (MFP_CAPABLE/REQUIRED/SHA256): ask for PSK with those bits; the 4-way handshake (SHA-256 key derivation) runs in the host supplicant (iwd) with
++ * feature_disable=0x82000. On by default; psk_sha256_compat=0 gives the upstream behaviour.
++ */
++static bool brcmf_psk_sha256_compat = true;
++module_param_named(psk_sha256_compat, brcmf_psk_sha256_compat, bool, 0644);
++MODULE_PARM_DESC(psk_sha256_compat, "Join PSK-SHA256 (PMF required) networks as PSK + MFP on firmware without SHA256 AKM support");
++/* the values used then (adjustable at run time while testing firmware): */
++static uint brcmf_compat_wpa_auth = 0x0080;		/* WPA2_AUTH_PSK */
++module_param_named(compat_wpa_auth, brcmf_compat_wpa_auth, uint, 0644);
++static uint brcmf_compat_wsec_or = 0x0e00;		/* old firmware: MFP_CAPABLE 0x200 | MFP_REQUIRED 0x400 | MFP_SHA256 0x800 */
++module_param_named(compat_wsec_or, brcmf_compat_wsec_or, uint, 0644);
++static int brcmf_compat_mfp = 2;			/* "mfp" iovar: 2 required, 1 capable, -1 don't set */
++module_param_named(compat_mfp, brcmf_compat_mfp, int, 0644);
+ 
+ static s32
+ brcmf_set_key_mgmt(struct net_device *ndev, struct cfg80211_connect_params *sme)
+ {
++	bool revive_force_mfp = false;
+ 	struct brcmf_if *ifp = netdev_priv(ndev);
+ 	struct brcmf_cfg80211_profile *profile = &ifp->vif->profile;
+ 	struct brcmf_pub *drvr = ifp->drvr;
+@@ -2160,7 +2178,12 @@
+ 				profile->use_fwsup = BRCMF_PROFILE_FWSUP_1X;
+ 			break;
+ 		case WLAN_AKM_SUITE_PSK_SHA256:
+-			val = WPA2_AUTH_PSK_SHA256;
++			if (brcmf_psk_sha256_compat) {
++				val = brcmf_compat_wpa_auth;
++				revive_force_mfp = true;
++			} else {
++				val = WPA2_AUTH_PSK_SHA256;
++			}
+ 			break;
+ 		case WLAN_AKM_SUITE_PSK:
+ 			val = WPA2_AUTH_PSK;
+@@ -2239,9 +2262,18 @@
+ 		mfp = BRCMF_MFP_REQUIRED;
+ 	else if (rsn_cap & RSN_CAP_MFPC_MASK)
+ 		mfp = BRCMF_MFP_CAPABLE;
+-	brcmf_fil_bsscfg_int_set(netdev_priv(ndev), "mfp", mfp);
++	if (revive_force_mfp && brcmf_compat_mfp >= 0)
++		mfp = brcmf_compat_mfp;
++	if (!(revive_force_mfp && brcmf_compat_mfp < 0))
++		brcmf_fil_bsscfg_int_set(netdev_priv(ndev), "mfp", mfp);
+ 
+ skip_mfp_config:
++	if (revive_force_mfp && brcmf_compat_wsec_or) {
++		s32 wsec = 0;
++
++		if (!brcmf_fil_bsscfg_int_get(netdev_priv(ndev), "wsec", &wsec))
++			brcmf_fil_bsscfg_int_set(netdev_priv(ndev), "wsec", wsec | brcmf_compat_wsec_or);
++	}
+ 	brcmf_dbg(CONN, "setting wpa_auth to 0x%0x\n", val);
+ 	err = brcmf_fil_bsscfg_int_set(netdev_priv(ndev), "wpa_auth", val);
+ 	if (err) {

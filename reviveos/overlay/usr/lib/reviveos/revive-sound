@@ -1,0 +1,38 @@
+#!/bin/sh
+# Speakers of the Intel iMacs with a Cirrus CS8409 sound chip, which Linux's own driver leaves silent:
+# their four speaker amplifiers (TAS5764L on the 27" 5K 2017) are switched on over the chip's I2C bus by
+# davidjo's snd_hda_macbookpro driver (kernel/build-cs8409.sh). Only on models we have heard working,
+# and only with the kernel the driver was built for; everything else keeps the stock driver.
+# Tested: iMac18,3 (27" 5K 2017), 2026-12-14. Not yet: iMac18,1/18,2/19,x/20,x (the 2019 21.5" beeped
+# loudly with an older build, so it stays off until tested at low volume).
+set -u
+# This driver plays at 44.1 kHz only (fixed in the driver), so the Mac's 48 kHz is converted on the iMac, and in
+# the sound server's 1024-sample blocks that conversion fed revive-audiod in bursts: about 12 dropouts a second at the
+# normal 45 ms buffer (2017 27", iMac1, 2026-12-21). In 256-sample blocks: 8 in 4.5 minutes. Only with this driver;
+# the others stay at 1024 (20-reviveos-quantum.conf: smaller blocks dropped out there while the picture was drawn).
+Q=/etc/pipewire/pipewire.conf.d/30-reviveos-fixed-44k.conf
+rm -f "$Q"
+model=$(cat /sys/class/dmi/id/product_name 2>/dev/null)
+# 2019 27" and 21.5" (iMac19,1 / iMac19,2): same CS8409 chip, switched on untested (Mike, 2026-12-21: "they can report
+# back"); beep_mode=0 below is the fix for the loud beep an older build made on the 21.5".
+case "$model" in
+    iMac18,3|iMac19,1|iMac19,2) ;;
+    *) exit 0 ;;
+esac
+ko=/usr/lib/reviveos/sound/$(uname -r)/snd-hda-codec-cs8409.ko.xz
+[ -f "$ko" ] || { echo "revive-sound: no CS8409 driver for kernel $(uname -r)"; exit 0; }
+modprobe -r snd_hda_intel snd_hda_codec_cs8409 2>/dev/null
+modprobe snd_hda_codec_generic
+modprobe snd_hda_scodec_component
+if insmod "$ko"; then
+    echo "revive-sound: CS8409 speaker driver loaded ($model)"
+    printf '# written by revive-sound: the CS8409 driver plays at 44.1 kHz only (see revive-sound)\ncontext.properties = {\n    default.clock.quantum = 256\n    default.clock.min-quantum = 256\n}\n' > "$Q"
+else
+    echo "revive-sound: CS8409 driver failed, back to the stock driver"
+fi
+modprobe snd_hda_intel beep_mode=0
+sleep 2
+card=$(awk '/HDA Intel PCH/{print $1; exit}' /proc/asound/cards)
+# the driver's own level at 0 dB; the Mac's volume is the one control (revive-audiod)
+[ -n "$card" ] && amixer -q -c "$card" sset PCM 100% 2>/dev/null
+exit 0

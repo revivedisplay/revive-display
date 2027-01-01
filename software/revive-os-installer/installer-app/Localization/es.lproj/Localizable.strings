@@ -1,0 +1,402 @@
+/* Install Revive Display: Español. Translated from en.lproj (keys = English). %@ = a name or text filled in. */
+
+/* main.swift */
+"1. Click the monitor icon in the menu bar and choose Restart as Display." = "1. Haz clic en el icono del monitor de la barra de menús y elige Reiniciar como pantalla.";
+
+/* main.swift */
+"1. The drive is ejected: unplug it and plug it into the iMac." = "1. La unidad se ha expulsado: desconéctala y conéctala al iMac.";
+
+/* main.swift */
+"2. Start the iMac and hold the Option key until the start-up disks appear, then pick Revive Display." = "2. Enciende el iMac y mantén pulsada la tecla Opción hasta que aparezcan los discos de arranque; después elige Revive Display.";
+
+/* main.swift */
+"2. The iMac starts Revive Display. If macOS starts instead, restart and hold the Option key, then pick Revive Display." = "2. El iMac arranca Revive Display. Si arranca macOS en su lugar, reinicia, mantén pulsada la tecla Opción y elige Revive Display.";
+
+/* main.swift */
+"2. When the iMac starts, hold the Option key until the start-up disks appear, then pick Revive Display (needed once)." = "2. Cuando el iMac arranque, mantén pulsada la tecla Opción hasta que aparezcan los discos de arranque y elige Revive Display (solo hace falta una vez).";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on the iMac starts Revive Display by itself while the drive is plugged in." = "3. Revive Display termina de configurarse. A partir de entonces, el iMac arranca Revive Display por sí solo mientras la unidad esté conectada.";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on this iMac starts Revive Display by itself." = "3. Revive Display termina de configurarse. A partir de entonces, este iMac arranca Revive Display por sí solo.";
+
+/* main.swift */
+"Adding the Revive Display menu…" = "Añadiendo el menú de Revive Display…";
+
+/* main.swift */
+"Adding the start-up files and your settings…" = "Añadiendo los archivos de arranque y tus ajustes…";
+
+/* main.swift */
+"AirPlay password" = "Contraseña de AirPlay";
+
+/* main.swift */
+"Asked once on each Mac that connects. Empty: no password." = "Se pide una vez en cada Mac que se conecte. Vacío: sin contraseña.";
+
+/* main.swift */
+"Back" = "Retroceder";
+
+/* main.swift */
+"Back to macOS: hold Option at start-up and pick macOS." = "Para volver a macOS: mantén pulsada la tecla Opción al arrancar y elige macOS.";
+
+/* main.swift */
+"Checking what was written…" = "Comprobando lo que se ha escrito…";
+
+/* main.swift */
+"Checking…" = "Comprobando…";
+
+/* main.swift */
+"Confirm" = "Confirmar";
+
+/* main.swift */
+"Continue" = "Continuar";
+
+/* main.swift */
+"Copy" = "Copiar";
+
+/* main.swift */
+"Cut" = "Cortar";
+
+/* main.swift */
+"Display password" = "Contraseña de la pantalla";
+
+/* main.swift */
+"Display password: %@   AirPlay password: %@" = "Contraseña de la pantalla: %@   Contraseña de AirPlay: %@";
+
+/* main.swift */
+"Done." = "Listo.";
+
+/* main.swift */
+"Edit" = "Edición";
+
+/* main.swift */
+"Everything can be undone: Remove Revive Display… in the menu deletes it and gives macOS the space back." = "Todo se puede deshacer: Eliminar Revive Display… en el menú lo borra y devuelve el espacio a macOS.";
+
+/* main.swift */
+"Everything on this drive is erased." = "Se borra todo el contenido de esta unidad.";
+
+/* main.swift */
+"External drive (USB stick, SD card, external disk):" = "Unidad externa (memoria USB, tarjeta SD, disco externo):";
+
+/* main.swift */
+"How the display shows up on your Macs and for AirPlay." = "El nombre con el que aparece la pantalla en tus Mac y en AirPlay.";
+
+/* main.swift */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "He hecho una copia de seguridad de los datos de este dispositivo y acepto que cualquier pérdida de datos es responsabilidad mía.";
+
+/* main.swift */
+"Install" = "Instalar";
+
+/* main.swift */
+"Install Revive Display" = "Instalar Revive Display";
+
+/* main.swift */
+"Installer, version %@" = "Instalador, versión %@";
+
+/* main.swift */
+"Installing Revive Display" = "Instalando Revive Display";
+
+/* main.swift */
+"iPhones, iPads and Macs ask for it once. Empty: no password." = "Los iPhone, iPad y Mac la piden una vez. Vacío: sin contraseña.";
+
+/* main.swift */
+"Leave empty to connect with an Ethernet cable or a Thunderbolt cable." = "Déjalo vacío para conectar con un cable Ethernet o un cable Thunderbolt.";
+
+/* main.swift */
+"macOS gives 15 GB of its free space to Revive Display. This is done without deleting anything, but any change to a disk can go wrong (power cut, a failing disk, a damaged file system)." = "macOS cede 15 GB de su espacio libre a Revive Display. Se hace sin borrar nada, pero cualquier cambio en un disco puede salir mal (corte de corriente, un disco que falla, un sistema de archivos dañado).";
+
+/* main.swift */
+"macOS's disk was put back as it was." = "El disco de macOS se ha dejado como estaba.";
+
+/* main.swift */
+"Making room…" = "Haciendo sitio…";
+
+/* main.swift */
+"Name" = "Nombre";
+
+/* main.swift */
+"No backup yet? Quit the installer, make a Time Machine backup, then start again." = "¿Aún no tienes copia? Cierra el instalador, haz una copia de seguridad con Time Machine y vuelve a empezar.";
+
+/* main.swift */
+"none" = "ninguna";
+
+/* main.swift */
+"None found. Plug one in: it shows up here." = "No se ha encontrado ninguna. Conecta una: aparecerá aquí.";
+
+/* main.swift */
+"Not possible: %@" = "No es posible: %@";
+
+/* main.swift */
+"optional" = "opcional";
+
+/* main.swift */
+"Paste" = "Pegar";
+
+/* main.swift */
+"Please wait until it is finished. Stopping now could leave the disk half done." = "Espera a que termine. Si lo detienes ahora, el disco podría quedar a medias.";
+
+/* main.swift */
+"Preparing…" = "Preparando…";
+
+/* main.swift */
+"Quit" = "Salir";
+
+/* main.swift */
+"Quit Installer" = "Salir del instalador";
+
+/* main.swift */
+"Ready to install" = "Listo para instalar";
+
+/* main.swift */
+"Revive Display %@ goes onto: %@" = "Revive Display %@ se instalará en: %@";
+
+/* main.swift */
+"Revive Display is being installed" = "Se está instalando Revive Display";
+
+/* main.swift */
+"Revive Display is installed" = "Revive Display está instalado";
+
+/* main.swift */
+"Revive Display turns this iMac into a display for another Mac." = "Revive Display convierte este iMac en una pantalla para otro Mac.";
+
+/* main.swift */
+"Revive Display was not installed" = "Revive Display no se ha instalado";
+
+/* main.swift */
+"Select All" = "Seleccionar todo";
+
+/* main.swift */
+"set" = "definida";
+
+/* main.swift */
+"Settings" = "Ajustes";
+
+/* main.swift */
+"Settings (all optional, can be changed later)" = "Ajustes (todos opcionales, se pueden cambiar después)";
+
+/* main.swift */
+"Settings for: %@" = "Ajustes para: %@";
+
+/* main.swift */
+"Show passwords" = "Mostrar contraseñas";
+
+/* main.swift */
+"Show the Log" = "Mostrar el registro";
+
+/* main.swift */
+"The installer puts Revive Display either on this iMac's own disk, next to macOS (15 GB; macOS, your apps and your files stay as they are), or on an external drive: a USB stick, an SD card or an external disk." = "El instalador pone Revive Display en el propio disco de este iMac, junto a macOS (15 GB; macOS, tus apps y tus archivos se quedan como están), o en una unidad externa: una memoria USB, una tarjeta SD o un disco externo.";
+
+/* main.swift */
+"The Revive Display menu (the monitor icon in the menu bar) is added: Restart as Display, Check for Updates, Remove Revive Display." = "Se añade el menú de Revive Display (el icono del monitor en la barra de menús): Reiniciar como pantalla, Buscar actualizaciones, Eliminar Revive Display.";
+
+/* main.swift */
+"This iMac's disk, next to macOS" = "Disco de este iMac, junto a macOS";
+
+/* main.swift */
+"this iMac's disk, next to macOS" = "el disco de este iMac, junto a macOS";
+
+/* main.swift */
+"This iMac: %@. It gets the 5K settings." = "Este iMac: %@. Recibe los ajustes de 5K.";
+
+/* main.swift */
+"This iMac: %@. It gets the settings for its screen." = "Este iMac: %@. Recibe los ajustes para su pantalla.";
+
+/* main.swift */
+"This Mac (%@) is not an iMac. You can still put Revive Display onto an external drive here and start an iMac from it." = "Este Mac (%@) no es un iMac. Aun así, puedes poner Revive Display en una unidad externa aquí y arrancar un iMac desde ella.";
+
+/* main.swift */
+"This Mac is not an Intel iMac." = "Este Mac no es un iMac Intel.";
+
+/* main.swift */
+"To remove Revive Display: Revive Display menu ▸ Remove Revive Display…" = "Para eliminar Revive Display: menú de Revive Display ▸ Eliminar Revive Display…";
+
+/* main.swift */
+"Too small: Revive Display needs at least 16 GB." = "Demasiado pequeña: Revive Display necesita al menos 16 GB.";
+
+/* main.swift */
+"Uses 15 GB of macOS's free space. macOS, your apps and your files stay as they are." = "Usa 15 GB del espacio libre de macOS. macOS, tus apps y tus archivos se quedan como están.";
+
+/* main.swift */
+"Waiting for the administrator password…" = "Esperando la contraseña de administrador…";
+
+/* main.swift */
+"Welcome" = "Bienvenida";
+
+/* main.swift */
+"Where" = "Destino";
+
+/* main.swift */
+"Where should Revive Display go?" = "¿Dónde se instala Revive Display?";
+
+/* main.swift */
+"Wi-Fi network" = "Red Wi-Fi";
+
+/* main.swift */
+"Wi-Fi network name" = "Nombre de la red Wi-Fi";
+
+/* main.swift */
+"Wi-Fi password" = "Contraseña Wi-Fi";
+
+/* main.swift */
+"Wi-Fi: %@" = "Wi-Fi: %@";
+
+/* main.swift */
+"Wi-Fi: none (Ethernet cable or Thunderbolt cable)" = "Wi-Fi: ninguna (cable Ethernet o cable Thunderbolt)";
+
+/* main.swift */
+"Writing Revive Display…" = "Escribiendo Revive Display…";
+
+/* main.swift */
+"You can type the Wi-Fi and the passwords in beforehand, so the iMac is ready without an Ethernet cable." = "Puedes escribir la Wi-Fi y las contraseñas de antemano para que el iMac esté listo sin cable Ethernet.";
+
+/* main.swift */
+"You'll be asked for an administrator password. Leave the iMac on until this is finished." = "Se te pedirá una contraseña de administrador. Deja el iMac encendido hasta que termine.";
+
+/* main.swift */
+"Cancel" = "Cancelar";
+
+/* main.swift */
+"Clean Up" = "Limpiar";
+
+/* main.swift */
+"Clean Up removes what may be left: the Revive Display menu, its settings and its files." = "Limpiar elimina lo que pueda quedar: el menú de Revive Display, sus ajustes y sus archivos.";
+
+/* main.swift */
+"Cleaning up…" = "Limpiando…";
+
+/* main.swift */
+"Deleting the Revive Display partitions…" = "Borrando las particiones de Revive Display…";
+
+/* main.swift */
+"Done" = "Listo";
+
+/* main.swift */
+"Erase %@?" = "¿Borrar %@?";
+
+/* main.swift */
+"Erasing the drive…" = "Borrando la unidad…";
+
+/* main.swift */
+"Everything it added is cleaned up. macOS, your apps and your files were not touched." = "Todo lo que añadió se ha limpiado. macOS, tus apps y tus archivos no se han tocado.";
+
+/* main.swift */
+"Everything Revive Display added is cleaned up too: the Revive Display menu, its login item and settings, the start-up entries and its saved files." = "También se limpia todo lo que añadió Revive Display: el menú de Revive Display, su ítem de inicio de sesión y sus ajustes, las entradas de arranque y sus archivos guardados.";
+
+/* main.swift */
+"Giving macOS its space back…" = "Devolviendo el espacio a macOS…";
+
+/* main.swift */
+"No Revive Display found on this Mac's disk or on a plugged-in drive." = "No se ha encontrado Revive Display en el disco de este Mac ni en ninguna unidad conectada.";
+
+/* main.swift */
+"Remove" = "Eliminar";
+
+/* main.swift */
+"Remove Revive Display" = "Eliminar Revive Display";
+
+/* main.swift */
+"Remove Revive Display from this iMac?" = "¿Eliminar Revive Display de este iMac?";
+
+/* main.swift */
+"Remove Revive Display…" = "Eliminar Revive Display…";
+
+/* main.swift */
+"Removing Revive Display" = "Eliminando Revive Display";
+
+/* main.swift */
+"Revive Display and its partitions are deleted and macOS gets its space back. macOS, your apps and your files are not touched." = "Se borran Revive Display y sus particiones, y macOS recupera su espacio. macOS, tus apps y tus archivos no se tocan.";
+
+/* main.swift */
+"Revive Display is removed" = "Revive Display se ha eliminado";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display no se ha eliminado";
+
+/* main.swift */
+"Takes Revive Display off this iMac or off a drive, and cleans up everything it added." = "Quita Revive Display de este iMac o de una unidad y limpia todo lo que añadió.";
+
+/* main.swift */
+"The drive is empty now and called Untitled. Everything Revive Display added to this Mac is cleaned up too." = "La unidad está vacía y se llama Untitled. También se ha limpiado todo lo que Revive Display añadió a este Mac.";
+
+/* main.swift */
+"The drive is erased back to an empty drive (called Untitled). Everything on it is deleted." = "La unidad se borra y queda vacía (con el nombre Untitled). Se elimina todo su contenido.";
+
+/* main.swift */
+"This iMac starts macOS as before." = "Este iMac arranca macOS como antes.";
+
+/* main.swift */
+"This iMac's disk" = "Disco de este iMac";
+
+/* main.swift */
+"the disk check stopped (%@)" = "la comprobación del disco se detuvo (%@)";
+"the disk check stopped (code %@)" = "la comprobación del disco se detuvo (código %@)";
+"Install Revive Display OS" = "Install Revive Display OS";
+"Install the New Version" = "Instalar la nueva versión";
+"It's the monitor icon in the menu bar." = "Es el icono del monitor en la barra de menús.";
+"Remove the current version first…" = "Eliminar primero la versión actual…";
+"Removes the installed Revive Display, then you can install this version. Your settings are typed in again in the next step." = "Elimina el Revive Display instalado y después puedes instalar esta versión. En el siguiente paso vuelves a escribir tus ajustes.";
+"Revive Display itself stays as it is: it gets its updates from the Revive Display app on your Mac." = "Revive Display se queda como está: recibe sus actualizaciones desde la app Revive Display de tu Mac.";
+"Revive Display turns this iMac into a display for your Mac or PC." = "Revive Display convierte este iMac en una pantalla para tu Mac o PC.";
+"The Revive Display menu is updated" = "El menú de Revive Display está actualizado";
+"Update only the menu in macOS" = "Actualizar solo el menú en macOS";
+"macOS's disk could not be put back completely. Click Show the Log: the last lines say what to do." = "No se ha podido dejar el disco de macOS del todo como estaba. Haz clic en Mostrar el registro: las últimas líneas dicen qué hacer.";
+
+/* main.swift */
+"If you forgot the iMac's password, or paired computers can't connect any more: removes the password and the list of paired computers." = "Si has olvidado la contraseña del iMac, o los ordenadores emparejados ya no pueden conectarse: elimina la contraseña y la lista de ordenadores emparejados.";
+
+/* main.swift */
+"No Revive Display disk was found. Plug in the drive Revive Display is on, or run the installer on the iMac itself, then try again." = "No se ha encontrado ningún disco de Revive Display. Conecta la unidad en la que está Revive Display, o ejecuta el instalador en el propio iMac, y vuelve a intentarlo.";
+
+/* main.swift */
+"Password and pairing are reset" = "La contraseña y el emparejamiento se han restablecido";
+
+/* main.swift */
+"Password and pairing were not reset" = "La contraseña y el emparejamiento no se han restablecido";
+
+/* main.swift */
+"Reset" = "Restablecer";
+
+/* main.swift */
+"Reset Password and Pairing…" = "Restablecer contraseña y emparejamiento…";
+
+/* main.swift */
+"Reset the password and pairing?" = "¿Restablecer la contraseña y el emparejamiento?";
+
+/* main.swift */
+"Restart the iMac. When it starts, it has no password, the list of paired computers is empty and every computer can connect again. Set a new password in the Revive Display menu." = "Reinicia el iMac. Cuando arranque, no tendrá contraseña, la lista de ordenadores emparejados estará vacía y todos los ordenadores podrán conectarse de nuevo. Define una contraseña nueva en el menú de Revive Display.";
+
+/* main.swift */
+"The next time the iMac starts, its password is removed, the list of paired computers is cleared and Only Paired Computers May Connect is switched off. The iMac will accept every computer again until you set a new password. Nothing else changes." = "La próxima vez que arranque el iMac, se quita su contraseña, se vacía la lista de ordenadores emparejados y se desactiva «Solo pueden conectarse ordenadores emparejados». El iMac volverá a aceptar todos los ordenadores hasta que definas una contraseña nueva. No cambia nada más.";
+
+/* SendLog.swift */
+"Send the Log to the Developer…" = "Enviar el registro al desarrollador…";
+
+/* SendLog.swift */
+"Send the log to the developer?" = "¿Enviar el registro al desarrollador?";
+
+/* SendLog.swift */
+"The installer's log and the list of this Mac's disks go to the developer, to find the problem. What happened? (optional)" = "El registro del instalador y la lista de los discos de este Mac se envían al desarrollador para encontrar el problema. ¿Qué ha pasado? (opcional)";
+
+/* SendLog.swift */
+"Send" = "Enviar";
+
+/* SendLog.swift */
+"Sending the log…" = "Enviando el registro…";
+
+/* SendLog.swift */
+"Log sent. Thank you! The developer will look into it." = "Registro enviado. ¡Gracias! El desarrollador lo revisará.";
+
+/* SendLog.swift */
+"Couldn't send the log. %@" = "No se pudo enviar el registro. %@";
+
+/* SendLog.swift */
+"The file \"%@\" is selected in Finder. You can send it to info@revivedisplay.com." = "El archivo «%@» está seleccionado en el Finder. Puedes enviarlo a info@revivedisplay.com.";
+
+/* SendLog.swift */
+"The log couldn't be collected." = "No se pudo reunir el registro.";
+
+/* SendLog.swift */
+"The server answered %@." = "El servidor respondió %@.";
+
+/* SendLog.swift */
+"Too many sent in the last hour. Try again later." = "Demasiados envíos en la última hora. Inténtalo más tarde.";

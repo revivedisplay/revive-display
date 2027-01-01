@@ -1,0 +1,184 @@
+/* Revive Display for Windows: Türkçe. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "iMac'in Disklerini Bu Bilgisayarda Aç";
+
+/* App.cs */
+"Show in Taskbar" = "Görev Çubuğunda Göster";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "Bu dizüstü bilgisayar, kapağı kapalıyken iMac'in ekranında (iMac'in klavyesi ve faresiyle) çalışmaya devam eder.";
+
+/* App.cs */
+"Screen Shown on the iMac" = "iMac'te Gösterilen Ekran";
+
+/* App.cs */
+"Connect to Address…" = "Adrese Bağlan…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "Bu Bilgisayarın Sesi iMac'te";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "Her şey iMac'e (ekranı görmeden çalışır)";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "Aynısı, Win+Alt+F1 kullanılıyorsa";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "Ekranları çoğalt veya genişlet (Windows)";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "Revive Display Diski Oluştur…";
+
+/* App.cs */
+"(main)" = "(ana)";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "Bekleme · Win+Alt+F1 bağlanır";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "Revive Display kapalı. Yeniden bağlanmak için Windows Alt F1 tuşlarına basın.";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "%@ için yanlış parola. Yeniden deneyin:";
+
+/* App.cs */
+"%@ needs its password:" = "%@ için parola gerekiyor:";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "Diğer bilgisayarların %@ aygıtını kullanması için bu gerekir. Bu bilgisayar onu Windows hesabınız için şifreleyerek saklar.";
+
+/* App.cs */
+"Check for updates to see what's new." = "Yenilikleri görmek için güncellemeleri denetleyin.";
+
+/* App.cs */
+"No release published yet." = "Henüz yayımlanmış bir sürüm yok.";
+
+/* App.cs */
+"Couldn't check for updates." = "Güncellemeler denetlenemedi.";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "Sizdeki sürüm: %@. Siz seçmedikçe hiçbir şey yüklenmez.";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "%@ için yeni parola (boş: parola yok):";
+
+/* App.cs */
+"Type it again:" = "Yeniden yazın:";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "%@ için AirPlay parolası (boş: yok). iPhone, iPad ve Mac'ler bunu bir kez sorar.";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "%@ için 4 haneli bir AirPlay kodu (boş: yok):";
+
+/* App.cs */
+"The code is 4 digits." = "Kod 4 rakamdan oluşur.";
+
+/* App.cs */
+"Network" = "Ağ";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "iMac'in adresi (boş: kendiliğinden bulunur):";
+
+/* App.cs */
+"OK" = "Tamam";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "Revive Display Diski Oluştur";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "Bir Revive Display diski, bir iMac'i ekran olarak başlatır: diski iMac'e takın ve başlangıçta Option tuşunu basılı tutun.";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "Disk (USB bellek, SD kart, harici disk). Üzerindeki her şey silinir:";
+
+/* DriveMaker.cs */
+"Refresh" = "Yenile";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Revive Display görüntü dosyası (.img):";
+
+/* DriveMaker.cs */
+"Choose…" = "Seç…";
+
+/* DriveMaker.cs */
+"Name" = "Ad";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Wi-Fi ağı";
+
+/* DriveMaker.cs */
+"Display password" = "Ekran parolası";
+
+/* DriveMaker.cs */
+"AirPlay password" = "AirPlay parolası";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Bu aygıttaki verileri yedekledim ve olası veri kaybının kendi sorumluluğumda olduğunu kabul ediyorum.";
+
+/* DriveMaker.cs */
+"Make Drive" = "Disk Oluştur";
+
+/* DriveMaker.cs */
+"Erase Drive" = "Diski Sil";
+
+/* DriveMaker.cs */
+"Close" = "Kapat";
+
+/* DriveMaker.cs */
+"Cancelled." = "İptal edildi.";
+
+/* DriveMaker.cs */
+"Done." = "Bitti.";
+
+/* DriveMaker.cs */
+"Stopped." = "Durduruldu.";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "Önce Revive Display görüntü dosyasını (.img) seçin.";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "%@ üzerindeki her şey silinir.";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "Diski iMac'e takın, iMac'i başlatın ve Option tuşunu basılı tutun, sonra Revive Display'i seçin.";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "Revive Display diski hazır";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "%@ silinerek boş bir diske dönüştürülür (adı “Untitled”). Üzerindeki her şey silinir.";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "Disk siliniyor…";
+
+/* DriveMaker.cs */
+"Preparing…" = "Hazırlanıyor…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "Revive Display yazılıyor…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "Ayarlarınız ekleniyor…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "Ayarlar eklenemedi (onları iMac'te girin).";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "Revive Display doğru yazılamadı (denetim başarısız).";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "Günlükleriniz geliştiriciye gönderilir. Bir not ekleyebilirsiniz (ne oldu, ne bekliyordunuz):";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "Son bir saatte çok fazla gönderildi. Lütfen daha sonra yeniden deneyin.";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "Revive Display, ayarları, kaydedilmiş parolaları ve günlüğü bu bilgisayardan kaldırılır. Başka hiçbir şeye dokunulmaz.";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "Revive Display bu bilgisayardan kaldırıldı.";

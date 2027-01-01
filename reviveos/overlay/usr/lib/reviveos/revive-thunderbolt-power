@@ -1,0 +1,15 @@
+#!/bin/sh
+# Keep the Mac's Thunderbolt controller and its ports powered. Linux suspends the downstream ports when
+# nothing is plugged in, and on these iMacs a cable then never wakes them (found 2026-12-12, Late 2015).
+NHI=$(readlink -f /sys/bus/pci/drivers/thunderbolt/0000:* 2>/dev/null | head -n1)
+[ -n "$NHI" ] || exit 0
+p="$NHI"
+while [ -n "$p" ] && [ "$p" != "/sys/devices" ]; do
+    [ -w "$p/power/control" ] && echo on > "$p/power/control"
+    p=$(dirname "$p")
+done
+# The switch's other downstream ports (siblings of the controller's bridge) are where cables land.
+up=$(dirname "$(dirname "$NHI")")
+for port in "$up"/0000:*; do
+    [ -w "$port/power/control" ] && echo on > "$port/power/control"
+done

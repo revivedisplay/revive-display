@@ -1,0 +1,62 @@
+#!/bin/sh
+# revive-model: what kind of iMac this is, for its start-up settings (used by revive-boot-entry, revive-finish-install;
+# the macOS installer has the same list).
+#   5k        27" 5K iMacs (Late 2014 - 2020): newer kernel + amdgpu with display code, the panel as two tiles
+#   standard  every other iMac (21.5", 21.5" Retina 4K, 27" 2012-2013): the normal entry. The 5K settings split
+#             and stretch the picture on these (21.5" 4K iMac19,2, 2026-12-14).
+#   exit 1    not an iMac
+#   revive-model [model]   (default: this machine's, e.g. iMac18,3)
+#   revive-model --panel [model]   the panel's pixels, e.g. 5120x2880 (the apps size their picture by it)
+# --backlight [model]: "smbus" where revive-brightness drives the backlight controller itself (0 = off, full = macOS's
+# full); those start with acpi_backlight=none, because once Linux's firmware brightness has used the SMBus, the
+# SMBus driver locks everyone else out ("busy", iMac3 2026-12-19). Only models tested with Mike watching.
+if [ "${1:-}" = --backlight ]; then
+    m=${2:-$(cat /sys/class/dmi/id/product_name 2>/dev/null)}
+    case "$m" in
+        iMac17,1) echo smbus ;;
+        *) echo firmware ;;
+    esac
+    exit 0
+fi
+# --driver [graphics chip]: "old" where a 5K iMac starts with the old graphics driver (4K picture), "new" everywhere else.
+# The Radeon R9 M290X (1002:6810) of the Late 2014 / Mid 2015 iMac: black screen with the 5K driver, a picture with the old
+# one (a user's iMac15,1, 2026-12-22). The M295X (1002:6938) in the same model isn't known to the old driver at all.
+if [ "${1:-}" = --driver ]; then
+    gpu=${2:-}; m=${3:-$(cat /sys/class/dmi/id/product_name 2>/dev/null)}
+    [ -n "$gpu" ] || for d in /sys/bus/pci/devices/*; do
+        case "$(cat "$d/class" 2>/dev/null)" in 0x03*) gpu="$gpu $(cat "$d/vendor"):$(cat "$d/device")" ;; esac
+    done
+    case "$m $gpu" in
+        iMac15,1*0x1002:0x6810*) echo old ;;
+        *) echo new ;;
+    esac
+    exit 0
+fi
+# --made-for: this iMac as one line (model + graphics chips), kept with the start files made for it
+if [ "${1:-}" = --made-for ]; then
+    gpu=""
+    for d in /sys/bus/pci/devices/*; do
+        case "$(cat "$d/class" 2>/dev/null)" in 0x03*) gpu="$gpu $(cat "$d/vendor"):$(cat "$d/device")" ;; esac
+    done
+    m=$(cat /sys/class/dmi/id/product_name 2>/dev/null)
+    [ -n "$m" ] || exit 1
+    echo "$m$gpu"
+    exit 0
+fi
+if [ "${1:-}" = --panel ]; then
+    m=${2:-$(cat /sys/class/dmi/id/product_name 2>/dev/null)}
+    case "$m" in
+        iMac15,1|iMac17,1|iMac18,3|iMac19,1|iMac20,1|iMac20,2) echo 5120x2880 ;;   # 27" 5K
+        iMac16,2|iMac18,2|iMac19,2) echo 4096x2304 ;;                             # 21.5" Retina 4K
+        iMac13,2|iMac14,2) echo 2560x1440 ;;                                      # 27" 2012-2013
+        iMac*) echo 1920x1080 ;;                                                  # 21.5" 2012-2017
+        *) exit 1 ;;
+    esac
+    exit 0
+fi
+m=${1:-$(cat /sys/class/dmi/id/product_name 2>/dev/null)}
+case "$m" in
+    iMac15,1|iMac17,1|iMac18,3|iMac19,1|iMac20,1|iMac20,2) echo 5k ;;
+    iMac*) echo standard ;;
+    *) exit 1 ;;
+esac

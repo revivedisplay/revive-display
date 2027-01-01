@@ -1,0 +1,106 @@
+/* Menú de Revive Display: español (primer borrador, pendiente de revisión). %@ = un nombre o texto que se inserta. */
+
+/* main.swift */
+"About Revive Display" = "Acerca de Revive Display";
+
+/* main.swift */
+"Cancel" = "Cancelar";
+
+/* main.swift */
+"Check for Updates Automatically" = "Buscar actualizaciones automáticamente";
+
+/* main.swift */
+"Check for Updates…" = "Buscar actualizaciones…";
+
+/* main.swift */
+"Couldn't check for updates." = "No se pudieron buscar actualizaciones.";
+
+/* main.swift */
+"Couldn't restart" = "No se pudo reiniciar";
+
+/* main.swift */
+"Details: %@" = "Detalles: %@";
+
+/* main.swift */
+"Download" = "Descargar";
+
+/* main.swift */
+"Install it with “Install Revive Display”." = "Instálala con “Install Revive Display”.";
+
+/* main.swift */
+"No release published yet." = "Aún no hay ninguna versión publicada.";
+
+/* main.swift */
+"Not Now" = "Ahora no";
+
+/* main.swift */
+"OK" = "OK";
+
+/* main.swift */
+"Quit Revive Display Menu" = "Salir del menú de Revive Display";
+
+/* main.swift */
+"Remove" = "Eliminar";
+
+/* main.swift */
+"Remove Revive Display?" = "¿Eliminar Revive Display?";
+
+/* main.swift */
+"Remove Revive Display…" = "Eliminar Revive Display…";
+
+/* main.swift */
+"Restart" = "Reiniciar";
+
+/* main.swift */
+"Restart as Display" = "Reiniciar como pantalla";
+
+/* main.swift */
+"Restart as Display?" = "¿Reiniciar como pantalla?";
+
+/* main.swift */
+"The server answered %@." = "El servidor respondió %@.";
+
+/* main.swift */
+"There is nothing to remove." = "No hay nada que eliminar.";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "Este iMac se reinicia en Revive Display y se convierte en una pantalla. Primero se pide a las apps abiertas que se cierren.\n\nPara volver a macOS: mantén pulsada la tecla Opción al arrancar y elige macOS.";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "Este iMac se reinicia. Mantén pulsada la tecla Opción al arrancar y elige “Revive Display” (solo hace falta una vez: después arrancará Revive Display por sí solo).\n\nPrimero se pide a las apps abiertas que se cierren.";
+
+/* main.swift */
+"Turns this iMac into a display for another Mac." = "Convierte este iMac en una pantalla para otro Mac.";
+
+/* main.swift */
+"Update available: %@" = "Actualización disponible: %@";
+
+/* main.swift */
+"Update Available: %@…" = "Actualización disponible: %@…";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "Revive Display y sus archivos de arranque se borran del disco de este iMac y macOS recupera el espacio. macOS y tus archivos no se tocan.\n\nSe te pedirá una contraseña de administrador.";
+
+/* main.swift */
+"Revive Display is removed" = "Revive Display se ha eliminado";
+
+/* main.swift */
+"Revive Display isn't installed" = "Revive Display no está instalado";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display no se ha eliminado";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "Tienes %@. No se instala nada si no lo eliges.%@";
+
+/* main.swift */
+"You have the latest version." = "Tienes la última versión.";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "Revive Display está en una unidad externa: solo se quita este menú del Mac. La unidad se queda como está (para usarla para otra cosa, bórrala en Utilidad de Discos).\n\nSe te pedirá una contraseña de administrador.";
+"Install it with “Install Revive Display OS”." = "Instálalo con “Install Revive Display OS”.";
+"Restart as Display (hold Option once)" = "Reiniciar como pantalla (mantén Opción una vez)";
+"Turns this iMac into a display for your Mac or PC." = "Convierte este iMac en una pantalla para tu Mac o PC.";

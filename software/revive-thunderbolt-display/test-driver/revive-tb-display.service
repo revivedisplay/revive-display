@@ -1,0 +1,16 @@
+# iMac3 as the Mac's Thunderbolt display, started by itself when the iMac starts (Mike's go, 2026-12-24).
+# Installed by display.sh install to /etc/systemd/system; the programs and the test driver are in /var/lib/revive-tb.
+# The driver is built for one kernel: after a kernel update tb-display says so in its log and ends (display.sh install again).
+[Unit]
+Description=Revive Display: this iMac as a Mac's Thunderbolt display (tb-display.py)
+After=revive-display.service revive-thunderbolt-power.service network.target
+ConditionPathExists=/var/lib/revive-tb/tb-screen.ko
+
+[Service]
+Environment=TEST_DRIVER=/var/lib/revive-tb/tb-screen.ko
+ExecStart=/usr/bin/python3 /var/lib/revive-tb/tb-display.py
+KillMode=mixed
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

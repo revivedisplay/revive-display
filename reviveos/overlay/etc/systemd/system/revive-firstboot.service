@@ -1,0 +1,13 @@
+[Unit]
+Description=Revive Display: finish the install from the macOS installer (first start only)
+After=local-fs.target
+
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/reviveos/revive-firstboot
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

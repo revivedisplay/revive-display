@@ -1,0 +1,184 @@
+/* Revive Display for Windows: Čeština. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "Otevřít disky iMacu v tomto počítači";
+
+/* App.cs */
+"Show in Taskbar" = "Zobrazit na hlavním panelu";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "Tento notebook běží dál se zavřeným víkem, na obrazovce iMacu (s klávesnicí a myší iMacu).";
+
+/* App.cs */
+"Screen Shown on the iMac" = "Obrazovka zobrazená na iMacu";
+
+/* App.cs */
+"Connect to Address…" = "Připojit k adrese…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "Zvuk tohoto počítače na iMacu";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "Všechno na iMac (funguje, i když obrazovku nevidíte)";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "Totéž, pokud je Win+Alt+F1 obsazené";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "Duplikovat nebo rozšířit obrazovky (Windows)";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "Vytvořit disk Revive Display…";
+
+/* App.cs */
+"(main)" = "(hlavní)";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "Pohotovost · Win+Alt+F1 připojí";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "Revive Display je vypnutý. Pro nové připojení stiskněte Windows Alt F1.";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "Nesprávné heslo pro %@. Zkuste to znovu:";
+
+/* App.cs */
+"%@ needs its password:" = "%@ potřebuje své heslo:";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "Ostatní počítače ho potřebují, aby mohly používat %@. Tento počítač ho uchovává zašifrované pro váš účet Windows.";
+
+/* App.cs */
+"Check for updates to see what's new." = "Vyhledejte aktualizace a uvidíte, co je nového.";
+
+/* App.cs */
+"No release published yet." = "Zatím nebyla vydána žádná verze.";
+
+/* App.cs */
+"Couldn't check for updates." = "Nepodařilo se vyhledat aktualizace.";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "Máte %@. Nic se nenainstaluje, pokud to sami nezvolíte.";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "Nové heslo pro %@ (prázdné: bez hesla):";
+
+/* App.cs */
+"Type it again:" = "Zadejte ho znovu:";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "Heslo AirPlay pro %@ (prázdné: žádné). iPhony, iPady a Macy se na něj zeptají jednou.";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "Čtyřmístný kód AirPlay pro %@ (prázdné: žádný):";
+
+/* App.cs */
+"The code is 4 digits." = "Kód má 4 číslice.";
+
+/* App.cs */
+"Network" = "Síť";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "Adresa iMacu (prázdné: najde se sama):";
+
+/* App.cs */
+"OK" = "OK";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "Vytvořit disk Revive Display";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "Disk Revive Display spustí iMac jako displej: připojte ho k iMacu a při spouštění držte Option.";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "Disk (USB flash disk, SD karta, externí disk). Vše na něm se vymaže:";
+
+/* DriveMaker.cs */
+"Refresh" = "Obnovit";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Obraz Revive Display (.img):";
+
+/* DriveMaker.cs */
+"Choose…" = "Vybrat…";
+
+/* DriveMaker.cs */
+"Name" = "Název";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Síť Wi-Fi";
+
+/* DriveMaker.cs */
+"Display password" = "Heslo displeje";
+
+/* DriveMaker.cs */
+"AirPlay password" = "Heslo AirPlay";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Data na tomto zařízení mám zálohovaná a beru na vědomí, že za případnou ztrátu dat odpovídám já.";
+
+/* DriveMaker.cs */
+"Make Drive" = "Vytvořit disk";
+
+/* DriveMaker.cs */
+"Erase Drive" = "Vymazat disk";
+
+/* DriveMaker.cs */
+"Close" = "Zavřít";
+
+/* DriveMaker.cs */
+"Cancelled." = "Zrušeno.";
+
+/* DriveMaker.cs */
+"Done." = "Hotovo.";
+
+/* DriveMaker.cs */
+"Stopped." = "Zastaveno.";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "Nejdřív vyberte obraz Revive Display (.img).";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "Vše na %@ se vymaže.";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "Připojte disk k iMacu, zapněte iMac, držte klávesu Option a pak vyberte Revive Display.";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "Disk Revive Display je připravený";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "%@ se vymaže a bude prázdný (s názvem Untitled). Vše na něm se smaže.";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "Disk se maže…";
+
+/* DriveMaker.cs */
+"Preparing…" = "Příprava…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "Zapisuje se Revive Display…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "Přidává se vaše nastavení…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "Nastavení se nepodařilo přidat (zadejte je na iMacu).";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "Revive Display se nezapsal správně (kontrola selhala).";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "Vaše logy se odešlou vývojáři. Můžete přidat poznámku (co se stalo, co jste čekali):";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "Za poslední hodinu bylo odesláno příliš mnoho. Zkuste to prosím později.";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "Z tohoto počítače se odstraní Revive Display, jeho nastavení, uložená hesla a log. Nic jiného se nezmění.";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "Revive Display je z tohoto počítače odstraněný.";

@@ -1,0 +1,402 @@
+/* Install Revive Display: ไทย. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"1. Click the monitor icon in the menu bar and choose Restart as Display." = "1. คลิกไอคอนจอภาพในแถบเมนูแล้วเลือก “รีสตาร์ทเป็นจอแสดงผล”";
+
+/* main.swift */
+"1. The drive is ejected: unplug it and plug it into the iMac." = "1. ไดรฟ์ถูกดีดออกแล้ว: ถอดออกแล้วเสียบเข้ากับ iMac";
+
+/* main.swift */
+"2. Start the iMac and hold the Option key until the start-up disks appear, then pick Revive Display." = "2. เปิด iMac แล้วกดปุ่ม Option ค้างไว้จนกว่าดิสก์เริ่มระบบจะปรากฏ จากนั้นเลือก Revive Display";
+
+/* main.swift */
+"2. The iMac starts Revive Display. If macOS starts instead, restart and hold the Option key, then pick Revive Display." = "2. iMac จะเริ่ม Revive Display หาก macOS เริ่มทำงานแทน ให้รีสตาร์ทแล้วกดปุ่ม Option ค้างไว้ จากนั้นเลือก Revive Display";
+
+/* main.swift */
+"2. When the iMac starts, hold the Option key until the start-up disks appear, then pick Revive Display (needed once)." = "2. เมื่อ iMac เริ่มทำงาน ให้กดปุ่ม Option ค้างไว้จนกว่าดิสก์เริ่มระบบจะปรากฏ จากนั้นเลือก Revive Display (ทำเพียงครั้งเดียว)";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on the iMac starts Revive Display by itself while the drive is plugged in." = "3. Revive Display จะตั้งค่าตัวเองจนเสร็จ หลังจากนั้น iMac จะเริ่ม Revive Display เองตราบใดที่ยังเสียบไดรฟ์อยู่";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on this iMac starts Revive Display by itself." = "3. Revive Display จะตั้งค่าตัวเองจนเสร็จ หลังจากนั้น iMac เครื่องนี้จะเริ่ม Revive Display เอง";
+
+/* main.swift */
+"Adding the Revive Display menu…" = "กำลังเพิ่มเมนู Revive Display…";
+
+/* main.swift */
+"Adding the start-up files and your settings…" = "กำลังเพิ่มไฟล์เริ่มระบบและการตั้งค่าของคุณ…";
+
+/* main.swift */
+"AirPlay password" = "รหัสผ่าน AirPlay";
+
+/* main.swift */
+"Asked once on each Mac that connects. Empty: no password." = "ถามครั้งเดียวบน Mac แต่ละเครื่องที่เชื่อมต่อ ว่าง: ไม่มีรหัสผ่าน";
+
+/* main.swift */
+"Back" = "ย้อนกลับ";
+
+/* main.swift */
+"Back to macOS: hold Option at start-up and pick macOS." = "กลับไปที่ macOS: กด Option ค้างไว้ขณะเริ่มระบบแล้วเลือก macOS";
+
+/* main.swift */
+"Cancel" = "ยกเลิก";
+
+/* main.swift */
+"Checking what was written…" = "กำลังตรวจสอบสิ่งที่เขียนไป…";
+
+/* main.swift */
+"Checking…" = "กำลังตรวจสอบ…";
+
+/* main.swift */
+"Clean Up" = "ล้างข้อมูล";
+
+/* main.swift */
+"Clean Up removes what may be left: the Revive Display menu, its settings and its files." = "“ล้างข้อมูล” จะลบสิ่งที่อาจหลงเหลืออยู่: เมนู Revive Display การตั้งค่า และไฟล์ของเมนู";
+
+/* main.swift */
+"Cleaning up…" = "กำลังล้างข้อมูล…";
+
+/* main.swift */
+"Confirm" = "ยืนยัน";
+
+/* main.swift */
+"Continue" = "ดำเนินการต่อ";
+
+/* main.swift */
+"Copy" = "คัดลอก";
+
+/* main.swift */
+"Cut" = "ตัด";
+
+/* main.swift */
+"Deleting the Revive Display partitions…" = "กำลังลบพาร์ติชัน Revive Display…";
+
+/* main.swift */
+"Display password" = "รหัสผ่านจอแสดงผล";
+
+/* main.swift */
+"Display password: %@   AirPlay password: %@" = "รหัสผ่านจอแสดงผล: %@   รหัสผ่าน AirPlay: %@";
+
+/* main.swift */
+"Done" = "เสร็จสิ้น";
+
+/* main.swift */
+"Done." = "เสร็จสิ้นแล้ว";
+
+/* main.swift */
+"Edit" = "แก้ไข";
+
+/* main.swift */
+"Erase %@?" = "ลบข้อมูล %@ ใช่ไหม?";
+
+/* main.swift */
+"Erasing the drive…" = "กำลังลบข้อมูลในไดรฟ์…";
+
+/* main.swift */
+"Everything can be undone: Remove Revive Display… in the menu deletes it and gives macOS the space back." = "ทุกอย่างย้อนกลับได้: “ลบ Revive Display…” ในเมนูจะลบออกและคืนพื้นที่ให้ macOS";
+
+/* main.swift */
+"Everything it added is cleaned up. macOS, your apps and your files were not touched." = "ล้างทุกอย่างที่เพิ่มไว้แล้ว macOS แอป และไฟล์ของคุณไม่ถูกแตะต้อง";
+
+/* main.swift */
+"Everything on this drive is erased." = "ทุกอย่างในไดรฟ์นี้จะถูกลบ";
+
+/* main.swift */
+"Everything Revive Display added is cleaned up too: the Revive Display menu, its login item and settings, the start-up entries and its saved files." = "ทุกอย่างที่ Revive Display เพิ่มไว้ถูกล้างออกด้วย: เมนู Revive Display รายการเข้าสู่ระบบและการตั้งค่า รายการเริ่มระบบ และไฟล์ที่บันทึกไว้";
+
+/* main.swift */
+"External drive (USB stick, SD card, external disk):" = "ไดรฟ์ภายนอก (แฟลชไดรฟ์ USB, การ์ด SD, ดิสก์ภายนอก):";
+
+/* main.swift */
+"Giving macOS its space back…" = "กำลังคืนพื้นที่ให้ macOS…";
+
+/* main.swift */
+"How the display shows up on your Macs and for AirPlay." = "จอแสดงผลจะปรากฏบน Mac ของคุณและใน AirPlay อย่างไร";
+
+/* main.swift */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "ฉันได้สำรองข้อมูลในอุปกรณ์นี้แล้ว และยอมรับว่าการสูญหายของข้อมูลใดๆ เป็นความรับผิดชอบของฉันเอง";
+
+/* main.swift */
+"Install" = "ติดตั้ง";
+
+/* main.swift */
+"Install Revive Display" = "Install Revive Display";
+
+/* main.swift */
+"Installer, version %@" = "ตัวติดตั้ง เวอร์ชั่น %@";
+
+/* main.swift */
+"Installing Revive Display" = "กำลังติดตั้ง Revive Display";
+
+/* main.swift */
+"iPhones, iPads and Macs ask for it once. Empty: no password." = "iPhone, iPad และ Mac จะถามรหัสผ่านนี้ครั้งเดียว ว่าง: ไม่มีรหัสผ่าน";
+
+/* main.swift */
+"Leave empty to connect with an Ethernet cable or a Thunderbolt cable." = "ปล่อยว่างไว้เพื่อเชื่อมต่อด้วยสาย Ethernet หรือสาย Thunderbolt";
+
+/* main.swift */
+"macOS gives 15 GB of its free space to Revive Display. This is done without deleting anything, but any change to a disk can go wrong (power cut, a failing disk, a damaged file system)." = "macOS จะให้พื้นที่ว่าง 15 GB แก่ Revive Display ซึ่งทำได้โดยไม่ต้องลบสิ่งใด แต่การเปลี่ยนแปลงใดๆ กับดิสก์อาจผิดพลาดได้ (ไฟดับ ดิสก์เสื่อม ระบบไฟล์เสียหาย)";
+
+/* main.swift */
+"macOS's disk was put back as it was." = "ดิสก์ของ macOS ถูกคืนกลับเป็นเหมือนเดิมแล้ว";
+
+/* main.swift */
+"Making room…" = "กำลังเตรียมพื้นที่…";
+
+/* main.swift */
+"Name" = "ชื่อ";
+
+/* main.swift */
+"No backup yet? Quit the installer, make a Time Machine backup, then start again." = "ยังไม่ได้สำรองข้อมูลใช่ไหม? ออกจากตัวติดตั้ง สำรองข้อมูลด้วย Time Machine แล้วเริ่มใหม่";
+
+/* main.swift */
+"No Revive Display found on this Mac's disk or on a plugged-in drive." = "ไม่พบ Revive Display บนดิสก์ของ Mac เครื่องนี้หรือบนไดรฟ์ที่เสียบอยู่";
+
+/* main.swift */
+"none" = "ไม่มี";
+
+/* main.swift */
+"None found. Plug one in: it shows up here." = "ไม่พบไดรฟ์ เสียบไดรฟ์: ไดรฟ์จะปรากฏที่นี่";
+
+/* main.swift */
+"Not possible: %@" = "ทำไม่ได้: %@";
+
+/* main.swift */
+"optional" = "ไม่บังคับ";
+
+/* main.swift */
+"Paste" = "วาง";
+
+/* main.swift */
+"Please wait until it is finished. Stopping now could leave the disk half done." = "โปรดรอจนกว่าจะเสร็จ การหยุดตอนนี้อาจทำให้ดิสก์ค้างอยู่ครึ่งทาง";
+
+/* main.swift */
+"Preparing…" = "กำลังเตรียม…";
+
+/* main.swift */
+"Quit" = "ออก";
+
+/* main.swift */
+"Quit Installer" = "ออกจากตัวติดตั้ง";
+
+/* main.swift */
+"Ready to install" = "พร้อมติดตั้ง";
+
+/* main.swift */
+"Remove" = "ลบ";
+
+/* main.swift */
+"Remove Revive Display" = "ลบ Revive Display";
+
+/* main.swift */
+"Remove Revive Display from this iMac?" = "ลบ Revive Display ออกจาก iMac เครื่องนี้ใช่ไหม?";
+
+/* main.swift */
+"Remove Revive Display…" = "ลบ Revive Display…";
+
+/* main.swift */
+"Removing Revive Display" = "กำลังลบ Revive Display";
+
+/* main.swift */
+"Revive Display %@ goes onto: %@" = "Revive Display %@ จะติดตั้งลงใน: %@";
+
+/* main.swift */
+"Revive Display and its partitions are deleted and macOS gets its space back. macOS, your apps and your files are not touched." = "Revive Display และพาร์ติชันจะถูกลบ และ macOS จะได้พื้นที่คืน macOS แอป และไฟล์ของคุณจะไม่ถูกแตะต้อง";
+
+/* main.swift */
+"Revive Display is being installed" = "กำลังติดตั้ง Revive Display อยู่";
+
+/* main.swift */
+"Revive Display is installed" = "ติดตั้ง Revive Display แล้ว";
+
+/* main.swift */
+"Revive Display is removed" = "ลบ Revive Display แล้ว";
+
+/* main.swift */
+"Revive Display turns this iMac into a display for another Mac." = "Revive Display เปลี่ยน iMac เครื่องนี้ให้เป็นจอแสดงผลสำหรับ Mac เครื่องอื่น";
+
+/* main.swift */
+"Revive Display was not installed" = "ไม่ได้ติดตั้ง Revive Display";
+
+/* main.swift */
+"Revive Display was not removed" = "ไม่ได้ลบ Revive Display";
+
+/* main.swift */
+"Select All" = "เลือกทั้งหมด";
+
+/* main.swift */
+"set" = "ตั้งไว้แล้ว";
+
+/* main.swift */
+"Settings" = "การตั้งค่า";
+
+/* main.swift */
+"Settings (all optional, can be changed later)" = "การตั้งค่า (ไม่บังคับทั้งหมด เปลี่ยนภายหลังได้)";
+
+/* main.swift */
+"Settings for: %@" = "การตั้งค่าสำหรับ: %@";
+
+/* main.swift */
+"Show passwords" = "แสดงรหัสผ่าน";
+
+/* main.swift */
+"Show the Log" = "แสดงบันทึก";
+
+/* main.swift */
+"Takes Revive Display off this iMac or off a drive, and cleans up everything it added." = "นำ Revive Display ออกจาก iMac เครื่องนี้หรือจากไดรฟ์ และล้างทุกอย่างที่เพิ่มไว้";
+
+/* main.swift */
+"The drive is empty now and called Untitled. Everything Revive Display added to this Mac is cleaned up too." = "ตอนนี้ไดรฟ์ว่างแล้วและมีชื่อว่า Untitled ทุกอย่างที่ Revive Display เพิ่มไว้ใน Mac เครื่องนี้ถูกล้างออกด้วย";
+
+/* main.swift */
+"The drive is erased back to an empty drive (called Untitled). Everything on it is deleted." = "ไดรฟ์จะถูกลบจนกลับเป็นไดรฟ์ว่าง (ชื่อ Untitled) ทุกอย่างในไดรฟ์จะถูกลบ";
+
+/* main.swift */
+"The installer puts Revive Display either on this iMac's own disk, next to macOS (15 GB; macOS, your apps and your files stay as they are), or on an external drive: a USB stick, an SD card or an external disk." = "ตัวติดตั้งจะวาง Revive Display ไว้บนดิสก์ของ iMac เครื่องนี้เอง ข้าง macOS (15 GB; macOS แอป และไฟล์ของคุณยังคงเหมือนเดิม) หรือบนไดรฟ์ภายนอก: แฟลชไดรฟ์ USB, การ์ด SD หรือดิสก์ภายนอก";
+
+/* main.swift */
+"The Revive Display menu (the monitor icon in the menu bar) is added: Restart as Display, Check for Updates, Remove Revive Display." = "จะเพิ่มเมนู Revive Display (ไอคอนจอภาพในแถบเมนู): รีสตาร์ทเป็นจอแสดงผล, ตรวจหาอัปเดต, ลบ Revive Display";
+
+/* main.swift */
+"This iMac starts macOS as before." = "iMac เครื่องนี้จะเริ่ม macOS เหมือนเดิม";
+
+/* main.swift */
+"This iMac's disk" = "ดิสก์ของ iMac เครื่องนี้";
+
+/* main.swift */
+"This iMac's disk, next to macOS" = "ดิสก์ของ iMac เครื่องนี้ ข้าง macOS";
+
+/* main.swift */
+"this iMac's disk, next to macOS" = "ดิสก์ของ iMac เครื่องนี้ ข้าง macOS";
+
+/* main.swift */
+"This iMac: %@. It gets the 5K settings." = "iMac เครื่องนี้: %@ จะได้รับการตั้งค่า 5K";
+
+/* main.swift */
+"This iMac: %@. It gets the settings for its screen." = "iMac เครื่องนี้: %@ จะได้รับการตั้งค่าสำหรับหน้าจอของเครื่อง";
+
+/* main.swift */
+"This Mac (%@) is not an iMac. You can still put Revive Display onto an external drive here and start an iMac from it." = "Mac เครื่องนี้ (%@) ไม่ใช่ iMac แต่คุณยังวาง Revive Display ลงในไดรฟ์ภายนอกจากที่นี่ แล้วใช้เริ่ม iMac ได้";
+
+/* main.swift */
+"This Mac is not an Intel iMac." = "Mac เครื่องนี้ไม่ใช่ iMac ที่ใช้ Intel";
+
+/* main.swift */
+"To remove Revive Display: Revive Display menu ▸ Remove Revive Display…" = "หากต้องการลบ Revive Display: เมนู Revive Display ▸ ลบ Revive Display…";
+
+/* main.swift */
+"Too small: Revive Display needs at least 16 GB." = "เล็กเกินไป: Revive Display ต้องใช้อย่างน้อย 16 GB";
+
+/* main.swift */
+"Uses 15 GB of macOS's free space. macOS, your apps and your files stay as they are." = "ใช้พื้นที่ว่าง 15 GB ของ macOS โดย macOS แอป และไฟล์ของคุณยังคงเหมือนเดิม";
+
+/* main.swift */
+"Waiting for the administrator password…" = "กำลังรอรหัสผ่านผู้ดูแลระบบ…";
+
+/* main.swift */
+"Welcome" = "ยินดีต้อนรับ";
+
+/* main.swift */
+"Where" = "ตำแหน่ง";
+
+/* main.swift */
+"Where should Revive Display go?" = "ต้องการติดตั้ง Revive Display ไว้ที่ใด?";
+
+/* main.swift */
+"Wi-Fi network" = "เครือข่าย Wi-Fi";
+
+/* main.swift */
+"Wi-Fi network name" = "ชื่อเครือข่าย Wi-Fi";
+
+/* main.swift */
+"Wi-Fi password" = "รหัสผ่าน Wi-Fi";
+
+/* main.swift */
+"Wi-Fi: %@" = "Wi-Fi: %@";
+
+/* main.swift */
+"Wi-Fi: none (Ethernet cable or Thunderbolt cable)" = "Wi-Fi: ไม่มี (สาย Ethernet หรือสาย Thunderbolt)";
+
+/* main.swift */
+"Writing Revive Display…" = "กำลังเขียน Revive Display…";
+
+/* main.swift */
+"You can type the Wi-Fi and the passwords in beforehand, so the iMac is ready without an Ethernet cable." = "คุณป้อน Wi-Fi และรหัสผ่านไว้ล่วงหน้าได้ เพื่อให้ iMac พร้อมใช้งานโดยไม่ต้องใช้สาย Ethernet";
+
+/* main.swift */
+"You'll be asked for an administrator password. Leave the iMac on until this is finished." = "ระบบจะขอรหัสผ่านผู้ดูแลระบบ เปิด iMac ทิ้งไว้จนกว่าจะเสร็จ";
+
+/* main.swift */
+"the disk check stopped (%@)" = "การตรวจสอบดิสก์หยุดลง (%@)";
+"the disk check stopped (code %@)" = "การตรวจสอบดิสก์หยุดลง (รหัส %@)";
+"Install Revive Display OS" = "Install Revive Display OS";
+"Install the New Version" = "ติดตั้งเวอร์ชันใหม่";
+"It's the monitor icon in the menu bar." = "คือไอคอนรูปจอภาพในแถบเมนู";
+"Remove the current version first…" = "ลบเวอร์ชันปัจจุบันก่อน…";
+"Removes the installed Revive Display, then you can install this version. Your settings are typed in again in the next step." = "ลบ Revive Display ที่ติดตั้งอยู่ แล้วคุณจะติดตั้งเวอร์ชันนี้ได้ ส่วนการตั้งค่าจะพิมพ์ใหม่ในขั้นถัดไป";
+"Revive Display itself stays as it is: it gets its updates from the Revive Display app on your Mac." = "ตัว Revive Display เองยังเหมือนเดิม โดยจะรับการอัปเดตจากแอป Revive Display บน Mac ของคุณ";
+"Revive Display turns this iMac into a display for your Mac or PC." = "Revive Display ทำให้ iMac เครื่องนี้เป็นจอแสดงผลสำหรับ Mac หรือ PC ของคุณ";
+"The Revive Display menu is updated" = "อัปเดตเมนู Revive Display แล้ว";
+"Update only the menu in macOS" = "อัปเดตเฉพาะเมนูใน macOS";
+"macOS's disk could not be put back completely. Click Show the Log: the last lines say what to do." = "ไม่สามารถคืนดิสก์ของ macOS ให้เป็นเหมือนเดิมได้ทั้งหมด คลิก “แสดงบันทึก” บรรทัดสุดท้ายจะบอกว่าต้องทำอย่างไร";
+
+/* main.swift */
+"If you forgot the iMac's password, or paired computers can't connect any more: removes the password and the list of paired computers." = "ถ้าลืมรหัสผ่านของ iMac หรือคอมพิวเตอร์ที่จับคู่แล้วเชื่อมต่อไม่ได้อีก: จะลบรหัสผ่านและรายการคอมพิวเตอร์ที่จับคู่แล้ว";
+
+/* main.swift */
+"No Revive Display disk was found. Plug in the drive Revive Display is on, or run the installer on the iMac itself, then try again." = "ไม่พบดิสก์ Revive Display ให้เสียบไดรฟ์ที่มี Revive Display หรือเปิดตัวติดตั้งบน iMac เครื่องนั้นเอง แล้วลองอีกครั้ง";
+
+/* main.swift */
+"Password and pairing are reset" = "รีเซ็ตรหัสผ่านและการจับคู่แล้ว";
+
+/* main.swift */
+"Password and pairing were not reset" = "ยังไม่ได้รีเซ็ตรหัสผ่านและการจับคู่";
+
+/* main.swift */
+"Reset" = "รีเซ็ต";
+
+/* main.swift */
+"Reset Password and Pairing…" = "รีเซ็ตรหัสผ่านและการจับคู่…";
+
+/* main.swift */
+"Reset the password and pairing?" = "รีเซ็ตรหัสผ่านและการจับคู่ใช่ไหม?";
+
+/* main.swift */
+"Restart the iMac. When it starts, it has no password, the list of paired computers is empty and every computer can connect again. Set a new password in the Revive Display menu." = "รีสตาร์ท iMac เมื่อเริ่มทำงานแล้ว iMac จะไม่มีรหัสผ่าน รายการคอมพิวเตอร์ที่จับคู่แล้วจะว่างเปล่า และคอมพิวเตอร์ทุกเครื่องจะเชื่อมต่อได้อีกครั้ง ตั้งรหัสผ่านใหม่ในเมนู Revive Display";
+
+/* main.swift */
+"The next time the iMac starts, its password is removed, the list of paired computers is cleared and Only Paired Computers May Connect is switched off. The iMac will accept every computer again until you set a new password. Nothing else changes." = "เมื่อ iMac เริ่มทำงานครั้งถัดไป รหัสผ่านของ iMac จะถูกลบ รายการคอมพิวเตอร์ที่จับคู่แล้วจะถูกล้าง และ “เฉพาะคอมพิวเตอร์ที่จับคู่แล้วเท่านั้นที่เชื่อมต่อได้” จะถูกปิด iMac จะรับคอมพิวเตอร์ทุกเครื่องอีกครั้งจนกว่าคุณจะตั้งรหัสผ่านใหม่ ไม่มีอย่างอื่นเปลี่ยนแปลง";
+
+/* SendLog.swift */
+"Send the Log to the Developer…" = "ส่งบันทึกถึงผู้พัฒนา…";
+
+/* SendLog.swift */
+"Send the log to the developer?" = "ส่งบันทึกถึงผู้พัฒนาใช่ไหม?";
+
+/* SendLog.swift */
+"The installer's log and the list of this Mac's disks go to the developer, to find the problem. What happened? (optional)" = "บันทึกของตัวติดตั้งและรายการดิสก์ของ Mac เครื่องนี้จะส่งไปยังผู้พัฒนาเพื่อหาสาเหตุของปัญหา เกิดอะไรขึ้น? (ไม่บังคับ)";
+
+/* SendLog.swift */
+"Send" = "ส่ง";
+
+/* SendLog.swift */
+"Sending the log…" = "กำลังส่งบันทึก…";
+
+/* SendLog.swift */
+"Log sent. Thank you! The developer will look into it." = "ส่งบันทึกแล้ว ขอบคุณ! ผู้พัฒนาจะตรวจสอบปัญหานี้";
+
+/* SendLog.swift */
+"Couldn't send the log. %@" = "ไม่สามารถส่งบันทึกได้ %@";
+
+/* SendLog.swift */
+"The file \"%@\" is selected in Finder. You can send it to info@revivedisplay.com." = "ไฟล์ “%@” ถูกเลือกไว้ใน Finder คุณสามารถส่งไฟล์ไปที่ info@revivedisplay.com";
+
+/* SendLog.swift */
+"The log couldn't be collected." = "ไม่สามารถรวบรวมบันทึกได้";
+
+/* SendLog.swift */
+"The server answered %@." = "เซิร์ฟเวอร์ตอบกลับ %@";
+
+/* SendLog.swift */
+"Too many sent in the last hour. Try again later." = "ส่งมากเกินไปในชั่วโมงที่ผ่านมา ลองอีกครั้งภายหลัง";

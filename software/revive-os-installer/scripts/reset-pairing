@@ -1,0 +1,28 @@
+#!/bin/bash
+# reset-pairing: the way back when pairing or a forgotten password locked someone out (docs/plan-pairing.md, "Recovery").
+# Run as root by the installer's "Reset Pairing…" button. Writes PAIRING_RESET=all and PASSWORD_RESET=1 into settings.txt on every REVIVE OS
+# partition it finds (this iMac's disk and plugged-in drives). The next start of Revive Display on that iMac empties the
+# list of paired computers, switches "Only Paired Computers May Connect" off and removes the Revive Display password
+# (revive-settings). Nothing else changes.
+#   reset-pairing                 find the REVIVE OS partitions and write
+#   reset-pairing --volume DIR    write into this folder only (tests)
+# Prints "reset <where>" per partition, or "none" (exit 1) when there is no REVIVE OS partition.
+set -u
+write_into() {   # <folder>
+    local f="$1/settings.txt"
+    [ -f "$f" ] && grep -v -e '^PAIRING_RESET=' -e '^PASSWORD_RESET=' "$f" > "$f.new" && mv "$f.new" "$f"
+    printf "PAIRING_RESET=all\nPASSWORD_RESET=1\n" >> "$f"
+}
+if [ "${1:-}" = "--volume" ]; then write_into "$2"; echo "reset $2"; exit 0; fi
+n=0
+for id in $(diskutil list | awk '/ REVIVE OS / {print $NF}'); do
+    mounted=0
+    mp=$(diskutil info "$id" | sed -n 's/^ *Mount Point: *//p')
+    if [ -z "$mp" ]; then diskutil mount "$id" >/dev/null 2>&1 && mounted=1; mp=$(diskutil info "$id" | sed -n 's/^ *Mount Point: *//p'); fi
+    if [ -n "$mp" ] && [ -d "$mp" ]; then
+        write_into "$mp" && { echo "reset $id"; n=$((n + 1)); }
+        sync
+        [ "$mounted" = 1 ] && diskutil unmount "$id" >/dev/null 2>&1
+    fi
+done
+[ "$n" -gt 0 ] || { echo none; exit 1; }

@@ -1,0 +1,46 @@
+#!/bin/sh
+# revive-settings: the settings typed into the macOS installer ("Install Revive Display"), applied on the first start.
+# The installer writes settings.txt onto the REVIVE OS partition (installed or the stick's) (hex, so no character needs escaping):
+#   DISPLAY_PASSWORD=<hex>   the Revive Display password (revive-auth set)
+#   AIRPLAY_PASSWORD=<hex>   the AirPlay password (revive-auth set-airpw; older UxPlay: a 4-digit code, set-pin)
+#   NAME=<hex>               the display's name
+#   PAIRING_RESET=off|all    the way back in if "only paired computers" locked someone out (docs/plan-pairing.md):
+#                            off = the switch goes off, the list stays; all = the list is emptied too
+#   PASSWORD_RESET=1         a forgotten Revive Display password: it is removed (revive-auth set ""), so the iMac accepts
+#                            every computer again until a new password is set (installer: "Reset Password and Pairing…")
+#   THUNDERBOLT_DISPLAY=on|off   "display only": this iMac as a Mac's plain Thunderbolt screen, no app needed (revive-tb-option;
+#                            only where it is offered: 27-inch Late 2015 so far)
+# The file is deleted once applied: the passwords then live only in Revive Display (root only).
+# (Wi-Fi comes in wifi.txt, read by revive-wifi.)
+CONF=/setup/settings.txt
+[ -f "$CONF" ] || exit 0
+get() { sed -n "s/^$1=//p" "$CONF" | head -n1 | tr -d '\r '; }
+A=/usr/lib/reviveos/revive-auth
+pw=$(get DISPLAY_PASSWORD); air=$(get AIRPLAY_PASSWORD); name=$(get NAME)
+if [ -n "$pw" ]; then $A set "$pw" >/dev/null && echo "revive-settings: display password set"; fi
+if [ -n "$air" ]; then
+    if uxplay -h 2>&1 | grep -q -- '-pw'; then
+        $A set-airpw "$air" >/dev/null && echo "revive-settings: AirPlay password set"
+    else
+        text=$(python3 -c 'import sys; print(bytes.fromhex(sys.argv[1]).decode("utf-8"))' "$air" 2>/dev/null)
+        case "$text" in
+            [0-9][0-9][0-9][0-9]) $A set-pin "$text" >/dev/null && echo "revive-settings: AirPlay code set" ;;
+            *) echo "revive-settings: this UxPlay only takes a 4-digit AirPlay code: AirPlay password not set" ;;
+        esac
+    fi
+fi
+if [ -n "$name" ] && [ -x /usr/local/sbin/revive-name ]; then
+    n=$(python3 -c 'import sys; print(bytes.fromhex(sys.argv[1]).decode("utf-8"))' "$name" 2>/dev/null)
+    [ -n "$n" ] && /usr/local/sbin/revive-name "$n" >/dev/null 2>&1 && echo "revive-settings: name set to $n"
+fi
+case "$(get PAIRING_RESET)" in
+    off) /usr/lib/reviveos/revive-pair recover && echo "revive-settings: only paired computers switched off" ;;
+    all) /usr/lib/reviveos/revive-pair recover-all && echo "revive-settings: paired computers removed" ;;
+esac
+case "$(get THUNDERBOLT_DISPLAY)" in
+    on|off) echo "revive-settings: Thunderbolt display: $(/usr/lib/reviveos/revive-tb-option "$(get THUNDERBOLT_DISPLAY)" 2>/dev/null | tail -n1)" ;;
+esac
+if [ "$(get PASSWORD_RESET)" = 1 ]; then $A set "" >/dev/null && echo "revive-settings: display password removed"; fi
+rm -f "$CONF"
+sync
+exit 0

@@ -1,0 +1,11 @@
+[Unit]
+Description=Revive Display: tell Macs which Thunderbolt this iMac has (Bonjour TXT tb=)
+After=local-fs.target systemd-modules-load.service revive-tls-keys.service
+Before=avahi-daemon.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/reviveos/revive-announce
+
+[Install]
+WantedBy=multi-user.target

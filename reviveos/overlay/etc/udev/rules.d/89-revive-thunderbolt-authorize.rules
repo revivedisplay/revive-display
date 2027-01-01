@@ -1,0 +1,4 @@
+# Thunderbolt devices (e.g. Apple's Thunderbolt-to-FireWire adapter for FireWire drives and audio interfaces)
+# are switched on as soon as they are plugged in: the iMac's controller runs in "user" security mode, where
+# new devices otherwise stay off. Revive Display is a display appliance with no secrets on it, so no approval step.
+ACTION=="add", SUBSYSTEM=="thunderbolt", ATTR{authorized}=="0", ATTR{authorized}="1"

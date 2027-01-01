@@ -1,0 +1,25 @@
+#!/bin/sh
+# revive-old-names: Macs with the app 0.59 or older look for this iMac under its earlier service names. It answers to
+# those as well until an app from 0.60 on shows its picture ("hello" in revive-control) and no older app (another Mac, a
+# Windows PC) has been here for 14 days; then they are gone for good. The 14 days start with every install and update:
+# another Mac may just be switched off when this iMac gets its update.
+#   revive-old-names          writes the second announcement (from revive-display.service: same name and ports), or not
+#   revive-old-names done     a new app is here: removes it, unless older apps still come
+#   revive-old-names seen     an older app was connected (revive-control)
+# (an update starts over: /var/lib/reviveos isn't kept, and the next connection of the new app removes it again)
+F=/etc/avahi/services/old-names.service
+DONE=/var/lib/reviveos/new-app
+SEEN=/var/lib/reviveos/old-app-seen
+if [ "${1:-}" = seen ]; then
+    [ -n "$(find "$SEEN" -mtime -1 2>/dev/null)" ] || { mkdir -p "${SEEN%/*}" && touch "$SEEN"; }     # once a day is enough
+    exit 0
+fi
+[ -e "$DONE" ] || [ -e "$SEEN" ] || { mkdir -p "${SEEN%/*}" && touch "$SEEN"; }
+if [ "${1:-}" = done ]; then
+    [ -e "$DONE" ] && [ ! -e "$F" ] && exit 0
+    [ -z "$(find "$SEEN" -mtime -14 2>/dev/null)" ] || exit 0
+    mkdir -p "${DONE%/*}" && touch "$DONE"; rm -f "$F"          # Avahi notices by itself
+elif [ -e "$DONE" ]; then rm -f "$F"
+else
+    sed 's/_revive\(display\|input\|control\)\._tcp/_wolf\1._tcp/' /etc/avahi/services/revive-display.service > "$F.new" && mv "$F.new" "$F"
+fi

@@ -1,0 +1,8 @@
+# Ethernet: address from the router (DHCP). With a cable straight to a Mac (no router) both sides fall back to
+# self-assigned 169.254.x.x addresses and find each other by Bonjour (TEST.local).
+[Match]
+Name=en* eth*
+
+[Network]
+DHCP=yes
+LinkLocalAddressing=yes

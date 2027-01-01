@@ -1,0 +1,57 @@
+[Unit]
+Description=Revive Display picture session
+# Seamless hand-over from the boot logo: Plymouth stops drawing but leaves the logo on screen (deactivate),
+# the session takes the screen, and Plymouth quits without clearing it (--retain-splash).
+# So there is no black between the boot logo and the Ready screen (same pattern as gdm).
+After=systemd-user-sessions.service plymouth-start.service plymouth-quit.service
+Conflicts=getty@tty1.service plymouth-quit.service
+
+[Service]
+# Stop fast (Revive Display pauses this session for its direct output): kill everything after 2 s.
+TimeoutStopSec=2
+KillMode=mixed
+Type=simple
+User=revive
+PAMName=login
+TTYPath=/dev/tty1
+# No login record for tty1: then restart/shutdown notices ("Broadcast message from root") never land on the screen.
+StandardInput=tty-fail
+# Messages from the session (players, compositor) go to the journal, never onto the screen.
+StandardOutput=journal
+StandardError=journal
+Environment=XDG_SESSION_TYPE=wayland
+# No mouse pointer of its own in the picture session (HDMI capture, Ready): the Mac's pointer is in the picture
+# (Mike, 2026-12-17). An empty cursor theme: /usr/share/icons/revive-invisible.
+Environment=XCURSOR_THEME=revive-invisible XCURSOR_SIZE=24
+# Apple UK English keyboard in the display session (wlroots reads these)
+Environment=XKB_DEFAULT_LAYOUT=gb XKB_DEFAULT_VARIANT=mac XKB_DEFAULT_OPTIONS=numpad:mac
+# -d: no client-side decorations, -s: allow switching to the test console (Ctrl+Alt+F2)
+# Leftovers of an earlier session (a capture player holding the capture card, uxplay) are killed before and after
+# every session: systemd only stops cage, the rest of the session lives in the login session scope (see the script).
+# Never next to a Mac picture: an older stream ending a moment after a new one started used to start Ready on top
+# of it, and both fought over the screen (black, then a picture that didn't fit: iMac1, 2026-12-21).
+ExecCondition=/bin/sh -c '! pgrep -f "^/usr/local/bin/revive-kms-present$" >/dev/null'
+ExecStartPre=-+/usr/lib/reviveos/revive-session-cleanup
+ExecStopPost=-+/usr/lib/reviveos/revive-session-cleanup
+# its console in front (revive-kms-present switches to a console of its own while a stream shows, and back after it)
+ExecStartPre=-+/bin/sh -c 'printf "\\033c" > /dev/tty1'
+ExecStartPre=-+/bin/chvt 1
+# The Ready picture under every window (our cage, reviveos/cage/background.patch): the moment cage takes the screen
+# it shows Ready instead of an empty black screen, also while the Ready player or a stream is still starting.
+Environment=CAGE_BACKGROUND=/run/reviveos/ready.png
+ExecStartPre=-+/usr/lib/reviveos/revive-ready-link
+# the boot screen's bar to full first (it often lags behind the real start), a frame's time to draw it
+ExecStartPre=-+/bin/sh -c '/usr/bin/plymouth update --status=ready && sleep 0.1'
+ExecStartPre=-+/usr/bin/plymouth deactivate
+# Quit right away (still without clearing the screen): the boot screen times its bar against the last start, and a
+# start ends for it when it quits. Quitting 4 s after the hand-over made the picture come at 45 % of the bar
+# (Mike, 2026-12-19: "it finishes loading before the loading bar").
+ExecStartPost=-+/usr/bin/plymouth quit --retain-splash
+ExecStart=/usr/bin/cage -d -s -- /usr/lib/reviveos/revive-session
+Restart=always
+RestartSec=2
+# Revive Display closes this session with SIGKILL when the Mac's picture takes over (revive-display-rx): not a failure.
+SuccessExitStatus=SIGKILL
+
+[Install]
+WantedBy=graphical.target

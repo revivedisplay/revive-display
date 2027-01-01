@@ -1,0 +1,106 @@
+/* Revive Display for iMac: Svenska. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"About Revive Display" = "Om Revive Display";
+
+/* main.swift */
+"Cancel" = "Avbryt";
+
+/* main.swift */
+"Check for Updates Automatically" = "Sök efter uppdateringar automatiskt";
+
+/* main.swift */
+"Check for Updates…" = "Sök efter uppdateringar…";
+
+/* main.swift */
+"Couldn't check for updates." = "Det gick inte att söka efter uppdateringar.";
+
+/* main.swift */
+"Couldn't restart" = "Det gick inte att starta om";
+
+/* main.swift */
+"Details: %@" = "Information: %@";
+
+/* main.swift */
+"Download" = "Hämta";
+
+/* main.swift */
+"Install it with “Install Revive Display”." = "Installera det med ”Install Revive Display”.";
+
+/* main.swift */
+"No release published yet." = "Ingen version har publicerats än.";
+
+/* main.swift */
+"Not Now" = "Inte nu";
+
+/* main.swift */
+"OK" = "OK";
+
+/* main.swift */
+"Quit Revive Display Menu" = "Avsluta Revive Display-menyn";
+
+/* main.swift */
+"Remove" = "Ta bort";
+
+/* main.swift */
+"Remove Revive Display?" = "Vill du ta bort Revive Display?";
+
+/* main.swift */
+"Remove Revive Display…" = "Ta bort Revive Display…";
+
+/* main.swift */
+"Restart" = "Starta om";
+
+/* main.swift */
+"Restart as Display" = "Starta om som bildskärm";
+
+/* main.swift */
+"Restart as Display?" = "Vill du starta om som bildskärm?";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "Revive Display och dess startfiler raderas från den här iMacens disk, och macOS får tillbaka utrymmet. macOS och dina filer påverkas inte.\n\nDu ombeds ange ett administratörslösenord.";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "Revive Display ligger på en extern enhet: bara den här menyn tas bort från Macen. Enheten förblir som den är (radera den i Skivverktyg om du vill använda den till något annat).\n\nDu ombeds ange ett administratörslösenord.";
+
+/* main.swift */
+"Revive Display is removed" = "Revive Display har tagits bort";
+
+/* main.swift */
+"Revive Display isn't installed" = "Revive Display är inte installerat";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display togs inte bort";
+
+/* main.swift */
+"The server answered %@." = "Servern svarade %@.";
+
+/* main.swift */
+"There is nothing to remove." = "Det finns inget att ta bort.";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "Den här iMacen startar om i Revive Display och blir en bildskärm. Öppna appar ombeds avslutas först.\n\nFör att komma tillbaka till macOS: håll ned alternativtangenten vid start och välj macOS.";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "Den här iMacen startar om. Håll ned alternativtangenten när den startar och välj ”Revive Display” (behövs en gång: sedan startar den Revive Display av sig själv).\n\nÖppna appar ombeds avslutas först.";
+
+/* main.swift */
+"Turns this iMac into a display for another Mac." = "Gör den här iMacen till en bildskärm för en annan Mac.";
+
+/* main.swift */
+"Update available: %@" = "Uppdatering tillgänglig: %@";
+
+/* main.swift */
+"Update Available: %@…" = "Uppdatering tillgänglig: %@…";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "Du har %@. Ingenting installeras om du inte väljer det.%@";
+
+/* main.swift */
+"You have the latest version." = "Du har den senaste versionen.";
+"Install it with “Install Revive Display OS”." = "Installera det med ”Install Revive Display OS”.";
+"Restart as Display (hold Option once)" = "Starta om som bildskärm (håll ned alternativ en gång)";
+"Turns this iMac into a display for your Mac or PC." = "Gör den här iMacen till en skärm för din Mac eller PC.";

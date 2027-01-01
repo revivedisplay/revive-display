@@ -1,0 +1,129 @@
+#!/usr/bin/python3
+# revive-brightness: the one owner of the iMac's backlight. Everything else (the Mac app's slider and brightness keys
+# via revive-control, sleep in revive-screen and revive-kms-present, the power button in revive-power) writes a level
+# 0-100 to /run/reviveos/backlight/brightness; this service puts it on the panel at once.
+#
+# Two ways to the backlight:
+#   controller  the backlight's own controller chip on the Mac's SMBus (address 0x2c, register 0): a 16-bit level,
+#               high byte first (an SMBus word sends the low byte first, so the bytes are swapped; sent the other way
+#               round the levels came out in a jumbled order, iMac3 2026-12-19). Single bytes are ignored: always a
+#               word. 0 switches the backlight fully off
+#               while the panel and picture keep running, and 100 is macOS's full brightness. Linux's firmware path
+#               (acpi_video0) only offers steps 1-80 of 100: never off (a glowing black) and never full.
+#               Found and tested on iMac3 (iMac17,1, 27" 5K Late 2015), 2026-12-19. Only on models that
+#               "revive-model --backlight" lists as smbus (they start with acpi_backlight=none) until each is tested.
+#   firmware    every other iMac: /sys/class/backlight/* as before (0 = its dimmest step).
+# The level is kept in /var/lib/reviveos/brightness across restarts.
+import ctypes, fcntl, os, select, subprocess, time
+
+DIR = "/run/reviveos/backlight"
+FILE = DIR + "/brightness"
+KEEP = "/var/lib/reviveos/brightness"
+ADDR, REG = 0x2C, 0x00
+
+def log(msg): print("revive-brightness: " + msg, flush=True)
+
+class Data(ctypes.Union): _fields_ = [("word", ctypes.c_uint16), ("block", ctypes.c_uint8 * 34)]
+class Req(ctypes.Structure):
+    _fields_ = [("rw", ctypes.c_uint8), ("cmd", ctypes.c_uint8), ("size", ctypes.c_uint32), ("data", ctypes.POINTER(Data))]
+I2C_SLAVE_FORCE, I2C_SMBUS, WORD_DATA = 0x0706, 0x0720, 3
+
+def smbus_fd():
+    """The SMBus with the backlight controller, or None."""
+    kind = subprocess.run(["/usr/lib/reviveos/revive-model", "--backlight"], capture_output=True, text=True).stdout.strip()
+    if kind != "smbus" and not os.path.exists("/etc/reviveos/backlight-smbus"): return None
+    subprocess.run(["modprobe", "i2c-dev"], stderr=subprocess.DEVNULL)
+    # at start-up the SMBus driver and the /dev/i2c-* nodes can come a moment after this service (iMac3,
+    # 2026-12-19: "no controller" at the first start): look again for up to 10 s
+    for _ in range(40):
+        fd = find_controller()
+        if fd is not None: return fd
+        time.sleep(0.25)
+    log("no backlight controller found: firmware brightness")
+    return None
+
+def find_controller():
+    for d in sorted(os.listdir("/sys/bus/i2c/devices")):
+        try: name = open("/sys/bus/i2c/devices/%s/name" % d).read()
+        except OSError: continue
+        if not name.startswith("SMBus I801") or not os.path.exists("/dev/" + d): continue
+        fd = os.open("/dev/" + d, os.O_RDWR)
+        try:
+            fcntl.ioctl(fd, I2C_SLAVE_FORCE, ADDR)
+            r = Data(); fcntl.ioctl(fd, I2C_SMBUS, Req(1, REG, WORD_DATA, ctypes.pointer(r)))   # answers: it is there
+            log("backlight controller on %s (0x%02x), level now 0x%04x" % (d, ADDR, ((r.word & 0xFF) << 8) | (r.word >> 8)))
+            return fd
+        except OSError:
+            os.close(fd)
+    return None
+
+def sysfs_dir():
+    for d in sorted(os.listdir("/sys/class/backlight")) if os.path.isdir("/sys/class/backlight") else []:
+        return "/sys/class/backlight/" + d
+    return None
+
+BUS = smbus_fd()
+SYS = None if BUS is not None else sysfs_dir()
+
+def raw(p):
+    """Controller level for p % (float). Perceived brightness is far from linear: half way on the slider is a
+    quarter of the light, like a Mac. 0 = off; the dimmest step on is still visible."""
+    return 0 if p <= 0 else max(256, round(65535 * (p / 100) ** 2))
+
+def put(p):
+    if BUS is not None:
+        v = raw(p)
+        d = Data(); d.word = ((v & 0xFF) << 8) | (v >> 8)      # high byte first
+        try: fcntl.ioctl(BUS, I2C_SMBUS, Req(0, REG, WORD_DATA, ctypes.pointer(d)))
+        except OSError as e: log("controller: %s" % e)
+    elif SYS:
+        try:
+            mx = int(open(SYS + "/max_brightness").read())
+            open(SYS + "/brightness", "w").write(str(round(p * mx / 100)))
+        except (OSError, ValueError) as e: log("firmware: %s" % e)
+
+def read_level(path, default):
+    try: return max(0, min(100, int(open(path).read().strip())))
+    except (OSError, ValueError): return default
+
+os.makedirs(DIR, exist_ok=True)
+open(DIR + "/max_brightness", "w").write("100\n")
+level = read_level(KEEP, 75)
+if level == 0: level = 75                       # never start dark: a black iMac looks broken
+open(FILE, "w").write("%d\n" % level)
+put(level)
+log("level %d (%s)" % (level, "controller" if BUS is not None else SYS or "no backlight"))
+
+# Every change glides to the new level in RAMP seconds, like macOS ("not smooth", Mike 2026-12-19: the slider
+# jumped from step to step). The controller takes a new level every TICK; the firmware path has no fine steps.
+RAMP, TICK = 0.25, 0.012
+libc = ctypes.CDLL("libc.so.6", use_errno=True)
+ino = libc.inotify_init1(0)
+libc.inotify_add_watch(ino, DIR.encode(), 0x8 | 0x2)      # IN_CLOSE_WRITE | IN_MODIFY in the folder (survives a replaced file)
+kept, shown, step, last = level, float(level), 0.0, 0.0
+while True:
+    gliding = BUS is not None and shown != level
+    # kept for the next start once the level has rested 3 s (not every slider step; never a sleeping screen's 0)
+    ready, _, _ = select.select([ino], [], [], TICK if gliding else 3 if level != kept else None)
+    if ready:
+        os.read(ino, 4096)
+        p = read_level(FILE, None)
+        if p is not None and p != level:          # None: written half way, the next event has it
+            level = p
+            if BUS is None: put(level); shown = float(level)
+            else: step = max(0.2, abs(level - shown) * TICK / RAMP)
+    # one glide step per TICK, also while the slider keeps sending (a drag must not hold the glide back)
+    if BUS is not None and shown != level:
+        now = time.monotonic()
+        if now - last >= TICK:
+            last = now
+            shown = level if abs(level - shown) <= step else shown + (step if level > shown else -step)
+            put(shown)
+        continue
+    if ready: continue
+    if level > 0:
+        try:
+            os.makedirs(os.path.dirname(KEEP), exist_ok=True)
+            open(KEEP, "w").write("%d\n" % level)
+        except OSError: pass
+    kept = level

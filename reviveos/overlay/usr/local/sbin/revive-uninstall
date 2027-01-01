@@ -1,0 +1,73 @@
+#!/bin/bash
+# revive-uninstall: takes Revive Display off the iMac's internal disk again, so the Mac is as it was before revive-install.
+#
+#   revive-uninstall          shows what it would do, changes nothing
+#   revive-uninstall --yes    does it            (--disk /dev/sdX if Revive Display is on more than one disk)
+#
+#   1. The firmware's start-up list goes back to how it was (the "Revive Display" entry is removed, the old order
+#      from the oldest saved backup is restored): the Mac starts macOS (or OpenCore) by itself again.
+#   2. The two partitions REVIVE OS (older installs: WOLFBOOT) and reviveos are removed. This needs Revive Display running from the USB stick
+#      (a running system can't remove itself); from the internal Revive Display only step 1 is done, and the
+#      partitions can also be removed in macOS's Disk Utility.
+#   Afterwards, in macOS:  sudo diskutil apfs resizeContainer <APFS partition, e.g. disk1s2> 0
+#   gives the space back to macOS.
+set -euo pipefail
+YES=0; WANT=""
+while [ $# -gt 0 ]; do
+    case "$1" in --yes) YES=1 ;; --disk) WANT=$2; shift ;; *) echo "usage: revive-uninstall [--disk /dev/sdX] [--yes]"; exit 2 ;; esac
+    shift
+done
+die() { echo "revive-uninstall: $*" >&2; exit 1; }
+[ "$(id -u)" = 0 ] || die "run as root"
+
+ROOTDISK=/dev/$(lsblk -no PKNAME "$(findmnt -no SOURCE /)")
+BOOTP=""; DISK=""; FOUND=0
+for p in $(lsblk -lnpo NAME,PARTLABEL | awk '{n=$1; $1=""; sub(/^ +/,""); if ($0=="REVIVE OS" || $0=="WOLFBOOT") print n}'); do
+    d=/dev/$(lsblk -no PKNAME "$p")
+    [ "$(lsblk -dno TRAN "$d")" = usb ] && continue          # the stick's own boot partition is not "REVIVE OS" / "WOLFBOOT"
+    [ -n "$WANT" ] && [ "$d" != "$WANT" ] && continue
+    BOOTP=$p; DISK=$d; FOUND=$((FOUND + 1))
+done
+[ -n "$BOOTP" ] || die "no Revive Display on an internal disk${WANT:+ ($WANT)}"
+[ "$FOUND" = 1 ] || die "Revive Display found on more than one disk: say which one with --disk /dev/sdX"
+SYSP=$(lsblk -lnpo NAME,PARTLABEL "$DISK" | awk '$2=="reviveos" || $2=="wolfos" {print $1}')
+RUNNING_FROM_IT=0; [ "$DISK" = "$ROOTDISK" ] && RUNNING_FROM_IT=1
+
+# The firmware backup(s) made by revive-install live on REVIVE OS (WOLFBOOT on older installs).
+M=$(findmnt -no TARGET "$BOOTP" 2>/dev/null | head -1 || true); MOUNTED=0
+if [ -z "$M" ]; then M=$(mktemp -d); mount -o ro "$BOOTP" "$M"; MOUNTED=1; fi
+OLDEST=$(ls -d "$M"/firmware-backup* "$M"/firmware-backup/* 2>/dev/null | sort | head -1 || true)
+OLDORDER=""
+[ -n "$OLDEST" ] && OLDORDER=$(sed -n 's/^BootOrder: //p' "$OLDEST/efibootmgr.txt" 2>/dev/null | head -1)
+REVIVE_ENTRIES=$(efibootmgr 2>/dev/null | sed -n 's/^Boot\([0-9A-Fa-f]\{4\}\)\* Revive Display\([[:space:]].*\)\{0,1\}$/\1/p')
+
+echo "Internal disk: $DISK ($(lsblk -dno MODEL,SIZE "$DISK" | xargs))"
+echo "1. start-up list: remove Revive Display entries [${REVIVE_ENTRIES:-none}], order back to: ${OLDORDER:-unchanged (no backup found)}"
+if [ "$RUNNING_FROM_IT" = 1 ]; then
+    echo "2. partitions: Revive Display runs from this disk now: start it from the USB stick to remove $BOOTP + $SYSP"
+else
+    echo "2. partitions: remove $BOOTP (REVIVE OS) and $SYSP (reviveos)"
+fi
+if [ "$YES" != 1 ]; then echo; echo "Nothing changed. Run again with --yes."; [ "$MOUNTED" = 1 ] && umount "$M"; exit 0; fi
+
+# Keep copies of the backups on the stick before REVIVE OS goes away.
+[ -n "$OLDEST" ] && [ -d /setup ] && [ "$RUNNING_FROM_IT" = 0 ] && cp -a "$OLDEST" /setup/ 2>/dev/null || true
+[ "$MOUNTED" = 1 ] && umount "$M"
+
+case "$DISK" in
+    /dev/loop*) echo "(test disk: firmware start-up list left alone)" ;;      # simulated disk: never touch the real firmware
+    *)
+        for e in $REVIVE_ENTRIES; do efibootmgr -b "$e" -B >/dev/null && echo "removed start-up entry $e"; done
+        if [ -n "$OLDORDER" ]; then efibootmgr -o "$OLDORDER" >/dev/null && echo "start-up order back to $OLDORDER"; fi ;;
+esac
+
+if [ "$RUNNING_FROM_IT" = 0 ]; then
+    for p in "$BOOTP" "$SYSP"; do umount -q "$p" 2>/dev/null || true; done
+    sfdisk -d "$DISK" > "/setup/partition-table-before-uninstall-$(basename "$DISK")-$(date +%Y%m%d-%H%M%S).txt" 2>/dev/null || true
+    N1=$(echo "$BOOTP" | grep -o '[0-9]*$'); N2=$(echo "$SYSP" | grep -o '[0-9]*$')
+    sfdisk --delete "$DISK" "$N1" "$N2"
+    partx -u "$DISK" 2>/dev/null || true
+    echo "removed the Revive Display partitions"
+fi
+echo
+echo "Done. In macOS, give the space back:  sudo diskutil apfs resizeContainer <APFS partition, e.g. disk1s2> 0"

@@ -1,0 +1,14 @@
+[Unit]
+Description=iMac power button: press dims then sleeps, press again while dim to shut down
+After=systemd-logind.service
+
+[Service]
+ExecStart=/usr/lib/reviveos/revive-power
+Restart=always
+RestartSec=2
+# never hold up a shutdown (it once waited 90 s for a leftover child)
+TimeoutStopSec=5
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

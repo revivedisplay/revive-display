@@ -1,0 +1,16 @@
+# "Display only": this iMac as a Mac's plain Thunderbolt screen (1920 x 1080, no app on the Mac).
+# Runs only while the switch is on (/etc/reviveos/tb-display, revive-tb-option; off by default) and only where the
+# driver was built and tested (revive-tb-display checks, and ends without touching the chip elsewhere).
+# Log: /var/log/revive-tb/tb-display.log, and "Send Logs To Dev".
+[Unit]
+Description=Revive Display: this iMac as a Mac's Thunderbolt display (display only)
+After=revive-display.service revive-thunderbolt-power.service network.target
+ConditionPathExists=/etc/reviveos/tb-display
+
+[Service]
+ExecStart=/usr/lib/reviveos/revive-tb-display
+KillMode=mixed
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

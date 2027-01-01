@@ -1,0 +1,184 @@
+/* Revive Display for Windows: Ελληνικά. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "Άνοιγμα των δίσκων του iMac σε αυτόν τον υπολογιστή";
+
+/* App.cs */
+"Show in Taskbar" = "Εμφάνιση στη γραμμή εργασιών";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "Αυτός ο φορητός υπολογιστής συνεχίζει να λειτουργεί με κλειστό καπάκι, στην οθόνη του iMac (με το πληκτρολόγιο και το ποντίκι του iMac).";
+
+/* App.cs */
+"Screen Shown on the iMac" = "Οθόνη που εμφανίζεται στο iMac";
+
+/* App.cs */
+"Connect to Address…" = "Σύνδεση σε διεύθυνση…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "Ο ήχος αυτού του υπολογιστή στο iMac";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "Όλα στο iMac (λειτουργεί χωρίς να βλέπετε την οθόνη)";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "Το ίδιο, αν το Win+Alt+F1 είναι κατειλημμένο";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "Αναπαραγωγή ή επέκταση οθονών (Windows)";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "Δημιουργία δίσκου Revive Display…";
+
+/* App.cs */
+"(main)" = "(κύρια)";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "Αναμονή · Το Win+Alt+F1 συνδέει";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "Το Revive Display είναι ανενεργό. Πατήστε Windows Alt F1 για να συνδεθείτε ξανά.";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "Λάθος συνθηματικό για το %@. Δοκιμάστε ξανά:";
+
+/* App.cs */
+"%@ needs its password:" = "Το %@ χρειάζεται το συνθηματικό του:";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "Οι άλλοι υπολογιστές το χρειάζονται για να χρησιμοποιούν το %@. Αυτός ο υπολογιστής το φυλάσσει κρυπτογραφημένο για τον λογαριασμό σας Windows.";
+
+/* App.cs */
+"Check for updates to see what's new." = "Ελέγξτε για ενημερώσεις για να δείτε τι νέο υπάρχει.";
+
+/* App.cs */
+"No release published yet." = "Δεν έχει δημοσιευτεί ακόμα καμία έκδοση.";
+
+/* App.cs */
+"Couldn't check for updates." = "Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις.";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "Έχετε το %@. Τίποτα δεν εγκαθίσταται αν δεν το επιλέξετε.";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "Νέο συνθηματικό για το %@ (κενό: χωρίς συνθηματικό):";
+
+/* App.cs */
+"Type it again:" = "Πληκτρολογήστε το ξανά:";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "Συνθηματικό AirPlay για το %@ (κενό: κανένα). Τα iPhone, iPad και Mac το ζητούν μία φορά.";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "Κωδικός AirPlay 4 ψηφίων για το %@ (κενό: κανένας):";
+
+/* App.cs */
+"The code is 4 digits." = "Ο κωδικός έχει 4 ψηφία.";
+
+/* App.cs */
+"Network" = "Δίκτυο";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "Η διεύθυνση του iMac (κενό: αυτόματη εύρεση):";
+
+/* App.cs */
+"OK" = "OK";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "Δημιουργία δίσκου Revive Display";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "Ένας δίσκος Revive Display ξεκινά ένα iMac ως οθόνη: συνδέστε τον στο iMac και κρατήστε πατημένο το Option κατά την εκκίνηση.";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "Μονάδα (μονάδα flash USB, κάρτα SD, εξωτερικός δίσκος). Όλα όσα περιέχει διαγράφονται:";
+
+/* DriveMaker.cs */
+"Refresh" = "Ανανέωση";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Εικόνα Revive Display (.img):";
+
+/* DriveMaker.cs */
+"Choose…" = "Επιλογή…";
+
+/* DriveMaker.cs */
+"Name" = "Όνομα";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Δίκτυο Wi-Fi";
+
+/* DriveMaker.cs */
+"Display password" = "Συνθηματικό οθόνης";
+
+/* DriveMaker.cs */
+"AirPlay password" = "Συνθηματικό AirPlay";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Έχω δημιουργήσει αντίγραφο ασφαλείας των δεδομένων αυτής της συσκευής και συμφωνώ ότι οποιαδήποτε απώλεια δεδομένων είναι δική μου ευθύνη.";
+
+/* DriveMaker.cs */
+"Make Drive" = "Δημιουργία δίσκου";
+
+/* DriveMaker.cs */
+"Erase Drive" = "Διαγραφή μονάδας";
+
+/* DriveMaker.cs */
+"Close" = "Κλείσιμο";
+
+/* DriveMaker.cs */
+"Cancelled." = "Ακυρώθηκε.";
+
+/* DriveMaker.cs */
+"Done." = "Έγινε.";
+
+/* DriveMaker.cs */
+"Stopped." = "Σταμάτησε.";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "Επιλέξτε πρώτα την εικόνα Revive Display (.img).";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "Όλα όσα υπάρχουν στο %@ διαγράφονται.";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "Συνδέστε τον δίσκο στο iMac, ξεκινήστε το iMac κρατώντας πατημένο το πλήκτρο Option και μετά επιλέξτε Revive Display.";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "Ο δίσκος Revive Display είναι έτοιμος";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "Η μονάδα %@ διαγράφεται και γίνεται ξανά άδεια (με όνομα Untitled). Όλα όσα περιέχει διαγράφονται.";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "Διαγραφή της μονάδας…";
+
+/* DriveMaker.cs */
+"Preparing…" = "Προετοιμασία…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "Εγγραφή του Revive Display…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "Προσθήκη των ρυθμίσεών σας…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "Δεν ήταν δυνατή η προσθήκη των ρυθμίσεων (πληκτρολογήστε τες στο iMac).";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "Το Revive Display δεν γράφτηκε σωστά (ο έλεγχος απέτυχε).";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "Τα αρχεία καταγραφής σας στέλνονται στον προγραμματιστή. Μπορείτε να προσθέσετε μια σημείωση (τι συνέβη, τι περιμένατε):";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "Στάλθηκαν πάρα πολλά την τελευταία ώρα. Δοκιμάστε ξανά αργότερα.";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "Το Revive Display, οι ρυθμίσεις, τα αποθηκευμένα συνθηματικά και το αρχείο καταγραφής του αφαιρούνται από αυτόν τον υπολογιστή. Τίποτε άλλο δεν αγγίζεται.";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "Το Revive Display αφαιρέθηκε από αυτόν τον υπολογιστή.";

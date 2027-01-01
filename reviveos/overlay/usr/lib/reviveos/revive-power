@@ -1,0 +1,173 @@
+#!/usr/bin/python3
+# revive-power: the iMac's power button (Mike, 2026-12-17; double press 2026-12-18).
+#   one press            screen awake: it dims at once (you see the press landed) and goes to sleep 2.5 s later;
+#                        screen asleep: it wakes (and the Mac)
+#   press again while dim  shuts the iMac down properly, "Shutting down" on the screen
+#   hold for 5 s         the iMac's own hardware switches off at once (Apple's forced off, not this program)
+# Measured on iMac2 (2026-12-18): the button reports at most one press about every 0.8 s and a hold not at all, so
+# a quick double press arrives as one. Dimming first turns that into something everyone does right: whoever wants to
+# shut down presses again when it dims, however fast or slow they press.
+# While the screen sleeps, a key or a click on any keyboard or mouse wakes it too (the screen cover, shown when no
+# Mac streams, has no input of its own; with a stream revive-input does the same). Mouse movement does not wake it.
+# logind's own power-key handling is switched off for this (/etc/systemd/logind.conf.d/revive-power.conf).
+# Both ACPI "Power Button" devices are read (PNP0C0C and the fixed LNXPWRBN one): whichever the iMac fires, once.
+import os, select, struct, subprocess, sys, time
+
+DIM = 2.5                       # seconds the screen stays dimmed after the first press; another press = shut down
+SAME = 0.5                      # seconds: closer than this is the same press (both ACPI buttons may report it,
+                                # once 0.27 s apart): one press must never turn into "shut down"
+KEY_POWER = 116
+OFF_FLAG = "/run/reviveos/screen-off"
+EVENT = struct.Struct("llHHi")  # struct input_event on 64-bit Linux
+
+def power_devices():
+    if os.environ.get("REVIVE_POWER_DEVICES"):                 # for testing: a virtual button
+        return os.environ["REVIVE_POWER_DEVICES"].split()
+    devs, name, handlers = [], "", ""
+    for line in open("/proc/bus/input/devices").read().splitlines() + [""]:
+        if line.startswith("N: "): name = line
+        elif line.startswith("H: "): handlers = line
+        elif not line:
+            if "Power Button" in name:
+                devs += ["/dev/input/" + h for h in handlers.split() if h.startswith("event")]
+            name = handlers = ""
+    return devs
+
+def log(msg):
+    print("revive-power: " + msg, flush=True)
+
+def open_wakers(skip, have=None):
+    fds = {}
+    have = have or {}
+    for i in range(64):
+        path = "/dev/input/event%d" % i
+        if path in skip or path in have.values(): continue
+        try: fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK)
+        except OSError: continue
+        try:
+            while os.read(fd, 4096): pass                      # old events do not count
+        except OSError: pass
+        fds[fd] = path
+    return fds
+
+def close_all(fds):
+    for fd in fds:
+        try: os.close(fd)
+        except OSError: pass
+
+CHILDREN = []                   # screen switches still running (reaped in the main loop)
+
+BL = "/run/reviveos/backlight/brightness"   # revive-brightness (0-100, 0 = off)
+dim_until = 0.0                 # monotonic: while before this, the screen is dimmed and a press shuts down
+dim_saved = -1                  # the brightness before dimming
+
+def read_bl():
+    try: return int(open(BL).read())
+    except (OSError, ValueError): return -1
+
+def write_bl(v):
+    try: open(BL, "w").write(str(v))
+    except OSError: pass
+
+def first_press():
+    global dim_until, dim_saved
+    if os.path.exists(OFF_FLAG):
+        log("press: waking the screen")
+        CHILDREN.append(subprocess.Popen(["/usr/lib/reviveos/revive-screen", "on"], stdout=subprocess.DEVNULL))
+        return
+    dim_saved = read_bl()
+    if dim_saved > 0: write_bl(max(1, dim_saved // 4))
+    dim_until = time.monotonic() + DIM
+    log("press: dimmed, asleep in %.1f s unless pressed again (= shut down)" % DIM)
+
+def dim_over():
+    """The dim time ran out without a second press: brightness back as it was, then sleep (revive-screen saves it)."""
+    global dim_until
+    dim_until = 0.0
+    if dim_saved > 0: write_bl(dim_saved)
+    log("screen to sleep")
+    CHILDREN.append(subprocess.Popen(["/usr/lib/reviveos/revive-screen", "off"], stdout=subprocess.DEVNULL))
+
+def shut_down():
+    # the drives first: a Mac with the iMac's drives open ejects them before the iMac goes away
+    try: subprocess.run(["/usr/lib/reviveos/revive-eject-mac"], timeout=15)
+    except Exception: pass
+    # Show "Shutting down" (the boot theme's shutdown screen) before the power goes (Mike, 2026-12-18: holding the
+    # button showed nothing). The picture programs hold the screen, so plymouth can't draw until they are gone, and a
+    # sleeping screen has its backlight at 0: light it again (directly: "revive-screen on" would also wake the Mac).
+    try: os.remove(OFF_FLAG)
+    except OSError: pass
+    try:
+        if int(open(BL).read()) == 0:
+            saved = open("/run/reviveos/saved-bl").read().strip() if os.path.exists("/run/reviveos/saved-bl") else ""
+            open(BL, "w").write(saved or "75")
+    except (OSError, ValueError): pass
+    # masked first: a stream or the capture stick ending starts the picture session again (revive-display-rx, revive-capture)
+    subprocess.run(["systemctl", "mask", "--runtime", "revive-display.service", "revive-capture.service"],
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        subprocess.run(["systemctl", "stop", "revive-screen-deep.timer", "revive-screen-deep.service", "revive-blank.service",
+                        "revive-cover.service", "revive-display.service", "revive-capture.service", "revive-display-rx*@*.service"],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
+    except subprocess.TimeoutExpired: pass
+    # plymouth's own unit, not a child of this service: started from here it belonged to revive-power, and the shutdown
+    # waited 90 s for it before killing it (2026-12-18, iMac2: "revive-power: final-sigterm timed out")
+    subprocess.run(["systemctl", "start", "plymouth-poweroff.service"], stderr=subprocess.DEVNULL, timeout=10)
+    subprocess.run(["systemctl", "poweroff"])
+
+def main():
+    fds = {}
+    for path in power_devices():
+        try: fds[os.open(path, os.O_RDONLY | os.O_NONBLOCK)] = path
+        except OSError as e: log("cannot open %s: %s" % (path, e))
+    if not fds:
+        log("no power button found"); sys.exit(1)
+    log("watching " + ", ".join(sorted(fds.values())))
+    wakers = {}                 # every other input device, open only while the screen sleeps
+    global dim_until
+    last = -10.0                # when the button was last pressed (the event's own time)
+    while True:
+        asleep = os.path.exists(OFF_FLAG)
+        if asleep: wakers.update(open_wakers(set(fds.values()), wakers))     # also keyboards plugged in meanwhile
+        elif wakers: close_all(wakers); wakers = {}
+        timeout = 1.0 if not dim_until else max(0.05, min(1.0, dim_until - time.monotonic()))
+        ready, _, _ = select.select(list(fds) + list(wakers), [], [], timeout)
+        CHILDREN[:] = [c for c in CHILDREN if c.poll() is None]
+        woke = False
+        for fd in ready:
+            if fd in wakers:
+                try: data = os.read(fd, EVENT.size * 32)
+                except OSError: continue
+                for off in range(0, len(data) - EVENT.size + 1, EVENT.size):
+                    _, _, typ, code, value = EVENT.unpack_from(data, off)
+                    if typ == 1 and value == 1 and code != KEY_POWER:
+                        woke = True; log("event from %s (code %d)" % (wakers[fd], code))
+        if woke:
+            log("key or click: waking the screen")
+            subprocess.run(["/usr/lib/reviveos/revive-screen", "on"], stdout=subprocess.DEVNULL)
+        for fd in [fd for fd in ready if fd in fds]:
+            try: data = os.read(fd, EVENT.size * 32)
+            except BlockingIOError: continue
+            for off in range(0, len(data) - EVENT.size + 1, EVENT.size):
+                sec, usec, typ, code, value = EVENT.unpack_from(data, off)
+                if typ != 1 or code != KEY_POWER or value != 1: continue     # presses only (EV_KEY, KEY_POWER)
+                now = sec + usec / 1e6
+                if now - last < SAME: continue                                # the same press from the other device
+                last = now
+                if dim_until and time.monotonic() < dim_until:
+                    dim_until = 0.0
+                    if dim_saved > 0: write_bl(dim_saved)
+                    log("pressed again while dimmed: shutting down")
+                    if os.environ.get("REVIVE_POWER_DRYRUN"): log("(dry run: not powering off)")
+                    else: shut_down()
+                else:
+                    first_press()
+        if dim_until and time.monotonic() >= dim_until:
+            dim_over()
+
+# "revive-power --shutdown": the same clean shutdown for "Shut Down iMac…" in the Mac app (revive-control "shutdown")
+if len(sys.argv) > 1 and sys.argv[1] == "--shutdown":
+    log("shut down from the Mac")
+    shut_down()
+    sys.exit(0)
+main()

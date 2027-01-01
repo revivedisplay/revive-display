@@ -1,0 +1,31 @@
+#!/bin/sh
+# revive-name [new name]: shows or sets this iMac's name, everywhere at once: AirPlay, Revive Display (Bonjour),
+# the camera, the drives (Samba), the sound device, and the network name <name>.local (letters, digits and "-":
+# "Shop 2" → Shop-2.local). The name itself lives in /etc/reviveos/name (+ name.env for services).
+F=/etc/reviveos/name
+if [ -z "${1:-}" ]; then cat "$F" 2>/dev/null || hostname; exit 0; fi
+NAME=$(printf '%s' "$1" | tr -d '\000-\037"<>&\\' | cut -c1-40)
+[ -n "$NAME" ] || { echo "revive-name: empty name" >&2; exit 1; }
+HOST=$(printf '%s' "$NAME" | iconv -f utf-8 -t ascii//TRANSLIT 2>/dev/null | tr -c 'A-Za-z0-9-' '-' | sed 's/--*/-/g; s/^-//; s/-$//' | cut -c1-30)
+[ -n "$HOST" ] || HOST=iMac
+mkdir -p /etc/reviveos
+printf '%s\n' "$NAME" > "$F"
+printf 'REVIVE_NAME=%s\n' "$NAME" > /etc/reviveos/name.env
+echo "$HOST" > /etc/hostname
+hostname "$HOST"
+sed -i "s/^127\.0\.1\.1.*/127.0.1.1\t$HOST/" /etc/hosts
+esc=$(printf '%s' "$NAME" | sed 's/[|&]/\\&/g')
+sed -i "s|<name[^>]*>.*</name>|<name>$esc</name>|" /etc/avahi/services/revive-display.service
+sed -i "s|<name[^>]*>.*</name>|<name>$esc</name>|" /etc/avahi/services/revive-secure.service 2>/dev/null   # the encrypted twins (docs/plan-encryption.md)
+sed -i "s|<name[^>]*>.*</name>|<name>$esc camera</name>|" /etc/avahi/services/revive-camera.service 2>/dev/null
+sed -i "s|<name[^>]*>.*</name>|<name>$esc camera</name>|" /etc/avahi/services/revive-camera.service.off 2>/dev/null   # announced only while a picture shows (revive-av)
+NB=$(printf '%s' "$HOST" | tr 'a-z' 'A-Z' | cut -c1-15)
+sed -i "s|^   server string = .*|   server string = $esc|; s|^   netbios name = .*|   netbios name = $NB|; s|^   comment = Drives plugged into .* (the|   comment = Drives plugged into $esc (the|" /etc/samba/smb.conf
+/usr/lib/reviveos/revive-old-names
+sed -i "s|<name[^>]*>.*</name>|<name>$esc</name>|" /etc/avahi/services/revive-wake.service 2>/dev/null       # display only (revive-tb-option)
+sed -i "s|<name[^>]*>.*</name>|<name>$esc</name>|" /etc/avahi/services/revive-wake.service.off 2>/dev/null
+systemctl restart avahi-daemon 2>/dev/null
+smbcontrol smbd reload-config 2>/dev/null
+systemctl try-restart revive-audiod 2>/dev/null
+pkill -x uxplay 2>/dev/null                  # AirPlay starts again under the new name (revive-session)
+echo "name: $NAME (network: $HOST.local)"

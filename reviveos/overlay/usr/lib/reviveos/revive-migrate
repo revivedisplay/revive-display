@@ -1,0 +1,97 @@
+#!/bin/bash
+# revive-migrate: removes everything that carries this system's earlier name (0.67 and older) from this iMac, at the
+# first start of each version, before anything else of ours (docs/rename-migration.md). Then it removes itself.
+# Only the running system and its own boot partition are touched, never another disk.
+# The old start files go only once the new ones are there and named in loader.conf.
+set -uo pipefail
+N=wolf; O=${N}os
+S=/setup
+found=0; ok=1
+gone() { for f in "$@"; do if [ -e "$f" ] || [ -L "$f" ]; then rm -rf -- "$f" && found=1; fi; done; }
+
+# Settings. Normally a link by now (the updater's stand-in moved them); a real folder means the update was interrupted.
+if [ -d /etc/$O ] && [ ! -L /etc/$O ]; then
+    v=$(cat /etc/reviveos/version 2>/dev/null); cp -a /etc/$O/. /etc/reviveos/; [ -n "$v" ] && echo "$v" > /etc/reviveos/version
+fi
+gone /etc/$O
+if [ $found = 1 ] && [ -s /etc/reviveos/name ]; then        # name.env and the names in Avahi and Samba
+    # offline: restarting Avahi from here would wait for this very service (it starts after it) and hang the start
+    SYSTEMD_OFFLINE=1 /usr/local/sbin/revive-name "$(cat /etc/reviveos/name)" >/dev/null 2>&1
+fi
+if [ -d /var/lib/$O ]; then mkdir -p /var/lib/reviveos; rm -rf /var/lib/$O/update; cp -a /var/lib/$O/. /var/lib/reviveos/ 2>/dev/null; gone /var/lib/$O; fi
+
+# the display session's user: same number as before, so its files only move
+if [ -d /home/$N ]; then
+    [ -e /home/revive ] || mv /home/$N /home/revive
+    gone /home/$N; chown -R revive:revive /home/revive; found=1
+fi
+[ -d /home/revive ] || { mkdir -p /home/revive; chown revive:revive /home/revive; }
+[ -e /var/lib/systemd/linger/revive ] || { mkdir -p /var/lib/systemd/linger; touch /var/lib/systemd/linger/revive; }
+gone /var/lib/systemd/linger/$N
+if grep -q "^$N:" /etc/passwd /etc/group 2>/dev/null; then
+    sed -i "/^$N:/d" /etc/passwd /etc/shadow /etc/group; sed -i -E "s/,$N(,|$)/\1/; s/:$N(,|$)/:/" /etc/group
+    [ -f /etc/gshadow ] && sed -i "/^$N:/d" /etc/gshadow; found=1
+fi
+grep -lE "(^|[:,])$N([:,]|$)" /etc/passwd- /etc/shadow- /etc/group- /etc/gshadow- 2>/dev/null | while read -r f; do rm -f "$f"; done
+if grep -q $N /root/.profile 2>/dev/null; then sed -i "s/$N-/revive-/g; s/$O/reviveos/g" /root/.profile; fi
+
+# programs, services, logs, the copy of the version before
+shopt -s nullglob
+gone /usr/lib/$O /usr/share/$O /usr/share/plymouth/themes/$O /usr/share/icons/$N-* /usr/local/bin/$N-* /usr/local/sbin/$N-* \
+     /etc/systemd/system/$N-* /etc/systemd/system/*.wants/$N-* /etc/avahi/services/$N-* /etc/udev/rules.d/*-$N-* /etc/udev/rules.d/*-$O-* \
+     /etc/modprobe.d/$O* /etc/sysctl.d/*$O* /etc/pipewire/pipewire.conf.d/*$O* /etc/initramfs-tools/hooks/zz-$O* \
+     /var/backups/$O-* /var/log/$N-* /var/lib/systemd/timers/*$N-* /run/$O
+[ $found = 1 ] && { systemctl daemon-reload; journalctl --rotate >/dev/null 2>&1; journalctl --vacuum-time=1s >/dev/null 2>&1; }
+
+# the file system's name (nothing refers to it: the start uses the partition's ID)
+R=$(findmnt -no SOURCE /)
+case "$(blkid -o value -s LABEL "$R" 2>/dev/null)" in "$O-root"|"$O") true ;; *) false ;; esac && e2label "$R" reviveos-root && found=1
+
+# the boot partition of this system
+if mountpoint -q $S; then
+    P=$(findmnt -no SOURCE $S)
+    if [ "$(blkid -o value -s LABEL "$P" 2>/dev/null)" = WOLFBOOT ]; then      # the very first installs
+        umount $S && { fatlabel "$P" "REVIVE OS" >/dev/null 2>&1; mount $S; } && found=1
+    fi
+    # an installed system (the stick's start files are elsewhere) whose update was interrupted before the new start files
+    # were made: make them now (takes a minute, once)
+    if [ -f $S/loader/loader.conf ] && [ ! -f $S/reviveos/firstboot ] && ! grep -q '^default reviveos' $S/loader/loader.conf; then
+        echo "revive-migrate: finishing an interrupted update"
+        /usr/lib/reviveos/revive-finish-install --root / --boot $S --disk "/dev/$(lsblk -no PKNAME "$R" | head -n1)" --rootpart "$R" --bootpart "$P" || ok=0
+    fi
+    if grep -q '^default reviveos' $S/loader/loader.conf 2>/dev/null && [ -s $S/reviveos/vmlinuz ] && [ -s $S/reviveos/initrd.img ]; then
+        gone $S/$O $S/EFI/Linux/$O.efi $S/loader/entries/$O*.conf
+    fi
+    gone $S/$N-*.txt                                          # diagnostics saved by the version before
+    for f in $S/firmware-backup-*/WolfOS-entry.txt; do mv "$f" "${f%/*}/ReviveOS-entry.txt"; done
+    # the firmware's own note of what to start, if it names an old entry
+    V=/sys/firmware/efi/efivars/LoaderEntryDefault-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
+    if [ -f "$V" ] && cat "$V" | tail -c +5 | tr -d '\0' | grep -q "^$O"; then chattr -i "$V" 2>/dev/null; rm -f "$V"; fi
+    # start entries under the old name: for this partition (the new one is there too), or for one that is gone
+    id=$(lsblk -dno PARTUUID "$P" 2>/dev/null | tr 'A-Z' 'a-z')
+    if [ -n "$id" ] && command -v efibootmgr >/dev/null; then
+        list=$(efibootmgr -v 2>/dev/null | tr 'A-Z' 'a-z')
+        new=$(echo "$list" | grep -E '^boot[0-9a-f]{4}\*? revive display' | grep -cF "$id")
+        echo "$list" | grep -E "^boot[0-9a-f]{4}\*? $N os" | while read -r line; do
+            g=$(echo "$line" | grep -oE 'gpt,[0-9a-f-]{36}' | cut -d, -f2)
+            # ours, with the new entry in place, or one whose partition is gone
+            if { [ "$g" = "$id" ] && [ "$new" -gt 0 ]; } || { [ -n "$g" ] && [ ! -e "/dev/disk/by-partuuid/$g" ]; }; then
+                efibootmgr -q -b "$(echo "$line" | cut -c5-8)" -B
+            fi
+        done
+    fi
+    # installs made from the USB stick named the system partition too: only its name in the partition table changes
+    D=/dev/$(lsblk -no PKNAME "$R" | head -n1); num=$(cat "/sys/class/block/$(basename "$R")/partition" 2>/dev/null)
+    pl=$(lsblk -dno PARTLABEL "$R" 2>/dev/null)
+    if [ -b "$D" ] && [ -n "$num" ] && { [ "$pl" = "$O" ] || [ "$pl" = "$O-root" ]; }; then
+        sfdisk -d "$D" > "$S/partition-table-before-rename.txt" 2>/dev/null &&
+            sfdisk -q --no-reread --no-tell-kernel --part-label "$D" "$num" reviveos >/dev/null 2>&1 && found=1
+        sed -i "s/$O/reviveos/g" "$S/partition-table-before-rename.txt"
+    fi
+fi
+[ $found = 1 ] && { sync; echo "revive-migrate: cleaned up after the version before"; }
+# Done: this script and its service go too (the next update brings them again and they look once more). Not yet if the
+# start partition of an installed system couldn't be reached or finished: then it looks again at the next start.
+if ! mountpoint -q $S && grep -q " $S " /etc/fstab; then ok=0; fi
+[ $ok = 1 ] && rm -f /etc/systemd/system/multi-user.target.wants/revive-migrate.service /etc/systemd/system/revive-migrate.service /usr/lib/reviveos/revive-migrate
+exit 0

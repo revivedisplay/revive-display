@@ -1,0 +1,106 @@
+/* Revive Display for iMac: Ελληνικά. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"About Revive Display" = "Σχετικά με το Revive Display";
+
+/* main.swift */
+"Cancel" = "Ακύρωση";
+
+/* main.swift */
+"Check for Updates Automatically" = "Αυτόματος έλεγχος για ενημερώσεις";
+
+/* main.swift */
+"Check for Updates…" = "Έλεγχος για ενημερώσεις…";
+
+/* main.swift */
+"Couldn't check for updates." = "Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις.";
+
+/* main.swift */
+"Couldn't restart" = "Δεν ήταν δυνατή η επανεκκίνηση";
+
+/* main.swift */
+"Details: %@" = "Λεπτομέρειες: %@";
+
+/* main.swift */
+"Download" = "Λήψη";
+
+/* main.swift */
+"Install it with “Install Revive Display”." = "Εγκαταστήστε το με το «Install Revive Display».";
+
+/* main.swift */
+"No release published yet." = "Δεν έχει δημοσιευτεί ακόμα καμία έκδοση.";
+
+/* main.swift */
+"Not Now" = "Όχι τώρα";
+
+/* main.swift */
+"OK" = "OK";
+
+/* main.swift */
+"Quit Revive Display Menu" = "Τερματισμός μενού Revive Display";
+
+/* main.swift */
+"Remove" = "Αφαίρεση";
+
+/* main.swift */
+"Remove Revive Display?" = "Αφαίρεση του Revive Display;";
+
+/* main.swift */
+"Remove Revive Display…" = "Αφαίρεση Revive Display…";
+
+/* main.swift */
+"Restart" = "Επανεκκίνηση";
+
+/* main.swift */
+"Restart as Display" = "Επανεκκίνηση ως οθόνη";
+
+/* main.swift */
+"Restart as Display?" = "Επανεκκίνηση ως οθόνη;";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "Το Revive Display και τα αρχεία εκκίνησής του διαγράφονται από τον δίσκο αυτού του iMac και το macOS παίρνει πίσω τον χώρο. Το macOS και τα αρχεία σας δεν αγγίζονται.\n\nΘα σας ζητηθεί συνθηματικό διαχειριστή.";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "Το Revive Display βρίσκεται σε εξωτερικό δίσκο: αφαιρείται μόνο αυτό το μενού από το Mac. Ο δίσκος μένει όπως είναι (για να τον χρησιμοποιήσετε για κάτι άλλο, διαγράψτε τον στο Βοήθημα δίσκων).\n\nΘα σας ζητηθεί συνθηματικό διαχειριστή.";
+
+/* main.swift */
+"Revive Display is removed" = "Το Revive Display αφαιρέθηκε";
+
+/* main.swift */
+"Revive Display isn't installed" = "Το Revive Display δεν είναι εγκατεστημένο";
+
+/* main.swift */
+"Revive Display was not removed" = "Το Revive Display δεν αφαιρέθηκε";
+
+/* main.swift */
+"The server answered %@." = "Ο διακομιστής απάντησε %@.";
+
+/* main.swift */
+"There is nothing to remove." = "Δεν υπάρχει τίποτα για αφαίρεση.";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "Αυτό το iMac επανεκκινείται στο Revive Display και γίνεται οθόνη. Πρώτα ζητείται από τις ανοιχτές εφαρμογές να τερματιστούν.\n\nΓια να επιστρέψετε στο macOS: κρατήστε πατημένο το Option κατά την εκκίνηση και επιλέξτε macOS.";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "Αυτό το iMac επανεκκινείται. Κρατήστε πατημένο το πλήκτρο Option όταν ξεκινά και επιλέξτε «Revive Display» (χρειάζεται μία φορά: από εκεί και πέρα ξεκινά μόνο του το Revive Display).\n\nΠρώτα ζητείται από τις ανοιχτές εφαρμογές να τερματιστούν.";
+
+/* main.swift */
+"Turns this iMac into a display for another Mac." = "Μετατρέπει αυτό το iMac σε οθόνη για άλλο Mac.";
+
+/* main.swift */
+"Update available: %@" = "Διαθέσιμη ενημέρωση: %@";
+
+/* main.swift */
+"Update Available: %@…" = "Διαθέσιμη ενημέρωση: %@…";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "Έχετε το %@. Τίποτα δεν εγκαθίσταται αν δεν το επιλέξετε.%@";
+
+/* main.swift */
+"You have the latest version." = "Έχετε την πιο πρόσφατη έκδοση.";
+"Install it with “Install Revive Display OS”." = "Εγκαταστήστε το με το «Install Revive Display OS».";
+"Restart as Display (hold Option once)" = "Επανεκκίνηση ως οθόνη (κρατήστε μία φορά το Option)";
+"Turns this iMac into a display for your Mac or PC." = "Κάνει αυτό το iMac οθόνη για το Mac ή το PC σας.";

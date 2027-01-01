@@ -1,0 +1,12 @@
+[Unit]
+Description=Block Everything Else (Firewall): only incoming traffic, off by default, first version only logs
+After=network.target
+
+[Service]
+ExecStart=/usr/lib/reviveos/revive-firewall run
+ExecStopPost=/usr/lib/reviveos/revive-firewall flush
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

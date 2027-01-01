@@ -1,0 +1,19 @@
+# revive-readline: how revive-control reads the Mac's lines. Read in with "." (needs bash: read -t and read -n).
+#
+# next_line sets "cmd" and "arg" like  read -r cmd arg  did, and fails (the connection ends) when
+#   - nothing complete arrives in time: 8 connections that only sat there used to block the port for good
+#     (security audit 2026-12-15). Before the password is proved a person may be typing it: 5 minutes. Afterwards the
+#     apps ask for "disks" every 3 seconds (Mac and Windows), so a minute of nothing means the Mac is gone.
+#   - a line is too long: before the password is proved a line is a few hundred characters at most (auth, pairproof,
+#     pairadd; limit 8 KB). Afterwards the longest real line is "lockimg" (the lock screen as a JPEG in base64: a few
+#     hundred KB, 2 MB at the very most; limit 4 MB). "update" is about 10 KB, "wifi" and the others far less.
+# It reads one character at a time, so what follows the line on the connection (the update's system image) is not touched.
+# The limits can be changed for a test: REVIVE_IDLE_LOGIN, REVIVE_MAXLINE_LOGIN, REVIVE_IDLE, REVIVE_MAXLINE.
+next_line() {
+    local _t=${REVIVE_IDLE_LOGIN:-300} _max=${REVIVE_MAXLINE_LOGIN:-8192} _rl=
+    if [ "${authed:-0}" = 1 ]; then _t=${REVIVE_IDLE:-60}; _max=${REVIVE_MAXLINE:-4194304}; fi
+    IFS= read -r -t "$_t" -n "$_max" _rl || return 1
+    [ "${#_rl}" -lt "$_max" ] || return 1                 # it filled the whole limit and still no end: too long
+    read -r cmd arg <<<"$_rl"
+    return 0
+}

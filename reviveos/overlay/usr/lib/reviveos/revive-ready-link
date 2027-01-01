@@ -1,0 +1,7 @@
+#!/bin/sh
+# revive-ready-link: /run/reviveos/ready.png = the Ready picture in the iMac's language (cage's background,
+# revive-display.service).
+f=/usr/share/reviveos/screens/$(cat /etc/reviveos/language 2>/dev/null || echo en)/ready.png
+[ -f "$f" ] || f=/usr/share/reviveos/ready.png
+mkdir -p /run/reviveos
+ln -sf "$f" /run/reviveos/ready.png

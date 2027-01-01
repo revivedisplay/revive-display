@@ -1,0 +1,15 @@
+[Unit]
+Description=Revive Display: the iMac's backlight (0 = off, up to full brightness)
+# before the picture session and the power button (not before the sockets: basic.target comes after them)
+After=local-fs.target revive-backlight.service systemd-backlight@backlight:acpi_video0.service
+Before=revive-display.service revive-power.service
+
+[Service]
+ExecStart=/usr/lib/reviveos/revive-brightness
+Restart=always
+RestartSec=1
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,86 @@
+#!/usr/bin/python3
+"""tb-probe: can this iMac answer a Mac as a Thunderbolt display? The two tests that come before the handshake (README.md).
+Runs on the iMac (Revive Display, as root). Nothing is written to the Thunderbolt chip's own memory; a restart undoes it all.
+
+  tb-probe ports            what the chip has: cable ports, memory port (NHI), display inputs and outputs
+  tb-probe listen <seconds> records every control message on the cable and says whether the Mac's questions reach us
+  tb-probe quiet <seconds>  our Thunderbolt driver off for that long (the chip stops acting as a computer), then on again
+  tb-probe read <file>      explains a recording made before
+"""
+import glob, os, re, subprocess, sys, time
+
+T = "/sys/kernel/tracing"
+KINDS = {0x000000: "nothing", 0x000001: "cable port", 0x000002: "memory port (NHI)", 0x0e0101: "display IN (from the graphics chip)",
+         0x0e0102: "display OUT (to a screen)", 0x100101: "PCIe down", 0x100102: "PCIe up", 0x200101: "USB3 down", 0x200102: "USB3 up"}
+
+def ports():
+    for f in glob.glob("/sys/bus/thunderbolt/devices/*-0/device_name"):
+        print(os.path.dirname(f).split("/")[-1], open(f).read().strip())
+    found = sorted(glob.glob("/sys/kernel/debug/thunderbolt/*-0/port*/regs"), key=lambda p: int(re.search(r"port(\d+)", p)[1]))
+    if not found: print("no chip details: is debugfs mounted and the thunderbolt driver loaded?")
+    for f in found:
+        n = re.search(r"port(\d+)", f)[1]
+        # rows: "0x0002    2 0x00 0x00  0x000e0101 ...": the kind of port is word 2
+        w = [l.split()[-1] for l in open(f) if re.match(r"\s*0x0*2\s", l)]
+        kind = int(re.findall(r"0x[0-9a-fA-F]{8}", " ".join(l for l in open(f) if re.match(r"\s*0x0*2\s", l)))[0], 16) & 0xffffff if w else None
+        print(f"port {n}: {KINDS.get(kind, 'unknown' if kind is None else hex(kind))}")
+
+LINE = re.compile(r"(tb_tx|tb_rx|tb_event): type=TB_CFG_PKG_(\w+),(?: dropped=(\d),)? size=(\d+),")
+def explain(text):
+    """Questions from the other computer are read/write requests. By size: a read request is 3 words (its reply carries data, so
+    more), a write request more than 3 (its reply is 3). Not by the highest bit of the first word: messages from the other side
+    have it set whether they are replies or not (seen on iMac3 with a MacBook Air, 2026-12-22)."""
+    n = {"asked": 0, "computer": 0, "plug": 0, "error": 0}; first = []
+    for l in text.splitlines():
+        m = LINE.search(l)
+        if not m: continue
+        way, kind, size = m[1], m[2], int(m[4])
+        if way == "tb_tx": continue
+        if way == "tb_event" and kind.startswith("XDOMAIN_RESP"): continue      # comes again as tb_rx
+        if (kind == "READ" and size == 3) or (kind == "WRITE" and size > 3):
+            n["asked"] += 1
+            if len(first) < 10: first.append(l.strip())
+        elif kind.startswith("XDOMAIN"): n["computer"] += 1
+        elif kind == "EVENT": n["plug"] += 1
+        elif kind == "ERROR": n["error"] += 1
+    print(f"questions to a device that reached us: {n['asked']}\ncomputer-to-computer messages: {n['computer']}\n"
+          f"plugged/unplugged: {n['plug']}\nerrors: {n['error']}")
+    print("\n".join(first))
+    print("RESULT:", "the Mac's questions reach our system: we can answer them" if n["asked"] else
+          "the other computer talks to us, but no question to a device reached us (only counts if it connected during the recording)" if n["computer"] else
+          "nothing heard from another computer: check the cable")
+    return n
+
+def put(path, v):
+    with open(path, "w") as f: f.write(v)
+
+def listen(sec):
+    put(f"{T}/trace", ""); put(f"{T}/buffer_size_kb", "8192"); put(f"{T}/events/thunderbolt/enable", "1"); put(f"{T}/tracing_on", "1")
+    print(f"listening for {sec} s: plug the cable in, restart the Mac, open its startup picker", flush=True)
+    try: time.sleep(sec)
+    except KeyboardInterrupt: pass
+    finally: put(f"{T}/events/thunderbolt/enable", "0")
+    text = open(f"{T}/trace").read()
+    out = f"/run/reviveos/tb-{int(time.time())}.txt"
+    os.makedirs("/run/reviveos", exist_ok=True); put(out, text)
+    print("recording:", out); explain(text)
+
+def quiet(sec):
+    me = os.environ.get("SSH_CONNECTION", "").split()
+    if len(me) > 2 and me[2].startswith("10.47.0."):
+        sys.exit("you are connected over this very cable: connect over Wi-Fi or an Ethernet cable first")
+    # the driver comes back by itself, also when this program or the connection dies
+    subprocess.run(["systemd-run", "--quiet", "--unit=tb-probe-back", f"--on-active={sec}", "/bin/sh", "-c",
+                    "modprobe thunderbolt; modprobe thunderbolt_net"], check=True)
+    subprocess.run(["modprobe", "-r", "thunderbolt_net"], check=True)
+    r = subprocess.run(["modprobe", "-r", "thunderbolt"], capture_output=True, text=True)
+    if r.returncode: sys.exit("the driver is in use, nothing tested: " + r.stderr.strip())
+    print(f"our driver is off for {sec} s. On the Mac now: system_profiler SPThunderboltDataType")
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[:1] == ["ports"]: ports()
+    elif a[:1] == ["listen"] and len(a) == 2: listen(int(a[1]))
+    elif a[:1] == ["quiet"] and len(a) == 2: quiet(int(a[1]))
+    elif a[:1] == ["read"] and len(a) == 2: explain(open(a[1]).read())
+    else: print(__doc__)

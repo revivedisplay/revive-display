@@ -1,0 +1,71 @@
+#!/usr/bin/python3
+# revive-wake-mac: wakes the Mac that uses this iMac as its screen (Wake-on-LAN "magic packet").
+# The Mac app sends its network cards' addresses ("wakeaddr", kept in /var/lib/reviveos/lockscreen/wakeaddr).
+# The packet goes to every network of the iMac (the Ethernet cable's 169.254.x, the home network over Wi-Fi) and
+# to 255.255.255.255, on ports 9 and 7. A sleeping Mac wakes when "Wake for network access" is on; over an Ethernet
+# cable that always works, over Wi-Fi only with an Apple TV / HomePod in the home (Bonjour Sleep Proxy).
+# Called by revive-screen on (a key on the iMac's keyboard) and by revive-lockscreen. Runs as root or as user revive.
+import os, socket, subprocess, sys, time
+
+ADDR = "/var/lib/reviveos/lockscreen/wakeaddr"
+
+def main():
+    try:
+        macs = [m.strip() for m in open(ADDR).read().split(",") if m.strip()]
+    except OSError:
+        return 1
+    packets = []
+    for m in macs:
+        raw = bytes.fromhex(m.replace(":", ""))
+        if len(raw) == 6:
+            packets.append(b"\xff" * 6 + raw * 16)
+    if not packets:
+        return 1
+    targets = {"255.255.255.255"}
+    try:   # each network's broadcast address: "2: enp1s0    inet 169.254.3.4/16 brd 169.254.255.255 scope link …"
+        out = subprocess.run(["ip", "-o", "-4", "addr", "show"], capture_output=True, text=True, timeout=3).stdout
+        for line in out.splitlines():
+            f = line.split()
+            if "brd" in f and " lo " not in f"{line} ":
+                targets.add(f[f.index("brd") + 1])
+    except Exception:
+        pass
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+    sent = 0
+    for _ in range(3):                       # three times: one lost packet must not leave the Mac asleep
+        for t in targets:
+            for port in (9, 7):
+                for p in packets:
+                    try:
+                        s.sendto(p, (t, port)); sent += 1
+                    except OSError:
+                        pass
+        time.sleep(0.15)
+    # A Mac that is awake but in standby (the Revive Display app opened at login, not connected) connects when it
+    # hears this from its own iMac (Mike, 2026-12-18): "revive-wake <iMac name>" to UDP 47850 on every network.
+    name = "iMac"
+    try:
+        for line in open("/etc/reviveos/name.env"):
+            if line.startswith("REVIVE_NAME="): name = line.split("=", 1)[1].strip() or name
+    except OSError:
+        pass
+    # ...with the network cards of the Mac that used this iMac last: only that Mac answers. Two Macs that both knew
+    # this iMac both connected at a key press and took the screen from each other (2026-12-18).
+    hello = ("revive-wake " + name + " " + ",".join(macs)).encode()
+    for _ in range(2):
+        for t in targets:
+            try:
+                s.sendto(hello, (t, 47850))
+            except OSError:
+                pass
+        time.sleep(0.1)
+    try:   # revive-lockscreen shows "Waking…" when it starts within 30 s of this
+        os.makedirs("/run/reviveos", exist_ok=True)
+        open("/run/reviveos/wake-sent", "w").close()
+    except OSError:
+        pass
+    print(f"wake packet for {', '.join(macs)} sent to {', '.join(sorted(targets))} ({sent} packets)")
+    return 0
+
+sys.exit(main())

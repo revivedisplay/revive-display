@@ -1,0 +1,184 @@
+/* Revive Display for Windows: Magyar. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "Az iMac meghajtóinak megnyitása ezen a számítógépen";
+
+/* App.cs */
+"Show in Taskbar" = "Megjelenítés a tálcán";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "Ez a laptop lecsukott fedéllel is tovább fut, az iMac képernyőjén (az iMac billentyűzetével és egerével).";
+
+/* App.cs */
+"Screen Shown on the iMac" = "Az iMacen megjelenített képernyő";
+
+/* App.cs */
+"Connect to Address…" = "Csatlakozás címhez…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "A számítógép hangja az iMacen";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "Mindent az iMacre (a képernyő látása nélkül is működik)";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "Ugyanez, ha a Win+Alt+F1 foglalt";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "Kijelzők duplikálása vagy kiterjesztése (Windows)";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "Revive Display-meghajtó készítése…";
+
+/* App.cs */
+"(main)" = "(fő)";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "Készenlét · Win+Alt+F1: csatlakozás";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "A Revive Display ki van kapcsolva. Az újracsatlakozáshoz nyomd meg a Windows Alt F1 billentyűket.";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "Hibás jelszó ehhez: %@. Próbáld újra:";
+
+/* App.cs */
+"%@ needs its password:" = "%@: meg kell adni a jelszavát:";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "A többi számítógépnek szüksége van rá, hogy használhassa ezt: %@. Ez a számítógép titkosítva tárolja a Windows-fiókodhoz.";
+
+/* App.cs */
+"Check for updates to see what's new." = "Keress frissítéseket, hogy lásd, mi az újdonság.";
+
+/* App.cs */
+"No release published yet." = "Még nem jelent meg kiadás.";
+
+/* App.cs */
+"Couldn't check for updates." = "Nem sikerült frissítéseket keresni.";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "Telepített verzió: %@. Semmi sem települ, hacsak te nem döntesz így.";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "Új jelszó ehhez: %@ (üres: nincs jelszó):";
+
+/* App.cs */
+"Type it again:" = "Írd be újra:";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "AirPlay-jelszó ehhez: %@ (üres: nincs). Az iPhone-ok, iPadek és Macek egyszer kérik.";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "4 számjegyű AirPlay-kód ehhez: %@ (üres: nincs):";
+
+/* App.cs */
+"The code is 4 digits." = "A kód 4 számjegyű.";
+
+/* App.cs */
+"Network" = "Hálózat";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "Az iMac címe (üres: magától megkeresi):";
+
+/* App.cs */
+"OK" = "OK";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "Revive Display-meghajtó készítése";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "A Revive Display-meghajtó kijelzőként indítja az iMacet: csatlakoztasd az iMachez, és indításkor tartsd lenyomva az Option billentyűt.";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "Meghajtó (pendrive, SD-kártya, külső meghajtó). Minden törlődik róla:";
+
+/* DriveMaker.cs */
+"Refresh" = "Frissítés";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Revive Display lemezkép (.img):";
+
+/* DriveMaker.cs */
+"Choose…" = "Kiválasztás…";
+
+/* DriveMaker.cs */
+"Name" = "Név";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Wi-Fi-hálózat";
+
+/* DriveMaker.cs */
+"Display password" = "Kijelzőjelszó";
+
+/* DriveMaker.cs */
+"AirPlay password" = "AirPlay-jelszó";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Biztonsági másolatot készítettem az eszközön lévő adatokról, és elfogadom, hogy az esetleges adatvesztésért én vagyok a felelős.";
+
+/* DriveMaker.cs */
+"Make Drive" = "Meghajtó készítése";
+
+/* DriveMaker.cs */
+"Erase Drive" = "Meghajtó törlése";
+
+/* DriveMaker.cs */
+"Close" = "Bezárás";
+
+/* DriveMaker.cs */
+"Cancelled." = "Megszakítva.";
+
+/* DriveMaker.cs */
+"Done." = "Kész.";
+
+/* DriveMaker.cs */
+"Stopped." = "Leállítva.";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "Először válaszd ki a Revive Display lemezképet (.img).";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "Minden törlődik innen: %@.";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "Csatlakoztasd a meghajtót az iMachez, kapcsold be az iMacet, és tartsd lenyomva az Option billentyűt, majd válaszd a Revive Display lehetőséget.";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "A Revive Display-meghajtó elkészült";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "%@ törlődik, és üres meghajtó lesz (Untitled néven). Minden törlődik róla.";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "A meghajtó törlése…";
+
+/* DriveMaker.cs */
+"Preparing…" = "Előkészítés…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "A Revive Display írása…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "A beállításaid hozzáadása…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "A beállításokat nem sikerült hozzáadni (add meg őket az iMacen).";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "A Revive Display írása nem sikerült hibátlanul (sikertelen ellenőrzés).";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "A naplóid a fejlesztőhöz kerülnek. Hozzáfűzhetsz egy megjegyzést (mi történt, mire számítottál):";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "Túl sok küldés az elmúlt órában. Próbáld újra később.";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "A Revive Display, a beállításai, a mentett jelszavai és a naplója törlődnek erről a számítógépről. Semmi más nem változik.";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "A Revive Display el lett távolítva erről a számítógépről.";

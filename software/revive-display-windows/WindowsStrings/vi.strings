@@ -1,0 +1,184 @@
+/* Revive Display for Windows: Tiếng Việt. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "Mở ổ đĩa của iMac trên PC này";
+
+/* App.cs */
+"Show in Taskbar" = "Hiện trên thanh tác vụ";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "Máy tính xách tay này vẫn chạy khi gập nắp, trên màn hình iMac (với bàn phím và chuột của iMac).";
+
+/* App.cs */
+"Screen Shown on the iMac" = "Màn hình hiển thị trên iMac";
+
+/* App.cs */
+"Connect to Address…" = "Kết nối đến địa chỉ…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "Âm thanh của PC này trên iMac";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "Mọi thứ lên iMac (hoạt động mà không cần nhìn màn hình)";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "Tương tự, nếu Win+Alt+F1 đã bị dùng";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "Nhân bản hoặc mở rộng màn hình (Windows)";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "Tạo ổ đĩa Revive Display…";
+
+/* App.cs */
+"(main)" = "(chính)";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "Chờ · Win+Alt+F1 để kết nối";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "Revive Display đang tắt. Nhấn Windows Alt F1 để kết nối lại.";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "Sai mật khẩu cho %@. Hãy thử lại:";
+
+/* App.cs */
+"%@ needs its password:" = "%@ cần mật khẩu:";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "Các máy tính khác cần mật khẩu này để dùng %@. PC này lưu mật khẩu, được mã hóa cho tài khoản Windows của bạn.";
+
+/* App.cs */
+"Check for updates to see what's new." = "Kiểm tra bản cập nhật để xem có gì mới.";
+
+/* App.cs */
+"No release published yet." = "Chưa có bản phát hành nào.";
+
+/* App.cs */
+"Couldn't check for updates." = "Không thể kiểm tra bản cập nhật.";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "Bạn đang dùng %@. Không có gì được cài đặt nếu bạn không chọn.";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "Mật khẩu mới cho %@ (để trống: không có mật khẩu):";
+
+/* App.cs */
+"Type it again:" = "Nhập lại:";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "Mật khẩu AirPlay cho %@ (để trống: không có). iPhone, iPad và máy Mac sẽ hỏi một lần.";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "Mã AirPlay 4 chữ số cho %@ (để trống: không có):";
+
+/* App.cs */
+"The code is 4 digits." = "Mã gồm 4 chữ số.";
+
+/* App.cs */
+"Network" = "Mạng";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "Địa chỉ của iMac (để trống: tự tìm):";
+
+/* App.cs */
+"OK" = "OK";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "Tạo ổ đĩa Revive Display";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "Ổ đĩa Revive Display khởi động iMac làm màn hình: cắm ổ vào iMac và giữ phím Option khi khởi động.";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "Ổ đĩa (ổ USB, thẻ SD, ổ đĩa ngoài). Mọi dữ liệu trên đó sẽ bị xóa:";
+
+/* DriveMaker.cs */
+"Refresh" = "Làm mới";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Tệp ảnh Revive Display (.img):";
+
+/* DriveMaker.cs */
+"Choose…" = "Chọn…";
+
+/* DriveMaker.cs */
+"Name" = "Tên";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Mạng Wi-Fi";
+
+/* DriveMaker.cs */
+"Display password" = "Mật khẩu màn hình";
+
+/* DriveMaker.cs */
+"AirPlay password" = "Mật khẩu AirPlay";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Tôi đã sao lưu dữ liệu trên thiết bị này và đồng ý rằng mọi mất mát dữ liệu là trách nhiệm của tôi.";
+
+/* DriveMaker.cs */
+"Make Drive" = "Tạo ổ đĩa";
+
+/* DriveMaker.cs */
+"Erase Drive" = "Xóa ổ đĩa";
+
+/* DriveMaker.cs */
+"Close" = "Đóng";
+
+/* DriveMaker.cs */
+"Cancelled." = "Đã hủy.";
+
+/* DriveMaker.cs */
+"Done." = "Xong.";
+
+/* DriveMaker.cs */
+"Stopped." = "Đã dừng.";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "Hãy chọn tệp ảnh Revive Display (.img) trước.";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "Mọi dữ liệu trên %@ sẽ bị xóa.";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "Cắm ổ đĩa vào iMac, bật iMac và giữ phím Option, rồi chọn Revive Display.";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "Ổ đĩa Revive Display đã sẵn sàng";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "%@ sẽ được xóa về trạng thái trống (tên Untitled). Mọi dữ liệu trên đó sẽ bị xóa.";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "Đang xóa ổ đĩa…";
+
+/* DriveMaker.cs */
+"Preparing…" = "Đang chuẩn bị…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "Đang ghi Revive Display…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "Đang thêm cài đặt của bạn…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "Không thể thêm cài đặt (hãy nhập trên iMac).";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "Revive Display chưa được ghi đúng (kiểm tra không thành công).";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "Nhật ký của bạn sẽ được gửi cho nhà phát triển. Bạn có thể thêm ghi chú (đã xảy ra chuyện gì, bạn mong đợi điều gì):";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "Đã gửi quá nhiều trong một giờ qua. Vui lòng thử lại sau.";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "Revive Display, cài đặt, mật khẩu đã lưu và nhật ký của ứng dụng sẽ được gỡ bỏ khỏi PC này. Không có gì khác bị động đến.";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "Revive Display đã được gỡ bỏ khỏi PC này.";

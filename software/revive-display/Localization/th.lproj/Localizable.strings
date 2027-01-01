@@ -1,0 +1,835 @@
+/* Revive Display: ไทย. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* MenuBar.swift */
+"%@ brightness" = "ความสว่างของ %@";
+
+/* MenuBar.swift */
+"%@ can't pick macOS by itself" = "%@ เลือก macOS เองไม่ได้";
+
+/* MenuBar.swift */
+"%@ couldn't join the Wi-Fi" = "%@ เข้าร่วม Wi-Fi ไม่ได้";
+
+/* MenuBar.swift */
+"%@ didn't answer about the Wi-Fi" = "%@ ไม่ตอบกลับเรื่อง Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't take the change" = "%@ ไม่รับการเปลี่ยนแปลง";
+
+/* MenuBar.swift */
+"%@ has no password now" = "ตอนนี้ %@ ไม่มีรหัสผ่านแล้ว";
+
+/* MenuBar.swift */
+"%@ is on Wi-Fi" = "%@ เชื่อมต่อ Wi-Fi แล้ว";
+
+/* MenuBar.swift */
+"%@ needs a Revive Display update for AirPlay passwords" = "%@ ต้องอัปเดต Revive Display เพื่อใช้รหัสผ่าน AirPlay";
+
+/* MenuBar.swift */
+"%@ needs its password. Type it and press Return." = "%@ ต้องใช้รหัสผ่าน พิมพ์รหัสผ่านแล้วกด Return";
+
+/* MenuBar.swift */
+"%@ starts macOS and stops being a display. To come back: restart it and hold Option, then pick Revive Display." = "%@ จะเริ่ม macOS และหยุดเป็นจอแสดงผล หากต้องการกลับมา: รีสตาร์ทแล้วกด Option ค้างไว้ จากนั้นเลือก Revive Display";
+
+/* MenuBar.swift */
+"%@ starts macOS once and stops being a display. Restart it again from macOS to come back to Revive Display." = "%@ จะเริ่ม macOS หนึ่งครั้งและหยุดเป็นจอแสดงผล รีสตาร์ทอีกครั้งจาก macOS เพื่อกลับมาที่ Revive Display";
+
+/* MenuBar.swift */
+"%@'s password is set" = "ตั้งรหัสผ่านของ %@ แล้ว";
+
+/* MenuBar.swift */
+"%@: not connected" = "%@: ไม่ได้เชื่อมต่อ";
+
+/* MenuBar.swift */
+"%@\n\nRevive Display must be in Applications for this." = "%@\n\nต้องมี Revive Display อยู่ในโฟลเดอร์แอปพลิเคชันจึงจะทำสิ่งนี้ได้";
+
+/* MenuBar.swift */
+"About 3.5 GB is downloaded and sent to %@. Its name, password, Wi-Fi and settings are kept, and the update can be undone. The picture keeps working until you restart it." = "จะดาวน์โหลดประมาณ 3.5 GB และส่งไปยัง %@ ชื่อ รหัสผ่าน Wi-Fi และการตั้งค่าจะยังอยู่ และย้อนกลับการอัปเดตได้ ภาพจะยังทำงานต่อจนกว่าคุณจะรีสตาร์ท";
+
+/* MenuBar.swift */
+"Address %@. AirPlay and Revive Display now work over Wi-Fi too." = "ที่อยู่ %@ ตอนนี้ AirPlay และ Revive Display ใช้งานผ่าน Wi-Fi ได้ด้วย";
+
+/* MenuBar.swift */
+"AirPlay" = "AirPlay";
+
+/* MenuBar.swift */
+"AirPlay code saved" = "บันทึกรหัส AirPlay แล้ว";
+
+/* MenuBar.swift */
+"AirPlay to %@ restarts once to use it." = "AirPlay ไปยัง %@ จะรีสตาร์ทหนึ่งครั้งเพื่อใช้งาน";
+
+/* MenuBar.swift */
+"Buy Me a Coffee…" = "Buy Me a Coffee…";
+
+/* MenuBar.swift */
+"Camera" = "กล้อง";
+"Allow the iMac's Camera…" = "อนุญาตกล้องของ iMac…";
+
+/* MenuBar.swift */
+"Cancel" = "ยกเลิก";
+
+/* MenuBar.swift */
+"Change AirPlay Code…" = "เปลี่ยนรหัส AirPlay…";
+
+/* MenuBar.swift */
+"Change AirPlay Password…" = "เปลี่ยนรหัสผ่าน AirPlay…";
+
+/* MenuBar.swift */
+"Change iMac Password…" = "เปลี่ยนรหัสผ่าน iMac…";
+
+/* MenuBar.swift */
+"Check Automatically" = "ตรวจสอบโดยอัตโนมัติ";
+
+/* MenuBar.swift */
+"Check Now" = "ตรวจสอบเดี๋ยวนี้";
+
+/* MenuBar.swift */
+"Clamshell Mode" = "โหมดปิดฝา";
+
+/* MenuBar.swift */
+"Connect Now" = "เชื่อมต่อเดี๋ยวนี้";
+
+/* MenuBar.swift */
+"Connection" = "การเชื่อมต่อ";
+
+/* MenuBar.swift */
+"Couldn't change Open at Login" = "ไม่สามารถเปลี่ยน “เปิดเมื่อเข้าสู่ระบบ” ได้";
+
+/* MenuBar.swift */
+"Drives" = "ไดรฟ์";
+
+/* MenuBar.swift */
+"Follows VoiceOver: ⌘F5 off also turns this off" = "ตาม VoiceOver: ปิดด้วย ⌘F5 จะปิดสิ่งนี้ด้วย";
+
+/* MenuBar.swift */
+"iMac" = "iMac";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: %@…" = "Wi-Fi ของ iMac: %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: joining %@…" = "Wi-Fi ของ iMac: กำลังเข้าร่วม %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: looking for networks…" = "Wi-Fi ของ iMac: กำลังค้นหาเครือข่าย…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi…" = "Wi-Fi ของ iMac…";
+
+/* MenuBar.swift */
+"Look at iMac Wi-Fi in this menu in a minute: it shows the network the iMac is on." = "อีกสักครู่ให้ดูที่ “Wi-Fi ของ iMac” ในเมนูนี้ ซึ่งจะแสดงเครือข่ายที่ iMac ใช้อยู่";
+
+/* MenuBar.swift */
+"Looking for the iMac…" = "กำลังค้นหา iMac…";
+
+/* MenuBar.swift */
+"Microphones" = "ไมโครโฟน";
+
+/* MenuBar.swift */
+"Mirror displays on/off (macOS)" = "เปิด/ปิดการสะท้อนจอภาพ (macOS)";
+
+/* MenuBar.swift */
+"No drives on the iMac" = "ไม่มีไดรฟ์บน iMac";
+
+/* MenuBar.swift */
+"Not connected to %@ yet" = "ยังไม่ได้เชื่อมต่อกับ %@";
+
+/* MenuBar.swift */
+"Open at Login" = "เปิดเมื่อเข้าสู่ระบบ";
+
+/* MenuBar.swift */
+"Open Releases Page" = "เปิดหน้ารุ่นที่เผยแพร่";
+
+/* MenuBar.swift */
+"Open the iMac's Drives on This Mac" = "เปิดไดรฟ์ของ iMac บน Mac เครื่องนี้";
+
+/* MenuBar.swift */
+"Other Macs need it to use %@. This Mac keeps it in its Keychain." = "Mac เครื่องอื่นต้องใช้รหัสผ่านนี้เพื่อใช้ %@ Mac เครื่องนี้เก็บไว้ในพวงกุญแจ";
+
+/* MenuBar.swift */
+"Quit Revive Display" = "ออกจาก Revive Display";
+
+/* MenuBar.swift */
+"Rename" = "เปลี่ยนชื่อ";
+
+/* MenuBar.swift */
+"Rename %@" = "เปลี่ยนชื่อ %@";
+
+/* MenuBar.swift */
+"Rename %@…" = "เปลี่ยนชื่อ %@…";
+
+/* MenuBar.swift */
+"Rename iMac…" = "เปลี่ยนชื่อ iMac…";
+
+/* MenuBar.swift */
+"Restart" = "รีสตาร์ท";
+
+/* MenuBar.swift */
+"Restart %@ into macOS?" = "รีสตาร์ท %@ เข้าสู่ macOS ใช่ไหม?";
+
+/* MenuBar.swift */
+"Restart iMac into macOS…" = "รีสตาร์ท iMac เข้าสู่ macOS…";
+
+/* MenuBar.swift */
+"Restart the iMac and hold the Option key, then pick macOS." = "รีสตาร์ท iMac แล้วกดปุ่ม Option ค้างไว้ จากนั้นเลือก macOS";
+
+/* MenuBar.swift */
+"Revive Display: %@" = "Revive Display: %@";
+
+/* MenuBar.swift */
+"Send Logs To Dev…" = "ส่งบันทึกถึงผู้พัฒนา…";
+
+/* MenuBar.swift */
+"Set AirPlay Code…" = "ตั้งรหัส AirPlay…";
+
+/* MenuBar.swift */
+"Set AirPlay Password…" = "ตั้งรหัสผ่าน AirPlay…";
+
+/* MenuBar.swift */
+"Set iMac Password…" = "ตั้งรหัสผ่าน iMac…";
+
+/* MenuBar.swift */
+"Shortcuts" = "ปุ่มลัด";
+
+/* MenuBar.swift */
+"Show in Dock" = "แสดงใน Dock";
+
+/* MenuBar.swift */
+"Sleep iMac Display" = "พักหน้าจอ iMac";
+
+/* MenuBar.swift */
+"Sound & Camera" = "เสียงและกล้อง";
+
+/* MenuBar.swift */
+"Speakers" = "ลำโพง";
+
+/* MenuBar.swift */
+"Spoken Guidance" = "คำแนะนำด้วยเสียง";
+
+/* MenuBar.swift */
+"Spoken guidance on." = "เปิดคำแนะนำด้วยเสียงแล้ว";
+
+/* MenuBar.swift */
+"Standby · ⌘⌥F1 connects" = "สแตนด์บาย · ⌘⌥F1 เพื่อเชื่อมต่อ";
+
+/* MenuBar.swift */
+"Start Revive Display Automatically" = "เริ่ม Revive Display โดยอัตโนมัติ";
+
+/* MenuBar.swift */
+"The Mac keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse). Asks for an administrator password; switched off again when Revive Display stops." = "Mac จะทำงานต่อไปแม้ปิดฝา บนหน้าจอของ iMac (ด้วยแป้นพิมพ์และเมาส์ของ iMac) ต้องใช้รหัสผ่านผู้ดูแลระบบ และจะปิดอีกครั้งเมื่อ Revive Display หยุดทำงาน";
+
+/* MenuBar.swift */
+"The new name shows for AirPlay, Revive Display, the camera, the sound device and the drives." = "ชื่อใหม่จะแสดงใน AirPlay, Revive Display, กล้อง, อุปกรณ์เสียง และไดรฟ์";
+
+/* MenuBar.swift */
+"Uninstall Revive Display…" = "ถอนการติดตั้ง Revive Display…";
+
+/* MenuBar.swift */
+"Until then, use an AirPlay code (4 digits)." = "ระหว่างนี้ ให้ใช้รหัส AirPlay (ตัวเลข 4 หลัก)";
+
+/* MenuBar.swift */
+"Update" = "อัปเดต";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@?" = "อัปเดต %@ เป็น Revive Display %@ ใช่ไหม?";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@…" = "อัปเดต %@ เป็น Revive Display %@…";
+
+/* MenuBar.swift */
+"Update Revive Display to %@…" = "อัปเดต Revive Display เป็น %@…";
+
+/* MenuBar.swift */
+"Updates" = "รายการอัปเดต";
+
+/* MenuBar.swift */
+"Updates (available)" = "รายการอัปเดต (มีอัปเดต)";
+
+/* MenuBar.swift */
+"VoiceOver on/off (macOS)" = "เปิด/ปิด VoiceOver (macOS)";
+
+/* MenuBar.swift */
+"Wake iMac Display" = "ปลุกหน้าจอ iMac";
+
+/* MenuBar.swift */
+"Wrong password. Type the password for %@ again and press Return." = "รหัสผ่านไม่ถูกต้อง พิมพ์รหัสผ่านสำหรับ %@ อีกครั้งแล้วกด Return";
+
+/* Password.swift */
+"%@ has a Revive Display password" = "%@ มีรหัสผ่าน Revive Display";
+
+/* Password.swift */
+"%@ joins this network by itself from now on. The password is kept on %@ only." = "จากนี้ไป %@ จะเข้าร่วมเครือข่ายนี้เอง รหัสผ่านจะเก็บไว้บน %@ เท่านั้น";
+
+/* Password.swift */
+"4 digits. An iPhone, iPad or Mac asks for it the first time it uses AirPlay to %@, then remembers it. Leave empty for no code." = "ตัวเลข 4 หลัก iPhone, iPad หรือ Mac จะถามรหัสนี้ครั้งแรกที่ใช้ AirPlay ไปยัง %@ แล้วจะจำไว้ ปล่อยว่างไว้หากไม่ต้องการรหัส";
+
+/* Password.swift */
+"AirPlay code for %@" = "รหัส AirPlay สำหรับ %@";
+
+/* Password.swift */
+"AirPlay password for %@" = "รหัสผ่าน AirPlay สำหรับ %@";
+
+/* Password.swift */
+"Change" = "เปลี่ยน";
+
+/* Password.swift */
+"Change %@'s password" = "เปลี่ยนรหัสผ่านของ %@";
+
+/* Password.swift */
+"Connect" = "เชื่อมต่อ";
+
+/* Password.swift */
+"Enter it to use %@ as a display. It's kept in your Keychain, so this Mac asks only once." = "ป้อนรหัสผ่านเพื่อใช้ %@ เป็นจอแสดงผล รหัสผ่านจะเก็บไว้ในพวงกุญแจ Mac เครื่องนี้จึงถามเพียงครั้งเดียว";
+
+/* Password.swift */
+"iPhones, iPads and Macs ask for it the first time they use AirPlay to %@. Leave both fields empty for no password." = "iPhone, iPad และ Mac จะถามรหัสผ่านนี้ครั้งแรกที่ใช้ AirPlay ไปยัง %@ ปล่อยทั้งสองช่องว่างไว้หากไม่ต้องการรหัสผ่าน";
+
+/* Password.swift */
+"Join" = "เข้าร่วม";
+
+/* Password.swift */
+"Network name" = "ชื่อเครือข่าย";
+
+/* Password.swift */
+"New password" = "รหัสผ่านใหม่";
+
+/* Password.swift */
+"No networks found" = "ไม่พบเครือข่าย";
+
+/* Password.swift */
+"Only Macs that know it can use %@ as a display and open its drives. Leave both fields empty for no password." = "เฉพาะ Mac ที่รู้รหัสผ่านนี้เท่านั้นที่ใช้ %@ เป็นจอแสดงผลและเปิดไดรฟ์ของเครื่องได้ ปล่อยทั้งสองช่องว่างไว้หากไม่ต้องการรหัสผ่าน";
+
+/* Password.swift */
+"Other…" = "อื่นๆ…";
+
+/* Password.swift */
+"Password" = "รหัสผ่าน";
+
+/* Password.swift */
+"Set" = "ตั้งค่า";
+
+/* Password.swift */
+"Set a password for %@" = "ตั้งรหัสผ่านสำหรับ %@";
+
+/* Password.swift */
+"Show password" = "แสดงรหัสผ่าน";
+
+/* Password.swift */
+"The AirPlay code must be 4 digits" = "รหัส AirPlay ต้องเป็นตัวเลข 4 หลัก";
+
+/* Password.swift */
+"The two passwords are different" = "รหัสผ่านทั้งสองไม่ตรงกัน";
+
+/* Password.swift */
+"Type it again" = "พิมพ์อีกครั้ง";
+
+/* Password.swift */
+"Wi-Fi for %@" = "Wi-Fi สำหรับ %@";
+
+/* Password.swift */
+"Wi-Fi password" = "รหัสผ่าน Wi-Fi";
+
+/* Password.swift */
+"Wi-Fi password (empty for an open network)" = "รหัสผ่าน Wi-Fi (เว้นว่างสำหรับเครือข่ายแบบเปิด)";
+
+/* Password.swift */
+"Wrong password for %@" = "รหัสผ่านสำหรับ %@ ไม่ถูกต้อง";
+
+/* SendLogs.swift */
+"Couldn't send the logs" = "ไม่สามารถส่งบันทึกได้";
+
+/* SendLogs.swift */
+"Logs sent. Thank you!" = "ส่งบันทึกแล้ว ขอบคุณ!";
+
+/* SendLogs.swift */
+"Send" = "ส่ง";
+
+/* SendLogs.swift */
+"Send logs to the developer?" = "ส่งบันทึกถึงผู้พัฒนาใช่ไหม?";
+
+/* SendLogs.swift */
+"The developer will look into it." = "ผู้พัฒนาจะตรวจสอบปัญหานี้";
+
+/* SendLogs.swift */
+"The file \"%@\" is selected in Finder." = "ไฟล์ “%@” ถูกเลือกไว้ใน Finder";
+
+/* SendLogs.swift */
+"The logs couldn't be collected." = "ไม่สามารถรวบรวมบันทึกได้";
+
+/* SendLogs.swift */
+"The server answered %@." = "เซิร์ฟเวอร์ตอบกลับ %@";
+
+/* SendLogs.swift */
+"This Mac's Revive Display log and %@'s report go to the developer, to find the problem. What happened? (optional)" = "บันทึก Revive Display ของ Mac เครื่องนี้และรายงานของ %@ จะส่งไปยังผู้พัฒนาเพื่อหาสาเหตุของปัญหา เกิดอะไรขึ้น? (ไม่บังคับ)";
+
+/* SendLogs.swift */
+"Too many sent in the last hour. Try again later." = "ส่งมากเกินไปในชั่วโมงที่ผ่านมา ลองอีกครั้งภายหลัง";
+
+/* Shortcuts.swift */
+"Everything onto the iMac (again: back)" = "ทุกอย่างไปที่ iMac (กดอีกครั้ง: กลับ)";
+
+/* Shortcuts.swift */
+"The same, on Touch Bar Macs" = "แบบเดียวกัน บน Mac ที่มี Touch Bar";
+
+/* Shortcuts.swift */
+"The same, with media keys" = "แบบเดียวกัน ด้วยปุ่มสื่อ";
+
+/* Uninstall.swift */
+"Everything it added is cleaned up." = "ล้างทุกอย่างที่เพิ่มเข้ามาแล้ว";
+
+/* Uninstall.swift */
+"Revive Display is partly removed" = "ลบ Revive Display ออกไปบางส่วนแล้ว";
+
+/* Uninstall.swift */
+"Revive Display is removed from this Mac" = "ลบ Revive Display ออกจาก Mac เครื่องนี้แล้ว";
+
+/* Uninstall.swift */
+"Revive Display, its sound driver, its camera, its login items, its settings, the saved iMac passwords and its log are removed from this Mac. Nothing else is touched.\n\nYou'll be asked for an administrator password." = "Revive Display, ไดรเวอร์เสียง, กล้อง, รายการเข้าสู่ระบบ, การตั้งค่า, รหัสผ่าน iMac ที่บันทึกไว้ และบันทึกของแอปจะถูกลบออกจาก Mac เครื่องนี้ ไม่มีสิ่งอื่นถูกแตะต้อง\n\nระบบจะขอรหัสผ่านผู้ดูแลระบบ";
+
+/* Uninstall.swift */
+"The sound driver and the apps are still there: open Uninstall Revive Display… again and type the administrator password." = "ไดรเวอร์เสียงและแอปยังอยู่: เปิด “ถอนการติดตั้ง Revive Display…” อีกครั้งแล้วพิมพ์รหัสผ่านผู้ดูแลระบบ";
+
+/* Uninstall.swift */
+"Uninstall" = "ถอนการติดตั้ง";
+
+/* Uninstall.swift */
+"Uninstall Revive Display?" = "ถอนการติดตั้ง Revive Display ใช่ไหม?";
+
+/* Updates.swift */
+"%@ closed the connection." = "%@ ปิดการเชื่อมต่อแล้ว";
+
+/* Updates.swift */
+"%@ has Revive Display %@. Restart it to use it." = "%@ มี Revive Display %@ แล้ว รีสตาร์ทเพื่อใช้งาน";
+
+/* Updates.swift */
+"%@ is checking and installing the update…" = "%@ กำลังตรวจสอบและติดตั้งอัปเดต…";
+
+/* Updates.swift */
+"%@ is updated to Revive Display %@" = "อัปเดต %@ เป็น Revive Display %@ แล้ว";
+
+/* Updates.swift */
+"%@'s password isn't known on this Mac." = "Mac เครื่องนี้ไม่รู้รหัสผ่านของ %@";
+
+/* Updates.swift */
+"Checking %@…" = "กำลังตรวจสอบ %@…";
+
+/* Updates.swift */
+"Checking for updates…" = "กำลังตรวจหาอัปเดต…";
+
+/* Updates.swift */
+"Connecting to %@…" = "กำลังเชื่อมต่อกับ %@…";
+
+/* Updates.swift */
+"Couldn't check for updates. %@" = "ไม่สามารถตรวจหาอัปเดตได้ %@";
+
+/* Updates.swift */
+"Couldn't update %@. %@" = "ไม่สามารถอัปเดต %@ ได้ %@";
+
+/* Updates.swift */
+"Couldn't update. %@" = "ไม่สามารถอัปเดตได้ %@";
+
+/* Updates.swift */
+"Downloading %@…" = "กำลังดาวน์โหลด %@…";
+
+/* Updates.swift */
+"Downloading %@… %@" = "กำลังดาวน์โหลด %@… %@";
+
+/* Updates.swift */
+"Installed %@. Reopening…" = "ติดตั้ง %@ แล้ว กำลังเปิดใหม่…";
+
+/* Updates.swift */
+"Installing…" = "กำลังติดตั้ง…";
+
+/* Updates.swift */
+"Later" = "ภายหลัง";
+
+/* Updates.swift */
+"No update has been published yet." = "ยังไม่มีการเผยแพร่อัปเดต";
+
+/* Updates.swift */
+"Not checked yet." = "ยังไม่ได้ตรวจสอบ";
+
+/* Updates.swift */
+"Restart %@ now to use it? Your settings are kept." = "รีสตาร์ท %@ ตอนนี้เพื่อใช้งานใช่ไหม? การตั้งค่าของคุณจะยังอยู่";
+
+/* Updates.swift */
+"Restart Now" = "รีสตาร์ทเดี๋ยวนี้";
+
+/* Updates.swift */
+"Sending to %@… %@" = "กำลังส่งไปยัง %@… %@";
+
+/* Updates.swift */
+"The download is damaged. Try again." = "ไฟล์ที่ดาวน์โหลดเสียหาย ลองอีกครั้ง";
+
+/* Updates.swift */
+"The new version didn't pass the check (%@)." = "เวอร์ชั่นใหม่ไม่ผ่านการตรวจสอบ (%@)";
+
+/* Updates.swift */
+"The update list can't be read." = "ไม่สามารถอ่านรายการอัปเดตได้";
+
+/* Updates.swift */
+"The update list isn't signed by Revive Display." = "รายการอัปเดตไม่ได้ลงชื่อโดย Revive Display";
+
+/* Updates.swift */
+"Update available: %@" = "มีอัปเดต: %@";
+
+/* Updates.swift */
+"You have the latest version." = "คุณมีเวอร์ชั่นล่าสุดแล้ว";
+
+/* main.swift */
+"Automatic (Thunderbolt 3, Ethernet cable, Thunderbolt 2, then Wi-Fi)" = "อัตโนมัติ (Thunderbolt 3, สาย Ethernet, Thunderbolt 2 แล้วจึง Wi-Fi)";
+
+/* main.swift */
+"Back to your Mac's own screen." = "กลับไปที่หน้าจอของ Mac เอง";
+
+/* main.swift */
+"Ethernet cable only" = "สาย Ethernet เท่านั้น";
+
+/* main.swift */
+"Everything is on %@." = "ทุกอย่างอยู่บน %@ แล้ว";
+
+/* main.swift */
+"macOS asks again whether Revive Display may record the screen. If you can't see it: turn on VoiceOver with Command F5, then answer the question." = "macOS จะถามอีกครั้งว่า Revive Display บันทึกหน้าจอได้หรือไม่ หากคุณมองไม่เห็น: เปิด VoiceOver ด้วย Command F5 แล้วตอบคำถาม";
+
+/* main.swift */
+"No iMac with Revive Display found. Check that the iMac shows Ready and is on the same network, or plug in an Ethernet or Thunderbolt cable, then press Command Option F1 again." = "ไม่พบ iMac ที่มี Revive Display ตรวจสอบว่า iMac แสดง “พร้อม” และอยู่ในเครือข่ายเดียวกัน หรือเสียบสาย Ethernet หรือสาย Thunderbolt จากนั้นกด Command Option F1 อีกครั้ง";
+
+/* main.swift */
+"Open Settings" = "เปิดการตั้งค่า";
+
+/* main.swift */
+"Revive Display needs Screen Recording" = "Revive Display ต้องได้รับอนุญาตให้บันทึกหน้าจอ";
+
+/* main.swift */
+"Searching for your iMac with Revive Display." = "กำลังค้นหา iMac ที่มี Revive Display ของคุณ";
+
+/* main.swift */
+"Show Revive Display Menu" = "แสดงเมนู Revive Display";
+
+/* main.swift */
+"Thunderbolt only" = "Thunderbolt เท่านั้น";
+
+/* main.swift */
+"To show your Mac's screen on the iMac, switch on Revive Display in System Settings ▸ Privacy & Security ▸ Screen & System Audio Recording. Revive Display starts by itself once it's allowed (macOS may ask to reopen it).\n\nAlso allow it under Accessibility, so the iMac's keyboard and mouse work." = "หากต้องการแสดงหน้าจอ Mac ของคุณบน iMac ให้เปิด Revive Display ในการตั้งค่าระบบ ▸ ความเป็นส่วนตัวและความปลอดภัย ▸ การบันทึกหน้าจอและเสียงระบบ Revive Display จะเริ่มทำงานเองเมื่อได้รับอนุญาตแล้ว (macOS อาจขอให้เปิดใหม่)\n\nอนุญาตในการช่วยการเข้าถึงด้วย เพื่อให้แป้นพิมพ์และเมาส์ของ iMac ใช้งานได้";
+
+/* main.swift */
+"Type your password and press Return (or use Touch ID / your Apple Watch)." = "พิมพ์รหัสผ่านแล้วกด Return (หรือใช้ Touch ID / Apple Watch)";
+
+/* main.swift */
+"Wi-Fi only" = "Wi-Fi เท่านั้น";
+
+/* main.swift */
+"Your Mac is locked" = "Mac ของคุณล็อกอยู่";
+
+/* main.swift */
+"Your Mac is locked. Type your password and press Return." = "Mac ของคุณล็อกอยู่ พิมพ์รหัสผ่านแล้วกด Return";
+
+/* MenuBar.swift */
+"Version %@" = "เวอร์ชัน %@";
+"The iMac is reachable. Switching to the network picture." = "ติดต่อ iMac ได้แล้ว กำลังสลับไปใช้ภาพผ่านเครือข่าย";
+"The Wi-Fi picture is slow. Switching to HDMI." = "ภาพผ่าน Wi-Fi ช้า กำลังสลับไปที่ HDMI";
+"The cable is plugged in. Switching to the network picture." = "เสียบสายแล้ว กำลังสลับไปใช้ภาพผ่านเครือข่าย";
+"%@. If you can't see this message, the mode doesn't work: the old one comes back after 15 seconds." = "%@ หากคุณมองไม่เห็นข้อความนี้ แสดงว่าโหมดนี้ใช้ไม่ได้ โหมดเดิมจะกลับมาใน 15 วินาที";
+"%d × %d · %d Hz, sharp (looks like %d × %d)" = "%d × %d · %d Hz, คมชัด (ดูเหมือน %d × %d)";
+"Go Back" = "ย้อนกลับ";
+"Keep" = "ใช้ต่อ";
+"Keep this HDMI mode?" = "ใช้โหมด HDMI นี้ต่อไหม?";
+"Lowest Lag" = "หน่วงน้อยที่สุด";
+"No HDMI screen found (capture card)" = "ไม่พบหน้าจอ HDMI (การ์ดจับภาพ)";
+"Which screen is the HDMI capture card?" = "หน้าจอไหนคือการ์ดจับภาพ HDMI";
+"Choose Cancel if this is a normal monitor. Revive Display changes the resolution of the screen you choose here and shows the Mac's picture on it." = "ถ้านี่เป็นจอมอนิเตอร์ธรรมดา ให้เลือกยกเลิก Revive Display จะเปลี่ยนความละเอียดของหน้าจอที่คุณเลือกตรงนี้ และแสดงภาพของ Mac บนหน้าจอนั้น";
+"Use This Screen" = "ใช้หน้าจอนี้";
+"Recommended" = "แนะนำ";
+"Sharpest" = "คมชัดที่สุด";
+"Continue" = "ดำเนินการต่อ";
+"Installing… (your Mac asks for your password)" = "กำลังติดตั้ง… (Mac จะถามรหัสผ่านของคุณ)";
+"One more step to finish the update. Press Return to continue." = "เหลืออีกขั้นเดียวก็อัปเดตเสร็จ กด Return เพื่อดำเนินการต่อ";
+"One more step to finish the update. Your Mac asks for its password, then for three permissions. The picture stays on the iMac while you do it." = "เหลืออีกขั้นเดียวก็อัปเดตเสร็จ Mac จะถามรหัสผ่าน แล้วขอสิทธิ์สามอย่าง ระหว่างนั้นภาพจะยังอยู่บน iMac";
+"The update needs your Mac's password to replace the app." = "การอัปเดตต้องใช้รหัสผ่าน Mac ของคุณเพื่อแทนที่แอป";
+"Allow Changes" = "อนุญาตให้เปลี่ยนแปลง";
+"Allow Changes on the iMac's Drives" = "อนุญาตให้เปลี่ยนแปลงไดรฟ์ของ iMac";
+"Allow changes on the iMac's drives?" = "อนุญาตให้เปลี่ยนแปลงไดรฟ์ของ iMac ใช่ไหม?";
+"Automatic (Best Available)" = "อัตโนมัติ (ดีที่สุดที่มี)";
+"Brightness" = "ความสว่าง";
+"Decoding" = "การถอดรหัสภาพ";
+"Disconnect" = "ยกเลิกการเชื่อมต่อ";
+"Ethernet Cable" = "สาย Ethernet";
+"Everything is up to date." = "ทุกอย่างเป็นเวอร์ชันล่าสุดแล้ว";
+"Graphics Chip" = "ชิปกราฟิก";
+"HDMI (Capture Card)" = "HDMI (การ์ดจับภาพ)";
+"HDMI (Capture Card) · %@" = "HDMI (การ์ดจับภาพ) · %@";
+"HDMI Output Mode" = "โหมดสัญญาณออก HDMI";
+"Its drives are ejected on this Mac first. It starts Revive Display again and connects by itself." = "ไดรฟ์ของเครื่องจะถูกดีดออกจาก Mac เครื่องนี้ก่อน จากนั้นจะเริ่ม Revive Display ใหม่และเชื่อมต่อเอง";
+"Its drives are ejected on this Mac first. To switch it on again, press its power button." = "ไดรฟ์ของเครื่องจะถูกดีดออกจาก Mac เครื่องนี้ก่อน หากต้องการเปิดอีกครั้งให้กดปุ่มเปิดปิดของเครื่อง";
+"Lock Screen and Wake on the iMac" = "หน้าจอล็อกและการปลุกบน iMac";
+"Picks the best connection by itself: Thunderbolt, Ethernet cable, Wi-Fi, then HDMI." = "เลือกการเชื่อมต่อที่ดีที่สุดให้เอง: Thunderbolt, สาย Ethernet, Wi-Fi แล้วจึง HDMI";
+"Processor" = "โปรเซสเซอร์";
+"Restart %@?" = "รีสตาร์ท %@ ใช่ไหม?";
+"Restart iMac…" = "รีสตาร์ท iMac…";
+"Revive Display App %@ is available." = "มี Revive Display App %@ แล้ว";
+"Revive Display OS %@ is available for %@." = "มี Revive Display OS %1$@ สำหรับ %2$@ แล้ว";
+"Settings" = "การตั้งค่า";
+"Shut Down" = "ปิดเครื่อง";
+"Shut down %@?" = "ปิดเครื่อง %@ ใช่ไหม?";
+"Shut Down iMac…" = "ปิดเครื่อง iMac…";
+"Sound Delay" = "หน่วงเสียง";
+"Switch to Network When the Cable Is Plugged In" = "สลับไปใช้เครือข่ายเมื่อเสียบสาย";
+"The iMac's speakers, for every picture: this app, HDMI and AirPlay." = "ลำโพงของ iMac ใช้กับภาพทุกแบบ: แอปนี้, HDMI และ AirPlay";
+"Then this Mac can write to them. Always eject them (Finder or this menu) before you switch the iMac off, restart it or pull the Ethernet cable. If the connection drops while something is being written, the drive can be damaged." = "จากนั้น Mac เครื่องนี้จะเขียนลงไดรฟ์ได้ ให้ดีดไดรฟ์ออกทุกครั้ง (ใน Finder หรือเมนูนี้) ก่อนปิด iMac รีสตาร์ท หรือดึงสาย Ethernet ถ้าการเชื่อมต่อหลุดขณะกำลังเขียน ไดรฟ์อาจเสียหายได้";
+"Thunderbolt" = "Thunderbolt";
+"Update %@ to Revive Display %@" = "อัปเดต %@ เป็น Revive Display %@";
+"Volume" = "ระดับเสียง";
+"While HDMI is the picture, plugging in the Ethernet or Thunderbolt cable to the iMac switches to the network picture by itself." = "ขณะที่ภาพมาจาก HDMI ถ้าเสียบสาย Ethernet หรือ Thunderbolt เข้ากับ iMac จะสลับไปใช้ภาพผ่านเครือข่ายเอง";
+"While this Mac sleeps or restarts, the iMac shows its lock screen; a key on the iMac's keyboard wakes it (Ethernet cable and Wake for network access needed)." = "ขณะที่ Mac เครื่องนี้พักเครื่องหรือรีสตาร์ท iMac จะแสดงหน้าจอล็อก กดปุ่มบนแป้นพิมพ์ของ iMac เพื่อปลุก (ต้องใช้สาย Ethernet และเปิด “ปลุกเครื่องเมื่อมีการเข้าถึงเครือข่าย”)";
+"Wi-Fi" = "Wi-Fi";
+"Accessibility" = "การช่วยการเข้าถึง";
+"Done. Connecting to your iMac…" = "เสร็จแล้ว กำลังเชื่อมต่อกับ iMac ของคุณ…";
+"Local Network" = "เครือข่ายภายใน";
+"Open…" = "เปิด…";
+"Screen Recording" = "การบันทึกหน้าจอ";
+"Set up Revive Display" = "ตั้งค่า Revive Display";
+"So it can find your iMac." = "เพื่อให้ค้นหา iMac ของคุณเจอ";
+"So the iMac's keyboard and mouse work." = "เพื่อให้แป้นพิมพ์และเมาส์ของ iMac ใช้งานได้";
+"So your screen can show on the iMac." = "เพื่อให้หน้าจอของคุณแสดงบน iMac ได้";
+"Step 1 of 3: Your Mac asks if Revive Display may find devices on your network. Click Allow." = "ขั้นที่ 1 จาก 3: Mac จะถามว่าให้ Revive Display ค้นหาอุปกรณ์บนเครือข่ายของคุณได้ไหม คลิกอนุญาต";
+"Step 2 of 3: Your Mac asks about screen recording. Click Open System Settings, then turn on the switch next to Revive Display." = "ขั้นที่ 2 จาก 3: Mac จะถามเรื่องการบันทึกหน้าจอ คลิกเปิดการตั้งค่าระบบ แล้วเปิดสวิตช์ข้าง Revive Display";
+"Step 3 of 3: Your Mac asks about Accessibility (for the iMac's keyboard and mouse). Click Open System Settings, then turn on the switch next to Revive Display." = "ขั้นที่ 3 จาก 3: Mac จะถามเรื่องการช่วยการเข้าถึง (สำหรับแป้นพิมพ์และเมาส์ของ iMac) คลิกเปิดการตั้งค่าระบบ แล้วเปิดสวิตช์ข้าง Revive Display";
+"Your Mac has to say yes to three things first. Just follow the line at the bottom." = "Mac ต้องอนุญาตสามอย่างก่อน แค่ทำตามบรรทัดด้านล่าง";
+"Mirror onto the iMac (again: back)" = "สะท้อนภาพไปที่ iMac (กดอีกครั้ง: กลับ)";
+"Open Revive Display and connect to the iMac" = "เปิด Revive Display แล้วเชื่อมต่อกับ iMac";
+"Connect and use the iMac as a second display" = "เชื่อมต่อและใช้ iMac เป็นจอแสดงผลที่สอง";
+"Sound Delay 10 ms later / earlier" = "ให้เสียงช้าลง / เร็วขึ้น 10 ms";
+"Update Revive Display to %@" = "อัปเดต Revive Display เป็น %@";
+"There isn't enough space on %@ for this update. Start macOS on it, open the newest \"Install Revive Display OS\" from revivedisplay.com, remove Revive Display there and install it again. After that, updates work every time." = "%@ มีพื้นที่ไม่พอสำหรับการอัปเดตนี้ ให้เริ่ม macOS บนเครื่องนั้น เปิด “Install Revive Display OS” ล่าสุดจาก revivedisplay.com ลบ Revive Display ในนั้นแล้วติดตั้งใหม่ หลังจากนั้นการอัปเดตจะใช้ได้ทุกครั้ง";
+"Unpacking %@…" = "กำลังแตกไฟล์ %@…";
+"Unpacking %@… %@" = "กำลังแตกไฟล์ %@… %@";
+"%@ didn't wake up. It needs an Ethernet cable and Wake for network access (System Settings ▸ Energy)." = "%@ ไม่ตื่น ต้องใช้สาย Ethernet และเปิด “ปลุกเครื่องเมื่อมีการเข้าถึงเครือข่าย” (การตั้งค่าระบบ ▸ พลังงาน)";
+"Back to HDMI." = "กลับไปที่ HDMI";
+"Connected to %@. Press Command F1 to mirror your screen onto it." = "เชื่อมต่อกับ %@ แล้ว กด Command F1 เพื่อสะท้อนหน้าจอของคุณไปที่เครื่องนั้น";
+"Enter Password" = "ป้อนรหัสผ่าน";
+"No signal from the iMac. Back to HDMI." = "ไม่มีสัญญาณจาก iMac กลับไปที่ HDMI";
+"Nothing is shown on the iMac's screen. Back to HDMI." = "ไม่มีอะไรแสดงบนหน้าจอ iMac กลับไปที่ HDMI";
+"to wake %@" = "เพื่อปลุก %@";
+"Touch ID or Enter Password" = "Touch ID หรือป้อนรหัสผ่าน";
+"Waking %@" = "กำลังปลุก %@";
+"Waking…" = "กำลังปลุก…";
+"Updated to Revive Display %@." = "อัปเดตเป็น Revive Display %@ แล้ว";
+
+/* MenuBar.swift */
+"Mouse on the iMac" = "เมาส์บน iMac";
+
+/* MenuBar.swift */
+"Tracking Speed" = "ความเร็วการเลื่อนตัวชี้";
+
+/* MenuBar.swift */
+"Scrolling Speed" = "ความเร็วการเลื่อน";
+
+/* MenuBar.swift */
+"Pointer Acceleration" = "การเร่งความเร็วตัวชี้";
+
+/* MenuBar.swift */
+"Natural Scrolling" = "การเลื่อนแบบธรรมชาติ";
+
+/* MenuBar.swift */
+"Swap Left and Right Buttons" = "สลับปุ่มซ้ายและขวา";
+
+/* MenuBar.swift */
+"Standard Mouse Settings" = "การตั้งค่าเมาส์มาตรฐาน";
+"%@ is installing the update… %@" = "%@ กำลังติดตั้งอัปเดต… %@";
+"%@ is installing the update: about %@. This can take 15 minutes. So far: %@" = "%@ กำลังติดตั้งอัปเดต: ประมาณ %@ อาจใช้เวลา 15 นาที ผ่านไปแล้ว: %@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable" = "%@ กำลังถูกใช้งานโดย Mac ที่ต่อด้วยสาย";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable." = "%@ กำลังถูกใช้งานโดย Mac ที่ต่อด้วยสาย";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers" = "%@ จะเชื่อมต่อกับคอมพิวเตอร์ที่จับคู่แล้วเท่านั้น";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers. This Mac is not paired. Use the Ethernet cable or Thunderbolt cable and choose Pair This Mac." = "%@ จะเชื่อมต่อกับคอมพิวเตอร์ที่จับคู่แล้วเท่านั้น Mac เครื่องนี้ยังไม่ได้จับคู่ ให้ใช้สาย Ethernet หรือสาย Thunderbolt แล้วเลือก “จับคู่ Mac เครื่องนี้”";
+
+/* MenuBar.swift */
+"%@ only connects with a cable" = "%@ จะเชื่อมต่อด้วยสายเท่านั้น";
+
+/* MenuBar.swift */
+"%@ only connects with a cable. Use an Ethernet cable or a Thunderbolt cable." = "%@ จะเชื่อมต่อด้วยสายเท่านั้น ให้ใช้สาย Ethernet หรือสาย Thunderbolt";
+
+/* MenuBar.swift */
+"(this Mac)" = "(Mac เครื่องนี้)";
+
+/* MenuBar.swift */
+"Any computer on the same Wi-Fi or network as the iMac can connect to it, but only when no Mac is connected with a cable. Choose this if your Mac and iMac are not connected by a cable." = "คอมพิวเตอร์เครื่องใดก็ได้ที่อยู่ใน Wi-Fi หรือเครือข่ายเดียวกับ iMac เชื่อมต่อกับ iMac ได้ แต่เฉพาะตอนที่ไม่มี Mac เครื่องใดต่อด้วยสายอยู่ ให้เลือกตัวเลือกนี้ถ้า Mac กับ iMac ของคุณไม่ได้ต่อกันด้วยสาย";
+
+/* MenuBar.swift */
+"Anyone on my Wi-Fi" = "ทุกคนใน Wi-Fi ของฉัน";
+
+/* MenuBar.swift */
+"Anyone on the Wi-Fi can connect only when no Mac is connected with a cable." = "ทุกคนใน Wi-Fi เชื่อมต่อได้เฉพาะตอนที่ไม่มี Mac เครื่องใดต่อด้วยสายอยู่";
+
+/* MenuBar.swift */
+"Block Everything Else (Firewall)" = "บล็อกทุกอย่างที่เหลือ (ไฟร์วอลล์)";
+
+/* MenuBar.swift */
+"Choose Pair This Mac, then switch on Only Paired Computers." = "เลือก “จับคู่ Mac เครื่องนี้” แล้วเปิด “เฉพาะคอมพิวเตอร์ที่จับคู่แล้ว”";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to change this." = "ต่อ Mac เครื่องนี้เข้ากับ iMac ด้วยสาย Ethernet หรือสาย Thunderbolt เพื่อเปลี่ยนค่านี้";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to pair it." = "ต่อ Mac เครื่องนี้เข้ากับ iMac ด้วยสาย Ethernet หรือสาย Thunderbolt เพื่อจับคู่";
+
+/* MenuBar.swift */
+"Connection Security" = "ความปลอดภัยของการเชื่อมต่อ";
+
+/* MenuBar.swift */
+"Every computer on the list has to be paired again. Only paired computers is switched off." = "ต้องจับคู่คอมพิวเตอร์ทุกเครื่องในรายการใหม่อีกครั้ง “เฉพาะคอมพิวเตอร์ที่จับคู่แล้ว” จะถูกปิด";
+
+/* MenuBar.swift */
+"Extra protection (off by default)" = "การป้องกันเพิ่มเติม (ปิดไว้เป็นค่าเริ่มต้น)";
+
+/* MenuBar.swift */
+"It can connect even when only paired computers are allowed." = "เชื่อมต่อได้แม้จะอนุญาตเฉพาะคอมพิวเตอร์ที่จับคู่แล้ว";
+
+/* MenuBar.swift */
+"It can only connect again if you pair it again." = "จะเชื่อมต่อได้อีกครั้งก็ต่อเมื่อจับคู่ใหม่";
+
+/* MenuBar.swift */
+"Off by default. Switch it on and this iMac talks only to the computers on this list." = "ปิดไว้เป็นค่าเริ่มต้น เมื่อเปิด iMac เครื่องนี้จะสื่อสารกับคอมพิวเตอร์ในรายการนี้เท่านั้น";
+
+/* MenuBar.swift */
+"Off by default. When it is on, the iMac ignores every computer except a Mac plugged in with an Ethernet cable or a Thunderbolt cable. They can't even see it. AirPlay is off too. If you get locked out, hold Control, Option and P for 5 seconds on the iMac." = "ปิดไว้เป็นค่าเริ่มต้น เมื่อเปิด iMac จะไม่สนใจคอมพิวเตอร์ทุกเครื่อง ยกเว้น Mac ที่ต่อด้วยสาย Ethernet หรือสาย Thunderbolt เครื่องอื่นจะมองไม่เห็น iMac เลยด้วยซ้ำ AirPlay จะปิดไปด้วย ถ้าเข้าใช้ไม่ได้ ให้กด Control, Option และ P ค้างไว้ 5 วินาทีที่ iMac";
+
+/* MenuBar.swift */
+"Only a Mac plugged into the iMac with an Ethernet cable or a Thunderbolt cable can connect. Nobody else on your Wi-Fi or network can see it." = "เฉพาะ Mac ที่ต่อเข้ากับ iMac ด้วยสาย Ethernet หรือสาย Thunderbolt เท่านั้นที่เชื่อมต่อได้ คนอื่นใน Wi-Fi หรือเครือข่ายของคุณจะมองไม่เห็น iMac";
+
+/* MenuBar.swift */
+"Only Paired Computers May Connect" = "เฉพาะคอมพิวเตอร์ที่จับคู่แล้วเท่านั้นที่เชื่อมต่อได้";
+
+/* MenuBar.swift */
+"Only with a cable" = "ด้วยสายเท่านั้น";
+
+/* MenuBar.swift */
+"Pair This Mac" = "จับคู่ Mac เครื่องนี้";
+
+/* MenuBar.swift */
+"Pair this Mac first" = "จับคู่ Mac เครื่องนี้ก่อน";
+
+/* MenuBar.swift */
+"Paired Computers" = "คอมพิวเตอร์ที่จับคู่แล้ว";
+
+/* MenuBar.swift */
+"Plug this Mac into the iMac with an Ethernet cable or a Thunderbolt cable. To let Macs on your Wi-Fi connect, choose Anyone on my Wi-Fi in the iMac menu, under Connection Security." = "ต่อ Mac เครื่องนี้เข้ากับ iMac ด้วยสาย Ethernet หรือสาย Thunderbolt หากต้องการให้ Mac ใน Wi-Fi ของคุณเชื่อมต่อได้ ให้เลือก “ทุกคนใน Wi-Fi ของฉัน” ในเมนู iMac ใต้ “ความปลอดภัยของการเชื่อมต่อ”";
+
+/* MenuBar.swift */
+"This Mac can't pair right now" = "Mac เครื่องนี้จับคู่ไม่ได้ในตอนนี้";
+
+/* MenuBar.swift */
+"This Mac is not paired. With an Ethernet cable or a Thunderbolt cable straight to the iMac, you can pair it now." = "Mac เครื่องนี้ยังไม่ได้จับคู่ ถ้าต่อด้วยสาย Ethernet หรือสาย Thunderbolt เข้ากับ iMac โดยตรง คุณจะจับคู่ได้ตอนนี้";
+
+/* MenuBar.swift */
+"This Mac is paired with %@" = "Mac เครื่องนี้จับคู่กับ %@ แล้ว";
+
+/* MenuBar.swift */
+"Unpair %@?" = "เลิกจับคู่ %@ ใช่ไหม?";
+
+/* MenuBar.swift */
+"Unpair %@…" = "เลิกจับคู่ %@…";
+
+/* MenuBar.swift */
+"Unpair all computers?" = "เลิกจับคู่คอมพิวเตอร์ทั้งหมดใช่ไหม?";
+
+/* MenuBar.swift */
+"Unpair All Computers…" = "เลิกจับคู่คอมพิวเตอร์ทั้งหมด…";
+
+/* MenuBar.swift */
+"Who can connect to your iMac?" = "ใครเชื่อมต่อกับ iMac ของคุณได้บ้าง?";
+
+/* MenuBar.swift */
+"You can change this any time in the iMac menu, under Connection Security." = "คุณเปลี่ยนค่านี้ได้ทุกเมื่อในเมนู iMac ใต้ “ความปลอดภัยของการเชื่อมต่อ”";
+
+/* Password.swift */
+"OK" = "ตกลง";
+
+/* UpdatesFlow.swift */
+"%@ couldn't be reached. When it is connected, open Updates and update it there." = "ติดต่อ %@ ไม่ได้ เมื่อเชื่อมต่อแล้ว ให้เปิด “รายการอัปเดต” แล้วอัปเดตที่นั่น";
+
+/* Encryption.swift */
+"%@ has a different key than before" = "%@ มีคีย์ความปลอดภัยต่างจากเดิม";
+
+/* UpdatesFlow.swift */
+"%@ was not changed." = "%@ ไม่ได้ถูกเปลี่ยนแปลง";
+
+/* MenuBar.swift */
+"Connect at Login" = "เชื่อมต่อเมื่อเข้าสู่ระบบ";
+
+/* Encryption.swift */
+"Don't Connect" = "ไม่เชื่อมต่อ";
+
+/* Encryption.swift */
+"Encrypted" = "เข้ารหัสแล้ว";
+
+/* Encryption.swift */
+"Forget" = "ลืม";
+
+/* MenuBar.swift */
+"Forget the Saved Key…" = "ลืมคีย์ความปลอดภัยที่บันทึกไว้…";
+
+/* Encryption.swift */
+"Forget the saved key of %@?" = "ลืมคีย์ความปลอดภัยที่บันทึกไว้ของ %@ ใช่ไหม?";
+
+/* MenuBar.swift */
+"No iMac is connected. Only Revive Display is updated." = "ไม่มี iMac ที่เชื่อมต่ออยู่ อัปเดตเฉพาะ Revive Display เท่านั้น";
+
+/* Encryption.swift */
+"Not connected. %@ used encryption before, and this Mac does not connect without it." = "ไม่ได้เชื่อมต่อ %@ เคยใช้การเข้ารหัสมาก่อน และ Mac เครื่องนี้ไม่เชื่อมต่อหากไม่มีการเข้ารหัส";
+
+/* Encryption.swift */
+"Not connected. The key of %@ has changed." = "ไม่ได้เชื่อมต่อ คีย์ความปลอดภัยของ %@ เปลี่ยนไปแล้ว";
+
+/* Encryption.swift */
+"Not encrypted. %@ did not accept an encrypted connection." = "ไม่ได้เข้ารหัส %@ ไม่ยอมรับการเชื่อมต่อที่เข้ารหัส";
+
+/* Encryption.swift */
+"Not encrypted. Please update the iMac." = "ไม่ได้เข้ารหัส โปรดอัปเดต iMac";
+
+/* MenuBar.swift */
+"Off by default. When it is on, Revive Display connects to your iMac by itself after you log in. When it is off, it waits until you press ⌘⌥F1 or choose Connect Now." = "ปิดไว้เป็นค่าเริ่มต้น เมื่อเปิด Revive Display จะเชื่อมต่อกับ iMac ของคุณเองหลังจากที่คุณเข้าสู่ระบบ เมื่อปิด จะรอจนกว่าคุณจะกด ⌘⌥F1 หรือเลือก “เชื่อมต่อเดี๋ยวนี้”";
+
+/* MenuBar.swift */
+"Off by default. When it is on, a Mac plugged into this iMac with a Thunderbolt cable sees it as a plain display, 1920 × 1080, with no app on that Mac. When Revive Display connects, it takes over with the sharp picture. Works on the 27-inch iMac from late 2015." = "ปิดไว้เป็นค่าเริ่มต้น เมื่อเปิด Mac ที่ต่อกับ iMac เครื่องนี้ด้วยสาย Thunderbolt จะเห็น iMac เป็นจอแสดงผลธรรมดา 1920 × 1080 โดยไม่ต้องมีแอปบน Mac เครื่องนั้น เมื่อ Revive Display เชื่อมต่อ ก็จะรับช่วงต่อด้วยภาพที่คมชัด ใช้ได้กับ iMac 27 นิ้วช่วงปลายปี 2015";
+
+/* Encryption.swift */
+"Saved key: %@. New key: %@." = "คีย์ความปลอดภัยที่บันทึกไว้: %@ คีย์ความปลอดภัยใหม่: %@";
+
+/* UpdatesFlow.swift */
+"Step 1 of 2: Revive Display app" = "ขั้นที่ 1 จาก 2: แอป Revive Display";
+
+/* UpdatesFlow.swift */
+"Step 2 of 2: %@" = "ขั้นที่ 2 จาก 2: %@";
+
+/* Encryption.swift */
+"The next connection saves the key that %@ shows then. Do this after the iMac was installed again." = "การเชื่อมต่อครั้งถัดไปจะบันทึกคีย์ความปลอดภัยที่ %@ แสดงในตอนนั้น ให้ทำเช่นนี้หลังจากติดตั้ง iMac ใหม่";
+
+/* MenuBar.swift */
+"This Mac remembers the key of every iMac it connects to, and does not connect to an iMac that shows another one." = "Mac เครื่องนี้จดจำคีย์ความปลอดภัยของ iMac ทุกเครื่องที่เชื่อมต่อ และจะไม่เชื่อมต่อกับ iMac ที่แสดงคีย์อื่น";
+
+/* Encryption.swift */
+"This happens when the iMac was installed again. It can also mean another computer is pretending to be %@. This Mac did not connect." = "เหตุการณ์นี้เกิดขึ้นเมื่อติดตั้ง iMac ใหม่ หรืออาจหมายถึงมีคอมพิวเตอร์เครื่องอื่นแอบอ้างเป็น %@ Mac เครื่องนี้จึงไม่ได้เชื่อมต่อ";
+
+/* MenuBar.swift */
+"Thunderbolt Display" = "จอแสดงผล Thunderbolt";
+
+/* Encryption.swift */
+"Trust the New Key" = "เชื่อถือคีย์ความปลอดภัยใหม่";
+
+/* MenuBar.swift */
+"Try Again" = "ลองอีกครั้ง";
+
+/* MenuBar.swift */
+"Update Now" = "อัปเดตเดี๋ยวนี้";
+"Drives, camera and microphones need a Thunderbolt or Ethernet cable straight to the iMac" = "ไดรฟ์ กล้อง และไมโครโฟนต้องใช้สาย Thunderbolt หรือสาย Ethernet ที่ต่อตรงเข้ากับ iMac";
+"Show Connection Messages" = "แสดงข้อความการเชื่อมต่อ";
+
+/* MenuBar.swift */
+"Restart this Mac to finish the camera update" = "รีสตาร์ท Mac เครื่องนี้เพื่ออัปเดตกล้องให้เสร็จ";

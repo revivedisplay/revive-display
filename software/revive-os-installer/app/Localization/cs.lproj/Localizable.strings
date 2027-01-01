@@ -1,0 +1,106 @@
+/* Revive Display for iMac: Čeština. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"About Revive Display" = "O aplikaci Revive Display";
+
+/* main.swift */
+"Cancel" = "Zrušit";
+
+/* main.swift */
+"Check for Updates Automatically" = "Vyhledávat aktualizace automaticky";
+
+/* main.swift */
+"Check for Updates…" = "Vyhledat aktualizace…";
+
+/* main.swift */
+"Couldn't check for updates." = "Nepodařilo se vyhledat aktualizace.";
+
+/* main.swift */
+"Couldn't restart" = "Restart se nezdařil";
+
+/* main.swift */
+"Details: %@" = "Podrobnosti: %@";
+
+/* main.swift */
+"Download" = "Stáhnout";
+
+/* main.swift */
+"Install it with “Install Revive Display”." = "Nainstalujte ho pomocí „Install Revive Display“.";
+
+/* main.swift */
+"No release published yet." = "Zatím nebyla vydána žádná verze.";
+
+/* main.swift */
+"Not Now" = "Teď ne";
+
+/* main.swift */
+"OK" = "OK";
+
+/* main.swift */
+"Quit Revive Display Menu" = "Ukončit nabídku Revive Display";
+
+/* main.swift */
+"Remove" = "Odstranit";
+
+/* main.swift */
+"Remove Revive Display?" = "Odstranit Revive Display?";
+
+/* main.swift */
+"Remove Revive Display…" = "Odstranit Revive Display…";
+
+/* main.swift */
+"Restart" = "Restartovat";
+
+/* main.swift */
+"Restart as Display" = "Restartovat jako displej";
+
+/* main.swift */
+"Restart as Display?" = "Restartovat jako displej?";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "Revive Display a jeho spouštěcí soubory se smažou z disku tohoto iMacu a macOS dostane místo zpět. macOS a vašich souborů se to nedotkne.\n\nBudete požádáni o heslo správce.";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "Revive Display je na externím disku: z Macu se odstraní jen tato nabídka. Disk zůstane, jak je (chcete-li ho použít k něčemu jinému, vymažte ho v Diskové utilitě).\n\nBudete požádáni o heslo správce.";
+
+/* main.swift */
+"Revive Display is removed" = "Revive Display je odstraněný";
+
+/* main.swift */
+"Revive Display isn't installed" = "Revive Display není nainstalovaný";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display nebyl odstraněn";
+
+/* main.swift */
+"The server answered %@." = "Server odpověděl %@.";
+
+/* main.swift */
+"There is nothing to remove." = "Není co odstranit.";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "Tento iMac se restartuje do Revive Display a stane se displejem. Otevřené aplikace budou nejdřív požádány o ukončení.\n\nNávrat do macOS: při spouštění držte Option a vyberte macOS.";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "Tento iMac se restartuje. Při spouštění držte klávesu Option a vyberte „Revive Display“ (stačí jednou: od té doby spouští Revive Display sám).\n\nOtevřené aplikace budou nejdřív požádány o ukončení.";
+
+/* main.swift */
+"Turns this iMac into a display for another Mac." = "Promění tento iMac v displej pro jiný Mac.";
+
+/* main.swift */
+"Update available: %@" = "Dostupná aktualizace: %@";
+
+/* main.swift */
+"Update Available: %@…" = "Dostupná aktualizace: %@…";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "Máte %@. Nic se nenainstaluje, pokud to sami nezvolíte.%@";
+
+/* main.swift */
+"You have the latest version." = "Máte nejnovější verzi.";
+"Install it with “Install Revive Display OS”." = "Nainstalujte ho pomocí „Install Revive Display OS“.";
+"Restart as Display (hold Option once)" = "Restartovat jako displej (jednou podržte Option)";
+"Turns this iMac into a display for your Mac or PC." = "Udělá z tohoto iMacu displej pro váš Mac nebo PC.";

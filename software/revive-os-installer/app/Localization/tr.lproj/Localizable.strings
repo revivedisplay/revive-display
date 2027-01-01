@@ -1,0 +1,106 @@
+/* Revive Display for iMac: Türkçe. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"About Revive Display" = "Revive Display Hakkında";
+
+/* main.swift */
+"Cancel" = "Vazgeç";
+
+/* main.swift */
+"Check for Updates Automatically" = "Güncellemeleri Otomatik Olarak Denetle";
+
+/* main.swift */
+"Check for Updates…" = "Güncellemeleri Denetle…";
+
+/* main.swift */
+"Couldn't check for updates." = "Güncellemeler denetlenemedi.";
+
+/* main.swift */
+"Couldn't restart" = "Yeniden başlatılamadı";
+
+/* main.swift */
+"Details: %@" = "Ayrıntılar: %@";
+
+/* main.swift */
+"Download" = "İndir";
+
+/* main.swift */
+"Install it with “Install Revive Display”." = "“Install Revive Display” ile yükleyin.";
+
+/* main.swift */
+"No release published yet." = "Henüz yayımlanmış bir sürüm yok.";
+
+/* main.swift */
+"Not Now" = "Şimdi Değil";
+
+/* main.swift */
+"OK" = "Tamam";
+
+/* main.swift */
+"Quit Revive Display Menu" = "Revive Display Menüsünden Çık";
+
+/* main.swift */
+"Remove" = "Kaldır";
+
+/* main.swift */
+"Remove Revive Display?" = "Revive Display kaldırılsın mı?";
+
+/* main.swift */
+"Remove Revive Display…" = "Revive Display'i Kaldır…";
+
+/* main.swift */
+"Restart" = "Yeniden Başlat";
+
+/* main.swift */
+"Restart as Display" = "Ekran Olarak Yeniden Başlat";
+
+/* main.swift */
+"Restart as Display?" = "Ekran olarak yeniden başlatılsın mı?";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "Revive Display ve başlangıç dosyaları bu iMac'in diskinden silinir ve macOS alanını geri alır. macOS'e ve dosyalarınıza dokunulmaz.\n\nSizden bir yönetici parolası istenecek.";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "Revive Display harici bir diskte: Mac'ten yalnızca bu menü kaldırılır. Disk olduğu gibi kalır (başka bir şey için kullanmak isterseniz Disk İzlencesi'nde silin).\n\nSizden bir yönetici parolası istenecek.";
+
+/* main.swift */
+"Revive Display is removed" = "Revive Display kaldırıldı";
+
+/* main.swift */
+"Revive Display isn't installed" = "Revive Display yüklü değil";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display kaldırılamadı";
+
+/* main.swift */
+"The server answered %@." = "Sunucu şu yanıtı verdi: %@.";
+
+/* main.swift */
+"There is nothing to remove." = "Kaldırılacak bir şey yok.";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "Bu iMac, Revive Display ile yeniden başlar ve bir ekran olur. Açık uygulamalardan önce çıkmaları istenir.\n\nmacOS'e geri dönmek için: başlangıçta Option tuşunu basılı tutun ve macOS'i seçin.";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "Bu iMac yeniden başlar. Başlarken Option tuşunu basılı tutun ve “Revive Display” öğesini seçin (yalnızca bir kez gerekir: bundan sonra Revive Display kendiliğinden başlar).\n\nAçık uygulamalardan önce çıkmaları istenir.";
+
+/* main.swift */
+"Turns this iMac into a display for another Mac." = "Bu iMac'i başka bir Mac için bir ekrana dönüştürür.";
+
+/* main.swift */
+"Update available: %@" = "Güncelleme var: %@";
+
+/* main.swift */
+"Update Available: %@…" = "Güncelleme Var: %@…";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "Sizdeki sürüm: %@. Siz seçmedikçe hiçbir şey yüklenmez.%@";
+
+/* main.swift */
+"You have the latest version." = "En son sürüme sahipsiniz.";
+"Install it with “Install Revive Display OS”." = "“Install Revive Display OS” ile yükleyin.";
+"Restart as Display (hold Option once)" = "Ekran Olarak Yeniden Başlat (Option'ı bir kez basılı tutun)";
+"Turns this iMac into a display for your Mac or PC." = "Bu iMac'i Mac'iniz veya PC'niz için bir ekrana dönüştürür.";

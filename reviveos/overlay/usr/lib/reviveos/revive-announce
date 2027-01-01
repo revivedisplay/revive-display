@@ -1,0 +1,24 @@
+#!/bin/sh
+# revive-announce: tells Macs in the Bonjour record which Thunderbolt this iMac has ("tb=3" on 2017+ with USB-C
+# Thunderbolt 3, "tb=2"/"tb=1" on 2011-2015), so the Mac app's Automatic picks: Thunderbolt 3, Ethernet cable,
+# Thunderbolt 2, Wi-Fi (Mike, 2026-12-14). Runs at every start, before avahi reads the file.
+f=/etc/avahi/services/revive-display.service
+[ -f "$f" ] || exit 0
+gen=$(cat /sys/bus/thunderbolt/devices/0-0/generation 2>/dev/null || echo 0)
+sed -i '/<txt-record>tb=/d' "$f"
+sed -i "s#<txt-record>v=1</txt-record>#<txt-record>v=1</txt-record>\n    <txt-record>tb=$gen</txt-record>#" "$f"
+# The encrypted twins (revive-secure.service, docs/plan-encryption.md): the same Thunderbolt generation, and this iMac's id
+# (made with its key by revive-tls-keys) so the Mac apps can tell two iMacs of the same name apart. No key, no encrypted
+# twin: the file goes, so Macs never look for an encrypted port that is not there (an update brings it back, this removes it
+# again at every start).
+s=/etc/avahi/services/revive-secure.service
+if [ -f "$s" ]; then
+    id=$(cat /etc/reviveos/tls/id 2>/dev/null)
+    if [ -n "$id" ]; then
+        sed -i '/<txt-record>tb=/d; /<txt-record>id=/d' "$s"
+        sed -i "s#<txt-record>v=1</txt-record>#<txt-record>v=1</txt-record>\n    <txt-record>tb=$gen</txt-record>\n    <txt-record>id=$id</txt-record>#" "$s"
+    else
+        rm -f "$s"
+    fi
+fi
+/usr/lib/reviveos/revive-old-names

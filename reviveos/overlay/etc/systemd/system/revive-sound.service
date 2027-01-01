@@ -1,0 +1,13 @@
+[Unit]
+Description=Revive Display: speakers of iMacs with a Cirrus CS8409 sound chip (2017 27" 5K)
+After=systemd-modules-load.service local-fs.target
+Before=user@1000.service revive-audiod.service systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/reviveos/revive-sound
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

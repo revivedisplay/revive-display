@@ -1,0 +1,835 @@
+/* Revive Display: Čeština. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* MenuBar.swift */
+"%@ brightness" = "Jas: %@";
+
+/* MenuBar.swift */
+"%@ can't pick macOS by itself" = "%@ nemůže sám vybrat macOS";
+
+/* MenuBar.swift */
+"%@ couldn't join the Wi-Fi" = "%@ se nemohl připojit k Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't answer about the Wi-Fi" = "%@ neodpověděl ohledně Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't take the change" = "%@ změnu nepřijal";
+
+/* MenuBar.swift */
+"%@ has no password now" = "%@ teď nemá heslo";
+
+/* MenuBar.swift */
+"%@ is on Wi-Fi" = "%@ je na Wi-Fi";
+
+/* MenuBar.swift */
+"%@ needs a Revive Display update for AirPlay passwords" = "%@ potřebuje pro hesla AirPlay aktualizaci Revive Display";
+
+/* MenuBar.swift */
+"%@ needs its password. Type it and press Return." = "%@ potřebuje své heslo. Zadejte ho a stiskněte Return.";
+
+/* MenuBar.swift */
+"%@ starts macOS and stops being a display. To come back: restart it and hold Option, then pick Revive Display." = "%@ spustí macOS a přestane být displejem. Návrat: restartujte ho, držte Option a vyberte Revive Display.";
+
+/* MenuBar.swift */
+"%@ starts macOS once and stops being a display. Restart it again from macOS to come back to Revive Display." = "%@ jednou spustí macOS a přestane být displejem. Pro návrat do Revive Display ho z macOS znovu restartujte.";
+
+/* MenuBar.swift */
+"%@'s password is set" = "Heslo pro %@ je nastavené";
+
+/* MenuBar.swift */
+"%@: not connected" = "%@: nepřipojeno";
+
+/* MenuBar.swift */
+"%@\n\nRevive Display must be in Applications for this." = "%@\n\nRevive Display musí být pro tuto akci ve složce Aplikace.";
+
+/* MenuBar.swift */
+"About 3.5 GB is downloaded and sent to %@. Its name, password, Wi-Fi and settings are kept, and the update can be undone. The picture keeps working until you restart it." = "Stáhne se asi 3,5 GB a odešle se na %@. Jeho název, heslo, Wi-Fi a nastavení zůstanou zachované a aktualizaci lze vrátit. Obraz funguje dál, dokud ho nerestartujete.";
+
+/* MenuBar.swift */
+"Address %@. AirPlay and Revive Display now work over Wi-Fi too." = "Adresa %@. AirPlay a Revive Display teď fungují i přes Wi-Fi.";
+
+/* MenuBar.swift */
+"AirPlay" = "AirPlay";
+
+/* MenuBar.swift */
+"AirPlay code saved" = "Kód AirPlay je uložený";
+
+/* MenuBar.swift */
+"AirPlay to %@ restarts once to use it." = "AirPlay na %@ se kvůli tomu jednou restartuje.";
+
+/* MenuBar.swift */
+"Buy Me a Coffee…" = "Buy Me a Coffee…";
+
+/* MenuBar.swift */
+"Camera" = "Kamera";
+"Allow the iMac's Camera…" = "Povolit kameru iMacu…";
+
+/* MenuBar.swift */
+"Cancel" = "Zrušit";
+
+/* MenuBar.swift */
+"Change AirPlay Code…" = "Změnit kód AirPlay…";
+
+/* MenuBar.swift */
+"Change AirPlay Password…" = "Změnit heslo AirPlay…";
+
+/* MenuBar.swift */
+"Change iMac Password…" = "Změnit heslo iMacu…";
+
+/* MenuBar.swift */
+"Check Automatically" = "Kontrolovat automaticky";
+
+/* MenuBar.swift */
+"Check Now" = "Zkontrolovat nyní";
+
+/* MenuBar.swift */
+"Clamshell Mode" = "Režim se zavřeným víkem";
+
+/* MenuBar.swift */
+"Connect Now" = "Připojit nyní";
+
+/* MenuBar.swift */
+"Connection" = "Připojení";
+
+/* MenuBar.swift */
+"Couldn't change Open at Login" = "Nepodařilo se změnit Otevřít při přihlášení";
+
+/* MenuBar.swift */
+"Drives" = "Disky";
+
+/* MenuBar.swift */
+"Follows VoiceOver: ⌘F5 off also turns this off" = "Řídí se VoiceOverem: když VoiceOver vypnete pomocí ⌘F5, vypne se i toto";
+
+/* MenuBar.swift */
+"iMac" = "iMac";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: %@…" = "Wi-Fi iMacu: %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: joining %@…" = "Wi-Fi iMacu: připojování k %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: looking for networks…" = "Wi-Fi iMacu: hledají se sítě…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi…" = "Wi-Fi iMacu…";
+
+/* MenuBar.swift */
+"Look at iMac Wi-Fi in this menu in a minute: it shows the network the iMac is on." = "Za chvíli se v této nabídce podívejte na Wi-Fi iMacu: ukazuje síť, ke které je iMac připojený.";
+
+/* MenuBar.swift */
+"Looking for the iMac…" = "Hledá se iMac…";
+
+/* MenuBar.swift */
+"Microphones" = "Mikrofony";
+
+/* MenuBar.swift */
+"Mirror displays on/off (macOS)" = "Zrcadlení monitorů zap./vyp. (macOS)";
+
+/* MenuBar.swift */
+"No drives on the iMac" = "Na iMacu nejsou žádné disky";
+
+/* MenuBar.swift */
+"Not connected to %@ yet" = "Zatím nepřipojeno k %@";
+
+/* MenuBar.swift */
+"Open at Login" = "Otevřít při přihlášení";
+
+/* MenuBar.swift */
+"Open Releases Page" = "Otevřít stránku s verzemi";
+
+/* MenuBar.swift */
+"Open the iMac's Drives on This Mac" = "Otevřít disky iMacu na tomto Macu";
+
+/* MenuBar.swift */
+"Other Macs need it to use %@. This Mac keeps it in its Keychain." = "Ostatní Macy ho potřebují, aby mohly používat %@. Tento Mac ho uchovává ve své klíčence.";
+
+/* MenuBar.swift */
+"Quit Revive Display" = "Ukončit Revive Display";
+
+/* MenuBar.swift */
+"Rename" = "Přejmenovat";
+
+/* MenuBar.swift */
+"Rename %@" = "Přejmenovat %@";
+
+/* MenuBar.swift */
+"Rename %@…" = "Přejmenovat %@…";
+
+/* MenuBar.swift */
+"Rename iMac…" = "Přejmenovat iMac…";
+
+/* MenuBar.swift */
+"Restart" = "Restartovat";
+
+/* MenuBar.swift */
+"Restart %@ into macOS?" = "Restartovat %@ do macOS?";
+
+/* MenuBar.swift */
+"Restart iMac into macOS…" = "Restartovat iMac do macOS…";
+
+/* MenuBar.swift */
+"Restart the iMac and hold the Option key, then pick macOS." = "Restartujte iMac, držte klávesu Option a pak vyberte macOS.";
+
+/* MenuBar.swift */
+"Revive Display: %@" = "Revive Display: %@";
+
+/* MenuBar.swift */
+"Send Logs To Dev…" = "Odeslat logy vývojáři…";
+
+/* MenuBar.swift */
+"Set AirPlay Code…" = "Nastavit kód AirPlay…";
+
+/* MenuBar.swift */
+"Set AirPlay Password…" = "Nastavit heslo AirPlay…";
+
+/* MenuBar.swift */
+"Set iMac Password…" = "Nastavit heslo iMacu…";
+
+/* MenuBar.swift */
+"Shortcuts" = "Zkratky";
+
+/* MenuBar.swift */
+"Show in Dock" = "Zobrazit v Docku";
+
+/* MenuBar.swift */
+"Sleep iMac Display" = "Uspat displej iMacu";
+
+/* MenuBar.swift */
+"Sound & Camera" = "Zvuk a kamera";
+
+/* MenuBar.swift */
+"Speakers" = "Reproduktory";
+
+/* MenuBar.swift */
+"Spoken Guidance" = "Hlasové pokyny";
+
+/* MenuBar.swift */
+"Spoken guidance on." = "Hlasové pokyny jsou zapnuté.";
+
+/* MenuBar.swift */
+"Standby · ⌘⌥F1 connects" = "Pohotovost · ⌘⌥F1 připojí";
+
+/* MenuBar.swift */
+"Start Revive Display Automatically" = "Spouštět Revive Display automaticky";
+
+/* MenuBar.swift */
+"The Mac keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse). Asks for an administrator password; switched off again when Revive Display stops." = "Mac běží dál se zavřeným víkem, na obrazovce iMacu (s klávesnicí a myší iMacu). Vyžaduje heslo správce; když se Revive Display zastaví, zase se vypne.";
+
+/* MenuBar.swift */
+"The new name shows for AirPlay, Revive Display, the camera, the sound device and the drives." = "Nový název se zobrazí pro AirPlay, Revive Display, kameru, zvukové zařízení a disky.";
+
+/* MenuBar.swift */
+"Uninstall Revive Display…" = "Odinstalovat Revive Display…";
+
+/* MenuBar.swift */
+"Until then, use an AirPlay code (4 digits)." = "Do té doby použijte kód AirPlay (4 číslice).";
+
+/* MenuBar.swift */
+"Update" = "Aktualizovat";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@?" = "Aktualizovat %@ na Revive Display %@?";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@…" = "Aktualizovat %@ na Revive Display %@…";
+
+/* MenuBar.swift */
+"Update Revive Display to %@…" = "Aktualizovat Revive Display na %@…";
+
+/* MenuBar.swift */
+"Updates" = "Aktualizace";
+
+/* MenuBar.swift */
+"Updates (available)" = "Aktualizace (dostupné)";
+
+/* MenuBar.swift */
+"VoiceOver on/off (macOS)" = "VoiceOver zap./vyp. (macOS)";
+
+/* MenuBar.swift */
+"Wake iMac Display" = "Probudit displej iMacu";
+
+/* MenuBar.swift */
+"Wrong password. Type the password for %@ again and press Return." = "Nesprávné heslo. Znovu zadejte heslo pro %@ a stiskněte Return.";
+
+/* Password.swift */
+"%@ has a Revive Display password" = "%@ má heslo Revive Display";
+
+/* Password.swift */
+"%@ joins this network by itself from now on. The password is kept on %@ only." = "%@ se od teď k této síti připojí sám. Heslo je uložené jen na %@.";
+
+/* Password.swift */
+"4 digits. An iPhone, iPad or Mac asks for it the first time it uses AirPlay to %@, then remembers it. Leave empty for no code." = "4 číslice. iPhone, iPad nebo Mac se na něj zeptá, když poprvé použije AirPlay na %@, a pak si ho zapamatuje. Pokud kód nechcete, nechte pole prázdné.";
+
+/* Password.swift */
+"AirPlay code for %@" = "Kód AirPlay pro %@";
+
+/* Password.swift */
+"AirPlay password for %@" = "Heslo AirPlay pro %@";
+
+/* Password.swift */
+"Change" = "Změnit";
+
+/* Password.swift */
+"Change %@'s password" = "Změnit heslo pro %@";
+
+/* Password.swift */
+"Connect" = "Připojit";
+
+/* Password.swift */
+"Enter it to use %@ as a display. It's kept in your Keychain, so this Mac asks only once." = "Zadejte ho, abyste mohli %@ používat jako displej. Uloží se do vaší klíčenky, takže se tento Mac zeptá jen jednou.";
+
+/* Password.swift */
+"iPhones, iPads and Macs ask for it the first time they use AirPlay to %@. Leave both fields empty for no password." = "iPhony, iPady a Macy se na něj zeptají, když poprvé použijí AirPlay na %@. Pokud heslo nechcete, nechte obě pole prázdná.";
+
+/* Password.swift */
+"Join" = "Připojit";
+
+/* Password.swift */
+"Network name" = "Název sítě";
+
+/* Password.swift */
+"New password" = "Nové heslo";
+
+/* Password.swift */
+"No networks found" = "Nenalezeny žádné sítě";
+
+/* Password.swift */
+"Only Macs that know it can use %@ as a display and open its drives. Leave both fields empty for no password." = "Jen Macy, které ho znají, mohou %@ používat jako displej a otevírat jeho disky. Pokud heslo nechcete, nechte obě pole prázdná.";
+
+/* Password.swift */
+"Other…" = "Jiná…";
+
+/* Password.swift */
+"Password" = "Heslo";
+
+/* Password.swift */
+"Set" = "Nastavit";
+
+/* Password.swift */
+"Set a password for %@" = "Nastavit heslo pro %@";
+
+/* Password.swift */
+"Show password" = "Zobrazit heslo";
+
+/* Password.swift */
+"The AirPlay code must be 4 digits" = "Kód AirPlay musí mít 4 číslice";
+
+/* Password.swift */
+"The two passwords are different" = "Hesla se neshodují";
+
+/* Password.swift */
+"Type it again" = "Zadejte ho znovu";
+
+/* Password.swift */
+"Wi-Fi for %@" = "Wi-Fi pro %@";
+
+/* Password.swift */
+"Wi-Fi password" = "Heslo Wi-Fi";
+
+/* Password.swift */
+"Wi-Fi password (empty for an open network)" = "Heslo Wi-Fi (prázdné pro nezabezpečenou síť)";
+
+/* Password.swift */
+"Wrong password for %@" = "Nesprávné heslo pro %@";
+
+/* SendLogs.swift */
+"Couldn't send the logs" = "Logy se nepodařilo odeslat";
+
+/* SendLogs.swift */
+"Logs sent. Thank you!" = "Logy jsou odeslané. Děkujeme!";
+
+/* SendLogs.swift */
+"Send" = "Odeslat";
+
+/* SendLogs.swift */
+"Send logs to the developer?" = "Odeslat logy vývojáři?";
+
+/* SendLogs.swift */
+"The developer will look into it." = "Vývojář se na to podívá.";
+
+/* SendLogs.swift */
+"The file \"%@\" is selected in Finder." = "Soubor „%@“ je vybraný ve Finderu.";
+
+/* SendLogs.swift */
+"The logs couldn't be collected." = "Logy se nepodařilo shromáždit.";
+
+/* SendLogs.swift */
+"The server answered %@." = "Server odpověděl %@.";
+
+/* SendLogs.swift */
+"This Mac's Revive Display log and %@'s report go to the developer, to find the problem. What happened? (optional)" = "Log Revive Display z tohoto Macu a hlášení z %@ se odešlou vývojáři, aby našel problém. Co se stalo? (nepovinné)";
+
+/* SendLogs.swift */
+"Too many sent in the last hour. Try again later." = "Za poslední hodinu bylo odesláno příliš mnoho. Zkuste to později.";
+
+/* Shortcuts.swift */
+"Everything onto the iMac (again: back)" = "Všechno na iMac (znovu: zpět)";
+
+/* Shortcuts.swift */
+"The same, on Touch Bar Macs" = "Totéž na Macích s Touch Barem";
+
+/* Shortcuts.swift */
+"The same, with media keys" = "Totéž s mediálními klávesami";
+
+/* Uninstall.swift */
+"Everything it added is cleaned up." = "Vše, co přidal, je uklizeno.";
+
+/* Uninstall.swift */
+"Revive Display is partly removed" = "Revive Display je odstraněný jen částečně";
+
+/* Uninstall.swift */
+"Revive Display is removed from this Mac" = "Revive Display je z tohoto Macu odstraněný";
+
+/* Uninstall.swift */
+"Revive Display, its sound driver, its camera, its login items, its settings, the saved iMac passwords and its log are removed from this Mac. Nothing else is touched.\n\nYou'll be asked for an administrator password." = "Z tohoto Macu se odstraní Revive Display, jeho ovladač zvuku, kamera, položky otevírané při přihlášení, nastavení, uložená hesla iMaců a log. Nic jiného se nezmění.\n\nBudete požádáni o heslo správce.";
+
+/* Uninstall.swift */
+"The sound driver and the apps are still there: open Uninstall Revive Display… again and type the administrator password." = "Ovladač zvuku a aplikace tu stále jsou: znovu otevřete Odinstalovat Revive Display… a zadejte heslo správce.";
+
+/* Uninstall.swift */
+"Uninstall" = "Odinstalovat";
+
+/* Uninstall.swift */
+"Uninstall Revive Display?" = "Odinstalovat Revive Display?";
+
+/* Updates.swift */
+"%@ closed the connection." = "%@ ukončil spojení.";
+
+/* Updates.swift */
+"%@ has Revive Display %@. Restart it to use it." = "%@ má Revive Display %@. Pro použití ho restartujte.";
+
+/* Updates.swift */
+"%@ is checking and installing the update…" = "%@ kontroluje a instaluje aktualizaci…";
+
+/* Updates.swift */
+"%@ is updated to Revive Display %@" = "%@ je aktualizovaný na Revive Display %@";
+
+/* Updates.swift */
+"%@'s password isn't known on this Mac." = "Heslo pro %@ tento Mac nezná.";
+
+/* Updates.swift */
+"Checking %@…" = "Kontroluje se %@…";
+
+/* Updates.swift */
+"Checking for updates…" = "Hledají se aktualizace…";
+
+/* Updates.swift */
+"Connecting to %@…" = "Připojování k %@…";
+
+/* Updates.swift */
+"Couldn't check for updates. %@" = "Nepodařilo se vyhledat aktualizace. %@";
+
+/* Updates.swift */
+"Couldn't update %@. %@" = "%@ se nepodařilo aktualizovat. %@";
+
+/* Updates.swift */
+"Couldn't update. %@" = "Aktualizace se nezdařila. %@";
+
+/* Updates.swift */
+"Downloading %@…" = "Stahuje se %@…";
+
+/* Updates.swift */
+"Downloading %@… %@" = "Stahuje se %@… %@";
+
+/* Updates.swift */
+"Installed %@. Reopening…" = "Nainstalována verze %@. Znovu se otevírá…";
+
+/* Updates.swift */
+"Installing…" = "Instaluje se…";
+
+/* Updates.swift */
+"Later" = "Později";
+
+/* Updates.swift */
+"No update has been published yet." = "Zatím nebyla vydána žádná aktualizace.";
+
+/* Updates.swift */
+"Not checked yet." = "Zatím nezkontrolováno.";
+
+/* Updates.swift */
+"Restart %@ now to use it? Your settings are kept." = "Restartovat %@ teď a začít ji používat? Vaše nastavení zůstanou zachovaná.";
+
+/* Updates.swift */
+"Restart Now" = "Restartovat nyní";
+
+/* Updates.swift */
+"Sending to %@… %@" = "Odesílá se na %@… %@";
+
+/* Updates.swift */
+"The download is damaged. Try again." = "Stažený soubor je poškozený. Zkuste to znovu.";
+
+/* Updates.swift */
+"The new version didn't pass the check (%@)." = "Nová verze neprošla kontrolou (%@).";
+
+/* Updates.swift */
+"The update list can't be read." = "Seznam aktualizací nelze přečíst.";
+
+/* Updates.swift */
+"The update list isn't signed by Revive Display." = "Seznam aktualizací není podepsaný Revive Display.";
+
+/* Updates.swift */
+"Update available: %@" = "Dostupná aktualizace: %@";
+
+/* Updates.swift */
+"You have the latest version." = "Máte nejnovější verzi.";
+
+/* main.swift */
+"Automatic (Thunderbolt 3, Ethernet cable, Thunderbolt 2, then Wi-Fi)" = "Automaticky (Thunderbolt 3, ethernetový kabel, Thunderbolt 2, pak Wi-Fi)";
+
+/* main.swift */
+"Back to your Mac's own screen." = "Zpět na vlastní obrazovku Macu.";
+
+/* main.swift */
+"Ethernet cable only" = "Jen ethernetový kabel";
+
+/* main.swift */
+"Everything is on %@." = "Všechno je na %@.";
+
+/* main.swift */
+"macOS asks again whether Revive Display may record the screen. If you can't see it: turn on VoiceOver with Command F5, then answer the question." = "macOS se znovu zeptá, zda smí Revive Display nahrávat obrazovku. Pokud to nevidíte: zapněte VoiceOver pomocí Command F5 a pak na otázku odpovězte.";
+
+/* main.swift */
+"No iMac with Revive Display found. Check that the iMac shows Ready and is on the same network, or plug in an Ethernet or Thunderbolt cable, then press Command Option F1 again." = "Nenašel se žádný iMac s Revive Display. Zkontrolujte, že iMac ukazuje Připraveno a je ve stejné síti, nebo připojte ethernetový kabel nebo kabel Thunderbolt, a pak znovu stiskněte Command Option F1.";
+
+/* main.swift */
+"Open Settings" = "Otevřít Nastavení";
+
+/* main.swift */
+"Revive Display needs Screen Recording" = "Revive Display potřebuje záznam obrazovky";
+
+/* main.swift */
+"Searching for your iMac with Revive Display." = "Hledá se váš iMac s Revive Display.";
+
+/* main.swift */
+"Show Revive Display Menu" = "Zobrazit nabídku Revive Display";
+
+/* main.swift */
+"Thunderbolt only" = "Jen Thunderbolt";
+
+/* main.swift */
+"To show your Mac's screen on the iMac, switch on Revive Display in System Settings ▸ Privacy & Security ▸ Screen & System Audio Recording. Revive Display starts by itself once it's allowed (macOS may ask to reopen it).\n\nAlso allow it under Accessibility, so the iMac's keyboard and mouse work." = "Aby se obrazovka vašeho Macu zobrazila na iMacu, zapněte Revive Display v Nastavení systému ▸ Soukromí a zabezpečení ▸ Záznam obrazovky a systémového zvuku. Jakmile to povolíte, Revive Display se spustí sám (macOS může požádat o jeho opětovné otevření).\n\nPovolte ho také v sekci Zpřístupnění, aby fungovala klávesnice a myš iMacu.";
+
+/* main.swift */
+"Type your password and press Return (or use Touch ID / your Apple Watch)." = "Zadejte heslo a stiskněte Return (nebo použijte Touch ID / Apple Watch).";
+
+/* main.swift */
+"Wi-Fi only" = "Jen Wi-Fi";
+
+/* main.swift */
+"Your Mac is locked" = "Váš Mac je zamčený";
+
+/* main.swift */
+"Your Mac is locked. Type your password and press Return." = "Váš Mac je zamčený. Zadejte heslo a stiskněte Return.";
+
+/* MenuBar.swift */
+"Version %@" = "Verze %@";
+"The iMac is reachable. Switching to the network picture." = "iMac je dostupný. Přepíná se na obraz po síti.";
+"The Wi-Fi picture is slow. Switching to HDMI." = "Obraz přes Wi-Fi je pomalý. Přepíná se na HDMI.";
+"The cable is plugged in. Switching to the network picture." = "Kabel je připojený. Přepíná se na obraz po síti.";
+"%@. If you can't see this message, the mode doesn't work: the old one comes back after 15 seconds." = "%@. Pokud tuhle zprávu nevidíte, režim nefunguje: za 15 sekund se vrátí ten předchozí.";
+"%d × %d · %d Hz, sharp (looks like %d × %d)" = "%d × %d · %d Hz, ostré (vypadá jako %d × %d)";
+"Go Back" = "Zpět";
+"Keep" = "Ponechat";
+"Keep this HDMI mode?" = "Ponechat tento režim HDMI?";
+"Lowest Lag" = "Nejnižší zpoždění";
+"No HDMI screen found (capture card)" = "Nenalezena žádná obrazovka HDMI (záznamová karta)";
+"Which screen is the HDMI capture card?" = "Která obrazovka je záznamová karta HDMI?";
+"Choose Cancel if this is a normal monitor. Revive Display changes the resolution of the screen you choose here and shows the Mac's picture on it." = "Pokud je to normální monitor, zvolte Zrušit. Revive Display změní rozlišení obrazovky, kterou tady vyberete, a ukáže na ní obraz Macu.";
+"Use This Screen" = "Použít tuto obrazovku";
+"Recommended" = "Doporučeno";
+"Sharpest" = "Nejostřejší";
+"Continue" = "Pokračovat";
+"Installing… (your Mac asks for your password)" = "Instaluje se… (Mac chce vaše heslo)";
+"One more step to finish the update. Press Return to continue." = "Ještě jeden krok a aktualizace bude hotová. Pokračujte stisknutím Return.";
+"One more step to finish the update. Your Mac asks for its password, then for three permissions. The picture stays on the iMac while you do it." = "Ještě jeden krok a aktualizace bude hotová. Mac bude chtít své heslo a pak tři oprávnění. Obraz mezitím zůstane na iMacu.";
+"The update needs your Mac's password to replace the app." = "Aktualizace potřebuje heslo k Macu, aby mohla nahradit aplikaci.";
+"Allow Changes" = "Povolit změny";
+"Allow Changes on the iMac's Drives" = "Povolit změny na discích iMacu";
+"Allow changes on the iMac's drives?" = "Povolit změny na discích iMacu?";
+"Automatic (Best Available)" = "Automaticky (nejlepší dostupné)";
+"Brightness" = "Jas";
+"Decoding" = "Dekódování";
+"Disconnect" = "Odpojit";
+"Ethernet Cable" = "Ethernetový kabel";
+"Everything is up to date." = "Všechno je aktuální.";
+"Graphics Chip" = "Grafický čip";
+"HDMI (Capture Card)" = "HDMI (záznamová karta)";
+"HDMI (Capture Card) · %@" = "HDMI (záznamová karta) · %@";
+"HDMI Output Mode" = "Režim výstupu HDMI";
+"Its drives are ejected on this Mac first. It starts Revive Display again and connects by itself." = "Nejdřív se na tomto Macu vysunou jeho disky. Znovu spustí Revive Display a sám se připojí.";
+"Its drives are ejected on this Mac first. To switch it on again, press its power button." = "Nejdřív se na tomto Macu vysunou jeho disky. Znovu ho zapnete jeho tlačítkem napájení.";
+"Lock Screen and Wake on the iMac" = "Zamčená obrazovka a probuzení na iMacu";
+"Picks the best connection by itself: Thunderbolt, Ethernet cable, Wi-Fi, then HDMI." = "Sám vybere nejlepší připojení: Thunderbolt, ethernetový kabel, Wi-Fi a pak HDMI.";
+"Processor" = "Procesor";
+"Restart %@?" = "Restartovat %@?";
+"Restart iMac…" = "Restartovat iMac…";
+"Revive Display App %@ is available." = "Revive Display App %@ je k dispozici.";
+"Revive Display OS %@ is available for %@." = "Revive Display OS %@ je k dispozici pro %@.";
+"Settings" = "Nastavení";
+"Shut Down" = "Vypnout";
+"Shut down %@?" = "Vypnout %@?";
+"Shut Down iMac…" = "Vypnout iMac…";
+"Sound Delay" = "Zpoždění zvuku";
+"Switch to Network When the Cable Is Plugged In" = "Po připojení kabelu přejít na síť";
+"The iMac's speakers, for every picture: this app, HDMI and AirPlay." = "Reproduktory iMacu pro každý obraz: tuto aplikaci, HDMI i AirPlay.";
+"Then this Mac can write to them. Always eject them (Finder or this menu) before you switch the iMac off, restart it or pull the Ethernet cable. If the connection drops while something is being written, the drive can be damaged." = "Tento Mac na ně pak může zapisovat. Vždy je vysuňte (Finder nebo tato nabídka), než iMac vypnete, restartujete nebo vytáhnete ethernetový kabel. Když se spojení přeruší během zápisu, disk se může poškodit.";
+"Thunderbolt" = "Thunderbolt";
+"Update %@ to Revive Display %@" = "Aktualizovat %@ na Revive Display %@";
+"Volume" = "Hlasitost";
+"While HDMI is the picture, plugging in the Ethernet or Thunderbolt cable to the iMac switches to the network picture by itself." = "Když jde obraz přes HDMI, po připojení ethernetového kabelu nebo kabelu Thunderbolt k iMacu se sám přepne na obraz po síti.";
+"While this Mac sleeps or restarts, the iMac shows its lock screen; a key on the iMac's keyboard wakes it (Ethernet cable and Wake for network access needed)." = "Když tento Mac spí nebo se restartuje, iMac ukazuje svou zamčenou obrazovku. Probudí ho klávesa na klávesnici iMacu (je potřeba ethernetový kabel a volba „Probouzet kvůli přístupu k síti“).";
+"Wi-Fi" = "Wi-Fi";
+"Accessibility" = "Zpřístupnění";
+"Done. Connecting to your iMac…" = "Hotovo. Připojování k vašemu iMacu…";
+"Local Network" = "Místní síť";
+"Open…" = "Otevřít…";
+"Screen Recording" = "Záznam obrazovky";
+"Set up Revive Display" = "Nastavit Revive Display";
+"So it can find your iMac." = "Aby mohl najít váš iMac.";
+"So the iMac's keyboard and mouse work." = "Aby fungovala klávesnice a myš iMacu.";
+"So your screen can show on the iMac." = "Aby se vaše obrazovka mohla zobrazit na iMacu.";
+"Step 1 of 3: Your Mac asks if Revive Display may find devices on your network. Click Allow." = "Krok 1 ze 3: Mac se ptá, jestli Revive Display smí hledat zařízení ve vaší síti. Klikněte na Povolit.";
+"Step 2 of 3: Your Mac asks about screen recording. Click Open System Settings, then turn on the switch next to Revive Display." = "Krok 2 ze 3: Mac se ptá na záznam obrazovky. Klikněte na Otevřít Nastavení systému a zapněte přepínač vedle Revive Display.";
+"Step 3 of 3: Your Mac asks about Accessibility (for the iMac's keyboard and mouse). Click Open System Settings, then turn on the switch next to Revive Display." = "Krok 3 ze 3: Mac se ptá na Zpřístupnění (pro klávesnici a myš iMacu). Klikněte na Otevřít Nastavení systému a zapněte přepínač vedle Revive Display.";
+"Your Mac has to say yes to three things first. Just follow the line at the bottom." = "Váš Mac musí nejdřív povolit tři věci. Stačí se řídit řádkem dole.";
+"Mirror onto the iMac (again: back)" = "Zrcadlit na iMac (znovu: zpět)";
+"Open Revive Display and connect to the iMac" = "Otevřete Revive Display a připojte se k iMacu";
+"Connect and use the iMac as a second display" = "Připojit a používat iMac jako druhý displej";
+"Sound Delay 10 ms later / earlier" = "Zvuk o 10 ms později / dříve";
+"Update Revive Display to %@" = "Aktualizovat Revive Display na %@";
+"There isn't enough space on %@ for this update. Start macOS on it, open the newest \"Install Revive Display OS\" from revivedisplay.com, remove Revive Display there and install it again. After that, updates work every time." = "Na %@ není dost místa pro tuto aktualizaci. Spusťte na něm macOS, otevřete nejnovější „Install Revive Display OS“ z revivedisplay.com, odstraňte tam Revive Display a nainstalujte ho znovu. Potom budou aktualizace fungovat pokaždé.";
+"Unpacking %@…" = "Rozbaluje se %@…";
+"Unpacking %@… %@" = "Rozbaluje se %@… %@";
+"%@ didn't wake up. It needs an Ethernet cable and Wake for network access (System Settings ▸ Energy)." = "%@ se neprobudil. Potřebuje ethernetový kabel a volbu „Probouzet kvůli přístupu k síti“ (Nastavení systému ▸ Energie).";
+"Back to HDMI." = "Zpět na HDMI.";
+"Connected to %@. Press Command F1 to mirror your screen onto it." = "Připojeno k %@. Stiskněte Command F1 a obrazovka se na něj bude zrcadlit.";
+"Enter Password" = "Zadejte heslo";
+"No signal from the iMac. Back to HDMI." = "Žádný signál z iMacu. Zpět na HDMI.";
+"Nothing is shown on the iMac's screen. Back to HDMI." = "Na obrazovce iMacu nic není. Zpět na HDMI.";
+"to wake %@" = "pro probuzení %@";
+"Touch ID or Enter Password" = "Touch ID nebo zadejte heslo";
+"Waking %@" = "Probouzí se %@";
+"Waking…" = "Probouzení…";
+"Updated to Revive Display %@." = "Aktualizováno na Revive Display %@.";
+
+/* MenuBar.swift */
+"Mouse on the iMac" = "Myš u iMacu";
+
+/* MenuBar.swift */
+"Tracking Speed" = "Rychlost ukazatele";
+
+/* MenuBar.swift */
+"Scrolling Speed" = "Rychlost posouvání";
+
+/* MenuBar.swift */
+"Pointer Acceleration" = "Zrychlení ukazatele";
+
+/* MenuBar.swift */
+"Natural Scrolling" = "Přirozené posouvání";
+
+/* MenuBar.swift */
+"Swap Left and Right Buttons" = "Prohodit levé a pravé tlačítko";
+
+/* MenuBar.swift */
+"Standard Mouse Settings" = "Standardní nastavení myši";
+"%@ is installing the update… %@" = "%@ instaluje aktualizaci… %@";
+"%@ is installing the update: about %@. This can take 15 minutes. So far: %@" = "%@ instaluje aktualizaci: asi %@. Může to trvat 15 minut. Zatím uběhlo: %@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable" = "Mac připojený kabelem právě používá %@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable." = "Mac připojený kabelem právě používá %@.";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers" = "%@ se připojuje jen ke spárovaným počítačům";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers. This Mac is not paired. Use the Ethernet cable or Thunderbolt cable and choose Pair This Mac." = "%@ se připojuje jen ke spárovaným počítačům. Tento Mac není spárovaný. Použijte ethernetový kabel nebo kabel Thunderbolt a zvolte „Spárovat tento Mac“.";
+
+/* MenuBar.swift */
+"%@ only connects with a cable" = "%@ se připojuje jen kabelem";
+
+/* MenuBar.swift */
+"%@ only connects with a cable. Use an Ethernet cable or a Thunderbolt cable." = "%@ se připojuje jen kabelem. Použijte ethernetový kabel nebo kabel Thunderbolt.";
+
+/* MenuBar.swift */
+"(this Mac)" = "(tento Mac)";
+
+/* MenuBar.swift */
+"Any computer on the same Wi-Fi or network as the iMac can connect to it, but only when no Mac is connected with a cable. Choose this if your Mac and iMac are not connected by a cable." = "K iMacu se může připojit jakýkoli počítač ve stejné síti Wi-Fi nebo ve stejné síti jako iMac, ale jen když není kabelem připojený žádný Mac. Zvolte to, pokud váš Mac a iMac nejsou propojené kabelem.";
+
+/* MenuBar.swift */
+"Anyone on my Wi-Fi" = "Kdokoli v mé síti Wi-Fi";
+
+/* MenuBar.swift */
+"Anyone on the Wi-Fi can connect only when no Mac is connected with a cable." = "Kdokoli v síti Wi-Fi se může připojit, jen když není kabelem připojený žádný Mac.";
+
+/* MenuBar.swift */
+"Block Everything Else (Firewall)" = "Blokovat vše ostatní (firewall)";
+
+/* MenuBar.swift */
+"Choose Pair This Mac, then switch on Only Paired Computers." = "Zvolte „Spárovat tento Mac“ a pak zapněte „Jen spárované počítače“.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to change this." = "Propojte tento Mac s iMacem ethernetovým kabelem nebo kabelem Thunderbolt, abyste to mohli změnit.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to pair it." = "Propojte tento Mac s iMacem ethernetovým kabelem nebo kabelem Thunderbolt, abyste ho mohli spárovat.";
+
+/* MenuBar.swift */
+"Connection Security" = "Zabezpečení připojení";
+
+/* MenuBar.swift */
+"Every computer on the list has to be paired again. Only paired computers is switched off." = "Každý počítač v seznamu se musí spárovat znovu. „Jen spárované počítače“ se vypne.";
+
+/* MenuBar.swift */
+"Extra protection (off by default)" = "Další ochrana (ve výchozím stavu vypnutá)";
+
+/* MenuBar.swift */
+"It can connect even when only paired computers are allowed." = "Může se připojit, i když jsou povolené jen spárované počítače.";
+
+/* MenuBar.swift */
+"It can only connect again if you pair it again." = "Znovu se bude moct připojit, jen když ho spárujete znovu.";
+
+/* MenuBar.swift */
+"Off by default. Switch it on and this iMac talks only to the computers on this list." = "Ve výchozím stavu vypnuto. Když to zapnete, tento iMac komunikuje jen s počítači v tomto seznamu.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, the iMac ignores every computer except a Mac plugged in with an Ethernet cable or a Thunderbolt cable. They can't even see it. AirPlay is off too. If you get locked out, hold Control, Option and P for 5 seconds on the iMac." = "Ve výchozím stavu vypnuto. Když je to zapnuté, iMac ignoruje všechny počítače kromě Macu připojeného ethernetovým kabelem nebo kabelem Thunderbolt. Ostatní ho ani neuvidí. AirPlay je také vypnutý. Pokud přijdete o přístup, podržte na iMacu 5 sekund Control, Option a P.";
+
+/* MenuBar.swift */
+"Only a Mac plugged into the iMac with an Ethernet cable or a Thunderbolt cable can connect. Nobody else on your Wi-Fi or network can see it." = "Připojit se může jen Mac zapojený do iMacu ethernetovým kabelem nebo kabelem Thunderbolt. Nikdo jiný ve vaší síti Wi-Fi ani síti ho neuvidí.";
+
+/* MenuBar.swift */
+"Only Paired Computers May Connect" = "Připojit se smějí jen spárované počítače";
+
+/* MenuBar.swift */
+"Only with a cable" = "Jen kabelem";
+
+/* MenuBar.swift */
+"Pair This Mac" = "Spárovat tento Mac";
+
+/* MenuBar.swift */
+"Pair this Mac first" = "Nejdřív spárujte tento Mac";
+
+/* MenuBar.swift */
+"Paired Computers" = "Spárované počítače";
+
+/* MenuBar.swift */
+"Plug this Mac into the iMac with an Ethernet cable or a Thunderbolt cable. To let Macs on your Wi-Fi connect, choose Anyone on my Wi-Fi in the iMac menu, under Connection Security." = "Zapojte tento Mac do iMacu ethernetovým kabelem nebo kabelem Thunderbolt. Aby se mohly připojit Macy ve vaší síti Wi-Fi, zvolte v nabídce iMacu v části „Zabezpečení připojení“ možnost „Kdokoli v mé síti Wi-Fi“.";
+
+/* MenuBar.swift */
+"This Mac can't pair right now" = "Tento Mac se teď nemůže spárovat";
+
+/* MenuBar.swift */
+"This Mac is not paired. With an Ethernet cable or a Thunderbolt cable straight to the iMac, you can pair it now." = "Tento Mac není spárovaný. Ethernetovým kabelem nebo kabelem Thunderbolt přímo do iMacu ho teď můžete spárovat.";
+
+/* MenuBar.swift */
+"This Mac is paired with %@" = "Tento Mac je spárovaný s %@";
+
+/* MenuBar.swift */
+"Unpair %@?" = "Zrušit spárování s %@?";
+
+/* MenuBar.swift */
+"Unpair %@…" = "Zrušit spárování s %@…";
+
+/* MenuBar.swift */
+"Unpair all computers?" = "Zrušit spárování všech počítačů?";
+
+/* MenuBar.swift */
+"Unpair All Computers…" = "Zrušit spárování všech počítačů…";
+
+/* MenuBar.swift */
+"Who can connect to your iMac?" = "Kdo se může připojit k vašemu iMacu?";
+
+/* MenuBar.swift */
+"You can change this any time in the iMac menu, under Connection Security." = "Můžete to kdykoli změnit v nabídce iMacu v části „Zabezpečení připojení“.";
+
+/* Password.swift */
+"OK" = "OK";
+
+/* UpdatesFlow.swift */
+"%@ couldn't be reached. When it is connected, open Updates and update it there." = "%@ není dostupný. Až bude připojený, otevřete Aktualizace a aktualizujte ho tam.";
+
+/* Encryption.swift */
+"%@ has a different key than before" = "%@ má jiný bezpečnostní klíč než dřív";
+
+/* UpdatesFlow.swift */
+"%@ was not changed." = "%@ nebyl změněn.";
+
+/* MenuBar.swift */
+"Connect at Login" = "Připojit při přihlášení";
+
+/* Encryption.swift */
+"Don't Connect" = "Nepřipojovat";
+
+/* Encryption.swift */
+"Encrypted" = "Šifrováno";
+
+/* Encryption.swift */
+"Forget" = "Zapomenout";
+
+/* MenuBar.swift */
+"Forget the Saved Key…" = "Zapomenout uložený bezpečnostní klíč…";
+
+/* Encryption.swift */
+"Forget the saved key of %@?" = "Zapomenout uložený bezpečnostní klíč pro %@?";
+
+/* MenuBar.swift */
+"No iMac is connected. Only Revive Display is updated." = "Není připojený žádný iMac. Aktualizuje se jen Revive Display.";
+
+/* Encryption.swift */
+"Not connected. %@ used encryption before, and this Mac does not connect without it." = "Nepřipojeno. %@ dřív používal šifrování a tento Mac se bez něj nepřipojí.";
+
+/* Encryption.swift */
+"Not connected. The key of %@ has changed." = "Nepřipojeno. Bezpečnostní klíč pro %@ se změnil.";
+
+/* Encryption.swift */
+"Not encrypted. %@ did not accept an encrypted connection." = "Nešifrováno. %@ nepřijal šifrované připojení.";
+
+/* Encryption.swift */
+"Not encrypted. Please update the iMac." = "Nešifrováno. Aktualizujte prosím iMac.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, Revive Display connects to your iMac by itself after you log in. When it is off, it waits until you press ⌘⌥F1 or choose Connect Now." = "Ve výchozím stavu vypnuto. Když je to zapnuté, Revive Display se po vašem přihlášení připojí k vašemu iMacu sám. Když je to vypnuté, počká, až stisknete ⌘⌥F1 nebo zvolíte Připojit nyní.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, a Mac plugged into this iMac with a Thunderbolt cable sees it as a plain display, 1920 × 1080, with no app on that Mac. When Revive Display connects, it takes over with the sharp picture. Works on the 27-inch iMac from late 2015." = "Ve výchozím stavu vypnuto. Když je to zapnuté, Mac zapojený do tohoto iMacu kabelem Thunderbolt ho vidí jako obyčejný displej 1920 × 1080, bez aplikace v tom Macu. Když se Revive Display připojí, převezme ho a ukáže ostrý obraz. Funguje na 27palcovém iMacu z konce roku 2015.";
+
+/* Encryption.swift */
+"Saved key: %@. New key: %@." = "Uložený bezpečnostní klíč: %@. Nový bezpečnostní klíč: %@.";
+
+/* UpdatesFlow.swift */
+"Step 1 of 2: Revive Display app" = "Krok 1 ze 2: aplikace Revive Display";
+
+/* UpdatesFlow.swift */
+"Step 2 of 2: %@" = "Krok 2 ze 2: %@";
+
+/* Encryption.swift */
+"The next connection saves the key that %@ shows then. Do this after the iMac was installed again." = "Při příštím připojení se uloží bezpečnostní klíč, který %@ tehdy ukáže. Udělejte to poté, co byl iMac nainstalován znovu.";
+
+/* MenuBar.swift */
+"This Mac remembers the key of every iMac it connects to, and does not connect to an iMac that shows another one." = "Tento Mac si pamatuje bezpečnostní klíč každého iMacu, ke kterému se připojuje, a nepřipojí se k iMacu, který ukáže jiný.";
+
+/* Encryption.swift */
+"This happens when the iMac was installed again. It can also mean another computer is pretending to be %@. This Mac did not connect." = "To se stane, když byl iMac nainstalován znovu. Může to také znamenat, že se jiný počítač vydává za %@. Tento Mac se nepřipojil.";
+
+/* MenuBar.swift */
+"Thunderbolt Display" = "Displej Thunderbolt";
+
+/* Encryption.swift */
+"Trust the New Key" = "Důvěřovat novému bezpečnostnímu klíči";
+
+/* MenuBar.swift */
+"Try Again" = "Zkusit znovu";
+
+/* MenuBar.swift */
+"Update Now" = "Aktualizovat nyní";
+"Drives, camera and microphones need a Thunderbolt or Ethernet cable straight to the iMac" = "Disky, kamera a mikrofony potřebují kabel Thunderbolt nebo ethernetový kabel vedený přímo do iMacu";
+"Show Connection Messages" = "Zobrazovat zprávy o připojení";
+
+/* MenuBar.swift */
+"Restart this Mac to finish the camera update" = "Restartujte tento Mac, aby se dokončila aktualizace kamery";

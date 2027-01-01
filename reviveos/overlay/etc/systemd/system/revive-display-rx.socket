@@ -1,0 +1,17 @@
+[Unit]
+Description=Revive Display receiver (picture from the Revive Display Mac app, TCP 47810)
+
+[Socket]
+ListenStream=47810
+Accept=yes
+# A Mac that vanished (killed app, cable out, sleep) is noticed within ~20 s and its slot freed:
+# otherwise dead connections pile up until the limit is reached and the Mac can't connect again.
+KeepAlive=yes
+KeepAliveTimeSec=10
+KeepAliveIntervalSec=3
+KeepAliveProbes=3
+MaxConnections=4
+NoDelay=true
+
+[Install]
+WantedBy=sockets.target

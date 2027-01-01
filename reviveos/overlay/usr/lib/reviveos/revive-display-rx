@@ -1,0 +1,173 @@
+#!/bin/sh
+# Revive Display: shows the picture the Revive Display Mac app sends, full screen.
+# Started by revive-display-rx.socket (as root) for each Mac that connects, with the TCP stream on stdin.
+# The stream is plain H.264 (Annex B); the Mac ends every frame with an access unit delimiter.
+#
+# Two ways to show it (/etc/reviveos/display.conf):
+#   PRESENT=kms         (default) revive-kms-present: straight to the graphics chip, both 5K tiles flipped
+#                       together (no tear down the middle), no compositor in between (less lag). The
+#                       display session (cage: Ready screen, AirPlay) pauses while a Mac is streaming.
+#   PRESENT=compositor  GStreamer window inside the display session (DECODER=cpu|va).
+PRESENT=kms
+DECODER=cpu
+[ -r /etc/reviveos/display.conf ] && . /etc/reviveos/display.conf
+
+# What is on the iMac's screen, every change, in the system log:  journalctl -t revive-screen
+# (Mike, 2026-12-25: the screen kept flipping between a lock screen and a desktop. Two Macs were taking the screen from
+# each other every 10 s, and nothing said so in one place.)
+flip() { logger -t revive-screen "$*" 2>/dev/null; }
+how() {       # how this Mac's picture comes in
+    case "${REMOTE_ADDR:-}" in *%thunderbolt*) echo "over the Thunderbolt cable"; return ;; esac
+    if /usr/lib/reviveos/revive-direct-link "${REMOTE_ADDR:-}" 2>/dev/null; then echo "over a direct cable"; else echo "over Wi-Fi or the network"; fi
+}
+
+if [ "$1" != --compositor ]; then
+    echo "Revive Display stream from ${REMOTE_ADDR:-?}"
+    # Revive Display password: only a Mac that has proved it (on the settings connection) gets the screen.
+    /usr/lib/reviveos/revive-auth wait-allowed || exit 0
+    # The frames-shown-per-second log (/run/reviveos/fps/fps.log): written by revive-kms-present (root) or, in the window
+    # path, by revive-fps-log running as the user revive, so the folder belongs to revive.
+    mkdir -p /run/reviveos/fps && chown revive /run/reviveos/fps 2>/dev/null
+    # --check: the old graphics driver (radeon) can't do it. Asked first: trying it closed the Ready session for nothing.
+    if [ "$PRESENT" = kms ] && [ -x /usr/local/bin/revive-kms-present ] && [ ! -e /run/reviveos/kms-failed ] \
+       && /usr/local/bin/revive-kms-present --check; then
+        echo "output: direct (KMS)"
+        # The picture session (Ready) stops first, as before 2026-12-19. Taking the screen over from a paused Ready
+        # session (no black moment) failed on the shop iMac with "commit failed: Invalid argument" on every frame:
+        # Ready stayed on screen while the Mac sent its picture (2026-12-21). Back to the proven way until that is
+        # solved and tested.
+        # The Mac's picture over the Thunderbolt cable as a display (tb-show, 1920 x 1080, no app needed) holds the screen
+        # until the app's picture comes: it stops first, or this stream could not take the screen (Mike, 2026-12-24:
+        # Thunderbolt without the app, the app's sharper picture as soon as it connects). tb-display.py sees the app's
+        # connection too and makes no try while it lasts.
+        before="Ready or nothing"
+        systemctl is-active -q revive-capture.service 2>/dev/null && before="the HDMI picture"
+        if systemctl is-active -q tb-show.service 2>/dev/null; then
+            echo "Thunderbolt display picture stops for this stream"
+            before="display only (the Mac's picture over the Thunderbolt cable)"
+            systemctl stop tb-show.service 2>/dev/null
+        fi
+        pgrep -f '^/usr/local/bin/revive-kms-present$' >/dev/null 2>&1 && before="ANOTHER app picture, which stops"
+        flip "app picture from ${REMOTE_ADDR:-?} ($(how)) takes the screen; before it: $before"
+        systemctl kill --signal=SIGKILL revive-display.service 2>/dev/null
+        systemctl stop revive-display.service revive-blank.service revive-capture.service 2>/dev/null
+        # A Mac that connects while the iMac still starts up: the boot screen holds the screen until the picture
+        # session takes over, and that session never starts next to a stream (revive-display.service). So the boot
+        # screen quits here, leaving its last frame (iMac1 2026-12-21: stuck on the boot screen after a restart).
+        pidof plymouthd >/dev/null 2>&1 && plymouth quit --retain-splash 2>/dev/null
+        started=$(date +%s)
+        /usr/lib/reviveos/revive-av on            # sound, mic, camera: only while a picture is showing
+        # The newest stream gets the screen: an older one still running stops now (both took the screen back from
+        # each other many times a second, 2026-12-18). Its own revive-display-rx then sees "another stream".
+        # (by its command line: "pkill -x revive-kms-present" never matched, process names stop at 15 characters)
+        pkill -f '^/usr/local/bin/revive-kms-present$' 2>/dev/null && sleep 0.3
+        /usr/local/bin/revive-kms-present
+        rc=$?
+        # Stopped (143/137) because a newer stream took over is not a failure: counting it made the iMac fall back to
+        # the slow compositor until the next start (2026-12-18).
+        if [ "$rc" -ne 0 ] && [ "$rc" -ne 143 ] && [ "$rc" -ne 137 ] && [ $(( $(date +%s) - started )) -lt 5 ]; then
+            mkdir -p /run/reviveos && touch /run/reviveos/kms-failed
+            echo "direct output failed ($rc): using the compositor until the next boot"
+        fi
+        # A newer stream may already be showing (the Mac reconnected, e.g. after sleep): then leave the screen to
+        # it. Starting the Ready screen now would take the screen away from that stream.
+        flip "app picture from ${REMOTE_ADDR:-?} ended (code $rc) after $(( $(date +%s) - started )) s; next: $(if pidof revive-kms-present >/dev/null; then echo "a newer app picture has the screen"; elif [ -e /run/reviveos/screen-off ]; then echo "screen off"; else echo "Ready"; fi)"
+        if pidof revive-kms-present >/dev/null; then
+            echo "another stream is showing: not starting the Ready screen"
+        # screen asleep stays asleep after the stream: hold it off instead of showing Ready
+        elif [ -e /run/reviveos/screen-off ]; then
+            systemctl reset-failed revive-blank.service 2>/dev/null
+            systemd-run --quiet --unit=revive-blank /usr/local/bin/revive-kms-present --blank
+        else
+            # The graphics chip must be free first: started right after the stream, the screen session was refused
+            # (cage: "amdgpu_cs_ctx_create2 failed (-13)") and the screen stayed black (Home, 2026-12-18). A second
+            # later it works; and if it was refused anyway, once more.
+            # A capture stick plugged in: back to the HDMI picture at once (it draws straight to the screen, no
+            # graphics-chip context, so it needs no pause; the HDMI picture comes first, Mike 2026-12-18). Without a
+            # stick revive-capture ends at once and the screen session starts after the pause below.
+            # a direct-output failure earlier (the old, slower way took over) gets another try after every stream:
+            # it used to stay on the old way until a restart, with its pointer stuck in the middle (2026-12-18)
+            rm -f /run/reviveos/capture-kms-failed
+            if [ -x /usr/lib/reviveos/revive-capture ]; then
+                systemctl start revive-capture.service
+                sleep 2
+            fi
+            if ! systemctl is-active -q revive-capture.service; then
+                sleep 1
+                systemctl start revive-display.service
+            fi
+            sleep 4
+            if journalctl -u revive-display.service --since "-6 s" -o cat 2>/dev/null | grep -q "amdgpu_cs_ctx_create2 failed"; then
+                echo "the screen session didn't get the graphics chip: starting it again"
+                systemctl restart revive-display.service
+            fi
+        fi
+        /usr/lib/reviveos/revive-av off
+        exit "$rc"
+    fi
+    # The window needs the picture session. Without it GStreamer drew straight to the graphics chip: a distorted picture
+    # (Late 2014 iMac, 2026-12-22).
+    if ! systemctl is-active -q revive-display.service; then
+        echo "the picture session isn't running: starting it"
+        systemctl stop revive-blank.service 2>/dev/null
+        rm -f /run/user/"$(id -u revive)"/wayland-*
+        systemctl start revive-display.service
+        for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+            ls /run/user/"$(id -u revive)"/wayland-* >/dev/null 2>&1 && break; sleep 0.25
+        done
+        sleep 0.5
+    fi
+    /usr/lib/reviveos/revive-av on
+    runuser -u revive -- "$0" --compositor
+    rc=$?
+    /usr/lib/reviveos/revive-av off
+    exit "$rc"
+fi
+
+# ---- compositor path (runs as user revive inside the display session)
+export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+if [ -z "$WAYLAND_DISPLAY" ]; then
+    for s in "$XDG_RUNTIME_DIR"/wayland-*; do
+        case "$s" in *.lock) continue ;; esac
+        [ -S "$s" ] && WAYLAND_DISPLAY=$(basename "$s") && break
+    done
+    export WAYLAND_DISPLAY
+fi
+[ -n "$WAYLAND_DISPLAY" ] || { echo "no picture session to show the picture in"; exit 1; }
+export GST_GL_WINDOW=wayland          # never straight to the graphics chip, past the session
+echo "output: compositor window (display $WAYLAND_DISPLAY)"
+
+# Runs the pipeline given as arguments (without its last element) and ends the script. The last element counts the frames
+# really shown: fpsdisplaysink around glimagesink, one line every 5 s in /run/reviveos/fps/fps.log (revive-fps-log; Mike,
+# 2026-12-24). Without fpsdisplaysink or revive-fps-log it is the plain glimagesink as before. The exit code of
+# gst-launch-1.0 is kept (it goes round through file descriptor 4).
+show_gst() {
+    if [ -x /usr/lib/reviveos/revive-fps-log ] && gst-inspect-1.0 fpsdisplaysink >/dev/null 2>&1; then
+        exec 3>&1
+        rc=$( { { gst-launch-1.0 -v "$@" ! fpsdisplaysink video-sink=glimagesink sync=false text-overlay=false fps-update-interval=5000 2>&1
+                  echo $? >&4; } | /usr/lib/reviveos/revive-fps-log >&3; } 4>&1 )
+        exit "${rc:-1}"
+    fi
+    exec gst-launch-1.0 "$@" ! glimagesink sync=false
+}
+
+if [ "$DECODER" = va ]; then
+    # The graphics chip decodes (VA-API). Fails on the 2015 Radeon (tested 2026-12-12), kept for other iMacs.
+    echo "decoder: VA-API (graphics chip)"
+    show_gst fdsrc fd=0 blocksize=262144 \
+        ! typefind \
+        ! h264parse ! video/x-h264,alignment=au \
+        ! vah264dec \
+        ! queue max-size-buffers=1 max-size-time=0 max-size-bytes=0 leaky=downstream
+fi
+
+# Decoding on the CPU: the 4 slices of one frame on 4 cores (slice threads; frame threads would hold frames back).
+# std-compliance=normal: "auto" means strict here, and strict holds 12 frames back when the stream doesn't say that
+# nothing is reordered (Mac app 0.65; found 2026-12-23). Colour conversion is left to the GPU (glimagesink): I420 shows
+# correctly there and saves a CPU pass per frame (tested 2026-12-12).
+echo "decoder: CPU"
+show_gst fdsrc fd=0 blocksize=262144 \
+    ! typefind \
+    ! h264parse ! video/x-h264,alignment=au \
+    ! avdec_h264 std-compliance=normal thread-type=slice max-threads="${REVIVE_DECODE_THREADS:-4}" \
+    ! queue max-size-buffers=1 max-size-time=0 max-size-bytes=0 leaky=downstream

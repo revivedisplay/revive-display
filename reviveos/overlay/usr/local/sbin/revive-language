@@ -1,0 +1,16 @@
+#!/bin/sh
+# revive-language [code]: the language of the iMac's own screens (Ready, Shutting down, Restarting).
+# Codes: en, es, fr, de, it, zh-Hans, pt-BR and the rest of the 28 (folders in /usr/share/reviveos/screens). Kept in /etc/reviveos/language.
+# Revive Display sets it to its own language when it connects; revive-update re-applies it after an update.
+# Without a code: prints the current one.
+S=/usr/share/reviveos/screens
+T=/usr/share/plymouth/themes/reviveos
+cur=$(cat /etc/reviveos/language 2>/dev/null || echo en)
+[ -n "$1" ] || { echo "$cur"; exit 0; }
+case "$1" in */*|.*) echo "bad language" >&2; exit 1 ;; esac
+[ -d "$S/$1" ] || { echo "no screens for $1" >&2; exit 1; }
+mkdir -p /etc/reviveos
+echo "$1" > /etc/reviveos/language
+# Plymouth reads these at power-off / restart from the theme folder
+for f in shutdown.png restart.png; do [ -f "$S/$1/$f" ] && cp "$S/$1/$f" "$T/$f"; done
+echo "$1"

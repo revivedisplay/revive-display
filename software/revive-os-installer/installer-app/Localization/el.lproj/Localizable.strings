@@ -1,0 +1,402 @@
+/* Install Revive Display: Ελληνικά. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"1. Click the monitor icon in the menu bar and choose Restart as Display." = "1. Κάντε κλικ στο εικονίδιο οθόνης στη γραμμή μενού και επιλέξτε «Επανεκκίνηση ως οθόνη».";
+
+/* main.swift */
+"1. The drive is ejected: unplug it and plug it into the iMac." = "1. Ο δίσκος αποβλήθηκε: αποσυνδέστε τον και συνδέστε τον στο iMac.";
+
+/* main.swift */
+"2. Start the iMac and hold the Option key until the start-up disks appear, then pick Revive Display." = "2. Ξεκινήστε το iMac και κρατήστε πατημένο το πλήκτρο Option μέχρι να εμφανιστούν οι δίσκοι εκκίνησης και μετά επιλέξτε Revive Display.";
+
+/* main.swift */
+"2. The iMac starts Revive Display. If macOS starts instead, restart and hold the Option key, then pick Revive Display." = "2. Το iMac ξεκινά το Revive Display. Αν ξεκινήσει το macOS, επανεκκινήστε κρατώντας πατημένο το πλήκτρο Option και μετά επιλέξτε Revive Display.";
+
+/* main.swift */
+"2. When the iMac starts, hold the Option key until the start-up disks appear, then pick Revive Display (needed once)." = "2. Όταν ξεκινά το iMac, κρατήστε πατημένο το πλήκτρο Option μέχρι να εμφανιστούν οι δίσκοι εκκίνησης και μετά επιλέξτε Revive Display (χρειάζεται μία φορά).";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on the iMac starts Revive Display by itself while the drive is plugged in." = "3. Το Revive Display ολοκληρώνει τη ρύθμισή του. Από εκεί και πέρα, το iMac ξεκινά μόνο του το Revive Display όσο ο δίσκος είναι συνδεδεμένος.";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on this iMac starts Revive Display by itself." = "3. Το Revive Display ολοκληρώνει τη ρύθμισή του. Από εκεί και πέρα, αυτό το iMac ξεκινά μόνο του το Revive Display.";
+
+/* main.swift */
+"Adding the Revive Display menu…" = "Προσθήκη του μενού Revive Display…";
+
+/* main.swift */
+"Adding the start-up files and your settings…" = "Προσθήκη των αρχείων εκκίνησης και των ρυθμίσεών σας…";
+
+/* main.swift */
+"AirPlay password" = "Συνθηματικό AirPlay";
+
+/* main.swift */
+"Asked once on each Mac that connects. Empty: no password." = "Ζητείται μία φορά σε κάθε Mac που συνδέεται. Κενό: χωρίς συνθηματικό.";
+
+/* main.swift */
+"Back" = "Πίσω";
+
+/* main.swift */
+"Back to macOS: hold Option at start-up and pick macOS." = "Πίσω στο macOS: κρατήστε πατημένο το Option κατά την εκκίνηση και επιλέξτε macOS.";
+
+/* main.swift */
+"Cancel" = "Ακύρωση";
+
+/* main.swift */
+"Checking what was written…" = "Έλεγχος όσων γράφτηκαν…";
+
+/* main.swift */
+"Checking…" = "Έλεγχος…";
+
+/* main.swift */
+"Clean Up" = "Καθαρισμός";
+
+/* main.swift */
+"Clean Up removes what may be left: the Revive Display menu, its settings and its files." = "Ο Καθαρισμός αφαιρεί ό,τι μπορεί να έχει μείνει: το μενού Revive Display, τις ρυθμίσεις και τα αρχεία του.";
+
+/* main.swift */
+"Cleaning up…" = "Καθαρισμός…";
+
+/* main.swift */
+"Confirm" = "Επιβεβαίωση";
+
+/* main.swift */
+"Continue" = "Συνέχεια";
+
+/* main.swift */
+"Copy" = "Αντιγραφή";
+
+/* main.swift */
+"Cut" = "Αποκοπή";
+
+/* main.swift */
+"Deleting the Revive Display partitions…" = "Διαγραφή των διαμερισμάτων Revive Display…";
+
+/* main.swift */
+"Display password" = "Συνθηματικό οθόνης";
+
+/* main.swift */
+"Display password: %@   AirPlay password: %@" = "Συνθηματικό οθόνης: %@   Συνθηματικό AirPlay: %@";
+
+/* main.swift */
+"Done" = "Τέλος";
+
+/* main.swift */
+"Done." = "Έγινε.";
+
+/* main.swift */
+"Edit" = "Επεξεργασία";
+
+/* main.swift */
+"Erase %@?" = "Διαγραφή του %@;";
+
+/* main.swift */
+"Erasing the drive…" = "Διαγραφή του δίσκου…";
+
+/* main.swift */
+"Everything can be undone: Remove Revive Display… in the menu deletes it and gives macOS the space back." = "Όλα μπορούν να αναιρεθούν: η «Αφαίρεση Revive Display…» στο μενού το διαγράφει και επιστρέφει τον χώρο στο macOS.";
+
+/* main.swift */
+"Everything it added is cleaned up. macOS, your apps and your files were not touched." = "Ό,τι πρόσθεσε καθαρίστηκε. Το macOS, οι εφαρμογές και τα αρχεία σας δεν αγγίχτηκαν.";
+
+/* main.swift */
+"Everything on this drive is erased." = "Όλα όσα υπάρχουν σε αυτόν τον δίσκο διαγράφονται.";
+
+/* main.swift */
+"Everything Revive Display added is cleaned up too: the Revive Display menu, its login item and settings, the start-up entries and its saved files." = "Καθαρίζονται επίσης όλα όσα πρόσθεσε το Revive Display: το μενού Revive Display, το στοιχείο σύνδεσης και οι ρυθμίσεις του, οι καταχωρίσεις εκκίνησης και τα αποθηκευμένα αρχεία του.";
+
+/* main.swift */
+"External drive (USB stick, SD card, external disk):" = "Εξωτερική μονάδα (μονάδα flash USB, κάρτα SD, εξωτερικός δίσκος):";
+
+/* main.swift */
+"Giving macOS its space back…" = "Επιστροφή του χώρου στο macOS…";
+
+/* main.swift */
+"How the display shows up on your Macs and for AirPlay." = "Πώς εμφανίζεται η οθόνη στα Mac σας και στο AirPlay.";
+
+/* main.swift */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Έχω δημιουργήσει αντίγραφο ασφαλείας των δεδομένων αυτής της συσκευής και συμφωνώ ότι οποιαδήποτε απώλεια δεδομένων είναι δική μου ευθύνη.";
+
+/* main.swift */
+"Install" = "Εγκατάσταση";
+
+/* main.swift */
+"Install Revive Display" = "Install Revive Display";
+
+/* main.swift */
+"Installer, version %@" = "Πρόγραμμα εγκατάστασης, έκδοση %@";
+
+/* main.swift */
+"Installing Revive Display" = "Εγκατάσταση του Revive Display";
+
+/* main.swift */
+"iPhones, iPads and Macs ask for it once. Empty: no password." = "Τα iPhone, iPad και Mac το ζητούν μία φορά. Κενό: χωρίς συνθηματικό.";
+
+/* main.swift */
+"Leave empty to connect with an Ethernet cable or a Thunderbolt cable." = "Αφήστε το κενό για σύνδεση με καλώδιο Ethernet ή καλώδιο Thunderbolt.";
+
+/* main.swift */
+"macOS gives 15 GB of its free space to Revive Display. This is done without deleting anything, but any change to a disk can go wrong (power cut, a failing disk, a damaged file system)." = "Το macOS δίνει 15 GB από τον ελεύθερο χώρο του στο Revive Display. Αυτό γίνεται χωρίς να διαγραφεί τίποτα, αλλά οποιαδήποτε αλλαγή σε δίσκο μπορεί να πάει στραβά (διακοπή ρεύματος, δίσκος που χαλάει, κατεστραμμένο σύστημα αρχείων).";
+
+/* main.swift */
+"macOS's disk was put back as it was." = "Ο δίσκος του macOS επανήλθε όπως ήταν.";
+
+/* main.swift */
+"Making room…" = "Δημιουργία χώρου…";
+
+/* main.swift */
+"Name" = "Όνομα";
+
+/* main.swift */
+"No backup yet? Quit the installer, make a Time Machine backup, then start again." = "Δεν έχετε ακόμα αντίγραφο ασφαλείας; Τερματίστε το πρόγραμμα εγκατάστασης, δημιουργήστε αντίγραφο ασφαλείας Time Machine και ξεκινήστε ξανά.";
+
+/* main.swift */
+"No Revive Display found on this Mac's disk or on a plugged-in drive." = "Δεν βρέθηκε Revive Display στον δίσκο αυτού του Mac ή σε συνδεδεμένο δίσκο.";
+
+/* main.swift */
+"none" = "κανένα";
+
+/* main.swift */
+"None found. Plug one in: it shows up here." = "Δεν βρέθηκε κανένας. Συνδέστε έναν: θα εμφανιστεί εδώ.";
+
+/* main.swift */
+"Not possible: %@" = "Δεν είναι δυνατό: %@";
+
+/* main.swift */
+"optional" = "προαιρετικό";
+
+/* main.swift */
+"Paste" = "Επικόλληση";
+
+/* main.swift */
+"Please wait until it is finished. Stopping now could leave the disk half done." = "Περιμένετε μέχρι να ολοκληρωθεί. Αν το σταματήσετε τώρα, ο δίσκος μπορεί να μείνει μισοτελειωμένος.";
+
+/* main.swift */
+"Preparing…" = "Προετοιμασία…";
+
+/* main.swift */
+"Quit" = "Τερματισμός";
+
+/* main.swift */
+"Quit Installer" = "Τερματισμός προγράμματος εγκατάστασης";
+
+/* main.swift */
+"Ready to install" = "Έτοιμο για εγκατάσταση";
+
+/* main.swift */
+"Remove" = "Αφαίρεση";
+
+/* main.swift */
+"Remove Revive Display" = "Αφαίρεση Revive Display";
+
+/* main.swift */
+"Remove Revive Display from this iMac?" = "Αφαίρεση του Revive Display από αυτό το iMac;";
+
+/* main.swift */
+"Remove Revive Display…" = "Αφαίρεση Revive Display…";
+
+/* main.swift */
+"Removing Revive Display" = "Αφαίρεση του Revive Display";
+
+/* main.swift */
+"Revive Display %@ goes onto: %@" = "Το Revive Display %@ θα μπει σε: %@";
+
+/* main.swift */
+"Revive Display and its partitions are deleted and macOS gets its space back. macOS, your apps and your files are not touched." = "Το Revive Display και τα διαμερίσματά του διαγράφονται και το macOS παίρνει πίσω τον χώρο του. Το macOS, οι εφαρμογές και τα αρχεία σας δεν αγγίζονται.";
+
+/* main.swift */
+"Revive Display is being installed" = "Το Revive Display εγκαθίσταται";
+
+/* main.swift */
+"Revive Display is installed" = "Το Revive Display εγκαταστάθηκε";
+
+/* main.swift */
+"Revive Display is removed" = "Το Revive Display αφαιρέθηκε";
+
+/* main.swift */
+"Revive Display turns this iMac into a display for another Mac." = "Το Revive Display μετατρέπει αυτό το iMac σε οθόνη για άλλο Mac.";
+
+/* main.swift */
+"Revive Display was not installed" = "Το Revive Display δεν εγκαταστάθηκε";
+
+/* main.swift */
+"Revive Display was not removed" = "Το Revive Display δεν αφαιρέθηκε";
+
+/* main.swift */
+"Select All" = "Επιλογή όλων";
+
+/* main.swift */
+"set" = "ορίστηκε";
+
+/* main.swift */
+"Settings" = "Ρυθμίσεις";
+
+/* main.swift */
+"Settings (all optional, can be changed later)" = "Ρυθμίσεις (όλες προαιρετικές, μπορούν να αλλάξουν αργότερα)";
+
+/* main.swift */
+"Settings for: %@" = "Ρυθμίσεις για: %@";
+
+/* main.swift */
+"Show passwords" = "Εμφάνιση συνθηματικών";
+
+/* main.swift */
+"Show the Log" = "Εμφάνιση αρχείου καταγραφής";
+
+/* main.swift */
+"Takes Revive Display off this iMac or off a drive, and cleans up everything it added." = "Αφαιρεί το Revive Display από αυτό το iMac ή από έναν δίσκο και καθαρίζει ό,τι πρόσθεσε.";
+
+/* main.swift */
+"The drive is empty now and called Untitled. Everything Revive Display added to this Mac is cleaned up too." = "Ο δίσκος είναι τώρα άδειος και ονομάζεται Untitled. Καθαρίστηκαν επίσης όλα όσα πρόσθεσε το Revive Display σε αυτό το Mac.";
+
+/* main.swift */
+"The drive is erased back to an empty drive (called Untitled). Everything on it is deleted." = "Ο δίσκος διαγράφεται και γίνεται ξανά άδειος (με όνομα Untitled). Όλα όσα περιέχει διαγράφονται.";
+
+/* main.swift */
+"The installer puts Revive Display either on this iMac's own disk, next to macOS (15 GB; macOS, your apps and your files stay as they are), or on an external drive: a USB stick, an SD card or an external disk." = "Το πρόγραμμα εγκατάστασης τοποθετεί το Revive Display είτε στον δίσκο αυτού του iMac, δίπλα στο macOS (15 GB· το macOS, οι εφαρμογές και τα αρχεία σας μένουν όπως είναι), είτε σε εξωτερική μονάδα: μονάδα flash USB, κάρτα SD ή εξωτερικό δίσκο.";
+
+/* main.swift */
+"The Revive Display menu (the monitor icon in the menu bar) is added: Restart as Display, Check for Updates, Remove Revive Display." = "Προστίθεται το μενού Revive Display (το εικονίδιο οθόνης στη γραμμή μενού): Επανεκκίνηση ως οθόνη, Έλεγχος για ενημερώσεις, Αφαίρεση Revive Display.";
+
+/* main.swift */
+"This iMac starts macOS as before." = "Αυτό το iMac ξεκινά το macOS όπως πριν.";
+
+/* main.swift */
+"This iMac's disk" = "Ο δίσκος αυτού του iMac";
+
+/* main.swift */
+"This iMac's disk, next to macOS" = "Ο δίσκος αυτού του iMac, δίπλα στο macOS";
+
+/* main.swift */
+"this iMac's disk, next to macOS" = "ο δίσκος αυτού του iMac, δίπλα στο macOS";
+
+/* main.swift */
+"This iMac: %@. It gets the 5K settings." = "Αυτό το iMac: %@. Παίρνει τις ρυθμίσεις 5K.";
+
+/* main.swift */
+"This iMac: %@. It gets the settings for its screen." = "Αυτό το iMac: %@. Παίρνει τις ρυθμίσεις για την οθόνη του.";
+
+/* main.swift */
+"This Mac (%@) is not an iMac. You can still put Revive Display onto an external drive here and start an iMac from it." = "Αυτό το Mac (%@) δεν είναι iMac. Μπορείτε ωστόσο να βάλετε από εδώ το Revive Display σε εξωτερικό δίσκο και να ξεκινήσετε ένα iMac από αυτόν.";
+
+/* main.swift */
+"This Mac is not an Intel iMac." = "Αυτό το Mac δεν είναι Intel iMac.";
+
+/* main.swift */
+"To remove Revive Display: Revive Display menu ▸ Remove Revive Display…" = "Για να αφαιρέσετε το Revive Display: μενού Revive Display ▸ Αφαίρεση Revive Display…";
+
+/* main.swift */
+"Too small: Revive Display needs at least 16 GB." = "Πολύ μικρός: το Revive Display χρειάζεται τουλάχιστον 16 GB.";
+
+/* main.swift */
+"Uses 15 GB of macOS's free space. macOS, your apps and your files stay as they are." = "Χρησιμοποιεί 15 GB από τον ελεύθερο χώρο του macOS. Το macOS, οι εφαρμογές και τα αρχεία σας μένουν όπως είναι.";
+
+/* main.swift */
+"Waiting for the administrator password…" = "Αναμονή για το συνθηματικό διαχειριστή…";
+
+/* main.swift */
+"Welcome" = "Καλώς ορίσατε";
+
+/* main.swift */
+"Where" = "Πού";
+
+/* main.swift */
+"Where should Revive Display go?" = "Πού να μπει το Revive Display;";
+
+/* main.swift */
+"Wi-Fi network" = "Δίκτυο Wi-Fi";
+
+/* main.swift */
+"Wi-Fi network name" = "Όνομα δικτύου Wi-Fi";
+
+/* main.swift */
+"Wi-Fi password" = "Συνθηματικό Wi-Fi";
+
+/* main.swift */
+"Wi-Fi: %@" = "Wi-Fi: %@";
+
+/* main.swift */
+"Wi-Fi: none (Ethernet cable or Thunderbolt cable)" = "Wi-Fi: κανένα (καλώδιο Ethernet ή καλώδιο Thunderbolt)";
+
+/* main.swift */
+"Writing Revive Display…" = "Εγγραφή του Revive Display…";
+
+/* main.swift */
+"You can type the Wi-Fi and the passwords in beforehand, so the iMac is ready without an Ethernet cable." = "Μπορείτε να πληκτρολογήσετε από πριν το Wi-Fi και τα συνθηματικά, ώστε το iMac να είναι έτοιμο χωρίς καλώδιο Ethernet.";
+
+/* main.swift */
+"You'll be asked for an administrator password. Leave the iMac on until this is finished." = "Θα σας ζητηθεί συνθηματικό διαχειριστή. Αφήστε το iMac ανοιχτό μέχρι να ολοκληρωθεί.";
+
+/* main.swift */
+"the disk check stopped (%@)" = "ο έλεγχος του δίσκου σταμάτησε (%@)";
+"the disk check stopped (code %@)" = "ο έλεγχος του δίσκου σταμάτησε (κωδικός %@)";
+"Install Revive Display OS" = "Εγκατάσταση Revive Display OS";
+"Install the New Version" = "Εγκατάσταση της νέας έκδοσης";
+"It's the monitor icon in the menu bar." = "Είναι το εικονίδιο οθόνης στη γραμμή μενού.";
+"Remove the current version first…" = "Πρώτα αφαίρεση της τρέχουσας έκδοσης…";
+"Removes the installed Revive Display, then you can install this version. Your settings are typed in again in the next step." = "Αφαιρεί το εγκατεστημένο Revive Display και μετά μπορείτε να εγκαταστήσετε αυτήν την έκδοση. Οι ρυθμίσεις σας πληκτρολογούνται ξανά στο επόμενο βήμα.";
+"Revive Display itself stays as it is: it gets its updates from the Revive Display app on your Mac." = "Το ίδιο το Revive Display μένει όπως είναι: παίρνει τις ενημερώσεις του από την εφαρμογή Revive Display στο Mac σας.";
+"Revive Display turns this iMac into a display for your Mac or PC." = "Το Revive Display κάνει αυτό το iMac οθόνη για το Mac ή το PC σας.";
+"The Revive Display menu is updated" = "Το μενού Revive Display ενημερώθηκε";
+"Update only the menu in macOS" = "Ενημέρωση μόνο του μενού στο macOS";
+"macOS's disk could not be put back completely. Click Show the Log: the last lines say what to do." = "Ο δίσκος του macOS δεν μπόρεσε να επανέλθει πλήρως. Κάντε κλικ στο «Εμφάνιση αρχείου καταγραφής»: οι τελευταίες γραμμές λένε τι να κάνετε.";
+
+/* main.swift */
+"If you forgot the iMac's password, or paired computers can't connect any more: removes the password and the list of paired computers." = "Αν ξεχάσατε το συνθηματικό του iMac ή οι συζευγμένοι υπολογιστές δεν μπορούν πια να συνδεθούν: καταργεί το συνθηματικό και τη λίστα των συζευγμένων υπολογιστών.";
+
+/* main.swift */
+"No Revive Display disk was found. Plug in the drive Revive Display is on, or run the installer on the iMac itself, then try again." = "Δεν βρέθηκε δίσκος με Revive Display. Συνδέστε τον δίσκο όπου βρίσκεται το Revive Display ή εκτελέστε το πρόγραμμα εγκατάστασης στο ίδιο το iMac και δοκιμάστε ξανά.";
+
+/* main.swift */
+"Password and pairing are reset" = "Το συνθηματικό και η σύζευξη επαναφέρθηκαν";
+
+/* main.swift */
+"Password and pairing were not reset" = "Το συνθηματικό και η σύζευξη δεν επαναφέρθηκαν";
+
+/* main.swift */
+"Reset" = "Επαναφορά";
+
+/* main.swift */
+"Reset Password and Pairing…" = "Επαναφορά συνθηματικού και σύζευξης…";
+
+/* main.swift */
+"Reset the password and pairing?" = "Επαναφορά του συνθηματικού και της σύζευξης;";
+
+/* main.swift */
+"Restart the iMac. When it starts, it has no password, the list of paired computers is empty and every computer can connect again. Set a new password in the Revive Display menu." = "Επανεκκινήστε το iMac. Όταν ξεκινήσει, δεν θα έχει συνθηματικό, η λίστα των συζευγμένων υπολογιστών θα είναι κενή και κάθε υπολογιστής θα μπορεί να συνδεθεί ξανά. Ορίστε νέο συνθηματικό από το μενού Revive Display.";
+
+/* main.swift */
+"The next time the iMac starts, its password is removed, the list of paired computers is cleared and Only Paired Computers May Connect is switched off. The iMac will accept every computer again until you set a new password. Nothing else changes." = "Την επόμενη φορά που θα ξεκινήσει το iMac, το συνθηματικό του καταργείται, η λίστα των συζευγμένων υπολογιστών καθαρίζεται και το «Μόνο συζευγμένοι υπολογιστές μπορούν να συνδεθούν» απενεργοποιείται. Το iMac θα δέχεται ξανά κάθε υπολογιστή, μέχρι να ορίσετε νέο συνθηματικό. Τίποτα άλλο δεν αλλάζει.";
+
+/* SendLog.swift */
+"Send the Log to the Developer…" = "Αποστολή του αρχείου καταγραφής στον προγραμματιστή…";
+
+/* SendLog.swift */
+"Send the log to the developer?" = "Αποστολή του αρχείου καταγραφής στον προγραμματιστή;";
+
+/* SendLog.swift */
+"The installer's log and the list of this Mac's disks go to the developer, to find the problem. What happened? (optional)" = "Το αρχείο καταγραφής του προγράμματος εγκατάστασης και η λίστα των δίσκων αυτού του Mac στέλνονται στον προγραμματιστή, για να βρεθεί το πρόβλημα. Τι συνέβη; (προαιρετικό)";
+
+/* SendLog.swift */
+"Send" = "Αποστολή";
+
+/* SendLog.swift */
+"Sending the log…" = "Αποστολή του αρχείου καταγραφής…";
+
+/* SendLog.swift */
+"Log sent. Thank you! The developer will look into it." = "Το αρχείο καταγραφής στάλθηκε. Ευχαριστούμε! Ο προγραμματιστής θα το εξετάσει.";
+
+/* SendLog.swift */
+"Couldn't send the log. %@" = "Δεν ήταν δυνατή η αποστολή του αρχείου καταγραφής. %@";
+
+/* SendLog.swift */
+"The file \"%@\" is selected in Finder. You can send it to info@revivedisplay.com." = "Το αρχείο «%@» είναι επιλεγμένο στο Finder. Μπορείτε να το στείλετε στο info@revivedisplay.com.";
+
+/* SendLog.swift */
+"The log couldn't be collected." = "Δεν ήταν δυνατή η συλλογή του αρχείου καταγραφής.";
+
+/* SendLog.swift */
+"The server answered %@." = "Ο διακομιστής απάντησε %@.";
+
+/* SendLog.swift */
+"Too many sent in the last hour. Try again later." = "Στάλθηκαν πάρα πολλά την τελευταία ώρα. Δοκιμάστε ξανά αργότερα.";

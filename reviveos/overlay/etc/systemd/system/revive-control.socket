@@ -1,0 +1,16 @@
+[Unit]
+Description=Settings from the Mac: brightness (TCP 47840)
+
+[Socket]
+ListenStream=47840
+Accept=yes
+# A Mac that vanished (killed app, cable out, sleep) is noticed within ~20 s and its slot freed:
+# otherwise dead connections pile up until the limit is reached and the Mac can't connect again.
+KeepAlive=yes
+KeepAliveTimeSec=10
+KeepAliveIntervalSec=3
+KeepAliveProbes=3
+MaxConnections=8
+
+[Install]
+WantedBy=sockets.target

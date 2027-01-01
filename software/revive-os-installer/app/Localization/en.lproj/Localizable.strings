@@ -1,0 +1,106 @@
+/* Revive Display for iMac: English master. Made by make-strings.py, do not edit by hand. %@ = a name or text filled in. */
+
+/* main.swift */
+"About Revive Display" = "About Revive Display";
+
+/* main.swift */
+"Cancel" = "Cancel";
+
+/* main.swift */
+"Check for Updates Automatically" = "Check for Updates Automatically";
+
+/* main.swift */
+"Check for Updates…" = "Check for Updates…";
+
+/* main.swift */
+"Couldn't check for updates." = "Couldn't check for updates.";
+
+/* main.swift */
+"Couldn't restart" = "Couldn't restart";
+
+/* main.swift */
+"Details: %@" = "Details: %@";
+
+/* main.swift */
+"Download" = "Download";
+
+/* main.swift */
+"Install it with “Install Revive Display OS”." = "Install it with “Install Revive Display OS”.";
+
+/* main.swift */
+"No release published yet." = "No release published yet.";
+
+/* main.swift */
+"Not Now" = "Not Now";
+
+/* main.swift */
+"OK" = "OK";
+
+/* main.swift */
+"Quit Revive Display Menu" = "Quit Revive Display Menu";
+
+/* main.swift */
+"Remove" = "Remove";
+
+/* main.swift */
+"Remove Revive Display?" = "Remove Revive Display?";
+
+/* main.swift */
+"Remove Revive Display…" = "Remove Revive Display…";
+
+/* main.swift */
+"Restart" = "Restart";
+
+/* main.swift */
+"Restart as Display" = "Restart as Display";
+
+/* main.swift */
+"Restart as Display (hold Option once)" = "Restart as Display (hold Option once)";
+
+/* main.swift */
+"Restart as Display?" = "Restart as Display?";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password.";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password.";
+
+/* main.swift */
+"Revive Display is removed" = "Revive Display is removed";
+
+/* main.swift */
+"Revive Display isn't installed" = "Revive Display isn't installed";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display was not removed";
+
+/* main.swift */
+"The server answered %@." = "The server answered %@.";
+
+/* main.swift */
+"There is nothing to remove." = "There is nothing to remove.";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS.";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first.";
+
+/* main.swift */
+"Turns this iMac into a display for your Mac or PC." = "Turns this iMac into a display for your Mac or PC.";
+
+/* main.swift */
+"Update available: %@" = "Update available: %@";
+
+/* main.swift */
+"Update Available: %@…" = "Update Available: %@…";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "You have %@. Nothing is installed unless you choose to.%@";
+
+/* main.swift */
+"You have the latest version." = "You have the latest version.";

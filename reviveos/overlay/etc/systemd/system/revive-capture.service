@@ -1,0 +1,10 @@
+[Unit]
+Description=Revive Display HDMI fallback: a capture stick straight to the screen (revive-capture)
+After=revive-display.service
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/reviveos/revive-capture
+TimeoutStopSec=3
+StandardOutput=journal
+StandardError=journal

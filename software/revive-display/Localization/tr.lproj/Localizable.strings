@@ -1,0 +1,835 @@
+/* Revive Display: Türkçe. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* MenuBar.swift */
+"%@ brightness" = "%@ parlaklığı";
+
+/* MenuBar.swift */
+"%@ can't pick macOS by itself" = "%@ macOS'i kendi başına seçemiyor";
+
+/* MenuBar.swift */
+"%@ couldn't join the Wi-Fi" = "%@ Wi-Fi ağına katılamadı";
+
+/* MenuBar.swift */
+"%@ didn't answer about the Wi-Fi" = "%@ Wi-Fi hakkında yanıt vermedi";
+
+/* MenuBar.swift */
+"%@ didn't take the change" = "%@ değişikliği uygulamadı";
+
+/* MenuBar.swift */
+"%@ has no password now" = "%@ için artık parola yok";
+
+/* MenuBar.swift */
+"%@ is on Wi-Fi" = "%@ Wi-Fi ağına bağlı";
+
+/* MenuBar.swift */
+"%@ needs a Revive Display update for AirPlay passwords" = "%@, AirPlay parolaları için bir Revive Display güncellemesi gerektiriyor";
+
+/* MenuBar.swift */
+"%@ needs its password. Type it and press Return." = "%@ parolasını istiyor. Parolayı yazın ve Return tuşuna basın.";
+
+/* MenuBar.swift */
+"%@ starts macOS and stops being a display. To come back: restart it and hold Option, then pick Revive Display." = "%@ macOS'i başlatır ve artık ekran olmaz. Geri dönmek için: yeniden başlatın ve Option tuşunu basılı tutun, sonra Revive Display'i seçin.";
+
+/* MenuBar.swift */
+"%@ starts macOS once and stops being a display. Restart it again from macOS to come back to Revive Display." = "%@ bir kez macOS'i başlatır ve artık ekran olmaz. Revive Display'e geri dönmek için onu macOS'ten yeniden başlatın.";
+
+/* MenuBar.swift */
+"%@'s password is set" = "%@ için parola ayarlandı";
+
+/* MenuBar.swift */
+"%@: not connected" = "%@: bağlı değil";
+
+/* MenuBar.swift */
+"%@\n\nRevive Display must be in Applications for this." = "%@\n\nBunun için Revive Display'in Uygulamalar klasöründe olması gerekir.";
+
+/* MenuBar.swift */
+"About 3.5 GB is downloaded and sent to %@. Its name, password, Wi-Fi and settings are kept, and the update can be undone. The picture keeps working until you restart it." = "Yaklaşık 3,5 GB indirilir ve %@ aygıtına gönderilir. Adı, parolası, Wi-Fi bilgileri ve ayarları korunur; güncelleme geri alınabilir. Siz yeniden başlatana kadar görüntü çalışmaya devam eder.";
+
+/* MenuBar.swift */
+"Address %@. AirPlay and Revive Display now work over Wi-Fi too." = "Adres: %@. AirPlay ve Revive Display artık Wi-Fi üzerinden de çalışıyor.";
+
+/* MenuBar.swift */
+"AirPlay" = "AirPlay";
+
+/* MenuBar.swift */
+"AirPlay code saved" = "AirPlay kodu kaydedildi";
+
+/* MenuBar.swift */
+"AirPlay to %@ restarts once to use it." = "%@ üzerindeki AirPlay, bunu kullanmak için bir kez yeniden başlar.";
+
+/* MenuBar.swift */
+"Buy Me a Coffee…" = "Buy Me a Coffee…";
+
+/* MenuBar.swift */
+"Camera" = "Kamera";
+"Allow the iMac's Camera…" = "iMac kamerasına izin ver…";
+
+/* MenuBar.swift */
+"Cancel" = "Vazgeç";
+
+/* MenuBar.swift */
+"Change AirPlay Code…" = "AirPlay Kodunu Değiştir…";
+
+/* MenuBar.swift */
+"Change AirPlay Password…" = "AirPlay Parolasını Değiştir…";
+
+/* MenuBar.swift */
+"Change iMac Password…" = "iMac Parolasını Değiştir…";
+
+/* MenuBar.swift */
+"Check Automatically" = "Otomatik Olarak Denetle";
+
+/* MenuBar.swift */
+"Check Now" = "Şimdi Denetle";
+
+/* MenuBar.swift */
+"Clamshell Mode" = "Kapak Kapalı Modu";
+
+/* MenuBar.swift */
+"Connect Now" = "Şimdi Bağlan";
+
+/* MenuBar.swift */
+"Connection" = "Bağlantı";
+
+/* MenuBar.swift */
+"Couldn't change Open at Login" = "“Girişte Aç” değiştirilemedi";
+
+/* MenuBar.swift */
+"Drives" = "Diskler";
+
+/* MenuBar.swift */
+"Follows VoiceOver: ⌘F5 off also turns this off" = "VoiceOver'ı izler: VoiceOver'ı ⌘F5 ile kapatırsanız bu da kapanır";
+
+/* MenuBar.swift */
+"iMac" = "iMac";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: %@…" = "iMac Wi-Fi: %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: joining %@…" = "iMac Wi-Fi: %@ ağına katılıyor…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: looking for networks…" = "iMac Wi-Fi: ağlar aranıyor…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi…" = "iMac Wi-Fi…";
+
+/* MenuBar.swift */
+"Look at iMac Wi-Fi in this menu in a minute: it shows the network the iMac is on." = "Bir dakika sonra bu menüdeki “iMac Wi-Fi” öğesine bakın: iMac'in bağlı olduğu ağı gösterir.";
+
+/* MenuBar.swift */
+"Looking for the iMac…" = "iMac aranıyor…";
+
+/* MenuBar.swift */
+"Microphones" = "Mikrofonlar";
+
+/* MenuBar.swift */
+"Mirror displays on/off (macOS)" = "Ekranları yansıtma açık/kapalı (macOS)";
+
+/* MenuBar.swift */
+"No drives on the iMac" = "iMac'te disk yok";
+
+/* MenuBar.swift */
+"Not connected to %@ yet" = "Henüz %@ aygıtına bağlı değil";
+
+/* MenuBar.swift */
+"Open at Login" = "Girişte Aç";
+
+/* MenuBar.swift */
+"Open Releases Page" = "Sürümler Sayfasını Aç";
+
+/* MenuBar.swift */
+"Open the iMac's Drives on This Mac" = "iMac'in Disklerini Bu Mac'te Aç";
+
+/* MenuBar.swift */
+"Other Macs need it to use %@. This Mac keeps it in its Keychain." = "Diğer Mac'lerin %@ aygıtını kullanması için bu gerekir. Bu Mac onu Anahtar Zinciri'nde saklar.";
+
+/* MenuBar.swift */
+"Quit Revive Display" = "Revive Display'den Çık";
+
+/* MenuBar.swift */
+"Rename" = "Adını Değiştir";
+
+/* MenuBar.swift */
+"Rename %@" = "%@ adını değiştir";
+
+/* MenuBar.swift */
+"Rename %@…" = "%@ Adını Değiştir…";
+
+/* MenuBar.swift */
+"Rename iMac…" = "iMac'in Adını Değiştir…";
+
+/* MenuBar.swift */
+"Restart" = "Yeniden Başlat";
+
+/* MenuBar.swift */
+"Restart %@ into macOS?" = "%@ macOS ile yeniden başlatılsın mı?";
+
+/* MenuBar.swift */
+"Restart iMac into macOS…" = "iMac'i macOS ile Yeniden Başlat…";
+
+/* MenuBar.swift */
+"Restart the iMac and hold the Option key, then pick macOS." = "iMac'i yeniden başlatın ve Option tuşunu basılı tutun, sonra macOS'i seçin.";
+
+/* MenuBar.swift */
+"Revive Display: %@" = "Revive Display: %@";
+
+/* MenuBar.swift */
+"Send Logs To Dev…" = "Günlükleri Geliştiriciye Gönder…";
+
+/* MenuBar.swift */
+"Set AirPlay Code…" = "AirPlay Kodu Ayarla…";
+
+/* MenuBar.swift */
+"Set AirPlay Password…" = "AirPlay Parolası Ayarla…";
+
+/* MenuBar.swift */
+"Set iMac Password…" = "iMac Parolası Ayarla…";
+
+/* MenuBar.swift */
+"Shortcuts" = "Kestirmeler";
+
+/* MenuBar.swift */
+"Show in Dock" = "Dock'ta Göster";
+
+/* MenuBar.swift */
+"Sleep iMac Display" = "iMac Ekranını Uyut";
+
+/* MenuBar.swift */
+"Sound & Camera" = "Ses ve Kamera";
+
+/* MenuBar.swift */
+"Speakers" = "Hoparlörler";
+
+/* MenuBar.swift */
+"Spoken Guidance" = "Sesli Rehberlik";
+
+/* MenuBar.swift */
+"Spoken guidance on." = "Sesli rehberlik açık.";
+
+/* MenuBar.swift */
+"Standby · ⌘⌥F1 connects" = "Bekleme · ⌘⌥F1 bağlanır";
+
+/* MenuBar.swift */
+"Start Revive Display Automatically" = "Revive Display'i Otomatik Olarak Başlat";
+
+/* MenuBar.swift */
+"The Mac keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse). Asks for an administrator password; switched off again when Revive Display stops." = "Mac, kapağı kapalıyken iMac'in ekranında (iMac'in klavyesi ve faresiyle) çalışmaya devam eder. Bir yönetici parolası ister; Revive Display durduğunda yeniden kapanır.";
+
+/* MenuBar.swift */
+"The new name shows for AirPlay, Revive Display, the camera, the sound device and the drives." = "Yeni ad AirPlay, Revive Display, kamera, ses aygıtı ve diskler için görünür.";
+
+/* MenuBar.swift */
+"Uninstall Revive Display…" = "Revive Display'i Kaldır…";
+
+/* MenuBar.swift */
+"Until then, use an AirPlay code (4 digits)." = "O zamana kadar bir AirPlay kodu (4 rakam) kullanın.";
+
+/* MenuBar.swift */
+"Update" = "Güncelle";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@?" = "%@, Revive Display %@ sürümüne güncellensin mi?";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@…" = "%@ Aygıtını Revive Display %@ Sürümüne Güncelle…";
+
+/* MenuBar.swift */
+"Update Revive Display to %@…" = "Revive Display'i %@ Sürümüne Güncelle…";
+
+/* MenuBar.swift */
+"Updates" = "Güncellemeler";
+
+/* MenuBar.swift */
+"Updates (available)" = "Güncellemeler (mevcut)";
+
+/* MenuBar.swift */
+"VoiceOver on/off (macOS)" = "VoiceOver açık/kapalı (macOS)";
+
+/* MenuBar.swift */
+"Wake iMac Display" = "iMac Ekranını Uyandır";
+
+/* MenuBar.swift */
+"Wrong password. Type the password for %@ again and press Return." = "Yanlış parola. %@ için parolayı yeniden yazın ve Return tuşuna basın.";
+
+/* Password.swift */
+"%@ has a Revive Display password" = "%@ için bir Revive Display parolası var";
+
+/* Password.swift */
+"%@ joins this network by itself from now on. The password is kept on %@ only." = "%@ bundan sonra bu ağa kendiliğinden katılır. Parola yalnızca %@ üzerinde saklanır.";
+
+/* Password.swift */
+"4 digits. An iPhone, iPad or Mac asks for it the first time it uses AirPlay to %@, then remembers it. Leave empty for no code." = "4 rakam. Bir iPhone, iPad veya Mac, %@ aygıtına ilk kez AirPlay yaptığında bunu sorar, sonra hatırlar. Kod istemiyorsanız boş bırakın.";
+
+/* Password.swift */
+"AirPlay code for %@" = "%@ için AirPlay kodu";
+
+/* Password.swift */
+"AirPlay password for %@" = "%@ için AirPlay parolası";
+
+/* Password.swift */
+"Change" = "Değiştir";
+
+/* Password.swift */
+"Change %@'s password" = "%@ için parolayı değiştir";
+
+/* Password.swift */
+"Connect" = "Bağlan";
+
+/* Password.swift */
+"Enter it to use %@ as a display. It's kept in your Keychain, so this Mac asks only once." = "%@ aygıtını ekran olarak kullanmak için girin. Anahtar Zinciri'nizde saklanır, bu yüzden bu Mac yalnızca bir kez sorar.";
+
+/* Password.swift */
+"iPhones, iPads and Macs ask for it the first time they use AirPlay to %@. Leave both fields empty for no password." = "iPhone, iPad ve Mac'ler, %@ aygıtına ilk kez AirPlay yaptıklarında bunu sorar. Parola istemiyorsanız iki alanı da boş bırakın.";
+
+/* Password.swift */
+"Join" = "Katıl";
+
+/* Password.swift */
+"Network name" = "Ağ adı";
+
+/* Password.swift */
+"New password" = "Yeni parola";
+
+/* Password.swift */
+"No networks found" = "Ağ bulunamadı";
+
+/* Password.swift */
+"Only Macs that know it can use %@ as a display and open its drives. Leave both fields empty for no password." = "Yalnızca bunu bilen Mac'ler %@ aygıtını ekran olarak kullanabilir ve disklerini açabilir. Parola istemiyorsanız iki alanı da boş bırakın.";
+
+/* Password.swift */
+"Other…" = "Diğer…";
+
+/* Password.swift */
+"Password" = "Parola";
+
+/* Password.swift */
+"Set" = "Ayarla";
+
+/* Password.swift */
+"Set a password for %@" = "%@ için bir parola ayarla";
+
+/* Password.swift */
+"Show password" = "Parolayı göster";
+
+/* Password.swift */
+"The AirPlay code must be 4 digits" = "AirPlay kodu 4 rakamdan oluşmalıdır";
+
+/* Password.swift */
+"The two passwords are different" = "İki parola birbirinden farklı";
+
+/* Password.swift */
+"Type it again" = "Yeniden yazın";
+
+/* Password.swift */
+"Wi-Fi for %@" = "%@ için Wi-Fi";
+
+/* Password.swift */
+"Wi-Fi password" = "Wi-Fi parolası";
+
+/* Password.swift */
+"Wi-Fi password (empty for an open network)" = "Wi-Fi parolası (açık ağ için boş bırakın)";
+
+/* Password.swift */
+"Wrong password for %@" = "%@ için yanlış parola";
+
+/* SendLogs.swift */
+"Couldn't send the logs" = "Günlükler gönderilemedi";
+
+/* SendLogs.swift */
+"Logs sent. Thank you!" = "Günlükler gönderildi. Teşekkürler!";
+
+/* SendLogs.swift */
+"Send" = "Gönder";
+
+/* SendLogs.swift */
+"Send logs to the developer?" = "Günlükler geliştiriciye gönderilsin mi?";
+
+/* SendLogs.swift */
+"The developer will look into it." = "Geliştirici bunu inceleyecek.";
+
+/* SendLogs.swift */
+"The file \"%@\" is selected in Finder." = "“%@” dosyası Finder'da seçildi.";
+
+/* SendLogs.swift */
+"The logs couldn't be collected." = "Günlükler toplanamadı.";
+
+/* SendLogs.swift */
+"The server answered %@." = "Sunucu şu yanıtı verdi: %@.";
+
+/* SendLogs.swift */
+"This Mac's Revive Display log and %@'s report go to the developer, to find the problem. What happened? (optional)" = "Sorunu bulmak için bu Mac'in Revive Display günlüğü ve %@ aygıtının raporu geliştiriciye gönderilir. Ne oldu? (isteğe bağlı)";
+
+/* SendLogs.swift */
+"Too many sent in the last hour. Try again later." = "Son bir saatte çok fazla gönderildi. Daha sonra yeniden deneyin.";
+
+/* Shortcuts.swift */
+"Everything onto the iMac (again: back)" = "Her şey iMac'e (tekrar: geri)";
+
+/* Shortcuts.swift */
+"The same, on Touch Bar Macs" = "Aynısı, Touch Bar'lı Mac'lerde";
+
+/* Shortcuts.swift */
+"The same, with media keys" = "Aynısı, ortam tuşlarıyla";
+
+/* Uninstall.swift */
+"Everything it added is cleaned up." = "Eklediği her şey temizlendi.";
+
+/* Uninstall.swift */
+"Revive Display is partly removed" = "Revive Display kısmen kaldırıldı";
+
+/* Uninstall.swift */
+"Revive Display is removed from this Mac" = "Revive Display bu Mac'ten kaldırıldı";
+
+/* Uninstall.swift */
+"Revive Display, its sound driver, its camera, its login items, its settings, the saved iMac passwords and its log are removed from this Mac. Nothing else is touched.\n\nYou'll be asked for an administrator password." = "Revive Display, ses sürücüsü, kamerası, giriş öğeleri, ayarları, kaydedilmiş iMac parolaları ve günlüğü bu Mac'ten kaldırılır. Başka hiçbir şeye dokunulmaz.\n\nSizden bir yönetici parolası istenecek.";
+
+/* Uninstall.swift */
+"The sound driver and the apps are still there: open Uninstall Revive Display… again and type the administrator password." = "Ses sürücüsü ve uygulamalar hâlâ duruyor: “Revive Display'i Kaldır…” öğesini yeniden açın ve yönetici parolasını yazın.";
+
+/* Uninstall.swift */
+"Uninstall" = "Kaldır";
+
+/* Uninstall.swift */
+"Uninstall Revive Display?" = "Revive Display kaldırılsın mı?";
+
+/* Updates.swift */
+"%@ closed the connection." = "%@ bağlantıyı kapattı.";
+
+/* Updates.swift */
+"%@ has Revive Display %@. Restart it to use it." = "%@ üzerinde Revive Display %@ var. Kullanmak için yeniden başlatın.";
+
+/* Updates.swift */
+"%@ is checking and installing the update…" = "%@ güncellemeyi denetliyor ve yüklüyor…";
+
+/* Updates.swift */
+"%@ is updated to Revive Display %@" = "%@, Revive Display %@ sürümüne güncellendi";
+
+/* Updates.swift */
+"%@'s password isn't known on this Mac." = "%@ için parola bu Mac'te bilinmiyor.";
+
+/* Updates.swift */
+"Checking %@…" = "%@ denetleniyor…";
+
+/* Updates.swift */
+"Checking for updates…" = "Güncellemeler denetleniyor…";
+
+/* Updates.swift */
+"Connecting to %@…" = "%@ aygıtına bağlanılıyor…";
+
+/* Updates.swift */
+"Couldn't check for updates. %@" = "Güncellemeler denetlenemedi. %@";
+
+/* Updates.swift */
+"Couldn't update %@. %@" = "%@ güncellenemedi. %@";
+
+/* Updates.swift */
+"Couldn't update. %@" = "Güncellenemedi. %@";
+
+/* Updates.swift */
+"Downloading %@…" = "%@ indiriliyor…";
+
+/* Updates.swift */
+"Downloading %@… %@" = "%@ indiriliyor… %@";
+
+/* Updates.swift */
+"Installed %@. Reopening…" = "%@ yüklendi. Yeniden açılıyor…";
+
+/* Updates.swift */
+"Installing…" = "Yükleniyor…";
+
+/* Updates.swift */
+"Later" = "Daha Sonra";
+
+/* Updates.swift */
+"No update has been published yet." = "Henüz güncelleme yayımlanmadı.";
+
+/* Updates.swift */
+"Not checked yet." = "Henüz denetlenmedi.";
+
+/* Updates.swift */
+"Restart %@ now to use it? Your settings are kept." = "Kullanmak için %@ şimdi yeniden başlatılsın mı? Ayarlarınız korunur.";
+
+/* Updates.swift */
+"Restart Now" = "Şimdi Yeniden Başlat";
+
+/* Updates.swift */
+"Sending to %@… %@" = "%@ aygıtına gönderiliyor… %@";
+
+/* Updates.swift */
+"The download is damaged. Try again." = "İndirilen dosya bozuk. Yeniden deneyin.";
+
+/* Updates.swift */
+"The new version didn't pass the check (%@)." = "Yeni sürüm denetimi geçemedi (%@).";
+
+/* Updates.swift */
+"The update list can't be read." = "Güncelleme listesi okunamıyor.";
+
+/* Updates.swift */
+"The update list isn't signed by Revive Display." = "Güncelleme listesi Revive Display tarafından imzalanmamış.";
+
+/* Updates.swift */
+"Update available: %@" = "Güncelleme var: %@";
+
+/* Updates.swift */
+"You have the latest version." = "En son sürüme sahipsiniz.";
+
+/* main.swift */
+"Automatic (Thunderbolt 3, Ethernet cable, Thunderbolt 2, then Wi-Fi)" = "Otomatik (Thunderbolt 3, Ethernet kablosu, Thunderbolt 2, sonra Wi-Fi)";
+
+/* main.swift */
+"Back to your Mac's own screen." = "Mac'inizin kendi ekranına geri dönüldü.";
+
+/* main.swift */
+"Ethernet cable only" = "Yalnızca Ethernet kablosu";
+
+/* main.swift */
+"Everything is on %@." = "Her şey %@ üzerinde.";
+
+/* main.swift */
+"macOS asks again whether Revive Display may record the screen. If you can't see it: turn on VoiceOver with Command F5, then answer the question." = "macOS, Revive Display'in ekranı kaydedip kaydedemeyeceğini yeniden soruyor. Göremiyorsanız: Command F5 ile VoiceOver'ı açın, sonra soruyu yanıtlayın.";
+
+/* main.swift */
+"No iMac with Revive Display found. Check that the iMac shows Ready and is on the same network, or plug in an Ethernet or Thunderbolt cable, then press Command Option F1 again." = "Revive Display yüklü bir iMac bulunamadı. iMac'in “Hazır” gösterdiğini ve aynı ağda olduğunu denetleyin ya da bir Ethernet kablosu veya Thunderbolt kablosu takın, sonra Command Option F1 tuşlarına yeniden basın.";
+
+/* main.swift */
+"Open Settings" = "Ayarları Aç";
+
+/* main.swift */
+"Revive Display needs Screen Recording" = "Revive Display için Ekran Kaydı izni gerekiyor";
+
+/* main.swift */
+"Searching for your iMac with Revive Display." = "Revive Display yüklü iMac'iniz aranıyor.";
+
+/* main.swift */
+"Show Revive Display Menu" = "Revive Display Menüsünü Göster";
+
+/* main.swift */
+"Thunderbolt only" = "Yalnızca Thunderbolt";
+
+/* main.swift */
+"To show your Mac's screen on the iMac, switch on Revive Display in System Settings ▸ Privacy & Security ▸ Screen & System Audio Recording. Revive Display starts by itself once it's allowed (macOS may ask to reopen it).\n\nAlso allow it under Accessibility, so the iMac's keyboard and mouse work." = "Mac'inizin ekranını iMac'te göstermek için Sistem Ayarları ▸ Gizlilik ve Güvenlik ▸ Ekran ve Sistem Sesi Kaydı bölümünde Revive Display'i açın. İzin verildiğinde Revive Display kendiliğinden başlar (macOS onu yeniden açmanızı isteyebilir).\n\niMac'in klavyesi ve faresinin çalışması için Erişilebilirlik bölümünde de izin verin.";
+
+/* main.swift */
+"Type your password and press Return (or use Touch ID / your Apple Watch)." = "Parolanızı yazın ve Return tuşuna basın (ya da Touch ID'yi veya Apple Watch'unuzu kullanın).";
+
+/* main.swift */
+"Wi-Fi only" = "Yalnızca Wi-Fi";
+
+/* main.swift */
+"Your Mac is locked" = "Mac'iniz kilitli";
+
+/* main.swift */
+"Your Mac is locked. Type your password and press Return." = "Mac'iniz kilitli. Parolanızı yazın ve Return tuşuna basın.";
+
+/* MenuBar.swift */
+"Version %@" = "Sürüm %@";
+"The iMac is reachable. Switching to the network picture." = "iMac'e ulaşılabiliyor. Ağ görüntüsüne geçiliyor.";
+"The Wi-Fi picture is slow. Switching to HDMI." = "Wi-Fi görüntüsü yavaş. HDMI'a geçiliyor.";
+"The cable is plugged in. Switching to the network picture." = "Kablo takıldı. Ağ görüntüsüne geçiliyor.";
+"%@. If you can't see this message, the mode doesn't work: the old one comes back after 15 seconds." = "%@. Bu mesajı göremiyorsanız mod çalışmıyor demektir: eskisi 15 saniye sonra geri gelir.";
+"%d × %d · %d Hz, sharp (looks like %d × %d)" = "%d × %d · %d Hz, net (%d × %d gibi görünür)";
+"Go Back" = "Geri Dön";
+"Keep" = "Koru";
+"Keep this HDMI mode?" = "Bu HDMI modu korunsun mu?";
+"Lowest Lag" = "En Düşük Gecikme";
+"No HDMI screen found (capture card)" = "HDMI ekranı bulunamadı (yakalama kartı)";
+"Which screen is the HDMI capture card?" = "Hangi ekran HDMI yakalama kartı?";
+"Choose Cancel if this is a normal monitor. Revive Display changes the resolution of the screen you choose here and shows the Mac's picture on it." = "Bu normal bir monitörse Vazgeç'i seçin. Revive Display burada seçtiğiniz ekranın çözünürlüğünü değiştirir ve Mac'in görüntüsünü o ekranda gösterir.";
+"Use This Screen" = "Bu Ekranı Kullan";
+"Recommended" = "Önerilen";
+"Sharpest" = "En Net";
+"Continue" = "Devam";
+"Installing… (your Mac asks for your password)" = "Yükleniyor… (Mac'iniz parolanızı soracak)";
+"One more step to finish the update. Press Return to continue." = "Güncellemeyi bitirmek için bir adım daha. Devam etmek için Return tuşuna basın.";
+"One more step to finish the update. Your Mac asks for its password, then for three permissions. The picture stays on the iMac while you do it." = "Güncellemeyi bitirmek için bir adım daha. Mac'iniz parolasını, sonra da üç izni soracak. Bunu yaparken görüntü iMac'te kalır.";
+"The update needs your Mac's password to replace the app." = "Güncellemenin uygulamayı değiştirmek için Mac'inizin parolasına ihtiyacı var.";
+"Allow Changes" = "Değişikliklere İzin Ver";
+"Allow Changes on the iMac's Drives" = "iMac'in Disklerinde Değişikliklere İzin Ver";
+"Allow changes on the iMac's drives?" = "iMac'in disklerinde değişikliklere izin verilsin mi?";
+"Automatic (Best Available)" = "Otomatik (Kullanılabilen En İyisi)";
+"Brightness" = "Parlaklık";
+"Decoding" = "Kod Çözme";
+"Disconnect" = "Bağlantıyı Kes";
+"Ethernet Cable" = "Ethernet Kablosu";
+"Everything is up to date." = "Her şey güncel.";
+"Graphics Chip" = "Grafik Yongası";
+"HDMI (Capture Card)" = "HDMI (Yakalama Kartı)";
+"HDMI (Capture Card) · %@" = "HDMI (Yakalama Kartı) · %@";
+"HDMI Output Mode" = "HDMI Çıkış Modu";
+"Its drives are ejected on this Mac first. It starts Revive Display again and connects by itself." = "Önce diskleri bu Mac'ten çıkarılır. Revive Display'i yeniden başlatır ve kendiliğinden bağlanır.";
+"Its drives are ejected on this Mac first. To switch it on again, press its power button." = "Önce diskleri bu Mac'ten çıkarılır. Yeniden açmak için güç düğmesine basın.";
+"Lock Screen and Wake on the iMac" = "iMac'te Ekranı Kilitle ve Uyandır";
+"Picks the best connection by itself: Thunderbolt, Ethernet cable, Wi-Fi, then HDMI." = "En iyi bağlantıyı kendisi seçer: Thunderbolt, Ethernet kablosu, Wi-Fi, sonra HDMI.";
+"Processor" = "İşlemci";
+"Restart %@?" = "%@ yeniden başlatılsın mı?";
+"Restart iMac…" = "iMac'i Yeniden Başlat…";
+"Revive Display App %@ is available." = "Revive Display uygulaması %@ kullanılabilir.";
+"Revive Display OS %@ is available for %@." = "Revive Display OS %@, %@ için kullanılabilir.";
+"Settings" = "Ayarlar";
+"Shut Down" = "Sistemi Kapat";
+"Shut down %@?" = "%@ kapatılsın mı?";
+"Shut Down iMac…" = "iMac'i Kapat…";
+"Sound Delay" = "Ses Gecikmesi";
+"Switch to Network When the Cable Is Plugged In" = "Kablo Takılınca Ağa Geç";
+"The iMac's speakers, for every picture: this app, HDMI and AirPlay." = "iMac'in hoparlörleri, her görüntü için: bu uygulama, HDMI ve AirPlay.";
+"Then this Mac can write to them. Always eject them (Finder or this menu) before you switch the iMac off, restart it or pull the Ethernet cable. If the connection drops while something is being written, the drive can be damaged." = "Sonra bu Mac onlara yazabilir. iMac'i kapatmadan, yeniden başlatmadan veya Ethernet kablosunu çekmeden önce onları her zaman çıkarın (Finder veya bu menü). Bir şey yazılırken bağlantı koparsa disk zarar görebilir.";
+"Thunderbolt" = "Thunderbolt";
+"Update %@ to Revive Display %@" = "%@ Aygıtını Revive Display %@ Sürümüne Güncelle";
+"Volume" = "Ses Yüksekliği";
+"While HDMI is the picture, plugging in the Ethernet or Thunderbolt cable to the iMac switches to the network picture by itself." = "Görüntü HDMI'dan gelirken iMac'e Ethernet veya Thunderbolt kablosunu takmak kendiliğinden ağ görüntüsüne geçirir.";
+"While this Mac sleeps or restarts, the iMac shows its lock screen; a key on the iMac's keyboard wakes it (Ethernet cable and Wake for network access needed)." = "Bu Mac uyurken veya yeniden başlarken iMac kilit ekranını gösterir. iMac'in klavyesinde bir tuş onu uyandırır (Ethernet kablosu ve “Ağ erişimi için uyan” gerekir).";
+"Wi-Fi" = "Wi-Fi";
+"Accessibility" = "Erişilebilirlik";
+"Done. Connecting to your iMac…" = "Tamam. iMac'inize bağlanılıyor…";
+"Local Network" = "Yerel Ağ";
+"Open…" = "Aç…";
+"Screen Recording" = "Ekran Kaydı";
+"Set up Revive Display" = "Revive Display'i Kur";
+"So it can find your iMac." = "iMac'inizi bulabilmesi için.";
+"So the iMac's keyboard and mouse work." = "iMac'in klavyesi ve faresi çalışsın diye.";
+"So your screen can show on the iMac." = "Ekranınız iMac'te görünebilsin diye.";
+"Step 1 of 3: Your Mac asks if Revive Display may find devices on your network. Click Allow." = "Adım 1/3: Mac'iniz, Revive Display'in ağınızdaki aygıtları bulup bulamayacağını soruyor. İzin Ver'i tıklayın.";
+"Step 2 of 3: Your Mac asks about screen recording. Click Open System Settings, then turn on the switch next to Revive Display." = "Adım 2/3: Mac'iniz ekran kaydını soruyor. Sistem Ayarları'nı Aç'ı tıklayın, sonra Revive Display'in yanındaki anahtarı açın.";
+"Step 3 of 3: Your Mac asks about Accessibility (for the iMac's keyboard and mouse). Click Open System Settings, then turn on the switch next to Revive Display." = "Adım 3/3: Mac'iniz Erişilebilirlik iznini soruyor (iMac'in klavyesi ve faresi için). Sistem Ayarları'nı Aç'ı tıklayın, sonra Revive Display'in yanındaki anahtarı açın.";
+"Your Mac has to say yes to three things first. Just follow the line at the bottom." = "Mac'inizin önce üç şeye evet demesi gerekiyor. Alttaki satırı izlemeniz yeterli.";
+"Mirror onto the iMac (again: back)" = "iMac'e Yansıt (tekrar: geri al)";
+"Open Revive Display and connect to the iMac" = "Revive Display'i açıp iMac'e bağlanın";
+"Connect and use the iMac as a second display" = "Bağlanın ve iMac'i ikinci ekran olarak kullanın";
+"Sound Delay 10 ms later / earlier" = "Ses 10 ms daha geç / erken";
+"Update Revive Display to %@" = "Revive Display'i %@ Sürümüne Güncelle";
+"There isn't enough space on %@ for this update. Start macOS on it, open the newest \"Install Revive Display OS\" from revivedisplay.com, remove Revive Display there and install it again. After that, updates work every time." = "%@ üzerinde bu güncelleme için yeterli yer yok. Onda macOS'i başlatın, revivedisplay.com'dan en yeni “Install Revive Display OS” uygulamasını açın, orada Revive Display'i kaldırıp yeniden yükleyin. Bundan sonra güncellemeler her seferinde çalışır.";
+"Unpacking %@…" = "%@ açılıyor…";
+"Unpacking %@… %@" = "%@ açılıyor… %@";
+"%@ didn't wake up. It needs an Ethernet cable and Wake for network access (System Settings ▸ Energy)." = "%@ uyanmadı. Bir Ethernet kablosu ve “Ağ erişimi için uyan” gerekiyor (Sistem Ayarları ▸ Enerji).";
+"Back to HDMI." = "HDMI'a dönüldü.";
+"Connected to %@. Press Command F1 to mirror your screen onto it." = "%@ ile bağlantı kuruldu. Ekranınızı ona yansıtmak için Command F1 tuşlarına basın.";
+"Enter Password" = "Parolayı Girin";
+"No signal from the iMac. Back to HDMI." = "iMac'ten sinyal yok. HDMI'a dönülüyor.";
+"Nothing is shown on the iMac's screen. Back to HDMI." = "iMac'in ekranında hiçbir şey görünmüyor. HDMI'a dönülüyor.";
+"to wake %@" = "%@ aygıtını uyandırmak için";
+"Touch ID or Enter Password" = "Touch ID veya Parolayı Girin";
+"Waking %@" = "%@ uyandırılıyor";
+"Waking…" = "Uyandırılıyor…";
+"Updated to Revive Display %@." = "Revive Display %@ sürümüne güncellendi.";
+
+/* MenuBar.swift */
+"Mouse on the iMac" = "iMac’teki Fare";
+
+/* MenuBar.swift */
+"Tracking Speed" = "İzleme hızı";
+
+/* MenuBar.swift */
+"Scrolling Speed" = "Sarma Hızı";
+
+/* MenuBar.swift */
+"Pointer Acceleration" = "İşaretçi Hızlandırma";
+
+/* MenuBar.swift */
+"Natural Scrolling" = "Doğal kaydırma";
+
+/* MenuBar.swift */
+"Swap Left and Right Buttons" = "Sol ve Sağ Düğmeleri Değiştir";
+
+/* MenuBar.swift */
+"Standard Mouse Settings" = "Standart Fare Ayarları";
+"%@ is installing the update… %@" = "%@ güncellemeyi yüklüyor… %@";
+"%@ is installing the update: about %@. This can take 15 minutes. So far: %@" = "%@ güncellemeyi yüklüyor: yaklaşık %@. Bu 15 dakika sürebilir. Şu ana kadar: %@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable" = "%@, kabloyla bağlı bir Mac tarafından kullanılıyor";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable." = "%@, kabloyla bağlı bir Mac tarafından kullanılıyor.";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers" = "%@ yalnızca eşlenmiş bilgisayarlara bağlanır";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers. This Mac is not paired. Use the Ethernet cable or Thunderbolt cable and choose Pair This Mac." = "%@ yalnızca eşlenmiş bilgisayarlara bağlanır. Bu Mac eşlenmemiş. Ethernet kablosunu veya Thunderbolt kablosunu kullanın ve “Bu Mac'i Eşle” öğesini seçin.";
+
+/* MenuBar.swift */
+"%@ only connects with a cable" = "%@ yalnızca kabloyla bağlanır";
+
+/* MenuBar.swift */
+"%@ only connects with a cable. Use an Ethernet cable or a Thunderbolt cable." = "%@ yalnızca kabloyla bağlanır. Bir Ethernet kablosu veya Thunderbolt kablosu kullanın.";
+
+/* MenuBar.swift */
+"(this Mac)" = "(bu Mac)";
+
+/* MenuBar.swift */
+"Any computer on the same Wi-Fi or network as the iMac can connect to it, but only when no Mac is connected with a cable. Choose this if your Mac and iMac are not connected by a cable." = "iMac ile aynı Wi-Fi'deki veya ağdaki herhangi bir bilgisayar ona bağlanabilir, ama yalnızca hiçbir Mac kabloyla bağlı değilken. Mac'iniz ile iMac'iniz kabloyla bağlı değilse bunu seçin.";
+
+/* MenuBar.swift */
+"Anyone on my Wi-Fi" = "Wi-Fi'mdeki herkes";
+
+/* MenuBar.swift */
+"Anyone on the Wi-Fi can connect only when no Mac is connected with a cable." = "Wi-Fi'deki herkes yalnızca hiçbir Mac kabloyla bağlı değilken bağlanabilir.";
+
+/* MenuBar.swift */
+"Block Everything Else (Firewall)" = "Geri Kalan Her Şeyi Engelle (Güvenlik Duvarı)";
+
+/* MenuBar.swift */
+"Choose Pair This Mac, then switch on Only Paired Computers." = "“Bu Mac'i Eşle” öğesini seçin, sonra “Yalnızca Eşlenmiş Bilgisayarlar” seçeneğini açın.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to change this." = "Bunu değiştirmek için bu Mac'i iMac'e bir Ethernet kablosu veya Thunderbolt kablosuyla bağlayın.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to pair it." = "Eşlemek için bu Mac'i iMac'e bir Ethernet kablosu veya Thunderbolt kablosuyla bağlayın.";
+
+/* MenuBar.swift */
+"Connection Security" = "Bağlantı güvenliği";
+
+/* MenuBar.swift */
+"Every computer on the list has to be paired again. Only paired computers is switched off." = "Listedeki her bilgisayarın yeniden eşlenmesi gerekir. “Yalnızca eşlenmiş bilgisayarlar” kapatılır.";
+
+/* MenuBar.swift */
+"Extra protection (off by default)" = "Ek koruma (varsayılan olarak kapalı)";
+
+/* MenuBar.swift */
+"It can connect even when only paired computers are allowed." = "Yalnızca eşlenmiş bilgisayarlara izin verildiğinde bile bağlanabilir.";
+
+/* MenuBar.swift */
+"It can only connect again if you pair it again." = "Yalnızca onu yeniden eşlerseniz yeniden bağlanabilir.";
+
+/* MenuBar.swift */
+"Off by default. Switch it on and this iMac talks only to the computers on this list." = "Varsayılan olarak kapalı. Açarsanız bu iMac yalnızca bu listedeki bilgisayarlarla konuşur.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, the iMac ignores every computer except a Mac plugged in with an Ethernet cable or a Thunderbolt cable. They can't even see it. AirPlay is off too. If you get locked out, hold Control, Option and P for 5 seconds on the iMac." = "Varsayılan olarak kapalı. Açıkken iMac, bir Ethernet kablosu veya Thunderbolt kablosuyla bağlı bir Mac dışındaki tüm bilgisayarları yok sayar. Onlar iMac'i göremez bile. AirPlay de kapalıdır. Erişimi kaybederseniz iMac'te Control, Option ve P tuşlarını 5 saniye basılı tutun.";
+
+/* MenuBar.swift */
+"Only a Mac plugged into the iMac with an Ethernet cable or a Thunderbolt cable can connect. Nobody else on your Wi-Fi or network can see it." = "Yalnızca iMac'e bir Ethernet kablosu veya Thunderbolt kablosuyla bağlı bir Mac bağlanabilir. Wi-Fi'nizdeki veya ağınızdaki başka kimse onu göremez.";
+
+/* MenuBar.swift */
+"Only Paired Computers May Connect" = "Yalnızca Eşlenmiş Bilgisayarlar Bağlanabilir";
+
+/* MenuBar.swift */
+"Only with a cable" = "Yalnızca kabloyla";
+
+/* MenuBar.swift */
+"Pair This Mac" = "Bu Mac'i Eşle";
+
+/* MenuBar.swift */
+"Pair this Mac first" = "Önce bu Mac'i eşleyin";
+
+/* MenuBar.swift */
+"Paired Computers" = "Eşlenmiş Bilgisayarlar";
+
+/* MenuBar.swift */
+"Plug this Mac into the iMac with an Ethernet cable or a Thunderbolt cable. To let Macs on your Wi-Fi connect, choose Anyone on my Wi-Fi in the iMac menu, under Connection Security." = "Bu Mac'i iMac'e bir Ethernet kablosu veya Thunderbolt kablosuyla bağlayın. Wi-Fi'nizdeki Mac'lerin bağlanabilmesi için iMac menüsünde “Bağlantı güvenliği” altından “Wi-Fi'mdeki herkes” seçeneğini seçin.";
+
+/* MenuBar.swift */
+"This Mac can't pair right now" = "Bu Mac şu an eşlenemiyor";
+
+/* MenuBar.swift */
+"This Mac is not paired. With an Ethernet cable or a Thunderbolt cable straight to the iMac, you can pair it now." = "Bu Mac eşlenmemiş. iMac'e doğrudan bir Ethernet kablosu veya Thunderbolt kablosuyla bağlanırsanız şimdi eşleyebilirsiniz.";
+
+/* MenuBar.swift */
+"This Mac is paired with %@" = "Bu Mac %@ ile eşlenmiş";
+
+/* MenuBar.swift */
+"Unpair %@?" = "%@ eşlemesi kaldırılsın mı?";
+
+/* MenuBar.swift */
+"Unpair %@…" = "%@ Eşlemesini Kaldır…";
+
+/* MenuBar.swift */
+"Unpair all computers?" = "Tüm bilgisayarların eşlemesi kaldırılsın mı?";
+
+/* MenuBar.swift */
+"Unpair All Computers…" = "Tüm Bilgisayarların Eşlemesini Kaldır…";
+
+/* MenuBar.swift */
+"Who can connect to your iMac?" = "iMac'inize kimler bağlanabilir?";
+
+/* MenuBar.swift */
+"You can change this any time in the iMac menu, under Connection Security." = "Bunu istediğiniz zaman iMac menüsünde “Bağlantı güvenliği” altından değiştirebilirsiniz.";
+
+/* Password.swift */
+"OK" = "Tamam";
+
+/* UpdatesFlow.swift */
+"%@ couldn't be reached. When it is connected, open Updates and update it there." = "%@ aygıtına ulaşılamadı. Bağlandığında “Güncellemeler” öğesini açın ve güncellemeyi oradan yapın.";
+
+/* Encryption.swift */
+"%@ has a different key than before" = "%@ aygıtının güvenlik anahtarı öncekinden farklı";
+
+/* UpdatesFlow.swift */
+"%@ was not changed." = "%@ değiştirilmedi.";
+
+/* MenuBar.swift */
+"Connect at Login" = "Girişte Bağlan";
+
+/* Encryption.swift */
+"Don't Connect" = "Bağlanma";
+
+/* Encryption.swift */
+"Encrypted" = "Şifreli";
+
+/* Encryption.swift */
+"Forget" = "Unut";
+
+/* MenuBar.swift */
+"Forget the Saved Key…" = "Kayıtlı Güvenlik Anahtarını Unut…";
+
+/* Encryption.swift */
+"Forget the saved key of %@?" = "%@ için kayıtlı güvenlik anahtarı unutulsun mu?";
+
+/* MenuBar.swift */
+"No iMac is connected. Only Revive Display is updated." = "Bağlı iMac yok. Yalnızca Revive Display güncellenir.";
+
+/* Encryption.swift */
+"Not connected. %@ used encryption before, and this Mac does not connect without it." = "Bağlı değil. %@ daha önce şifreleme kullanmıştı ve bu Mac şifreleme olmadan bağlanmaz.";
+
+/* Encryption.swift */
+"Not connected. The key of %@ has changed." = "Bağlı değil. %@ aygıtının güvenlik anahtarı değişti.";
+
+/* Encryption.swift */
+"Not encrypted. %@ did not accept an encrypted connection." = "Şifreli değil. %@ şifreli bir bağlantıyı kabul etmedi.";
+
+/* Encryption.swift */
+"Not encrypted. Please update the iMac." = "Şifreli değil. Lütfen iMac'i güncelleyin.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, Revive Display connects to your iMac by itself after you log in. When it is off, it waits until you press ⌘⌥F1 or choose Connect Now." = "Varsayılan olarak kapalı. Açıkken Revive Display, siz oturum açtıktan sonra iMac'inize kendiliğinden bağlanır. Kapalıyken ⌘⌥F1 tuşuna basmanızı veya “Şimdi Bağlan” öğesini seçmenizi bekler.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, a Mac plugged into this iMac with a Thunderbolt cable sees it as a plain display, 1920 × 1080, with no app on that Mac. When Revive Display connects, it takes over with the sharp picture. Works on the 27-inch iMac from late 2015." = "Varsayılan olarak kapalı. Açıkken bu iMac'e Thunderbolt kablosuyla bağlı bir Mac onu 1920 × 1080 çözünürlükte düz bir ekran olarak görür; o Mac'te hiçbir uygulama gerekmez. Revive Display bağlanınca net görüntüyle devralır. 2015 sonundan 27 inç iMac'te çalışır.";
+
+/* Encryption.swift */
+"Saved key: %@. New key: %@." = "Kayıtlı güvenlik anahtarı: %@. Yeni güvenlik anahtarı: %@.";
+
+/* UpdatesFlow.swift */
+"Step 1 of 2: Revive Display app" = "Adım 1/2: Revive Display uygulaması";
+
+/* UpdatesFlow.swift */
+"Step 2 of 2: %@" = "Adım 2/2: %@";
+
+/* Encryption.swift */
+"The next connection saves the key that %@ shows then. Do this after the iMac was installed again." = "Sonraki bağlantıda, %@ aygıtının o anda gösterdiği güvenlik anahtarı kaydedilir. Bunu iMac yeniden yüklendikten sonra yapın.";
+
+/* MenuBar.swift */
+"This Mac remembers the key of every iMac it connects to, and does not connect to an iMac that shows another one." = "Bu Mac, bağlandığı her iMac'in güvenlik anahtarını hatırlar ve başka bir anahtar gösteren iMac'e bağlanmaz.";
+
+/* Encryption.swift */
+"This happens when the iMac was installed again. It can also mean another computer is pretending to be %@. This Mac did not connect." = "Bu, iMac yeniden yüklendiğinde olur. Başka bir bilgisayar da %@ gibi davranıyor olabilir. Bu Mac bağlanmadı.";
+
+/* MenuBar.swift */
+"Thunderbolt Display" = "Thunderbolt Ekran";
+
+/* Encryption.swift */
+"Trust the New Key" = "Yeni Güvenlik Anahtarına Güven";
+
+/* MenuBar.swift */
+"Try Again" = "Yeniden Dene";
+
+/* MenuBar.swift */
+"Update Now" = "Şimdi Güncelle";
+"Drives, camera and microphones need a Thunderbolt or Ethernet cable straight to the iMac" = "Sürücüler, kamera ve mikrofonlar için doğrudan iMac’e takılı bir Thunderbolt kablosu veya Ethernet kablosu gerekir";
+"Show Connection Messages" = "Bağlantı İletilerini Göster";
+
+/* MenuBar.swift */
+"Restart this Mac to finish the camera update" = "Kamera güncellemesini tamamlamak için bu Mac'i yeniden başlatın";

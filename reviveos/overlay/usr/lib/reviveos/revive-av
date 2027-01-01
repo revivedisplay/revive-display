@@ -1,0 +1,34 @@
+#!/bin/sh
+# revive-av on|off: the iMac's sound (speakers + microphones = the Mac's sound device) and camera run only while a
+# Revive Display picture is showing (Mike's rule, 2026-12-14). revive-display-rx switches them on when a stream
+# starts and off when the last one ends. The Sound & Camera switches still win: camera off stays off.
+CAM=/etc/avahi/services/revive-camera.service   # its Bonjour announcement; ".off" = not announced
+case "$1" in
+    on)
+        systemctl start revive-audiod.service
+        # The camera is announced and served only while the Mac that shows the picture is on a direct Thunderbolt or
+        # Ethernet cable (Mike, 2026-12-24; REMOTE_ADDR comes from revive-display-rx). A picture that moves from the cable
+        # to Wi-Fi takes the camera away again. (The microphones: revive-audiod asks the same question itself.)
+        if ! grep -q '^camera=off' /etc/reviveos/settings 2>/dev/null \
+           && "${REVIVE_DIRECT_LINK_BIN:-/usr/lib/reviveos/revive-direct-link}" "${REMOTE_ADDR:-}"; then
+            systemctl start revive-camera-feed.socket   # (the open RTSP camera revive-camera.service stays off: no password; test use only)
+            # the Mac finds the camera only now (avahi reloads the folder by itself)
+            [ -f "$CAM.off" ] && mv "$CAM.off" "$CAM"
+        else
+            [ -f "$CAM" ] && mv "$CAM" "$CAM.off"
+            systemctl stop revive-camera-feed.socket 'revive-camera-feed@*' 2>/dev/null
+        fi
+        ;;
+    off)
+        # another stream may still be showing (the Mac reconnected): then keep them
+        # (the picture program without options = a stream; its --blank and --v4l2 runs are the sleeping screen and the HDMI
+        # stick, and counting them left sound, microphones and camera on after the Mac had gone)
+        if pgrep -f '^/usr/local/bin/revive-kms-present$' >/dev/null || pgrep -f "revive-display-rx --compositor" >/dev/null; then exit 0; fi
+        # the picture program ran at full power (while the picture moved) and was stopped before it could go back
+        P=/run/reviveos/power-normal
+        if [ -f "$P" ]; then while read -r f v; do echo "$v" > "$f"; done < "$P"; rm -f "$P"; fi 2>/dev/null
+        [ -f "$CAM" ] && mv "$CAM" "$CAM.off"     # the Mac's camera goes away
+        systemctl stop revive-camera-feed.socket revive-camera.service 'revive-camera-feed@*' revive-audiod.service 2>/dev/null
+        ;;
+    *) echo "usage: revive-av on|off" >&2; exit 2 ;;
+esac

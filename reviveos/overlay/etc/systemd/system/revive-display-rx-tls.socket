@@ -1,0 +1,19 @@
+[Unit]
+Description=Revive Display receiver, encrypted (picture from the Revive Display Mac app, TLS 1.3 on TCP 47811)
+# The plain port 47810 (revive-display-rx.socket) stays for older Mac apps. If the key cannot be made, only this one stays off.
+Requires=revive-tls-keys.service
+After=revive-tls-keys.service
+
+[Socket]
+ListenStream=47811
+Accept=yes
+# as revive-display-rx.socket
+KeepAlive=yes
+KeepAliveTimeSec=10
+KeepAliveIntervalSec=3
+KeepAliveProbes=3
+MaxConnections=4
+NoDelay=true
+
+[Install]
+WantedBy=sockets.target

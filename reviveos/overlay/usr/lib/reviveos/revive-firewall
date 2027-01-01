@@ -1,0 +1,79 @@
+#!/bin/bash
+# revive-firewall: "Block Everything Else (Firewall)" in the Revive Display menu, iMac ▸ Connection Security.
+# OFF by default and never switched on by an update (file /etc/reviveos/firewall: "on" = switched on).
+# Only INCOMING traffic to the iMac is filtered (nftables, hook input). Outgoing stays open, so waking the Mac, AirPlay
+# replies, updates and DHCP keep working. Let in: this iMac itself (loopback), replies to what the iMac started (established),
+# the Thunderbolt link always, an Ethernet link only while revive-direct-link says it is a direct cable to one Mac, and the
+# few packets a link needs to work at all (DHCP answers, IPv6 neighbour/router messages). Dropped: Wi-Fi and Ethernet to a
+# router. Wi-Fi therefore can't see the iMac (and neither can AirPlay on it) while it is on.
+#
+# *** FIRST VERSION LOGS ONLY. *** LOG_ONLY=1 below: the rules write "revive-fw would drop ..." to the kernel log
+# (journalctl -k | grep revive-fw) and drop NOTHING. Set LOG_ONLY=0 only after it was tested on real iMacs.
+LOG_ONLY=1
+#
+#   revive-firewall status        prints on or off (the setting, not whether packets are dropped)
+#   revive-firewall on|off        switch the setting (off also removes the rules at once)
+#   revive-firewall rules         print the ruleset for the links as they are now (no root needed)
+#   revive-firewall apply         make the rules match the setting and the links now (the service calls this every 5 s)
+#   revive-firewall flush         remove the rules without changing the setting (revive-pair-key uses "off")
+#   revive-firewall run           the service: apply every 5 s, and at once when a link changes
+F=${REVIVE_FIREWALL_FILE:-/etc/reviveos/firewall}
+DL=${REVIVE_DIRECT_LINK_BIN:-/usr/lib/reviveos/revive-direct-link}
+TABLE=revive_firewall
+links() { if [ -n "${REVIVE_FIREWALL_LINKS:-}" ]; then echo $REVIVE_FIREWALL_LINKS; else ls /sys/class/net 2>/dev/null; fi; }
+
+direct_ethernet() {      # the Ethernet links that are a direct cable right now
+    local l
+    for l in $(links); do
+        case "$l" in en*|eth*) "$DL" --dev "$l" && echo "$l" ;; esac
+    done
+}
+
+rules() {
+    local ethrule act="drop" prefix="revive-fw dropped: " eth l list=""
+    [ "$LOG_ONLY" = 1 ] && { act="accept"; prefix="revive-fw would drop: "; }     # logging only: everything is let through
+    eth=$(direct_ethernet)
+    for l in $eth; do list="$list, \"$l\""; done
+    ethrule=""
+    [ -n "$list" ] && ethrule="        iifname { ${list#, } } accept"
+    cat <<RULES
+table inet $TABLE
+delete table inet $TABLE
+table inet $TABLE {
+    chain input {
+        type filter hook input priority 0; policy accept;
+        iif lo accept
+        ct state established,related accept
+        iifname "thunderbolt*" accept
+$ethrule
+        udp sport 67 udp dport 68 accept
+        icmpv6 type { nd-router-solicit, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert } accept
+        limit rate 5/second log prefix "$prefix" level info
+        $act
+    }
+}
+RULES
+}
+
+case "$1" in
+    status) if [ "$(cat "$F" 2>/dev/null)" = on ]; then echo on; else echo off; fi ;;
+    on)  mkdir -p "$(dirname "$F")"; echo on > "$F"; "$0" apply; echo on ;;
+    off) rm -f "$F"; "$0" flush; echo off ;;
+    rules) rules ;;
+    flush) nft delete table inet $TABLE 2>/dev/null; true ;;
+    apply)
+        if [ "$(cat "$F" 2>/dev/null)" = on ]; then
+            new=$(rules)
+            [ "$new" = "$(cat /run/reviveos/firewall.rules 2>/dev/null)" ] && exit 0
+            if printf '%s\n' "$new" | nft -f - 2>&1; then mkdir -p /run/reviveos; printf '%s\n' "$new" > /run/reviveos/firewall.rules; fi
+        else
+            rm -f /run/reviveos/firewall.rules; "$0" flush
+        fi ;;
+    run)
+        while :; do
+            "$0" apply
+            # a link going up or down, or an address or route changing: look again at once (else in 5 s)
+            timeout 5 ip monitor link address route >/dev/null 2>&1 || sleep 1
+        done ;;
+    *) echo "usage: revive-firewall status|on|off|rules|apply|flush|run" >&2; exit 2 ;;
+esac

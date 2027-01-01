@@ -1,0 +1,11 @@
+# Writes diagnostics onto the stick's REVIVE OS partition 30 s after boot, so they can be read on any Mac or PC
+# without a keyboard or network. Started by revive-diag-save.timer: as a service that slept 30 s itself it counted as
+# part of the start-up (systemd-analyze: 30 s, 2026-12-19).
+[Unit]
+Description=Revive Display: save diagnostics to the stick
+After=revive-display.service
+RequiresMountsFor=/setup
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/reviveos/revive-diag-save

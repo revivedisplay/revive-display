@@ -1,0 +1,402 @@
+/* Install Revive Display: 日本語. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"1. Click the monitor icon in the menu bar and choose Restart as Display." = "1. メニューバーのモニタアイコンをクリックし、「ディスプレイとして再起動」を選びます。";
+
+/* main.swift */
+"1. The drive is ejected: unplug it and plug it into the iMac." = "1. ドライブが取り出されました。取り外して iMac に接続してください。";
+
+/* main.swift */
+"2. Start the iMac and hold the Option key until the start-up disks appear, then pick Revive Display." = "2. iMac を起動し、起動ディスクが表示されるまで Option キーを押し続けて、Revive Display を選びます。";
+
+/* main.swift */
+"2. The iMac starts Revive Display. If macOS starts instead, restart and hold the Option key, then pick Revive Display." = "2. iMac で Revive Display が起動します。macOS が起動した場合は、Option キーを押したまま再起動し、Revive Display を選んでください。";
+
+/* main.swift */
+"2. When the iMac starts, hold the Option key until the start-up disks appear, then pick Revive Display (needed once)." = "2. iMac が起動するときに、起動ディスクが表示されるまで Option キーを押し続け、Revive Display を選びます（最初の一度だけ必要です）。";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on the iMac starts Revive Display by itself while the drive is plugged in." = "3. Revive Display が自動で設定を完了します。以後は、ドライブが接続されている間、iMac は自動で Revive Display を起動します。";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on this iMac starts Revive Display by itself." = "3. Revive Display が自動で設定を完了します。以後、この iMac は自動で Revive Display を起動します。";
+
+/* main.swift */
+"Adding the Revive Display menu…" = "Revive Display メニューを追加中…";
+
+/* main.swift */
+"Adding the start-up files and your settings…" = "起動用ファイルと設定を追加中…";
+
+/* main.swift */
+"AirPlay password" = "AirPlay パスワード";
+
+/* main.swift */
+"Asked once on each Mac that connects. Empty: no password." = "接続する Mac ごとに一度だけ尋ねられます。空欄：パスワードなし。";
+
+/* main.swift */
+"Back" = "戻る";
+
+/* main.swift */
+"Back to macOS: hold Option at start-up and pick macOS." = "macOS に戻るには：起動時に Option キーを押したまま macOS を選びます。";
+
+/* main.swift */
+"Cancel" = "キャンセル";
+
+/* main.swift */
+"Checking what was written…" = "書き込んだ内容を確認中…";
+
+/* main.swift */
+"Checking…" = "確認中…";
+
+/* main.swift */
+"Clean Up" = "クリーンアップ";
+
+/* main.swift */
+"Clean Up removes what may be left: the Revive Display menu, its settings and its files." = "「クリーンアップ」では、残っている可能性があるもの（Revive Display メニュー、その設定とファイル）を削除します。";
+
+/* main.swift */
+"Cleaning up…" = "クリーンアップ中…";
+
+/* main.swift */
+"Confirm" = "確認";
+
+/* main.swift */
+"Continue" = "続ける";
+
+/* main.swift */
+"Copy" = "コピー";
+
+/* main.swift */
+"Cut" = "カット";
+
+/* main.swift */
+"Deleting the Revive Display partitions…" = "Revive Display のパーティションを削除中…";
+
+/* main.swift */
+"Display password" = "ディスプレイのパスワード";
+
+/* main.swift */
+"Display password: %@   AirPlay password: %@" = "ディスプレイのパスワード：%@   AirPlay パスワード：%@";
+
+/* main.swift */
+"Done" = "完了";
+
+/* main.swift */
+"Done." = "完了しました。";
+
+/* main.swift */
+"Edit" = "編集";
+
+/* main.swift */
+"Erase %@?" = "%@ を消去しますか？";
+
+/* main.swift */
+"Erasing the drive…" = "ドライブを消去中…";
+
+/* main.swift */
+"Everything can be undone: Remove Revive Display… in the menu deletes it and gives macOS the space back." = "すべて元に戻せます。メニューの「Revive Display を削除…」で削除すると、その領域が macOS に戻ります。";
+
+/* main.swift */
+"Everything it added is cleaned up. macOS, your apps and your files were not touched." = "追加されたものはすべて削除されました。macOS、アプリ、ファイルには触れていません。";
+
+/* main.swift */
+"Everything on this drive is erased." = "このドライブ上のものはすべて消去されます。";
+
+/* main.swift */
+"Everything Revive Display added is cleaned up too: the Revive Display menu, its login item and settings, the start-up entries and its saved files." = "Revive Display が追加したものもすべて削除されます：Revive Display メニュー、そのログイン項目と設定、起動エントリ、保存されたファイル。";
+
+/* main.swift */
+"External drive (USB stick, SD card, external disk):" = "外付けドライブ（USB メモリ、SD カード、外付けディスク）：";
+
+/* main.swift */
+"Giving macOS its space back…" = "領域を macOS に戻しています…";
+
+/* main.swift */
+"How the display shows up on your Macs and for AirPlay." = "Mac や AirPlay でのディスプレイの表示名です。";
+
+/* main.swift */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "このデバイスのデータをバックアップしたこと、およびデータの消失は自己責任であることに同意します。";
+
+/* main.swift */
+"Install" = "インストール";
+
+/* main.swift */
+"Install Revive Display" = "Install Revive Display";
+
+/* main.swift */
+"Installer, version %@" = "インストーラ、バージョン %@";
+
+/* main.swift */
+"Installing Revive Display" = "Revive Display をインストール中";
+
+/* main.swift */
+"iPhones, iPads and Macs ask for it once. Empty: no password." = "iPhone、iPad、Mac で一度だけ尋ねられます。空欄：パスワードなし。";
+
+/* main.swift */
+"Leave empty to connect with an Ethernet cable or a Thunderbolt cable." = "Ethernet ケーブルまたは Thunderbolt ケーブルで接続する場合は、空欄のままにしてください。";
+
+/* main.swift */
+"macOS gives 15 GB of its free space to Revive Display. This is done without deleting anything, but any change to a disk can go wrong (power cut, a failing disk, a damaged file system)." = "macOS は空き領域のうち 15 GB を Revive Display に割り当てます。何も削除せずに行いますが、ディスクへの変更は失敗することがあります（停電、ディスクの故障、ファイルシステムの破損など）。";
+
+/* main.swift */
+"macOS's disk was put back as it was." = "macOS のディスクは元の状態に戻されました。";
+
+/* main.swift */
+"Making room…" = "空き領域を確保中…";
+
+/* main.swift */
+"Name" = "名前";
+
+/* main.swift */
+"No backup yet? Quit the installer, make a Time Machine backup, then start again." = "まだバックアップしていない場合は、インストーラを終了して Time Machine でバックアップしてから、もう一度始めてください。";
+
+/* main.swift */
+"No Revive Display found on this Mac's disk or on a plugged-in drive." = "この Mac のディスクにも、接続されているドライブにも Revive Display が見つかりません。";
+
+/* main.swift */
+"none" = "なし";
+
+/* main.swift */
+"None found. Plug one in: it shows up here." = "見つかりません。ドライブを接続すると、ここに表示されます。";
+
+/* main.swift */
+"Not possible: %@" = "できません：%@";
+
+/* main.swift */
+"optional" = "任意";
+
+/* main.swift */
+"Paste" = "ペースト";
+
+/* main.swift */
+"Please wait until it is finished. Stopping now could leave the disk half done." = "完了するまでお待ちください。いま中止すると、ディスクが中途半端な状態になる可能性があります。";
+
+/* main.swift */
+"Preparing…" = "準備中…";
+
+/* main.swift */
+"Quit" = "終了";
+
+/* main.swift */
+"Quit Installer" = "インストーラを終了";
+
+/* main.swift */
+"Ready to install" = "インストールの準備ができました";
+
+/* main.swift */
+"Remove" = "削除";
+
+/* main.swift */
+"Remove Revive Display" = "Revive Display を削除";
+
+/* main.swift */
+"Remove Revive Display from this iMac?" = "この iMac から Revive Display を削除しますか？";
+
+/* main.swift */
+"Remove Revive Display…" = "Revive Display を削除…";
+
+/* main.swift */
+"Removing Revive Display" = "Revive Display を削除中";
+
+/* main.swift */
+"Revive Display %@ goes onto: %@" = "Revive Display %@ のインストール先：%@";
+
+/* main.swift */
+"Revive Display and its partitions are deleted and macOS gets its space back. macOS, your apps and your files are not touched." = "Revive Display とそのパーティションが削除され、その領域が macOS に戻ります。macOS、アプリ、ファイルには触れません。";
+
+/* main.swift */
+"Revive Display is being installed" = "Revive Display をインストールしています";
+
+/* main.swift */
+"Revive Display is installed" = "Revive Display をインストールしました";
+
+/* main.swift */
+"Revive Display is removed" = "Revive Display を削除しました";
+
+/* main.swift */
+"Revive Display turns this iMac into a display for another Mac." = "Revive Display は、この iMac をほかの Mac のディスプレイにします。";
+
+/* main.swift */
+"Revive Display was not installed" = "Revive Display はインストールされませんでした";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display は削除されませんでした";
+
+/* main.swift */
+"Select All" = "すべてを選択";
+
+/* main.swift */
+"set" = "設定済み";
+
+/* main.swift */
+"Settings" = "設定";
+
+/* main.swift */
+"Settings (all optional, can be changed later)" = "設定（すべて任意。あとから変更できます）";
+
+/* main.swift */
+"Settings for: %@" = "設定の対象：%@";
+
+/* main.swift */
+"Show passwords" = "パスワードを表示";
+
+/* main.swift */
+"Show the Log" = "ログを表示";
+
+/* main.swift */
+"Takes Revive Display off this iMac or off a drive, and cleans up everything it added." = "この iMac またはドライブから Revive Display を取り除き、追加したものをすべて削除します。";
+
+/* main.swift */
+"The drive is empty now and called Untitled. Everything Revive Display added to this Mac is cleaned up too." = "ドライブは空になり、名前は「Untitled」になりました。Revive Display がこの Mac に追加したものもすべて削除されました。";
+
+/* main.swift */
+"The drive is erased back to an empty drive (called Untitled). Everything on it is deleted." = "ドライブは消去され、空のドライブ（名前は「Untitled」）に戻ります。ドライブ上のものはすべて削除されます。";
+
+/* main.swift */
+"The installer puts Revive Display either on this iMac's own disk, next to macOS (15 GB; macOS, your apps and your files stay as they are), or on an external drive: a USB stick, an SD card or an external disk." = "インストーラは、Revive Display をこの iMac の内蔵ディスクの macOS の隣（15 GB。macOS、アプリ、ファイルはそのまま）か、外付けドライブ（USB メモリ、SD カード、外付けディスク）に入れます。";
+
+/* main.swift */
+"The Revive Display menu (the monitor icon in the menu bar) is added: Restart as Display, Check for Updates, Remove Revive Display." = "Revive Display メニュー（メニューバーのモニタアイコン）が追加されます：ディスプレイとして再起動、アップデートを確認、Revive Display を削除。";
+
+/* main.swift */
+"This iMac starts macOS as before." = "この iMac はこれまでどおり macOS を起動します。";
+
+/* main.swift */
+"This iMac's disk" = "この iMac のディスク";
+
+/* main.swift */
+"This iMac's disk, next to macOS" = "この iMac のディスク（macOS の隣）";
+
+/* main.swift */
+"this iMac's disk, next to macOS" = "この iMac のディスク（macOS の隣）";
+
+/* main.swift */
+"This iMac: %@. It gets the 5K settings." = "この iMac：%@。5K 用の設定が適用されます。";
+
+/* main.swift */
+"This iMac: %@. It gets the settings for its screen." = "この iMac：%@。画面に合った設定が適用されます。";
+
+/* main.swift */
+"This Mac (%@) is not an iMac. You can still put Revive Display onto an external drive here and start an iMac from it." = "この Mac（%@）は iMac ではありません。ここで Revive Display を外付けドライブに入れ、そこから iMac を起動することはできます。";
+
+/* main.swift */
+"This Mac is not an Intel iMac." = "この Mac は Intel iMac ではありません。";
+
+/* main.swift */
+"To remove Revive Display: Revive Display menu ▸ Remove Revive Display…" = "Revive Display を削除するには：Revive Display メニュー ▸ Revive Display を削除…";
+
+/* main.swift */
+"Too small: Revive Display needs at least 16 GB." = "容量が足りません：Revive Display には 16 GB 以上が必要です。";
+
+/* main.swift */
+"Uses 15 GB of macOS's free space. macOS, your apps and your files stay as they are." = "macOS の空き領域を 15 GB 使います。macOS、アプリ、ファイルはそのままです。";
+
+/* main.swift */
+"Waiting for the administrator password…" = "管理者パスワードを待っています…";
+
+/* main.swift */
+"Welcome" = "ようこそ";
+
+/* main.swift */
+"Where" = "インストール先";
+
+/* main.swift */
+"Where should Revive Display go?" = "Revive Display をどこにインストールしますか？";
+
+/* main.swift */
+"Wi-Fi network" = "Wi-Fi ネットワーク";
+
+/* main.swift */
+"Wi-Fi network name" = "Wi-Fi ネットワーク名";
+
+/* main.swift */
+"Wi-Fi password" = "Wi-Fi パスワード";
+
+/* main.swift */
+"Wi-Fi: %@" = "Wi-Fi：%@";
+
+/* main.swift */
+"Wi-Fi: none (Ethernet cable or Thunderbolt cable)" = "Wi-Fi：なし（Ethernet ケーブルまたは Thunderbolt ケーブル）";
+
+/* main.swift */
+"Writing Revive Display…" = "Revive Display を書き込み中…";
+
+/* main.swift */
+"You can type the Wi-Fi and the passwords in beforehand, so the iMac is ready without an Ethernet cable." = "Wi-Fi とパスワードを先に入力しておけば、Ethernet ケーブルなしで iMac をすぐに使えます。";
+
+/* main.swift */
+"You'll be asked for an administrator password. Leave the iMac on until this is finished." = "管理者パスワードの入力を求められます。完了するまで iMac の電源を入れたままにしてください。";
+
+/* main.swift */
+"the disk check stopped (%@)" = "ディスクの確認が中断されました（%@）";
+"the disk check stopped (code %@)" = "ディスクの確認が中断されました（コード %@）";
+"Install Revive Display OS" = "Install Revive Display OS";
+"Install the New Version" = "新しいバージョンをインストール";
+"It's the monitor icon in the menu bar." = "メニューバーのモニタのアイコンです。";
+"Remove the current version first…" = "先に今のバージョンを削除…";
+"Removes the installed Revive Display, then you can install this version. Your settings are typed in again in the next step." = "インストール済みの Revive Display を削除してから、このバージョンをインストールできます。設定は次のステップで入力し直します。";
+"Revive Display itself stays as it is: it gets its updates from the Revive Display app on your Mac." = "Revive Display 本体はそのままです。アップデートは Mac の Revive Display アプリから届きます。";
+"Revive Display turns this iMac into a display for your Mac or PC." = "Revive Display は、この iMac を Mac や PC のディスプレイにします。";
+"The Revive Display menu is updated" = "Revive Display メニューをアップデートしました";
+"Update only the menu in macOS" = "macOS のメニューだけをアップデート";
+"macOS's disk could not be put back completely. Click Show the Log: the last lines say what to do." = "macOS のディスクを完全には元に戻せませんでした。「ログを表示」をクリックしてください。最後の数行に対処方法が書かれています。";
+
+/* main.swift */
+"If you forgot the iMac's password, or paired computers can't connect any more: removes the password and the list of paired computers." = "iMac のパスワードを忘れた場合や、ペアリング済みのコンピュータが接続できなくなった場合：パスワードとペアリング済みのコンピュータのリストを削除します。";
+
+/* main.swift */
+"No Revive Display disk was found. Plug in the drive Revive Display is on, or run the installer on the iMac itself, then try again." = "Revive Display のディスクが見つかりません。Revive Display が入っているドライブを接続するか、iMac 本体でインストーラを実行してから、もう一度お試しください。";
+
+/* main.swift */
+"Password and pairing are reset" = "パスワードとペアリングをリセットしました";
+
+/* main.swift */
+"Password and pairing were not reset" = "パスワードとペアリングはリセットされませんでした";
+
+/* main.swift */
+"Reset" = "リセット";
+
+/* main.swift */
+"Reset Password and Pairing…" = "パスワードとペアリングをリセット…";
+
+/* main.swift */
+"Reset the password and pairing?" = "パスワードとペアリングをリセットしますか？";
+
+/* main.swift */
+"Restart the iMac. When it starts, it has no password, the list of paired computers is empty and every computer can connect again. Set a new password in the Revive Display menu." = "iMac を再起動してください。起動すると、パスワードはなくなり、ペアリング済みのコンピュータのリストは空になり、すべてのコンピュータが再び接続できるようになります。新しいパスワードは Revive Display メニューで設定してください。";
+
+/* main.swift */
+"The next time the iMac starts, its password is removed, the list of paired computers is cleared and Only Paired Computers May Connect is switched off. The iMac will accept every computer again until you set a new password. Nothing else changes." = "次に iMac が起動するとき、パスワードが削除され、ペアリング済みのコンピュータのリストが消去され、「ペアリング済みのコンピュータのみ接続可」がオフになります。新しいパスワードを設定するまで、iMac はすべてのコンピュータを再び受け付けます。それ以外は何も変わりません。";
+
+/* SendLog.swift */
+"Send the Log to the Developer…" = "ログを開発者に送信…";
+
+/* SendLog.swift */
+"Send the log to the developer?" = "ログを開発者に送信しますか？";
+
+/* SendLog.swift */
+"The installer's log and the list of this Mac's disks go to the developer, to find the problem. What happened? (optional)" = "問題を調べるため、インストーラのログとこの Mac のディスクの一覧が開発者に送信されます。何が起きましたか？（任意）";
+
+/* SendLog.swift */
+"Send" = "送信";
+
+/* SendLog.swift */
+"Sending the log…" = "ログを送信中…";
+
+/* SendLog.swift */
+"Log sent. Thank you! The developer will look into it." = "ログを送信しました。ありがとうございます！開発者が調査します。";
+
+/* SendLog.swift */
+"Couldn't send the log. %@" = "ログを送信できませんでした。%@";
+
+/* SendLog.swift */
+"The file \"%@\" is selected in Finder. You can send it to info@revivedisplay.com." = "ファイル「%@」が Finder で選択されています。info@revivedisplay.com に送ることができます。";
+
+/* SendLog.swift */
+"The log couldn't be collected." = "ログを収集できませんでした。";
+
+/* SendLog.swift */
+"The server answered %@." = "サーバの応答：%@。";
+
+/* SendLog.swift */
+"Too many sent in the last hour. Try again later." = "過去 1 時間の送信が多すぎます。しばらくしてからもう一度お試しください。";

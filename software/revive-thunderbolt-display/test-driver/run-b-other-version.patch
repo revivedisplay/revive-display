@@ -1,0 +1,207 @@
+diff --git a/software/revive-thunderbolt-display/tb-number-test.py b/software/revive-thunderbolt-display/tb-number-test.py
+index 8cf4358..283f494 100644
+--- a/software/revive-thunderbolt-display/tb-number-test.py
++++ b/software/revive-thunderbolt-display/tb-number-test.py
+@@ -37,7 +37,7 @@ EVERY = int(os.environ.get('EVERY', 100))
+ KEEP10 = os.environ.get('KEEP10', '') == '1'                # port 10 goes on telling the Mac "plugged in", we only listen and answer
+ OUT_MS, PIN_MS = float(os.environ.get('OUT_MS', 30)), int(os.environ.get('PIN_MS', 3000))
+ LISTEN = os.environ.get('LISTEN', '') == '1'
+-TRAIN = os.environ.get('TRAIN', '') or 'none'               # the "link trained" answers to the Mac: none (only the ACK), or so many ms later (0 = at once)
++TRAIN = os.environ.get('TRAIN', '') or 'none'               # the "link trained" answers to the Mac: none (only the ACK), so many ms later (0 = at once), or sync:<ms> (the last one only after nine clock sync packets)
+ def edid(clock, h, v):                                          # clock in 10 kHz; h, v = active, blank, front, sync
+     d = lambda a, b: [a & 255, b & 255, a >> 8 << 4 | b >> 8]
+     t = [clock & 255, clock >> 8] + d(h[0], h[1]) + d(v[0], v[1]) + [h[2] & 255, h[3] & 255, (v[2] & 15) << 4 | v[3] & 15,
+@@ -109,7 +109,7 @@ class Number(t.Test):
+                 try:
+                     open(FLOOD, 'w').write('%d 0' % PIN_MS)
+                 except OSError as e: s.log('  screen: pin NOT answered: %s' % e)
+-            threading.Thread(target=pin).start()
++            s.start(pin)
+         s.log('  screen: unplugged for %g ms, now plugged in: %s' % (OUT_MS, s.packets()))
+     def ours(s, *commands):                                     # the chip is ours for a moment, so that Linux can write whole path entries; the Mac's
+         X = s.x; a = s.now(); r = [X.read(SWITCH, 0, i) for i in (1, 2, 3)]     # tunnel goes on, only its register requests wait
+@@ -122,6 +122,12 @@ class Number(t.Test):
+         finally:
+             X.write(SWITCH, 0, 2, r[1]); X.write(SWITCH, 0, 3, r[2]); X.write(SWITCH, 0, 1, r[0])
+         s.log('  screen: ours for %.1f ms, router %s, now %s %s' % ((s.now() - a) * 1000, ' '.join(map(h, r)), ' '.join(h(X.read(SWITCH, 0, i)) for i in (1, 2, 3)), e or 'ok'))
++    threads = ()
++    def start(s, what, *args):                                  # they run inside the driver: rmmod before their end crashed iMac3 (2026-12-23)
++        t = threading.Thread(target=what, args=args); s.threads = (*s.threads, t); t.start()
++    def finish(s):
++        for t in s.threads: t.join(8)
++        return not any(t.is_alive() for t in s.threads)
+     stuck = None; way = None
+     def alive(s):                                               # a message stuck for a millisecond or not acknowledged: the cable lanes off at once,
+         try: wait, lost, full, out, got = map(int, open(DBG + 'now').read().split())    # nothing before that. Two runs that went on crashed the MacBook
+@@ -159,7 +165,7 @@ class Number(t.Test):
+     def let_go(s):
+         if SCREEN: s.prepare()
+         if HIDE or FAKE:                                        # from the very start: the Mac reads its port list within ms
+-            threading.Thread(target=s.hide, args=(HIDE_MS,)).start(); time.sleep(.001)
++            s.start(s.hide, HIDE_MS); time.sleep(.001)
+         if NO_CAPS:
+             for p in (11, 12):
+                 for i in (4, 5, 7): s.x.write(PORT, p, t.DP + i, 0)
+@@ -212,7 +218,7 @@ class Number(t.Test):
+                     def send(m=m):
+                         try: open(ANSWER, 'w').write(m)
+                         except OSError as e: s.log('  answer NOT sent: %s' % e)
+-                    threading.Thread(target=send).start(); s.log('  %.3f message with the answer: %s' % (s.now() - t0, m)); continue
++                    s.start(send); s.log('  %.3f message with the answer: %s' % (s.now() - t0, m)); continue
+                 try: open(TX, 'w').write(m); ok = 'sent'
+                 except OSError as e: ok = 'NOT sent: %s' % e
+                 s.log('  %.3f message %s: %s' % (s.now() - t0, 'plugged in' if m == PLUG else 'unplugged', ok))
+@@ -234,7 +240,7 @@ class Number(t.Test):
+                             if BUSY: open(FLOOD + '_add', 'w').write('0 2 1a 1 01000010')
+                             open(FLOOD, 'w').write('%d 1' % (300 if BUSY else 120))
+                         except OSError as x: s.log('  cycle NOT sent: %s' % x)
+-                    cyc['go'] = go; cyc['kick'] = 0; threading.Thread(target=go).start()
++                    cyc['go'] = go; cyc['kick'] = 0; s.start(go)
+                 elif cyc['st'] == 'on' and cyc['next'] < e:
+                     src = [p for p in (11, 12) if (X.read(PORT, p, t.DP) or 0) >> 30]; on10 = (X.read(PORT, 10, t.DP) or 0) >> 30
+                     s.log('  cycle %d, sequence numbers %x: pin believed %s, port 10 on %s, source %s' % (cyc['c'], cyc['sq'], 'yes' if shakes else 'no', 'yes' if on10 else 'no', src or ('the Mac itself' if on10 else '-')))
+@@ -244,9 +250,9 @@ class Number(t.Test):
+                         try:
+                             open(TX, 'w').write('5 80000000 00000001 800000%02x' % src[0]); s.log('  %.3f input %d unplugged while in use' % (s.now() - t0, src[0]))
+                         except OSError as x: s.log('  kick NOT sent: %s' % x)
+-                        time.sleep(.15); threading.Thread(target=cyc['go']).start(); cyc['next'] = s.now() + max(CYCLE, 1.5)
++                        time.sleep(.15); s.start(cyc['go']); cyc['next'] = s.now() + max(CYCLE, 1.5)
+                     elif KICK and cyc['kick'] and not on10 and cyc['kick'] < 8:     # between two sources: plug again
+-                        cyc['kick'] += 1; threading.Thread(target=cyc['go']).start(); cyc['next'] = s.now() + max(CYCLE, 1.5)
++                        cyc['kick'] += 1; s.start(cyc['go']); cyc['next'] = s.now() + max(CYCLE, 1.5)
+                     elif (shakes or on10) and not NO_READY: s.log('  round over: wrong source'); break    # unplugging now makes the Mac drop the link
+                     else:
+                         try: open(TX, 'w').write(UNPLUG)
+@@ -321,7 +327,7 @@ def main():
+             if r.returncode: raise t.Stop('test driver: ' + r.stderr.strip())
+             time.sleep(3)
+             if SCREEN:
+-                for m in ('start', 'train ' + TRAIN, 'edid ' + edid(7425, (1280, 370, 110, 40), (720, 30, 5, 5)).hex()): open(SCR, 'w').write(m)
++                for m in ('start', 'train ' + TRAIN.replace(':', ' '), 'edid ' + edid(7425, (1280, 370, 110, 40), (720, 30, 5, 5)).hex()): open(SCR, 'w').write(m)
+                 log('screen: training answers: ' + TRAIN)
+             if QUEUE: open(TX.replace('revive_tx', 'revive_max'), 'w').write(QUEUE)
+         time.sleep(1)
+@@ -335,7 +341,9 @@ def main():
+                 for a in ('log', 'picture'):
+                     with open(DBG + a, 'rb') as f, open('/run/tb-screen.' + a, 'wb') as g:
+                         while (b := f.read(1 << 20)): g.write(b)
+-            if DRIVER and os.path.exists(TX): log('test driver out: %s' % (t.sh('rmmod', 'thunderbolt').stderr.strip() or 'yes'))
++            ended = x.finish()
++            if not ended: log('test driver stays in: a message thread has not ended, restart iMac3 the safe way')
++            elif DRIVER and os.path.exists(TX): log('test driver out: %s' % (t.sh('rmmod', 'thunderbolt').stderr.strip() or 'yes'))
+             try:
+                 if not os.path.isdir('/sys/module/thunderbolt'):
+                     for p in (11, 12): x.x.write(PORT, p, 0, t.CHIP)
+diff --git a/software/revive-thunderbolt-display/test-driver/mock.py b/software/revive-thunderbolt-display/test-driver/mock.py
+index 532f9e9..fc7b129 100644
+--- a/software/revive-thunderbolt-display/test-driver/mock.py
++++ b/software/revive-thunderbolt-display/test-driver/mock.py
+@@ -39,4 +39,7 @@ with tempfile.TemporaryDirectory() as d:
+     case('3 0 0 67 64','3 0 0 67 64',True)          # stuck, as on 2026-12-23
+     case('0 0 0 5 5','0 1 0 6 5',True)              # gone out, not acknowledged
+     case('0 0 0 5 5','0 0 1 6 5',True)              # no room
++# before the driver goes out every message thread has ended
++import threading,time as tm
++x=n.Number(F(),lambda m:0,tm.sleep,tm.time); done=[]; x.start(lambda:(tm.sleep(.2),done.append(1))); assert x.finish() and done==[1]
+ print('CHECK OK')
+diff --git a/software/revive-thunderbolt-display/test-driver/run-a.sh b/software/revive-thunderbolt-display/test-driver/run-a.sh
+index a388c24..e989345 100755
+--- a/software/revive-thunderbolt-display/test-driver/run-a.sh
++++ b/software/revive-thunderbolt-display/test-driver/run-a.sh
+@@ -1,18 +1,18 @@
+ #!/bin/bash
+-# Run A (ACK only) at most $1 times, stops at the first run in which the Mac starts the picture link, or on anything unexpected
++# TRAIN=none (run A, ACK only) or TRAIN=sync:2 (run B), at most $1 times, stops at the first run in which the Mac starts the picture link, or on anything unexpected
+ cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 1
+-I=_tmp/tb-number/i; O=software/revive-thunderbolt-display/runs/2026-12-23-run-a; mkdir -p $O
++I=_tmp/tb-number/i; TRAIN=${TRAIN:-none}; O=software/revive-thunderbolt-display/runs/${OUT:-$(date +%F)-run}; mkdir -p $O
+ note() { echo "$(date '+%F %T') $*" | tee -a $O/progress.txt; sync; }
+ for n in $(seq ${1:-5}); do
+-  mount | grep -iE 'smbfs|imac3|10\.47\.|192\.168\.178\.183' && { note "run $n NOT started: a network drive is open on the Mac"; exit 2; }
+-  hdiutil info | grep -E '^image-path' | grep -iE 'imac3|/Volumes/' && { note "run $n NOT started: a disk image from a volume is open"; exit 2; }
++  mount | grep -iE 'imac3|10\.47\.|192\.168\.178\.183' && { note "run $n NOT started: a network drive is open on the Mac"; exit 2; }
++  hdiutil info | grep -E '^image-path' | grep -iE 'imac3|/Volumes/Disks' && { note "run $n NOT started: a disk image from a volume is open"; exit 2; }
+   for w in $(seq 20); do s=$($I 'systemctl is-active tb-each') ; [ "$s" = inactive ] || [ "$s" = failed ] && break; sleep 1; done
+   s=$($I 'l=$(smbstatus -L 2>&1) || { echo smbfail; exit; }; case "$l" in *.dmg*) echo open;; *) [ -s /run/tb-screen.ko ] && rm -f /run/tb-screen.log /run/tb-screen.picture && echo fine;; esac')
+   [ "$s" = fine ] || { note "run $n NOT started: check on iMac3 says '${s:-no login}'"; exit 2; }
+-  note "run $n of ${1:-5} STARTS, no drive open, training answers none"
+-  TRAIN=none _tmp/tb-number/screen.sh > $O/run-$n.txt 2>&1; e=$?
++  note "run $n of ${1:-5} STARTS, no drive open, training answers $TRAIN"
++  TRAIN=$TRAIN _tmp/tb-number/screen.sh > $O/run-$n.txt 2>&1; e=$?
+   for w in $(seq 15); do $I 'grep -q ALLDONE /run/tb-each.log' && break; sleep 1; done
+-  $I 'cat /run/tb-screen.log' > $O/run-$n-screen.txt; $I 'cat /run/tb-number.log' > $O/run-$n-number.txt; sync
++  $I 'cat /run/tb-screen.log' > $O/run-$n-screen.txt; $I 'cat /run/tb-number.log' > $O/run-$n-number.txt; $I 'cat /run/tb-screen.picture' > $O/run-$n-picture.bin; sync
+   link=$(grep -c 'SET_CONFIG .* type 01 .* lanes [1-4]' $O/run-$n-screen.txt); pic=$($I 'stat -c %s /run/tb-screen.picture 2>/dev/null || echo 0')
+   note "run $n ended (exit $e): Mac still up, link starts $link, control log $(wc -l < $O/run-$n-screen.txt | tr -d ' ') lines, picture $pic bytes, $(grep -cE 'FOUND' $O/run-$n-number.txt) found, $(grep -E 'QUIET|STOPPED|NOT taken|= round lost' $O/run-$n-number.txt | head -1 | cut -c1-200)"
+   [ "$link" -gt 0 ] && { note "STOP: picture link reached in run $n"; exit 0; }
+diff --git a/software/revive-thunderbolt-display/test-driver/screen.c b/software/revive-thunderbolt-display/test-driver/screen.c
+index 96f637e..b2e6f85 100644
+--- a/software/revive-thunderbolt-display/test-driver/screen.c
++++ b/software/revive-thunderbolt-display/test-driver/screen.c
+@@ -33,7 +33,8 @@ static struct {
+ 	unsigned int sent_all, got_all, full, lost;	/* messages out, in, no room, not acknowledged in a row */
+ 	bool on;			/* off: the threads sleep, the pin answer needs the processors */
+ 	int train;			/* training answers: -1 none (only the ACK), else this many ms after the Mac's SET_LINK */
+-	bool due; ktime_t due_at; u8 due_lanes, due_data;	/* the answers that still wait */
++	bool sync;			/* "link trained" only after nine clock sync packets (USB4 spec 10.4.10.2.1) */
++	bool due, due_link; ktime_t due_at; u8 due_lanes, due_data; u64 due_from;	/* the answers that still wait */
+ } scr;
+ #define SCR_LOG (4 << 20)
+ #define SCR_CAP (192 << 20)
+@@ -218,6 +219,7 @@ static void scr_set_config(u32 v)
+ 		scr.link = v & (7 << 9 | 1 << 8 | 1 << 13 | 3 << 14);
+ 		scr.due = lanes && READ_ONCE(scr.train) >= 0;
+ 		scr.due_at = ktime_add_ms(ktime_get(), max(READ_ONCE(scr.train), 0));
++		scr.due_link = false;
+ 		scr.due_lanes = lanes;
+ 		scr.due_data = v >> 24;
+ 		if (lanes && !scr.due)
+@@ -236,12 +238,21 @@ static void scr_set_config(u32 v)
+ /* "clock recovery done" on all lanes and the SET_LINK back, when their time has come */
+ static void scr_trained(ktime_t now)
+ {
+-	if (!scr.due || ktime_before(now, scr.due_at))
+-		return;
+-	scr.due = false;
+-	scr_log("training: answers now\n");
+-	scr_config(0x1d, (1 << scr.due_lanes) - 1);
+-	scr_config(0x01, scr.due_data);
++	u64 n;
++
++	if (scr.due && !ktime_before(now, scr.due_at)) {
++		scr.due = false;
++		scr.due_from = READ_ONCE(scr.pdf[5]);
++		scr.due_link = true;
++		scr_log("training: clock recovery done, %u lanes\n", scr.due_lanes);
++		scr_config(0x1d, (1 << scr.due_lanes) - 1);
++	}
++	n = READ_ONCE(scr.pdf[5]) - scr.due_from;
++	if (scr.due_link && (!scr.sync || n >= 9)) {
++		scr.due_link = false;
++		scr_log("training: link trained, after %llu clock sync packets\n", n);
++		scr_config(0x01, scr.due_data);
++	}
+ }
+ 
+ static int scr_aux_thread(void *unused)
+@@ -464,7 +475,7 @@ void revive_screen_stop(void)
+ }
+ 
+ /* the message part of a command: "start", "stop", "plug", "unplug", "keep", "edid <hex>", "dpcd <address> <hex>",
+- * "train none" or "train <ms>" */
++ * "train none", "train <ms>" or "train sync <ms>" (clock recovery done after <ms>, link trained after nine clock sync packets) */
+ int revive_screen(struct tb_nhi *nhi, const char *val);
+ int revive_screen(struct tb_nhi *nhi, const char *val)
+ {
+@@ -535,7 +546,11 @@ int revive_screen(struct tb_nhi *nhi, const char *val)
+ 		scr.every = clamp(a, 5u, 10000u);
+ 	} else if (!strncmp(val, "train none", 10)) {
+ 		WRITE_ONCE(scr.train, -1);
++	} else if (sscanf(val, "train sync %u", &a) == 1) {
++		scr.sync = true;
++		WRITE_ONCE(scr.train, min(a, 1000u));
+ 	} else if (sscanf(val, "train %u", &a) == 1) {
++		scr.sync = false;
+ 		WRITE_ONCE(scr.train, min(a, 1000u));
+ 	} else if (!strncmp(val, "go", 2)) {
+ 		scr.again = 0;

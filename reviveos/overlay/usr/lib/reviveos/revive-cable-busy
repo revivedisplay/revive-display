@@ -1,0 +1,88 @@
+#!/bin/sh
+# revive-cable-busy <address> [<Thunderbolt id hash>...]: exit 0 if this Mac must be refused (who can connect, see below).
+# The hashes are what the Mac's app said on this connection ("tbid", revive-control): the SHA-256 of its Thunderbolt ids.
+# "-" = the app says it cannot read them. None = an app that does not say them (up to 0.65).
+# "Who Can Connect ▸ Anyone on my Wi-Fi" means: any computer on the same Wi-Fi or network, but only while no Mac is
+# connected with an Ethernet cable or a Thunderbolt cable. A Mac on a direct cable is never refused by this.
+# "Only with a cable" (the file says "off"): a computer that is not on a direct cable is refused always ("closed").
+# Anyone on my Wi-Fi (the file says "on"): refused only while a Mac is on a cable ("busy").
+# No file: as before, nothing is refused here.
+# Prints closed or busy and exits 0 when the Mac must be refused, exits 1 otherwise.
+F=${REVIVE_NETVISIBLE_FILE:-/etc/reviveos/network-visible}
+DL=${REVIVE_DIRECT_LINK_BIN:-/usr/lib/reviveos/revive-direct-link}
+PEERS=${REVIVE_PEERS_BIN:-}
+# Display only (Mike, 2026-12-24): a Mac on the Thunderbolt cable that uses this iMac as its plain screen (tb-display.py, no
+# app connection, the cable is no network link then) is "a Mac on a cable" too, with or without the Who Can Connect file:
+# the MacBook Air's app connected by itself over Wi-Fi and took the screen from the MacBook Pro on the cable. Every other
+# computer is told "busy". The Mac on the cable itself may connect over the network (display plus).
+# Mike, 2026-12-25: any Mac hardwired with a cable may connect, whichever Mac it is. The Mac on the cable is known by its
+# Thunderbolt id (revive-tb-id), which only that Mac can say, not by an address: the Air on the cable was told "busy"
+# because only the MacBook Pro's wake helper had been heard, and the MacBook Pro, no longer on the cable, was let in over
+# Wi-Fi by its helper's address; the two took the screen from each other every 10 s (03:06 to 03:11).
+# So: a Mac whose app says the right id is the Mac on the cable, always. A Mac whose app says ids and none is right is
+# not, whatever its address. Only an app that says no ids (up to 0.65, or "-": it cannot read them) is still known by
+# the address its wake helper sends from (/run/revive-tb-mac-addr; tb-display.py no longer believes a helper that says
+# no id once the Mac on the cable has said its own).
+TBID=${REVIVE_TB_ID_BIN:-/usr/lib/reviveos/revive-tb-id}
+A=$1; [ $# -gt 0 ] && shift
+SAID=""; for h in "$@"; do case "$h" in -) ;; *[!0-9a-f]*|'') ;; *) SAID="$SAID $h" ;; esac; done
+# the Mac proved that it is on the Thunderbolt cable: a Mac on a direct cable, whatever the Who Can Connect choice says
+# and whichever way this connection came (no "only connects with a cable" for it in the seconds before the cable is a
+# network link)
+[ -n "$SAID" ] && [ -x "$TBID" ] && "$TBID" match $SAID >/dev/null 2>&1 && exit 1
+TBA=${REVIVE_TB_ADDR_FILE:-/run/revive-tb-mac-addr}
+tb_display_only() {
+    [ -n "$REVIVE_TB_DISPLAY_ONLY" ] && { [ "$REVIVE_TB_DISPLAY_ONLY" = 1 ]; return; }
+    pgrep -f tb-display.py >/dev/null 2>&1 || return 1
+    # tb-display.py's own word that a Mac is on the Thunderbolt cable (CABLE_MARK). Without it there was a gap of some
+    # seconds between display only and display plus (picture program stopped, the Mac not yet listed as a network
+    # neighbour) in which the Mac's own app, still on Wi-Fi, was told "only connects with a cable": the message popped up
+    # twice on the Mac (2026-12-24 23:41). Only believed while tb-display.py runs (the line above).
+    [ -e "${REVIVE_TB_CABLE_MARK:-/run/revive-tb-cable}" ] && return 0
+    systemctl is-active -q tb-show.service 2>/dev/null && return 0
+    for d in /sys/bus/thunderbolt/devices/[0-9]*-[1-9]*; do
+        case "${d##*/}" in *.*|*:*) continue ;; esac
+        [ -r "$d/unique_id" ] && return 0
+    done
+    return 1
+}
+card() { ip neigh show to "$1" 2>/dev/null | sed -n 's/.* lladdr \([^ ]*\).*/\1/p' | head -n1; }
+tb_same_mac() {
+    h=$(cat "$TBA" 2>/dev/null); [ -n "$h" ] || return 1
+    a=${1%%%*}; a=${a#::ffff:}
+    [ "$a" = "$h" ] && return 0
+    m=$(card "$h"); [ -n "$m" ] || { ping -c1 -W1 "$h" >/dev/null 2>&1; m=$(card "$h"); }
+    [ -n "$m" ] && [ "$m" = "$(card "$a")" ]
+}
+# The peer comes in over the Thunderbolt cable used as a network (display plus over the cable): it is the Mac on the cable.
+tb_on_cable() {
+    case "$1" in *%thunderbolt*) return 0 ;; esac
+    a=${1%%%*}; a=${a#::ffff:}
+    if [ -n "$REVIVE_TB_CABLE_ADDRS" ]; then case " $REVIVE_TB_CABLE_ADDRS " in *" $a "*) return 0 ;; esac; return 1; fi
+    ip neigh show to "$a" 2>/dev/null | grep -q ' dev thunderbolt' && return 0
+    ip route get "$a" 2>/dev/null | grep -q ' dev thunderbolt'
+}
+set -- "$A"
+if tb_display_only; then
+    tb_on_cable "$1" && exit 1
+    [ -x "$DL" ] && "$DL" "$1" && exit 1
+    # it said its Thunderbolt ids and none is the Mac on the cable (checked above): another Mac, whatever its address
+    [ -n "$SAID" ] && [ -n "$("$TBID" list 2>/dev/null)" ] && { echo busy; exit 0; }
+    tb_same_mac "$1" && exit 1
+    echo busy; exit 0
+fi
+[ -e "$F" ] || exit 1
+"$DL" "$1" && exit 1
+[ "$(cat "$F" 2>/dev/null)" = off ] && { echo closed; exit 0; }
+peers() {
+    if [ -n "$PEERS" ]; then "$PEERS"; return; fi
+    for port in 47840 47841 47810 47811; do
+        ss -tnH state established "( sport = :$port )" 2>/dev/null | awk '{print $NF}' \
+            | sed -e 's/:[0-9]*$//' -e 's/%.*//' -e 's/^\[//' -e 's/\]$//' -e 's/^::ffff://'
+    done | sort -u
+}
+for p in $(peers); do
+    [ "$p" = "$1" ] && continue
+    "$DL" "$p" && { echo busy; exit 0; }
+done
+exit 1

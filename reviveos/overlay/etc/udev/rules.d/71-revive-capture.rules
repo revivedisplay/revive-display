@@ -1,0 +1,3 @@
+# An HDMI capture stick plugged in (or there at start): show it straight on the screen (revive-capture decides whether
+# it really is a capture stick and whether a network picture is showing; it does nothing otherwise).
+ACTION=="add", SUBSYSTEM=="video4linux", TAG+="systemd", ENV{SYSTEMD_WANTS}+="revive-capture.service"

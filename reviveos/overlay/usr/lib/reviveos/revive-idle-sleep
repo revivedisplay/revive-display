@@ -1,0 +1,43 @@
+#!/bin/sh
+# revive-idle-sleep: the iMac's screen sleeps after IDLE_SLEEP_S (60) seconds with nothing connected, and wakes when
+# something connects (Mike, 2026-12-23: "iMac should sleep without any connection after 1 minute").
+# Connected: a Mac with Revive Display (a picture connection, or its picture showing), an HDMI capture stick being
+# shown, an iPhone / Mac mirroring over AirPlay, or the Thunderbolt display test (tb-display, tb-show: it handles the
+# screen itself). Asleep = revive-screen off (black, backlight off), as when the Mac goes to sleep; a key, a click or
+# the power button wakes it (revive-power), then the minute starts again.
+# Only the light goes out: the picture session keeps running (no "deep" panel off after 10 minutes, revive-screen's
+# timer is cancelled), so AirPlay stays visible to iPhones and a Mac that connects is shown at once.
+IDLE=${IDLE_SLEEP_S:-60}
+EVERY=5
+F=/run/reviveos/screen-off
+log() { echo "revive-idle-sleep: $*"; }
+
+connected() {
+    pgrep -f '^/usr/local/bin/revive-kms-present' >/dev/null && return 0          # a Mac's picture or a stick, shown
+    [ -n "$(systemctl list-units --no-legend --state=active 'revive-display-rx*@*' 2>/dev/null)" ] && return 0
+    for u in tb-display tb-show; do systemctl is-active -q $u 2>/dev/null && return 0; done
+    ss -tnpH state established 2>/dev/null | grep -q '"uxplay"' && return 0      # AirPlay: a device is connected
+    [ -e /run/reviveos/capture-kms-failed ] && pgrep -f 'v4l2src|av://v4l2' >/dev/null && return 0   # a stick, the old way
+    return 1
+}
+
+idle=0; ours=0
+while true; do
+    if connected; then
+        idle=0
+        if [ $ours = 1 ] && [ -e "$F" ]; then log "something connected: screen awake"; /usr/lib/reviveos/revive-screen on >/dev/null; fi
+        ours=0
+    elif [ -e "$F" ]; then
+        idle=0                                      # asleep already (the Mac said so, the power button, or us)
+    else
+        ours=0
+        idle=$((idle + EVERY))
+        if [ $idle -ge "$IDLE" ]; then
+            log "nothing connected for $idle s: screen asleep"
+            /usr/lib/reviveos/revive-screen off >/dev/null
+            systemctl stop revive-screen-deep.timer 2>/dev/null; systemctl reset-failed revive-screen-deep.timer 2>/dev/null
+            ours=1; idle=0
+        fi
+    fi
+    sleep $EVERY
+done

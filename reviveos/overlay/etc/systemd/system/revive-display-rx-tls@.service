@@ -1,0 +1,11 @@
+[Unit]
+Description=Revive Display stream, encrypted (%i)
+
+[Service]
+# as revive-display-rx@.service. revive-tls does the TLS 1.3 handshake first, then runs the two checks (ExecStartPre there)
+# and the same revive-display-rx, with the plain stream on its stdin and the journal as its stdout.
+SuccessExitStatus=143 137 SIGTERM SIGKILL
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+ExecStart=/usr/lib/reviveos/revive-tls --child-stdout inherit --pre "/usr/lib/reviveos/revive-auth wait-allowed" --pre-ignore "/usr/bin/pkill -f ^/usr/local/bin/revive-kms-present$$" -- /usr/lib/reviveos/revive-display-rx

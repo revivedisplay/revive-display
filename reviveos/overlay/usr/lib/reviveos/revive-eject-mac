@@ -1,0 +1,68 @@
+#!/usr/bin/python3
+# revive-eject-mac: before the iMac shuts down by itself (power button), the Mac that has its drives open is asked to
+# eject them, and this waits until they are free (at most 10 s). A drive still open when the iMac goes away can be
+# damaged (2026-12-18, Data Internal on iMac2). The Mac app hears "revive-eject <iMac name>" on UDP 47850 (the same
+# port as "revive-wake", every network's broadcast address).
+import os, socket, subprocess, time
+
+def drives_open():
+    try:
+        out = subprocess.run(["smbstatus", "-L"], capture_output=True, text=True, timeout=3).stdout
+    except Exception:
+        return False
+    return "/srv/disks" in out
+
+def main():
+    if not drives_open():
+        return
+    name = "iMac"
+    try:
+        for line in open("/etc/reviveos/name.env"):
+            if line.startswith("REVIVE_NAME="): name = line.split("=", 1)[1].strip() or name
+    except OSError:
+        pass
+    targets = {"255.255.255.255"}
+    try:
+        for line in subprocess.run(["ip", "-o", "-4", "addr"], capture_output=True, text=True).stdout.splitlines():
+            f = line.split()
+            if "brd" in f: targets.add(f[f.index("brd") + 1])
+    except Exception:
+        pass
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+    s6 = socket.socket(socket.AF_INET6, socket.SOCK_DGRAM)
+    msg = ("revive-eject " + name).encode()
+    # straight to the Mac(s) that have the drives open too: a broadcast alone got lost once (2026-12-18)
+    direct = set()
+    try:
+        for line in subprocess.run(["smbstatus", "-b"], capture_output=True, text=True, timeout=3).stdout.splitlines():
+            for word in line.split():
+                if word.startswith("ipv4:") or word.startswith("ipv6:"):
+                    direct.add(word)
+    except Exception:
+        pass
+    print("revive-eject-mac: drives open on the Mac: asking it to eject them", flush=True)
+    end = time.time() + 10
+    while time.time() < end:
+        for t in targets:
+            try: s.sendto(msg, (t, 47850))
+            except OSError: pass
+        for d in direct:            # "ipv4:169.254.25.80:49321" / "ipv6:fe80::…%enp4s0f0:49321"
+            kind, rest = d.split(":", 1)
+            host = rest.rsplit(":", 1)[0].strip("[]")
+            try:
+                if kind == "ipv4": s.sendto(msg, (host, 47850))
+                else:
+                    scope = 0
+                    if "%" in host:
+                        host, ifn = host.split("%", 1)
+                        scope = socket.if_nametoindex(ifn)
+                    s6.sendto(msg, (host, 47850, 0, scope))
+            except (OSError, ValueError): pass
+        time.sleep(1)
+        if not drives_open():
+            print("revive-eject-mac: drives ejected", flush=True)
+            return
+    print("revive-eject-mac: the Mac didn't eject them within 10 s: going on", flush=True)
+
+main()

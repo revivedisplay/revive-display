@@ -1,0 +1,12 @@
+# TEST BUILDS ONLY: speed test server for the Thunderbolt / network link (on the Mac: iperf3 -c <iMac address>).
+[Unit]
+Description=Revive Display link speed test server (iperf3)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/iperf3 -s
+Restart=always
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target

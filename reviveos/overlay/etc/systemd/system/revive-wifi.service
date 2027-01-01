@@ -1,0 +1,13 @@
+[Unit]
+Description=Revive Display Wi-Fi settings from the stick (wifi.txt)
+RequiresMountsFor=/setup
+Before=iwd.service
+
+[Service]
+Type=oneshot
+# never hold the start up for good, whatever happens
+TimeoutStartSec=20
+ExecStart=/usr/lib/reviveos/revive-wifi
+
+[Install]
+WantedBy=multi-user.target

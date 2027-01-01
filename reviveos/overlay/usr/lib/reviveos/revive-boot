@@ -1,0 +1,111 @@
+#!/bin/bash
+# revive-boot: which system the iMac starts (the firmware's start-up list, efibootmgr). From the Mac app's iMac menu.
+#   revive-boot status     prints "auto=on|off macos=yes|no"
+#                        auto: Revive Display is first in the list (starts without holding Option)
+#                        macos: macOS has its own entry (so "Restart into macOS" can pick it for one start)
+#   revive-boot auto on    Revive Display first (adds its entry for the partition it started from, if missing)
+#   revive-boot auto off   Revive Display out of the start-up order (entry kept): the iMac starts macOS again
+#   revive-boot macos      the next start: macOS (first in the order, plus BootNext). The caller restarts. Exit 1 if
+#                        macOS has no entry. Back to Revive Display: start with Option held once; then "reassert".
+#                        (Apple firmware ignored BootNext on Home; macOS started through our own start menu hung at
+#                        the progress bar; and macOS may not make our disk the start disk: bless --setBoot is refused
+#                        under System Integrity Protection, 0xe00002e2. So macOS goes first, and we take it back.)
+#   revive-boot reassert   at every start (revive-boot-entry.service): if Start Automatically is on (/etc/reviveos/boot-auto)
+#                        and Revive Display isn't first (after macOS, or macOS/OpenCore moved itself up), first again.
+# The order before the first change is saved on /setup (firmware-backup-*), like revive-finish-install does.
+set -uo pipefail
+
+# The partition Revive Display started from: systemd-boot tells us (LoaderDevicePartUUID).
+our_partuuid() {
+    local v=/sys/firmware/efi/efivars/LoaderDevicePartUUID-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
+    [ -r "$v" ] || return 1
+    # through cat: firmware variables can't be seeked, and "tail -c +5 file" failed with "Illegal seek" (2026-12-17)
+    cat "$v" | tail -c +5 | tr -d '\0' | tr 'A-Z' 'a-z'
+}
+
+# Our entry: a "Revive Display" entry on that partition (an internal install and a stick can both have one).
+# There can be more than one for the same partition: all of them count as ours (our_entries), the first is the one we
+# use (our_entry). Entries under this system's earlier name are removed by revive-migrate.
+our_entries() {
+    local u; u=$(our_partuuid) || return 1
+    efibootmgr -v 2>/dev/null | tr 'A-Z' 'a-z' | grep -E '^boot[0-9a-f]{4}\*? revive display' | grep -F "$u" \
+        | sort -k2 | cut -c5-8 | tr 'a-z' 'A-Z'
+}
+our_entry() { our_entries | head -n1; }
+
+order() { efibootmgr 2>/dev/null | sed -n 's/^BootOrder: //p'; }
+WISH=/etc/reviveos/boot-auto     # "on" / "off": what the user chose in the Mac app (kept by updates)
+
+# Ours first in the order (an entry is made if this partition has none). Exit 1 on failure.
+ours_first() {
+    local me rest u p disk num
+    me=$(our_entry)
+    if [ -z "$me" ]; then
+        u=$(our_partuuid) || { echo "revive-boot: don't know which partition Revive Display started from" >&2; return 1; }
+        p=$(readlink -f "/dev/disk/by-partuuid/$u")
+        disk=/dev/$(lsblk -no pkname "$p" | head -n1)
+        num=$(cat "/sys/class/block/$(basename "$p")/partition")
+        # -c puts the new entry first in the order
+        efibootmgr -c -d "$disk" -p "$num" -L "Revive Display" -l '\EFI\BOOT\BOOTX64.EFI' >/dev/null || return 1
+    else
+        rest=$(order | tr ',' '\n' | grep -vxF -f <(our_entries) | paste -sd, -)
+        efibootmgr -o "$me${rest:+,$rest}" >/dev/null || return 1
+    fi
+}
+
+# macOS's entry: Apple's own (usually Boot0080 "Mac OS X"), or OpenCore on Macs patched with OCLP.
+macos_entry() {
+    efibootmgr 2>/dev/null | grep -iE '^Boot[0-9A-F]{4}\*? (Mac OS X|macOS|OpenCore)' | head -n1 | cut -c5-8
+}
+
+save_order() {
+    ls -d /setup/firmware-backup-* >/dev/null 2>&1 && return 0
+    local d; d=/setup/firmware-backup-$(date +%Y%m%d-%H%M%S)
+    mkdir -p "$d" && efibootmgr -v > "$d/efibootmgr.txt" 2>&1 && order > "$d/BootOrder.txt" && [ -s "$d/BootOrder.txt" ] \
+        && sync && echo "revive-boot: start-up order saved in $d" >&2 && return 0
+    echo "revive-boot: could not save the start-up order to /setup: nothing changed" >&2
+    return 1
+}
+
+status() {
+    local me first
+    first=$(order | cut -d, -f1)
+    printf 'auto=%s macos=%s\n' "$( [ -n "$first" ] && our_entries | grep -qx "$first" && echo on || echo off)" \
+        "$( [ -n "$(macos_entry)" ] && echo yes || echo no)"
+}
+
+case "${1:-}" in
+    status) status ;;
+    auto)
+        me=$(our_entry)
+        case "${2:-}" in
+            on)
+                save_order || exit 1
+                ours_first || exit 1
+                echo on > "$WISH" ;;
+            off)
+                echo off > "$WISH"
+                [ -n "$me" ] || exit 0
+                save_order || exit 1
+                rest=$(order | tr ',' '\n' | grep -vxF -f <(our_entries) | paste -sd, -)
+                # empty order: the firmware starts its default, macOS
+                if [ -n "$rest" ]; then efibootmgr -o "$rest" >/dev/null; else efibootmgr -O >/dev/null; fi || exit 1 ;;
+            *) echo "usage: revive-boot auto on|off" >&2; exit 2 ;;
+        esac
+        status ;;
+    macos)
+        m=$(macos_entry)
+        [ -n "$m" ] || { echo "revive-boot: macOS has no entry in the start-up list" >&2; exit 1; }
+        save_order || exit 1
+        # remember Start Automatically as it was (an older install has no wish file yet)
+        [ -f "$WISH" ] || { status | grep -q '^auto=on' && echo on > "$WISH" || echo off > "$WISH"; }
+        rest=$(order | tr ',' '\n' | grep -vx "$m" | paste -sd, -)
+        efibootmgr -o "$m${rest:+,$rest}" >/dev/null || exit 1
+        efibootmgr -n "$m" >/dev/null 2>&1 || true ;;
+    reassert)
+        [ "$(cat "$WISH" 2>/dev/null)" = on ] || exit 0
+        status | grep -q '^auto=on' && exit 0
+        save_order || exit 1
+        ours_first && echo "revive-boot: Revive Display is first in the start-up list again" >&2 ;;
+    *) echo "usage: revive-boot status | auto on|off | macos | reassert" >&2; exit 2 ;;
+esac

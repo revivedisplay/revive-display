@@ -1,0 +1,835 @@
+/* Revive Display: Tiếng Việt. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* MenuBar.swift */
+"%@ brightness" = "Độ sáng %@";
+
+/* MenuBar.swift */
+"%@ can't pick macOS by itself" = "%@ không thể tự chọn macOS";
+
+/* MenuBar.swift */
+"%@ couldn't join the Wi-Fi" = "%@ không thể kết nối Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't answer about the Wi-Fi" = "%@ không trả lời về Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't take the change" = "%@ không nhận thay đổi";
+
+/* MenuBar.swift */
+"%@ has no password now" = "%@ giờ không có mật khẩu";
+
+/* MenuBar.swift */
+"%@ is on Wi-Fi" = "%@ đã kết nối Wi-Fi";
+
+/* MenuBar.swift */
+"%@ needs a Revive Display update for AirPlay passwords" = "%@ cần cập nhật Revive Display để dùng mật khẩu AirPlay";
+
+/* MenuBar.swift */
+"%@ needs its password. Type it and press Return." = "%@ cần mật khẩu. Hãy nhập mật khẩu và nhấn Return.";
+
+/* MenuBar.swift */
+"%@ starts macOS and stops being a display. To come back: restart it and hold Option, then pick Revive Display." = "%@ khởi động macOS và không còn là màn hình. Để quay lại: khởi động lại và giữ phím Option, rồi chọn Revive Display.";
+
+/* MenuBar.swift */
+"%@ starts macOS once and stops being a display. Restart it again from macOS to come back to Revive Display." = "%@ khởi động macOS một lần và không còn là màn hình. Khởi động lại từ macOS để quay lại Revive Display.";
+
+/* MenuBar.swift */
+"%@'s password is set" = "Đã đặt mật khẩu của %@";
+
+/* MenuBar.swift */
+"%@: not connected" = "%@: chưa kết nối";
+
+/* MenuBar.swift */
+"%@\n\nRevive Display must be in Applications for this." = "%@\n\nĐể làm việc này, Revive Display phải nằm trong thư mục Ứng dụng.";
+
+/* MenuBar.swift */
+"About 3.5 GB is downloaded and sent to %@. Its name, password, Wi-Fi and settings are kept, and the update can be undone. The picture keeps working until you restart it." = "Khoảng 3,5 GB được tải về và gửi đến %@. Tên, mật khẩu, Wi-Fi và cài đặt được giữ nguyên, và có thể hoàn tác bản cập nhật. Hình ảnh vẫn hoạt động cho đến khi bạn khởi động lại.";
+
+/* MenuBar.swift */
+"Address %@. AirPlay and Revive Display now work over Wi-Fi too." = "Địa chỉ %@. Giờ AirPlay và Revive Display cũng hoạt động qua Wi-Fi.";
+
+/* MenuBar.swift */
+"AirPlay" = "AirPlay";
+
+/* MenuBar.swift */
+"AirPlay code saved" = "Đã lưu mã AirPlay";
+
+/* MenuBar.swift */
+"AirPlay to %@ restarts once to use it." = "AirPlay đến %@ sẽ khởi động lại một lần để áp dụng.";
+
+/* MenuBar.swift */
+"Buy Me a Coffee…" = "Buy Me a Coffee…";
+
+/* MenuBar.swift */
+"Camera" = "Camera";
+"Allow the iMac's Camera…" = "Cho phép camera của iMac…";
+
+/* MenuBar.swift */
+"Cancel" = "Hủy";
+
+/* MenuBar.swift */
+"Change AirPlay Code…" = "Thay đổi mã AirPlay…";
+
+/* MenuBar.swift */
+"Change AirPlay Password…" = "Thay đổi mật khẩu AirPlay…";
+
+/* MenuBar.swift */
+"Change iMac Password…" = "Thay đổi mật khẩu iMac…";
+
+/* MenuBar.swift */
+"Check Automatically" = "Tự động kiểm tra";
+
+/* MenuBar.swift */
+"Check Now" = "Kiểm tra ngay";
+
+/* MenuBar.swift */
+"Clamshell Mode" = "Chế độ gập máy";
+
+/* MenuBar.swift */
+"Connect Now" = "Kết nối ngay";
+
+/* MenuBar.swift */
+"Connection" = "Kết nối";
+
+/* MenuBar.swift */
+"Couldn't change Open at Login" = "Không thể thay đổi Mở khi đăng nhập";
+
+/* MenuBar.swift */
+"Drives" = "Ổ đĩa";
+
+/* MenuBar.swift */
+"Follows VoiceOver: ⌘F5 off also turns this off" = "Theo VoiceOver: tắt bằng ⌘F5 cũng tắt mục này";
+
+/* MenuBar.swift */
+"iMac" = "iMac";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: %@…" = "iMac Wi-Fi: %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: joining %@…" = "iMac Wi-Fi: đang kết nối %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: looking for networks…" = "iMac Wi-Fi: đang tìm mạng…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi…" = "iMac Wi-Fi…";
+
+/* MenuBar.swift */
+"Look at iMac Wi-Fi in this menu in a minute: it shows the network the iMac is on." = "Sau một phút, hãy xem mục iMac Wi-Fi trong menu này: mục này hiển thị mạng mà iMac đang dùng.";
+
+/* MenuBar.swift */
+"Looking for the iMac…" = "Đang tìm iMac…";
+
+/* MenuBar.swift */
+"Microphones" = "Micrô";
+
+/* MenuBar.swift */
+"Mirror displays on/off (macOS)" = "Bật/tắt phản chiếu màn hình (macOS)";
+
+/* MenuBar.swift */
+"No drives on the iMac" = "Không có ổ đĩa nào trên iMac";
+
+/* MenuBar.swift */
+"Not connected to %@ yet" = "Chưa kết nối với %@";
+
+/* MenuBar.swift */
+"Open at Login" = "Mở khi đăng nhập";
+
+/* MenuBar.swift */
+"Open Releases Page" = "Mở trang phát hành";
+
+/* MenuBar.swift */
+"Open the iMac's Drives on This Mac" = "Mở ổ đĩa của iMac trên máy Mac này";
+
+/* MenuBar.swift */
+"Other Macs need it to use %@. This Mac keeps it in its Keychain." = "Các máy Mac khác cần mật khẩu này để dùng %@. Máy Mac này lưu mật khẩu trong Chuỗi khóa.";
+
+/* MenuBar.swift */
+"Quit Revive Display" = "Thoát Revive Display";
+
+/* MenuBar.swift */
+"Rename" = "Đổi tên";
+
+/* MenuBar.swift */
+"Rename %@" = "Đổi tên %@";
+
+/* MenuBar.swift */
+"Rename %@…" = "Đổi tên %@…";
+
+/* MenuBar.swift */
+"Rename iMac…" = "Đổi tên iMac…";
+
+/* MenuBar.swift */
+"Restart" = "Khởi động lại";
+
+/* MenuBar.swift */
+"Restart %@ into macOS?" = "Khởi động lại %@ vào macOS?";
+
+/* MenuBar.swift */
+"Restart iMac into macOS…" = "Khởi động lại iMac vào macOS…";
+
+/* MenuBar.swift */
+"Restart the iMac and hold the Option key, then pick macOS." = "Khởi động lại iMac và giữ phím Option, rồi chọn macOS.";
+
+/* MenuBar.swift */
+"Revive Display: %@" = "Revive Display: %@";
+
+/* MenuBar.swift */
+"Send Logs To Dev…" = "Gửi nhật ký cho nhà phát triển…";
+
+/* MenuBar.swift */
+"Set AirPlay Code…" = "Đặt mã AirPlay…";
+
+/* MenuBar.swift */
+"Set AirPlay Password…" = "Đặt mật khẩu AirPlay…";
+
+/* MenuBar.swift */
+"Set iMac Password…" = "Đặt mật khẩu iMac…";
+
+/* MenuBar.swift */
+"Shortcuts" = "Phím tắt";
+
+/* MenuBar.swift */
+"Show in Dock" = "Hiện trong Dock";
+
+/* MenuBar.swift */
+"Sleep iMac Display" = "Cho màn hình iMac ngủ";
+
+/* MenuBar.swift */
+"Sound & Camera" = "Âm thanh & Camera";
+
+/* MenuBar.swift */
+"Speakers" = "Loa";
+
+/* MenuBar.swift */
+"Spoken Guidance" = "Hướng dẫn bằng giọng nói";
+
+/* MenuBar.swift */
+"Spoken guidance on." = "Đã bật hướng dẫn bằng giọng nói.";
+
+/* MenuBar.swift */
+"Standby · ⌘⌥F1 connects" = "Chờ · ⌘⌥F1 để kết nối";
+
+/* MenuBar.swift */
+"Start Revive Display Automatically" = "Tự động khởi động Revive Display";
+
+/* MenuBar.swift */
+"The Mac keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse). Asks for an administrator password; switched off again when Revive Display stops." = "Máy Mac vẫn chạy khi gập nắp, trên màn hình iMac (với bàn phím và chuột của iMac). Cần mật khẩu quản trị viên; sẽ tắt lại khi Revive Display dừng.";
+
+/* MenuBar.swift */
+"The new name shows for AirPlay, Revive Display, the camera, the sound device and the drives." = "Tên mới hiển thị cho AirPlay, Revive Display, camera, thiết bị âm thanh và ổ đĩa.";
+
+/* MenuBar.swift */
+"Uninstall Revive Display…" = "Gỡ cài đặt Revive Display…";
+
+/* MenuBar.swift */
+"Until then, use an AirPlay code (4 digits)." = "Trong lúc chờ, hãy dùng mã AirPlay (4 chữ số).";
+
+/* MenuBar.swift */
+"Update" = "Cập nhật";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@?" = "Cập nhật %@ lên Revive Display %@?";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@…" = "Cập nhật %@ lên Revive Display %@…";
+
+/* MenuBar.swift */
+"Update Revive Display to %@…" = "Cập nhật Revive Display lên %@…";
+
+/* MenuBar.swift */
+"Updates" = "Cập nhật";
+
+/* MenuBar.swift */
+"Updates (available)" = "Cập nhật (có bản mới)";
+
+/* MenuBar.swift */
+"VoiceOver on/off (macOS)" = "Bật/tắt VoiceOver (macOS)";
+
+/* MenuBar.swift */
+"Wake iMac Display" = "Đánh thức màn hình iMac";
+
+/* MenuBar.swift */
+"Wrong password. Type the password for %@ again and press Return." = "Sai mật khẩu. Hãy nhập lại mật khẩu cho %@ và nhấn Return.";
+
+/* Password.swift */
+"%@ has a Revive Display password" = "%@ có mật khẩu Revive Display";
+
+/* Password.swift */
+"%@ joins this network by itself from now on. The password is kept on %@ only." = "Từ giờ %@ tự kết nối vào mạng này. Mật khẩu chỉ được lưu trên %@.";
+
+/* Password.swift */
+"4 digits. An iPhone, iPad or Mac asks for it the first time it uses AirPlay to %@, then remembers it. Leave empty for no code." = "4 chữ số. iPhone, iPad hoặc máy Mac sẽ hỏi mã này lần đầu dùng AirPlay đến %@, rồi ghi nhớ. Để trống nếu không dùng mã.";
+
+/* Password.swift */
+"AirPlay code for %@" = "Mã AirPlay cho %@";
+
+/* Password.swift */
+"AirPlay password for %@" = "Mật khẩu AirPlay cho %@";
+
+/* Password.swift */
+"Change" = "Thay đổi";
+
+/* Password.swift */
+"Change %@'s password" = "Thay đổi mật khẩu của %@";
+
+/* Password.swift */
+"Connect" = "Kết nối";
+
+/* Password.swift */
+"Enter it to use %@ as a display. It's kept in your Keychain, so this Mac asks only once." = "Nhập mật khẩu để dùng %@ làm màn hình. Mật khẩu được lưu trong Chuỗi khóa, nên máy Mac này chỉ hỏi một lần.";
+
+/* Password.swift */
+"iPhones, iPads and Macs ask for it the first time they use AirPlay to %@. Leave both fields empty for no password." = "iPhone, iPad và máy Mac sẽ hỏi mật khẩu này lần đầu dùng AirPlay đến %@. Để trống cả hai ô nếu không dùng mật khẩu.";
+
+/* Password.swift */
+"Join" = "Kết nối";
+
+/* Password.swift */
+"Network name" = "Tên mạng";
+
+/* Password.swift */
+"New password" = "Mật khẩu mới";
+
+/* Password.swift */
+"No networks found" = "Không tìm thấy mạng nào";
+
+/* Password.swift */
+"Only Macs that know it can use %@ as a display and open its drives. Leave both fields empty for no password." = "Chỉ những máy Mac biết mật khẩu mới có thể dùng %@ làm màn hình và mở ổ đĩa của nó. Để trống cả hai ô nếu không dùng mật khẩu.";
+
+/* Password.swift */
+"Other…" = "Khác…";
+
+/* Password.swift */
+"Password" = "Mật khẩu";
+
+/* Password.swift */
+"Set" = "Đặt";
+
+/* Password.swift */
+"Set a password for %@" = "Đặt mật khẩu cho %@";
+
+/* Password.swift */
+"Show password" = "Hiện mật khẩu";
+
+/* Password.swift */
+"The AirPlay code must be 4 digits" = "Mã AirPlay phải gồm 4 chữ số";
+
+/* Password.swift */
+"The two passwords are different" = "Hai mật khẩu không khớp";
+
+/* Password.swift */
+"Type it again" = "Nhập lại";
+
+/* Password.swift */
+"Wi-Fi for %@" = "Wi-Fi cho %@";
+
+/* Password.swift */
+"Wi-Fi password" = "Mật khẩu Wi-Fi";
+
+/* Password.swift */
+"Wi-Fi password (empty for an open network)" = "Mật khẩu Wi-Fi (để trống nếu là mạng mở)";
+
+/* Password.swift */
+"Wrong password for %@" = "Sai mật khẩu cho %@";
+
+/* SendLogs.swift */
+"Couldn't send the logs" = "Không thể gửi nhật ký";
+
+/* SendLogs.swift */
+"Logs sent. Thank you!" = "Đã gửi nhật ký. Cảm ơn bạn!";
+
+/* SendLogs.swift */
+"Send" = "Gửi";
+
+/* SendLogs.swift */
+"Send logs to the developer?" = "Gửi nhật ký cho nhà phát triển?";
+
+/* SendLogs.swift */
+"The developer will look into it." = "Nhà phát triển sẽ xem xét.";
+
+/* SendLogs.swift */
+"The file \"%@\" is selected in Finder." = "Tệp “%@” đã được chọn trong Finder.";
+
+/* SendLogs.swift */
+"The logs couldn't be collected." = "Không thể thu thập nhật ký.";
+
+/* SendLogs.swift */
+"The server answered %@." = "Máy chủ trả lời %@.";
+
+/* SendLogs.swift */
+"This Mac's Revive Display log and %@'s report go to the developer, to find the problem. What happened? (optional)" = "Nhật ký Revive Display của máy Mac này và báo cáo của %@ sẽ được gửi cho nhà phát triển để tìm ra sự cố. Đã xảy ra chuyện gì? (không bắt buộc)";
+
+/* SendLogs.swift */
+"Too many sent in the last hour. Try again later." = "Đã gửi quá nhiều trong một giờ qua. Hãy thử lại sau.";
+
+/* Shortcuts.swift */
+"Everything onto the iMac (again: back)" = "Mọi thứ lên iMac (nhấn lại: quay về)";
+
+/* Shortcuts.swift */
+"The same, on Touch Bar Macs" = "Tương tự, trên máy Mac có Touch Bar";
+
+/* Shortcuts.swift */
+"The same, with media keys" = "Tương tự, với phím đa phương tiện";
+
+/* Uninstall.swift */
+"Everything it added is cleaned up." = "Mọi thứ đã thêm đều đã được dọn sạch.";
+
+/* Uninstall.swift */
+"Revive Display is partly removed" = "Revive Display đã được gỡ bỏ một phần";
+
+/* Uninstall.swift */
+"Revive Display is removed from this Mac" = "Revive Display đã được gỡ bỏ khỏi máy Mac này";
+
+/* Uninstall.swift */
+"Revive Display, its sound driver, its camera, its login items, its settings, the saved iMac passwords and its log are removed from this Mac. Nothing else is touched.\n\nYou'll be asked for an administrator password." = "Revive Display, trình điều khiển âm thanh, camera, các mục đăng nhập, cài đặt, mật khẩu iMac đã lưu và nhật ký của ứng dụng sẽ được gỡ bỏ khỏi máy Mac này. Không có gì khác bị động đến.\n\nBạn sẽ được yêu cầu nhập mật khẩu quản trị viên.";
+
+/* Uninstall.swift */
+"The sound driver and the apps are still there: open Uninstall Revive Display… again and type the administrator password." = "Trình điều khiển âm thanh và các ứng dụng vẫn còn: hãy mở lại Gỡ cài đặt Revive Display… và nhập mật khẩu quản trị viên.";
+
+/* Uninstall.swift */
+"Uninstall" = "Gỡ cài đặt";
+
+/* Uninstall.swift */
+"Uninstall Revive Display?" = "Gỡ cài đặt Revive Display?";
+
+/* Updates.swift */
+"%@ closed the connection." = "%@ đã đóng kết nối.";
+
+/* Updates.swift */
+"%@ has Revive Display %@. Restart it to use it." = "%@ đã có Revive Display %@. Hãy khởi động lại để sử dụng.";
+
+/* Updates.swift */
+"%@ is checking and installing the update…" = "%@ đang kiểm tra và cài đặt bản cập nhật…";
+
+/* Updates.swift */
+"%@ is updated to Revive Display %@" = "%@ đã được cập nhật lên Revive Display %@";
+
+/* Updates.swift */
+"%@'s password isn't known on this Mac." = "Máy Mac này không biết mật khẩu của %@.";
+
+/* Updates.swift */
+"Checking %@…" = "Đang kiểm tra %@…";
+
+/* Updates.swift */
+"Checking for updates…" = "Đang kiểm tra bản cập nhật…";
+
+/* Updates.swift */
+"Connecting to %@…" = "Đang kết nối với %@…";
+
+/* Updates.swift */
+"Couldn't check for updates. %@" = "Không thể kiểm tra bản cập nhật. %@";
+
+/* Updates.swift */
+"Couldn't update %@. %@" = "Không thể cập nhật %@. %@";
+
+/* Updates.swift */
+"Couldn't update. %@" = "Không thể cập nhật. %@";
+
+/* Updates.swift */
+"Downloading %@…" = "Đang tải về %@…";
+
+/* Updates.swift */
+"Downloading %@… %@" = "Đang tải về %@… %@";
+
+/* Updates.swift */
+"Installed %@. Reopening…" = "Đã cài đặt %@. Đang mở lại…";
+
+/* Updates.swift */
+"Installing…" = "Đang cài đặt…";
+
+/* Updates.swift */
+"Later" = "Để sau";
+
+/* Updates.swift */
+"No update has been published yet." = "Chưa có bản cập nhật nào được phát hành.";
+
+/* Updates.swift */
+"Not checked yet." = "Chưa kiểm tra.";
+
+/* Updates.swift */
+"Restart %@ now to use it? Your settings are kept." = "Khởi động lại %@ ngay để sử dụng? Cài đặt của bạn được giữ nguyên.";
+
+/* Updates.swift */
+"Restart Now" = "Khởi động lại ngay";
+
+/* Updates.swift */
+"Sending to %@… %@" = "Đang gửi đến %@… %@";
+
+/* Updates.swift */
+"The download is damaged. Try again." = "Tệp tải về bị hỏng. Hãy thử lại.";
+
+/* Updates.swift */
+"The new version didn't pass the check (%@)." = "Phiên bản mới không vượt qua bước kiểm tra (%@).";
+
+/* Updates.swift */
+"The update list can't be read." = "Không thể đọc danh sách cập nhật.";
+
+/* Updates.swift */
+"The update list isn't signed by Revive Display." = "Danh sách cập nhật không có chữ ký của Revive Display.";
+
+/* Updates.swift */
+"Update available: %@" = "Có bản cập nhật: %@";
+
+/* Updates.swift */
+"You have the latest version." = "Bạn đang dùng phiên bản mới nhất.";
+
+/* main.swift */
+"Automatic (Thunderbolt 3, Ethernet cable, Thunderbolt 2, then Wi-Fi)" = "Tự động (Thunderbolt 3, cáp Ethernet, Thunderbolt 2, rồi Wi-Fi)";
+
+/* main.swift */
+"Back to your Mac's own screen." = "Đã quay lại màn hình của chính máy Mac.";
+
+/* main.swift */
+"Ethernet cable only" = "Chỉ cáp Ethernet";
+
+/* main.swift */
+"Everything is on %@." = "Mọi thứ đã ở trên %@.";
+
+/* main.swift */
+"macOS asks again whether Revive Display may record the screen. If you can't see it: turn on VoiceOver with Command F5, then answer the question." = "macOS hỏi lại xem Revive Display có được ghi màn hình không. Nếu bạn không thấy được: hãy bật VoiceOver bằng Command F5, rồi trả lời câu hỏi.";
+
+/* main.swift */
+"No iMac with Revive Display found. Check that the iMac shows Ready and is on the same network, or plug in an Ethernet or Thunderbolt cable, then press Command Option F1 again." = "Không tìm thấy iMac có Revive Display. Hãy kiểm tra iMac có hiển thị Sẵn sàng và ở cùng mạng không, hoặc cắm cáp Ethernet hay cáp Thunderbolt, rồi nhấn lại Command Option F1.";
+
+/* main.swift */
+"Open Settings" = "Mở Cài đặt";
+
+/* main.swift */
+"Revive Display needs Screen Recording" = "Revive Display cần quyền Ghi màn hình";
+
+/* main.swift */
+"Searching for your iMac with Revive Display." = "Đang tìm iMac có Revive Display của bạn.";
+
+/* main.swift */
+"Show Revive Display Menu" = "Hiện menu Revive Display";
+
+/* main.swift */
+"Thunderbolt only" = "Chỉ Thunderbolt";
+
+/* main.swift */
+"To show your Mac's screen on the iMac, switch on Revive Display in System Settings ▸ Privacy & Security ▸ Screen & System Audio Recording. Revive Display starts by itself once it's allowed (macOS may ask to reopen it).\n\nAlso allow it under Accessibility, so the iMac's keyboard and mouse work." = "Để hiển thị màn hình máy Mac trên iMac, hãy bật Revive Display trong Cài đặt hệ thống ▸ Quyền riêng tư & Bảo mật ▸ Ghi màn hình & âm thanh hệ thống. Revive Display tự khởi động khi đã được cho phép (macOS có thể yêu cầu mở lại).\n\nHãy cho phép cả trong Trợ năng, để bàn phím và chuột của iMac hoạt động.";
+
+/* main.swift */
+"Type your password and press Return (or use Touch ID / your Apple Watch)." = "Nhập mật khẩu và nhấn Return (hoặc dùng Touch ID / Apple Watch).";
+
+/* main.swift */
+"Wi-Fi only" = "Chỉ Wi-Fi";
+
+/* main.swift */
+"Your Mac is locked" = "Máy Mac của bạn đang khóa";
+
+/* main.swift */
+"Your Mac is locked. Type your password and press Return." = "Máy Mac của bạn đang khóa. Hãy nhập mật khẩu và nhấn Return.";
+
+/* MenuBar.swift */
+"Version %@" = "Phiên bản %@";
+"The iMac is reachable. Switching to the network picture." = "Đã kết nối được tới iMac. Đang chuyển sang hình qua mạng.";
+"The Wi-Fi picture is slow. Switching to HDMI." = "Hình qua Wi-Fi bị chậm. Đang chuyển sang HDMI.";
+"The cable is plugged in. Switching to the network picture." = "Đã cắm cáp. Đang chuyển sang hình qua mạng.";
+"%@. If you can't see this message, the mode doesn't work: the old one comes back after 15 seconds." = "%@. Nếu bạn không thấy thông báo này thì chế độ này không dùng được: chế độ cũ sẽ quay lại sau 15 giây.";
+"%d × %d · %d Hz, sharp (looks like %d × %d)" = "%d × %d · %d Hz, sắc nét (trông như %d × %d)";
+"Go Back" = "Quay lại";
+"Keep" = "Giữ";
+"Keep this HDMI mode?" = "Giữ chế độ HDMI này?";
+"Lowest Lag" = "Độ trễ thấp nhất";
+"No HDMI screen found (capture card)" = "Không tìm thấy màn hình HDMI (card ghi hình)";
+"Which screen is the HDMI capture card?" = "Màn hình nào là card ghi hình HDMI?";
+"Choose Cancel if this is a normal monitor. Revive Display changes the resolution of the screen you choose here and shows the Mac's picture on it." = "Chọn Hủy nếu đây là màn hình máy tính bình thường. Revive Display đổi độ phân giải của màn hình bạn chọn ở đây và hiện hình ảnh của máy Mac trên đó.";
+"Use This Screen" = "Dùng màn hình này";
+"Recommended" = "Nên dùng";
+"Sharpest" = "Sắc nét nhất";
+"Continue" = "Tiếp tục";
+"Installing… (your Mac asks for your password)" = "Đang cài đặt… (máy Mac sẽ hỏi mật khẩu của bạn)";
+"One more step to finish the update. Press Return to continue." = "Còn một bước nữa để hoàn tất cập nhật. Nhấn Return để tiếp tục.";
+"One more step to finish the update. Your Mac asks for its password, then for three permissions. The picture stays on the iMac while you do it." = "Còn một bước nữa để hoàn tất cập nhật. Máy Mac sẽ hỏi mật khẩu, rồi xin ba quyền. Hình ảnh vẫn ở trên iMac trong lúc bạn làm.";
+"The update needs your Mac's password to replace the app." = "Bản cập nhật cần mật khẩu máy Mac để thay ứng dụng.";
+"Allow Changes" = "Cho phép thay đổi";
+"Allow Changes on the iMac's Drives" = "Cho phép thay đổi trên ổ đĩa của iMac";
+"Allow changes on the iMac's drives?" = "Cho phép thay đổi trên ổ đĩa của iMac?";
+"Automatic (Best Available)" = "Tự động (tốt nhất hiện có)";
+"Brightness" = "Độ sáng";
+"Decoding" = "Giải mã";
+"Disconnect" = "Ngắt kết nối";
+"Ethernet Cable" = "Cáp Ethernet";
+"Everything is up to date." = "Mọi thứ đều là bản mới nhất.";
+"Graphics Chip" = "Chip đồ họa";
+"HDMI (Capture Card)" = "HDMI (card ghi hình)";
+"HDMI (Capture Card) · %@" = "HDMI (card ghi hình) · %@";
+"HDMI Output Mode" = "Chế độ đầu ra HDMI";
+"Its drives are ejected on this Mac first. It starts Revive Display again and connects by itself." = "Trước tiên các ổ đĩa của nó được tháo khỏi máy Mac này. Sau đó Revive Display khởi động lại và tự kết nối.";
+"Its drives are ejected on this Mac first. To switch it on again, press its power button." = "Trước tiên các ổ đĩa của nó được tháo khỏi máy Mac này. Để bật lại, hãy nhấn nút nguồn.";
+"Lock Screen and Wake on the iMac" = "Màn hình khóa và đánh thức trên iMac";
+"Picks the best connection by itself: Thunderbolt, Ethernet cable, Wi-Fi, then HDMI." = "Tự chọn kết nối tốt nhất: Thunderbolt, cáp Ethernet, Wi-Fi, rồi HDMI.";
+"Processor" = "Bộ xử lý";
+"Restart %@?" = "Khởi động lại %@?";
+"Restart iMac…" = "Khởi động lại iMac…";
+"Revive Display App %@ is available." = "Đã có Revive Display App %@.";
+"Revive Display OS %@ is available for %@." = "Đã có Revive Display OS %@ cho %@.";
+"Settings" = "Cài đặt";
+"Shut Down" = "Tắt máy";
+"Shut down %@?" = "Tắt máy %@?";
+"Shut Down iMac…" = "Tắt máy iMac…";
+"Sound Delay" = "Độ trễ âm thanh";
+"Switch to Network When the Cable Is Plugged In" = "Chuyển sang mạng khi cắm cáp";
+"The iMac's speakers, for every picture: this app, HDMI and AirPlay." = "Loa của iMac, cho mọi loại hình: ứng dụng này, HDMI và AirPlay.";
+"Then this Mac can write to them. Always eject them (Finder or this menu) before you switch the iMac off, restart it or pull the Ethernet cable. If the connection drops while something is being written, the drive can be damaged." = "Sau đó máy Mac này có thể ghi vào các ổ đĩa. Luôn tháo ổ đĩa (trong Finder hoặc menu này) trước khi tắt iMac, khởi động lại hoặc rút cáp Ethernet. Nếu mất kết nối khi đang ghi, ổ đĩa có thể bị hỏng.";
+"Thunderbolt" = "Thunderbolt";
+"Update %@ to Revive Display %@" = "Cập nhật %@ lên Revive Display %@";
+"Volume" = "Âm lượng";
+"While HDMI is the picture, plugging in the Ethernet or Thunderbolt cable to the iMac switches to the network picture by itself." = "Khi đang dùng hình HDMI, cắm cáp Ethernet hoặc Thunderbolt vào iMac sẽ tự chuyển sang hình qua mạng.";
+"While this Mac sleeps or restarts, the iMac shows its lock screen; a key on the iMac's keyboard wakes it (Ethernet cable and Wake for network access needed)." = "Khi máy Mac này ngủ hoặc khởi động lại, iMac hiện màn hình khóa; nhấn một phím trên bàn phím iMac để đánh thức (cần cáp Ethernet và bật Đánh thức để truy cập mạng).";
+"Wi-Fi" = "Wi-Fi";
+"Accessibility" = "Trợ năng";
+"Done. Connecting to your iMac…" = "Xong. Đang kết nối với iMac của bạn…";
+"Local Network" = "Mạng cục bộ";
+"Open…" = "Mở…";
+"Screen Recording" = "Ghi màn hình";
+"Set up Revive Display" = "Thiết lập Revive Display";
+"So it can find your iMac." = "Để nó tìm được iMac của bạn.";
+"So the iMac's keyboard and mouse work." = "Để bàn phím và chuột của iMac hoạt động.";
+"So your screen can show on the iMac." = "Để màn hình của bạn hiện được trên iMac.";
+"Step 1 of 3: Your Mac asks if Revive Display may find devices on your network. Click Allow." = "Bước 1/3: Máy Mac hỏi Revive Display có được tìm thiết bị trên mạng của bạn không. Nhấp Cho phép.";
+"Step 2 of 3: Your Mac asks about screen recording. Click Open System Settings, then turn on the switch next to Revive Display." = "Bước 2/3: Máy Mac hỏi về ghi màn hình. Nhấp Mở Cài đặt hệ thống, rồi bật công tắc cạnh Revive Display.";
+"Step 3 of 3: Your Mac asks about Accessibility (for the iMac's keyboard and mouse). Click Open System Settings, then turn on the switch next to Revive Display." = "Bước 3/3: Máy Mac hỏi về Trợ năng (cho bàn phím và chuột của iMac). Nhấp Mở Cài đặt hệ thống, rồi bật công tắc cạnh Revive Display.";
+"Your Mac has to say yes to three things first. Just follow the line at the bottom." = "Máy Mac cần được cho phép ba thứ trước. Chỉ cần làm theo dòng ở phía dưới.";
+"Mirror onto the iMac (again: back)" = "Phản chiếu lên iMac (nhấn lại: quay về)";
+"Open Revive Display and connect to the iMac" = "Mở Revive Display và kết nối với iMac";
+"Connect and use the iMac as a second display" = "Kết nối và dùng iMac làm màn hình thứ hai";
+"Sound Delay 10 ms later / earlier" = "Âm thanh chậm hơn / sớm hơn 10 ms";
+"Update Revive Display to %@" = "Cập nhật Revive Display lên %@";
+"There isn't enough space on %@ for this update. Start macOS on it, open the newest \"Install Revive Display OS\" from revivedisplay.com, remove Revive Display there and install it again. After that, updates work every time." = "%@ không đủ dung lượng cho bản cập nhật này. Hãy khởi động macOS trên máy đó, mở “Install Revive Display OS” mới nhất từ revivedisplay.com, gỡ Revive Display trong đó rồi cài lại. Sau đó, cập nhật sẽ luôn chạy được.";
+"Unpacking %@…" = "Đang giải nén %@…";
+"Unpacking %@… %@" = "Đang giải nén %@… %@";
+"%@ didn't wake up. It needs an Ethernet cable and Wake for network access (System Settings ▸ Energy)." = "%@ không thức dậy. Cần có cáp Ethernet và bật Đánh thức để truy cập mạng (Cài đặt hệ thống ▸ Năng lượng).";
+"Back to HDMI." = "Đã quay lại HDMI.";
+"Connected to %@. Press Command F1 to mirror your screen onto it." = "Đã kết nối với %@. Nhấn Command F1 để phản chiếu màn hình của bạn lên đó.";
+"Enter Password" = "Nhập mật khẩu";
+"No signal from the iMac. Back to HDMI." = "Không có tín hiệu từ iMac. Đã quay lại HDMI.";
+"Nothing is shown on the iMac's screen. Back to HDMI." = "Màn hình iMac không hiển thị gì. Đã quay lại HDMI.";
+"to wake %@" = "để đánh thức %@";
+"Touch ID or Enter Password" = "Touch ID hoặc nhập mật khẩu";
+"Waking %@" = "Đang đánh thức %@";
+"Waking…" = "Đang đánh thức…";
+"Updated to Revive Display %@." = "Đã cập nhật lên Revive Display %@.";
+
+/* MenuBar.swift */
+"Mouse on the iMac" = "Chuột trên iMac";
+
+/* MenuBar.swift */
+"Tracking Speed" = "Tốc độ di chuyển";
+
+/* MenuBar.swift */
+"Scrolling Speed" = "Tốc độ cuộn";
+
+/* MenuBar.swift */
+"Pointer Acceleration" = "Tăng tốc con trỏ";
+
+/* MenuBar.swift */
+"Natural Scrolling" = "Cuộn tự nhiên";
+
+/* MenuBar.swift */
+"Swap Left and Right Buttons" = "Hoán đổi nút trái và phải";
+
+/* MenuBar.swift */
+"Standard Mouse Settings" = "Cài đặt chuột tiêu chuẩn";
+"%@ is installing the update… %@" = "%@ đang cài đặt bản cập nhật… %@";
+"%@ is installing the update: about %@. This can take 15 minutes. So far: %@" = "%@ đang cài đặt bản cập nhật: khoảng %@. Việc này có thể mất 15 phút. Đã trôi qua: %@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable" = "Một máy Mac nối bằng cáp đang dùng %@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable." = "Một máy Mac nối bằng cáp đang dùng %@.";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers" = "%@ chỉ kết nối với máy tính đã ghép đôi";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers. This Mac is not paired. Use the Ethernet cable or Thunderbolt cable and choose Pair This Mac." = "%@ chỉ kết nối với máy tính đã ghép đôi. Máy Mac này chưa được ghép đôi. Hãy dùng cáp Ethernet hoặc cáp Thunderbolt rồi chọn “Ghép đôi máy Mac này”.";
+
+/* MenuBar.swift */
+"%@ only connects with a cable" = "%@ chỉ kết nối bằng cáp";
+
+/* MenuBar.swift */
+"%@ only connects with a cable. Use an Ethernet cable or a Thunderbolt cable." = "%@ chỉ kết nối bằng cáp. Hãy dùng cáp Ethernet hoặc cáp Thunderbolt.";
+
+/* MenuBar.swift */
+"(this Mac)" = "(máy Mac này)";
+
+/* MenuBar.swift */
+"Any computer on the same Wi-Fi or network as the iMac can connect to it, but only when no Mac is connected with a cable. Choose this if your Mac and iMac are not connected by a cable." = "Bất kỳ máy tính nào cùng Wi-Fi hoặc cùng mạng với iMac đều có thể kết nối với iMac, nhưng chỉ khi không có máy Mac nào nối bằng cáp. Hãy chọn mục này nếu máy Mac và iMac của bạn không được nối với nhau bằng cáp.";
+
+/* MenuBar.swift */
+"Anyone on my Wi-Fi" = "Mọi người trong Wi-Fi của tôi";
+
+/* MenuBar.swift */
+"Anyone on the Wi-Fi can connect only when no Mac is connected with a cable." = "Mọi người trong Wi-Fi chỉ có thể kết nối khi không có máy Mac nào nối bằng cáp.";
+
+/* MenuBar.swift */
+"Block Everything Else (Firewall)" = "Chặn tất cả phần còn lại (tường lửa)";
+
+/* MenuBar.swift */
+"Choose Pair This Mac, then switch on Only Paired Computers." = "Hãy chọn “Ghép đôi máy Mac này”, rồi bật “Chỉ máy tính đã ghép đôi”.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to change this." = "Để thay đổi mục này, hãy nối máy Mac này với iMac bằng cáp Ethernet hoặc cáp Thunderbolt.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to pair it." = "Để ghép đôi, hãy nối máy Mac này với iMac bằng cáp Ethernet hoặc cáp Thunderbolt.";
+
+/* MenuBar.swift */
+"Connection Security" = "Bảo mật kết nối";
+
+/* MenuBar.swift */
+"Every computer on the list has to be paired again. Only paired computers is switched off." = "Mọi máy tính trong danh sách phải được ghép đôi lại. “Chỉ máy tính đã ghép đôi” sẽ bị tắt.";
+
+/* MenuBar.swift */
+"Extra protection (off by default)" = "Bảo vệ bổ sung (mặc định là tắt)";
+
+/* MenuBar.swift */
+"It can connect even when only paired computers are allowed." = "Máy này vẫn có thể kết nối ngay cả khi chỉ cho phép máy tính đã ghép đôi.";
+
+/* MenuBar.swift */
+"It can only connect again if you pair it again." = "Máy này chỉ có thể kết nối lại nếu bạn ghép đôi lại.";
+
+/* MenuBar.swift */
+"Off by default. Switch it on and this iMac talks only to the computers on this list." = "Mặc định là tắt. Khi bật, iMac này chỉ trao đổi với các máy tính trong danh sách này.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, the iMac ignores every computer except a Mac plugged in with an Ethernet cable or a Thunderbolt cable. They can't even see it. AirPlay is off too. If you get locked out, hold Control, Option and P for 5 seconds on the iMac." = "Mặc định là tắt. Khi bật, iMac bỏ qua mọi máy tính, trừ máy Mac nối bằng cáp Ethernet hoặc cáp Thunderbolt. Các máy kia thậm chí không thấy được iMac. AirPlay cũng bị tắt. Nếu bạn bị khóa ở ngoài, hãy giữ Control, Option và P trong 5 giây trên iMac.";
+
+/* MenuBar.swift */
+"Only a Mac plugged into the iMac with an Ethernet cable or a Thunderbolt cable can connect. Nobody else on your Wi-Fi or network can see it." = "Chỉ máy Mac được nối với iMac bằng cáp Ethernet hoặc cáp Thunderbolt mới có thể kết nối. Không ai khác trong Wi-Fi hoặc mạng của bạn thấy được iMac.";
+
+/* MenuBar.swift */
+"Only Paired Computers May Connect" = "Chỉ máy tính đã ghép đôi mới được kết nối";
+
+/* MenuBar.swift */
+"Only with a cable" = "Chỉ bằng cáp";
+
+/* MenuBar.swift */
+"Pair This Mac" = "Ghép đôi máy Mac này";
+
+/* MenuBar.swift */
+"Pair this Mac first" = "Hãy ghép đôi máy Mac này trước";
+
+/* MenuBar.swift */
+"Paired Computers" = "Máy tính đã ghép đôi";
+
+/* MenuBar.swift */
+"Plug this Mac into the iMac with an Ethernet cable or a Thunderbolt cable. To let Macs on your Wi-Fi connect, choose Anyone on my Wi-Fi in the iMac menu, under Connection Security." = "Hãy nối máy Mac này với iMac bằng cáp Ethernet hoặc cáp Thunderbolt. Để các máy Mac trong Wi-Fi của bạn kết nối được, hãy chọn “Mọi người trong Wi-Fi của tôi” trong menu iMac, dưới “Bảo mật kết nối”.";
+
+/* MenuBar.swift */
+"This Mac can't pair right now" = "Máy Mac này hiện không thể ghép đôi";
+
+/* MenuBar.swift */
+"This Mac is not paired. With an Ethernet cable or a Thunderbolt cable straight to the iMac, you can pair it now." = "Máy Mac này chưa được ghép đôi. Nếu nối trực tiếp bằng cáp Ethernet hoặc cáp Thunderbolt với iMac, bạn có thể ghép đôi ngay bây giờ.";
+
+/* MenuBar.swift */
+"This Mac is paired with %@" = "Máy Mac này đã ghép đôi với %@";
+
+/* MenuBar.swift */
+"Unpair %@?" = "Hủy ghép đôi %@?";
+
+/* MenuBar.swift */
+"Unpair %@…" = "Hủy ghép đôi %@…";
+
+/* MenuBar.swift */
+"Unpair all computers?" = "Hủy ghép đôi tất cả máy tính?";
+
+/* MenuBar.swift */
+"Unpair All Computers…" = "Hủy ghép đôi tất cả máy tính…";
+
+/* MenuBar.swift */
+"Who can connect to your iMac?" = "Ai có thể kết nối với iMac của bạn?";
+
+/* MenuBar.swift */
+"You can change this any time in the iMac menu, under Connection Security." = "Bạn có thể thay đổi mục này bất cứ lúc nào trong menu iMac, dưới “Bảo mật kết nối”.";
+
+/* Password.swift */
+"OK" = "OK";
+
+/* UpdatesFlow.swift */
+"%@ couldn't be reached. When it is connected, open Updates and update it there." = "Không liên lạc được với %@. Khi nó đã kết nối, hãy mở Cập nhật và cập nhật ở đó.";
+
+/* Encryption.swift */
+"%@ has a different key than before" = "%@ có khóa bảo mật khác so với trước";
+
+/* UpdatesFlow.swift */
+"%@ was not changed." = "%@ không bị thay đổi.";
+
+/* MenuBar.swift */
+"Connect at Login" = "Kết nối khi đăng nhập";
+
+/* Encryption.swift */
+"Don't Connect" = "Không kết nối";
+
+/* Encryption.swift */
+"Encrypted" = "Đã mã hóa";
+
+/* Encryption.swift */
+"Forget" = "Quên";
+
+/* MenuBar.swift */
+"Forget the Saved Key…" = "Quên khóa bảo mật đã lưu…";
+
+/* Encryption.swift */
+"Forget the saved key of %@?" = "Quên khóa bảo mật đã lưu của %@?";
+
+/* MenuBar.swift */
+"No iMac is connected. Only Revive Display is updated." = "Không có iMac nào đang kết nối. Chỉ Revive Display được cập nhật.";
+
+/* Encryption.swift */
+"Not connected. %@ used encryption before, and this Mac does not connect without it." = "Chưa kết nối. %@ từng dùng mã hóa, và máy Mac này không kết nối khi thiếu mã hóa.";
+
+/* Encryption.swift */
+"Not connected. The key of %@ has changed." = "Chưa kết nối. Khóa bảo mật của %@ đã thay đổi.";
+
+/* Encryption.swift */
+"Not encrypted. %@ did not accept an encrypted connection." = "Chưa mã hóa. %@ không chấp nhận kết nối được mã hóa.";
+
+/* Encryption.swift */
+"Not encrypted. Please update the iMac." = "Chưa mã hóa. Hãy cập nhật iMac.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, Revive Display connects to your iMac by itself after you log in. When it is off, it waits until you press ⌘⌥F1 or choose Connect Now." = "Mặc định là tắt. Khi bật, Revive Display tự kết nối với iMac của bạn sau khi bạn đăng nhập. Khi tắt, nó chờ đến khi bạn nhấn ⌘⌥F1 hoặc chọn Kết nối ngay.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, a Mac plugged into this iMac with a Thunderbolt cable sees it as a plain display, 1920 × 1080, with no app on that Mac. When Revive Display connects, it takes over with the sharp picture. Works on the 27-inch iMac from late 2015." = "Mặc định là tắt. Khi bật, máy Mac nối với iMac này bằng cáp Thunderbolt sẽ thấy iMac là một màn hình thường, 1920 × 1080, không cần app nào trên máy Mac đó. Khi Revive Display kết nối, nó tiếp quản với hình ảnh sắc nét. Dùng được trên iMac 27 inch cuối năm 2015.";
+
+/* Encryption.swift */
+"Saved key: %@. New key: %@." = "Khóa bảo mật đã lưu: %@. Khóa bảo mật mới: %@.";
+
+/* UpdatesFlow.swift */
+"Step 1 of 2: Revive Display app" = "Bước 1/2: app Revive Display";
+
+/* UpdatesFlow.swift */
+"Step 2 of 2: %@" = "Bước 2/2: %@";
+
+/* Encryption.swift */
+"The next connection saves the key that %@ shows then. Do this after the iMac was installed again." = "Lần kết nối tiếp theo sẽ lưu khóa bảo mật mà %@ hiển thị lúc đó. Hãy làm việc này sau khi iMac được cài đặt lại.";
+
+/* MenuBar.swift */
+"This Mac remembers the key of every iMac it connects to, and does not connect to an iMac that shows another one." = "Máy Mac này nhớ khóa bảo mật của mọi iMac mà nó kết nối, và không kết nối với iMac hiển thị khóa khác.";
+
+/* Encryption.swift */
+"This happens when the iMac was installed again. It can also mean another computer is pretending to be %@. This Mac did not connect." = "Điều này xảy ra khi iMac được cài đặt lại. Nó cũng có thể có nghĩa là một máy tính khác đang giả làm %@. Máy Mac này đã không kết nối.";
+
+/* MenuBar.swift */
+"Thunderbolt Display" = "Màn hình Thunderbolt";
+
+/* Encryption.swift */
+"Trust the New Key" = "Tin cậy khóa bảo mật mới";
+
+/* MenuBar.swift */
+"Try Again" = "Thử lại";
+
+/* MenuBar.swift */
+"Update Now" = "Cập nhật ngay";
+"Drives, camera and microphones need a Thunderbolt or Ethernet cable straight to the iMac" = "Ổ đĩa, camera và micrô cần cáp Thunderbolt hoặc cáp Ethernet nối thẳng vào iMac";
+"Show Connection Messages" = "Hiển thị thông báo kết nối";
+
+/* MenuBar.swift */
+"Restart this Mac to finish the camera update" = "Khởi động lại máy Mac này để hoàn tất cập nhật camera";

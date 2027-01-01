@@ -1,0 +1,70 @@
+#!/bin/sh
+# Revive Display test console: what the iMac's hardware looks like to Linux (for Test 1 and bug reports).
+
+line() { printf '\n== %s\n' "$1"; }
+
+line "Model"
+cat /sys/class/dmi/id/product_name 2>/dev/null
+
+line "Graphics"
+for d in /sys/class/drm/card*/device; do
+    [ -e "$d/vendor" ] && printf '%s %s:%s driver=%s\n' "${d%/device}" "$(cat "$d/vendor")" "$(cat "$d/device")" \
+        "$(basename "$(readlink "$d/driver" 2>/dev/null)")"
+done
+
+line "Displays (connector, status, current and best modes)"
+for c in /sys/class/drm/card*-*; do
+    [ -e "$c/status" ] || continue
+    printf '%s: %s' "$(basename "$c")" "$(cat "$c/status")"
+    [ "$(cat "$c/status")" = connected ] && printf '  modes: %s' "$(head -n3 "$c/modes" | paste -sd' ' -)"
+    echo
+done
+
+line "Kernel messages about the panel (DisplayPort / tiles / errors)"
+dmesg 2>/dev/null | grep -iE "tile|5120|edp|dp-[0-9].*link|amdgpu.*error|radeon.*error" | tail -n 15
+
+line "Audio"
+aplay -l 2>/dev/null | grep '^card'
+arecord -l 2>/dev/null | grep '^card'
+
+line "Video capture"
+v4l2-ctl --list-devices 2>/dev/null
+
+line "Network"
+ip -brief address
+
+line "Thunderbolt"
+ls /sys/bus/thunderbolt/devices 2>/dev/null | paste -sd' ' - || echo "no Thunderbolt bus"
+ip -brief address show 2>/dev/null | grep -i thunderbolt || echo "no Thunderbolt network yet (cable to a Mac? Mac side: Thunderbolt Bridge)"
+echo "Speed test: on the Mac run  iperf3 -c <the thunderbolt0 address above>"
+
+line "Thunderbolt display (display only: this iMac as a Mac's plain Thunderbolt screen)"
+echo "switch: $(/usr/lib/reviveos/revive-tb-option status 2>/dev/null || echo none)   $(/usr/lib/reviveos/revive-tb-option why 2>/dev/null)"
+echo "service: $(systemctl is-active revive-tb-display 2>/dev/null)   the Mac's last word: $(cat /run/revive-tb-mac 2>/dev/null || echo none heard)"
+tail -n 60 /var/log/revive-tb/tb-display.log 2>/dev/null || echo "no log (never ran)"
+
+line "Frames shown per second (every 5 s while a picture runs, newest last; shown = what the screen really got)"
+if [ -s /run/reviveos/fps/fps.log ] || [ -s /run/reviveos/fps/fps.log.1 ]; then
+    cat /run/reviveos/fps/fps.log.1 /run/reviveos/fps/fps.log 2>/dev/null | tail -n 240
+else
+    echo "no picture has run since the iMac started"
+fi
+
+line "Last crash (what the kernel saved when it last panicked; empty = none saved)"
+# The kernel writes its last lines into the firmware's store when it panics (efi_pstore); systemd moves them to
+# /var/lib/systemd/pstore at the next start (kept through updates). Seen 2026-12-25: iMac3 showed a kernel panic at the
+# restart after an update and nothing in the logs could say what it was.
+n=0
+for f in $(ls -t /var/lib/systemd/pstore/*/dmesg.txt /var/lib/systemd/pstore/*/dmesg-* /sys/fs/pstore/dmesg-* 2>/dev/null | head -n 3); do
+    n=$((n + 1))
+    echo "-- $f ($(date -r "$f" '+%Y-%m-%d %H:%M:%S' 2>/dev/null))"
+    case "$f" in *.z|*.enc.z) echo "(compressed, not shown)" ;; *) tail -n 70 "$f" 2>/dev/null ;; esac
+done
+[ "$n" = 0 ] && echo "none"
+
+line "Fan / temperatures"
+for f in /sys/devices/platform/applesmc.768/fan*_input; do [ -e "$f" ] && echo "$(basename "$f"): $(cat "$f") rpm"; done
+sensors 2>/dev/null | head -n 5
+
+echo
+echo "Display session: systemctl status revive-display   |   log: journalctl -u revive-display -b"

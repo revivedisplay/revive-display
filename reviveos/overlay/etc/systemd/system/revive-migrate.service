@@ -1,0 +1,13 @@
+[Unit]
+Description=Revive Display: clean up after versions with the earlier name
+After=local-fs.target setup.mount systemd-tmpfiles-setup.service
+Before=revive-firstboot.service revive-settings.service revive-wifi.service revive-boot-entry.service revive-sound.service revive-audiod.service revive-display.service systemd-logind.service systemd-user-sessions.service user@1000.service avahi-daemon.service smbd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/reviveos/revive-migrate
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target

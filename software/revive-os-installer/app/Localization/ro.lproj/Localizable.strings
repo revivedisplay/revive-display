@@ -1,0 +1,106 @@
+/* Revive Display for iMac: Română. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"About Revive Display" = "Despre Revive Display";
+
+/* main.swift */
+"Cancel" = "Anulează";
+
+/* main.swift */
+"Check for Updates Automatically" = "Caută automat actualizări";
+
+/* main.swift */
+"Check for Updates…" = "Caută actualizări…";
+
+/* main.swift */
+"Couldn't check for updates." = "Nu s-au putut căuta actualizări.";
+
+/* main.swift */
+"Couldn't restart" = "Repornirea nu a reușit";
+
+/* main.swift */
+"Details: %@" = "Detalii: %@";
+
+/* main.swift */
+"Download" = "Descarcă";
+
+/* main.swift */
+"Install it with “Install Revive Display”." = "Instalează-l cu „Install Revive Display”.";
+
+/* main.swift */
+"No release published yet." = "Nu a fost publicată încă nicio versiune.";
+
+/* main.swift */
+"Not Now" = "Nu acum";
+
+/* main.swift */
+"OK" = "OK";
+
+/* main.swift */
+"Quit Revive Display Menu" = "Ieși din meniul Revive Display";
+
+/* main.swift */
+"Remove" = "Elimină";
+
+/* main.swift */
+"Remove Revive Display?" = "Elimini Revive Display?";
+
+/* main.swift */
+"Remove Revive Display…" = "Elimină Revive Display…";
+
+/* main.swift */
+"Restart" = "Repornește";
+
+/* main.swift */
+"Restart as Display" = "Repornește ca afișaj";
+
+/* main.swift */
+"Restart as Display?" = "Repornești ca afișaj?";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "Revive Display și fișierele lui de pornire sunt șterse de pe discul acestui iMac, iar macOS primește spațiul înapoi. macOS și fișierele tale nu sunt atinse.\n\nȚi se va cere o parolă de administrator.";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "Revive Display este pe o unitate externă: doar acest meniu este eliminat de pe Mac. Unitatea rămâne așa cum este (ca s-o folosești pentru altceva, șterge-o în Utilitar disc).\n\nȚi se va cere o parolă de administrator.";
+
+/* main.swift */
+"Revive Display is removed" = "Revive Display a fost eliminat";
+
+/* main.swift */
+"Revive Display isn't installed" = "Revive Display nu este instalat";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display nu a fost eliminat";
+
+/* main.swift */
+"The server answered %@." = "Serverul a răspuns %@.";
+
+/* main.swift */
+"There is nothing to remove." = "Nu există nimic de eliminat.";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "Acest iMac repornește în Revive Display și devine afișaj. Aplicațiile deschise sunt rugate mai întâi să se închidă.\n\nCa să revii la macOS: ține apăsată tasta Opțiune la pornire și alege macOS.";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "Acest iMac repornește. Ține apăsată tasta Opțiune când pornește și alege „Revive Display” (o singură dată: de atunci pornește singur Revive Display).\n\nAplicațiile deschise sunt rugate mai întâi să se închidă.";
+
+/* main.swift */
+"Turns this iMac into a display for another Mac." = "Transformă acest iMac într-un afișaj pentru alt Mac.";
+
+/* main.swift */
+"Update available: %@" = "Actualizare disponibilă: %@";
+
+/* main.swift */
+"Update Available: %@…" = "Actualizare disponibilă: %@…";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "Ai %@. Nu se instalează nimic dacă nu alegi tu.%@";
+
+/* main.swift */
+"You have the latest version." = "Ai cea mai recentă versiune.";
+"Install it with “Install Revive Display OS”." = "Instalează-l cu „Install Revive Display OS”.";
+"Restart as Display (hold Option once)" = "Repornește ca afișaj (ține Opțiune o dată)";
+"Turns this iMac into a display for your Mac or PC." = "Transformă acest iMac într-un afișaj pentru Mac-ul sau PC-ul tău.";

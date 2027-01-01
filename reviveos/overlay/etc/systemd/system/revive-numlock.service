@@ -1,0 +1,10 @@
+[Unit]
+Description=Number pad types numbers on the text consoles (Apple keyboards have no Num Lock)
+After=systemd-vconsole-setup.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'for t in /dev/tty1 /dev/tty2 /dev/tty3; do setleds -D +num < $t; done'
+
+[Install]
+WantedBy=multi-user.target

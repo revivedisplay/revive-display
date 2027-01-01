@@ -1,0 +1,107 @@
+#!/bin/bash
+# revive-update: updates an installed Revive Display (on the iMac's internal disk) to a new version, in place, keeping
+# its settings. The new version comes as its system partition (an ext4 image, e.g. partition 3 of
+# revive-os-<version>.img, sent over the network).
+#
+#   revive-update <root.img> [<sha256>]   installs it (then restart). With the SHA-256 the image is hashed again right
+#                                   before the first file is written (the caller checked it when it arrived; the saving
+#                                   of the running system in between takes minutes): an image that changed is refused
+#   revive-update --rollback        puts the version from before the last update back (then restart)
+#
+# Kept as they are: all of this iMac's settings in /etc/reviveos (name, password, AirPlay code, sound & camera
+# switches, sound/display tuning; only its version file comes from the new one), Wi-Fi networks
+# (/var/lib/iwd), fstab, machine ID, SSH host keys and logins, logs, AirPlay's remembered devices, /setup, drives.
+# Before anything changes, the running system is saved to /var/backups/reviveos-previous.tar (--rollback).
+# Afterwards: the start files are put in place (revive-finish-install), as after an install.
+set -euo pipefail
+die() { echo "revive-update: $*" >&2; exit 1; }
+[ "$(id -u)" = 0 ] || die "run as root"
+
+ROOTP=$(findmnt -no SOURCE /)
+DISK=/dev/$(lsblk -no PKNAME "$ROOTP")
+BOOTP=$(lsblk -lnpo NAME,LABEL "$DISK" | awk '{n=$1; $1=""; sub(/^ +/,""); if ($0=="REVIVE OS") {print n; exit}}')
+[ -b "${BOOTP:-}" ] || die "not an installed Revive Display (no REVIVE OS partition next to $ROOTP): update the USB stick by writing the new image instead"
+mountpoint -q /setup || mount "$BOOTP" /setup
+BK=/var/backups/reviveos-previous.tar
+
+# What an update never replaces or deletes (relative to /).
+KEEP=(/etc/fstab /etc/machine-id /etc/hostname /etc/hosts /etc/ssh/ssh_host_\* /etc/reviveos
+      /var/lib/iwd /var/lib/samba /var/lib/systemd
+      /var/lib/reviveos /var/log /var/backups /var/tmp /var/cache /home /root /setup /srv /tmp /run /proc /sys /dev /mnt /media
+      /lost+found)
+# (The boot packages in /boot come from the new version now: they are the full ones with all drivers. Until 0.72 the
+# iMac's own slim ones were kept here.)
+
+finish() {
+    # the iMac's name and switches into the new version's files (AirPlay, Bonjour, Samba, sound, camera)
+    if [ -s /etc/reviveos/name ] && [ -x /usr/local/sbin/revive-name ]; then /usr/local/sbin/revive-name "$(cat /etc/reviveos/name)" >/dev/null 2>&1 || true; fi
+    if [ -x /usr/local/sbin/revive-setting ]; then
+        for kv in $(/usr/local/sbin/revive-setting 2>/dev/null); do
+            /usr/local/sbin/revive-setting "${kv%%=*}" "${kv#*=}" >/dev/null 2>&1 || true
+        done
+    fi
+    # the language of the iMac's own screens (the new version's theme files are English)
+    if [ -s /etc/reviveos/language ] && [ -x /usr/local/sbin/revive-language ]; then /usr/local/sbin/revive-language "$(cat /etc/reviveos/language)" >/dev/null 2>&1 || true; fi
+    echo "== new boot package and start file"
+    /usr/lib/reviveos/revive-finish-install --root / --boot /setup --disk "$DISK" --rootpart "$ROOTP" --bootpart "$BOOTP"
+    systemctl daemon-reload || true
+    sync
+    echo "done: restart the iMac to use it (revive-update --rollback goes back)"
+}
+
+if [ "${1:-}" = --rollback ]; then
+    [ -f "$BK" ] || die "no saved version ($BK)"
+    echo "== putting back the version from before the last update"
+    tar -C / -xpf "$BK" --numeric-owner
+    finish
+    exit 0
+fi
+
+IMG=${1:-}; WANT_SHA=${2:-}
+[ -f "$IMG" ] || die "usage: revive-update <root.img> [<sha256>] | --rollback"
+M=$(mktemp -d)
+trap 'umount -q "$M" 2>/dev/null; rmdir "$M" 2>/dev/null || true' EXIT
+mount -o loop,ro "$IMG" "$M"
+[ -x "$M/usr/lib/reviveos/revive-finish-install" ] || die "that is not a Revive Display system (or too old to update to)"
+NEW=$(sed -n 's/^VERSION=//p' "$M/etc/reviveos/version" 2>/dev/null || true)
+echo "Revive Display update${NEW:+ to $NEW} from $IMG"
+
+# The kept paths, as tar exclusions and as find prunes (both relative: ./etc/fstab …)
+TEX=(); FPR=()
+for k in "${KEEP[@]}"; do TEX+=(--exclude=".$k"); FPR+=(-path ".$k" -prune -o); done
+echo "== saving the running version (for --rollback)"
+mkdir -p /var/backups
+rm -f "$BK"    # both don't fit on a 15 GB install
+umask 077      # the backup holds passwords and keys (shadow, Wi-Fi, Revive Display password): root only
+tar -C / --one-file-system --numeric-owner -cpf "$BK.new" \
+    --exclude=./var/backups --exclude=./var/tmp --exclude=./var/log --exclude=./var/cache --exclude=./home \
+    --exclude=./srv --exclude=./tmp --exclude=./setup --exclude=./lost+found --exclude=./var/lib/reviveos/update .
+# (the update folder holds the downloaded system, 3.8 GB: with it in the backup the next update found no space)
+chmod 600 "$BK.new"; mv "$BK.new" "$BK"; umask 022
+echo "== new system files (settings kept)"
+L=$(mktemp -d)
+( cd "$M" && find . -xdev "${FPR[@]}" -print | sort ) > "$L/new"
+( cd / && find . -xdev "${FPR[@]}" -print | sort ) > "$L/old"
+# The image was checked when it arrived (revive-control); the saving above took minutes. Check it again now, right
+# before the first file is written, so a swapped or changed image is caught (security audit 2026-12-15).
+if [ -n "$WANT_SHA" ]; then
+    /usr/lib/reviveos/revive-image-verify "$IMG" "$WANT_SHA" || { rm -rf "$L"; die "the update image changed after it was checked: nothing was installed"; }
+fi
+# how far it is, for the Mac app's progress bar (revive-control reads this log): the size, then "#<n>" every 100 MB
+echo "total $(df --output=used -B1 "$M" | tail -1)"
+tar -C "$M" --numeric-owner --xattrs --xattrs-include='*' --checkpoint=10000 --checkpoint-action=echo='#%u' -cpf - "${TEX[@]}" . \
+  | tar -C / --numeric-owner --xattrs --xattrs-include='*' -xpf -
+# what the new version no longer has: files first, then the emptied folders (deepest first)
+comm -13 "$L/new" "$L/old" | while IFS= read -r f; do
+    [ -d "/$f" ] && [ ! -L "/$f" ] || rm -f "/$f"
+done
+comm -13 "$L/new" "$L/old" | sort -r | while IFS= read -r f; do
+    [ -d "/$f" ] && [ ! -L "/$f" ] && rmdir "/$f" 2>/dev/null || true
+done
+echo "   removed $(comm -13 "$L/new" "$L/old" | wc -l) old entries"
+rm -rf "$L"
+# the new version's number (everything else in /etc/reviveos is this iMac's own)
+[ -f "$M/etc/reviveos/version" ] && cp "$M/etc/reviveos/version" /etc/reviveos/version
+# boot packages of kernels that are gone
+for i in /boot/initrd.img-*; do [ -e "/boot/vmlinuz-${i#/boot/initrd.img-}" ] || rm -f "$i"; done
+finish

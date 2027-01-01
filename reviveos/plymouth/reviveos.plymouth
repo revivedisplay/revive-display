@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Revive Display
+Description=Revive Display boot animation: eyes blink awake, a laser draws OS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/reviveos
+ScriptFile=/usr/share/plymouth/themes/reviveos/reviveos.script

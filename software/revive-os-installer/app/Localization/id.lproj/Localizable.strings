@@ -1,0 +1,106 @@
+/* Revive Display for iMac: Bahasa Indonesia. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"About Revive Display" = "Tentang Revive Display";
+
+/* main.swift */
+"Cancel" = "Batalkan";
+
+/* main.swift */
+"Check for Updates Automatically" = "Periksa Pembaruan Secara Otomatis";
+
+/* main.swift */
+"Check for Updates…" = "Periksa Pembaruan…";
+
+/* main.swift */
+"Couldn't check for updates." = "Tidak dapat memeriksa pembaruan.";
+
+/* main.swift */
+"Couldn't restart" = "Tidak dapat memulai ulang";
+
+/* main.swift */
+"Details: %@" = "Detail: %@";
+
+/* main.swift */
+"Download" = "Unduh";
+
+/* main.swift */
+"Install it with “Install Revive Display”." = "Instal dengan “Install Revive Display”.";
+
+/* main.swift */
+"No release published yet." = "Belum ada rilis yang diterbitkan.";
+
+/* main.swift */
+"Not Now" = "Jangan Sekarang";
+
+/* main.swift */
+"OK" = "OKE";
+
+/* main.swift */
+"Quit Revive Display Menu" = "Keluar dari Menu Revive Display";
+
+/* main.swift */
+"Remove" = "Hapus";
+
+/* main.swift */
+"Remove Revive Display?" = "Hapus Revive Display?";
+
+/* main.swift */
+"Remove Revive Display…" = "Hapus Revive Display…";
+
+/* main.swift */
+"Restart" = "Mulai Ulang";
+
+/* main.swift */
+"Restart as Display" = "Mulai Ulang sebagai Layar";
+
+/* main.swift */
+"Restart as Display?" = "Mulai ulang sebagai layar?";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "Revive Display dan file startup-nya dihapus dari disk iMac ini, dan macOS mendapatkan kembali ruangnya. macOS dan file Anda tidak disentuh.\n\nAnda akan diminta memasukkan kata sandi administrator.";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "Revive Display ada di drive eksternal: hanya menu ini yang dihapus dari Mac. Drive tetap seperti semula (untuk menggunakannya bagi keperluan lain, hapus di Utilitas Disk).\n\nAnda akan diminta memasukkan kata sandi administrator.";
+
+/* main.swift */
+"Revive Display is removed" = "Revive Display telah dihapus";
+
+/* main.swift */
+"Revive Display isn't installed" = "Revive Display tidak terinstal";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display tidak berhasil dihapus";
+
+/* main.swift */
+"The server answered %@." = "Server menjawab %@.";
+
+/* main.swift */
+"There is nothing to remove." = "Tidak ada yang perlu dihapus.";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "iMac ini dimulai ulang ke Revive Display dan menjadi layar. App yang terbuka diminta untuk keluar terlebih dahulu.\n\nUntuk kembali ke macOS: tahan Option saat startup dan pilih macOS.";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "iMac ini dimulai ulang. Tahan tombol Option saat menyala dan pilih “Revive Display” (cukup sekali: setelah itu, Revive Display dimulai dengan sendirinya).\n\nApp yang terbuka diminta untuk keluar terlebih dahulu.";
+
+/* main.swift */
+"Turns this iMac into a display for another Mac." = "Mengubah iMac ini menjadi layar untuk Mac lain.";
+
+/* main.swift */
+"Update available: %@" = "Pembaruan tersedia: %@";
+
+/* main.swift */
+"Update Available: %@…" = "Pembaruan Tersedia: %@…";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "Versi Anda: %@. Tidak ada yang diinstal kecuali Anda memilihnya.%@";
+
+/* main.swift */
+"You have the latest version." = "Anda memiliki versi terbaru.";
+"Install it with “Install Revive Display OS”." = "Instal dengan “Install Revive Display OS”.";
+"Restart as Display (hold Option once)" = "Mulai Ulang sebagai Layar (tahan Option sekali)";
+"Turns this iMac into a display for your Mac or PC." = "Mengubah iMac ini menjadi layar untuk Mac atau PC Anda.";

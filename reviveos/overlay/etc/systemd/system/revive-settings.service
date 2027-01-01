@@ -1,0 +1,15 @@
+[Unit]
+Description=Revive Display settings from the macOS installer (settings.txt)
+RequiresMountsFor=/setup
+After=revive-firstboot.service
+# Not Before=revive-control.socket: that made an ordering cycle with sockets.target (this service comes after
+# basic.target, which comes after sockets.target), so systemd dropped the socket and nothing could connect
+# (2026-12-16). revive-control@.service waits for this service instead.
+Before=revive-display.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/reviveos/revive-settings
+
+[Install]
+WantedBy=multi-user.target

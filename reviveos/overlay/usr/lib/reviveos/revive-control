@@ -1,0 +1,398 @@
+#!/bin/bash
+# Settings from the Mac (Revive Display menu bar item), one command per line on the TCP connection:
+#   brightness <0-100>   set the iMac's screen brightness
+#   get                  answers "brightness <0-100>"
+#   sleep / wake         the iMac's screen off / on (menu "Sleep iMac Display", or the Mac going to sleep)
+#   disks                answers "disks<TAB>name<TAB>name…": drives passed through (Revive Disk, /srv/disks)
+#   setpw <hex>          new Revive Display password (UTF-8, hex; empty = none): answers "setpw ok" / "setpw failed"
+#   setpin <xxxx|off>    AirPlay code: answers "setpin ok" / "setpin failed"
+#   wifi <hex ssid> [hex password]   join this Wi-Fi: answers "wifi connected <IPv4>" / "wifi failed <reason>"
+#   set camera|speakers|mic on|off   iMac switches (revive-setting): answers "settings camera=… speakers=… mic=…"
+#   setairpw <hex|empty> AirPlay password (any text; needs UxPlay 1.72+): answers "airplay password set|off|unsupported"
+#   setname <hex name>   rename the iMac (revive-name): answers "name <hex name>"
+#   wifiscan             answers "wifi networks<TAB>hexname,type,dBm,connected<TAB>…" (strongest first)
+#   wifistatus           answers "wifi status <hex ssid|-> <IPv4|->"
+#   update <hex manifest> <hex signature>   a Revive Display update from the Mac (Check for Updates): the manifest must be
+#                        signed with the Revive Display update key (/usr/share/reviveos/update-public.pem). Answers
+#                        "update ready <bytes>" (then exactly that many bytes of the new system image follow on this
+#                        connection) or "update refused <reason>"; after the bytes: "update done <version>" (restart
+#                        to use it) or "update failed <reason>". The image's SHA-256 must match the manifest's.
+#   restart              restarts the iMac (after an update)
+#   shutdown             shuts the iMac down ("Shutting down" screen, like the power button): answers "shutting down"
+#   restartmacos         restarts the iMac into macOS, for this one start (revive-boot macos): answers "restarting macos",
+#                        or "restartmacos failed" when macOS has no entry in the start-up list (then: hold Option)
+#   bootauto on|off      Revive Display starts by itself (first in the start-up list) or not: answers "boot <status>"
+#                        (also in the welcome; status = "auto=on|off macos=yes|no", see revive-boot)
+#   setlang <code>       language of the iMac's own screens (revive-language: one of the 28 codes); answers
+#                        "language <code>" (also sent in the welcome)
+#   pairlist             answers "pairs <yes|no: only paired computers> <this Mac's fingerprint|-> <fingerprint,hexname>…" (TAB between)
+#   pairadd <pubhex> <hexname>   trust this Mac (its X25519 key): "pair added <fingerprint>", or "pair refused <reason>" when
+#                        it is not on a direct Ethernet/Thunderbolt cable and no pairing window is open on the iMac
+#   pairremove <fingerprint|all>   unpair one or all: "pair removed" + the pairs line
+#   pairprove            asks this Mac to prove its key: "pair <challenge>" → Mac answers pairproof → "pair proved <fp>"
+#   paironly on|off      "only paired computers": on needs this Mac to be paired and to have proved it (never locks it out)
+#   netvisible on|off    "Visible on the Network": on only from a Mac on a direct cable (the iMac checks): answers
+#                        "network yes|no", "network refused" or, to a Mac that may not connect, "network closed" (Only with a cable) / "network busy" (Wi-Fi, but a Mac is on a cable) (also sent in the welcome; no setting = yes, as before)
+#   firewall on|off      "Block Everything Else (Firewall)": on only from a Mac on a direct cable: answers "firewall on|off" or "firewall refused" (also in the welcome; off by default; revive-firewall)
+# Pairing (optional, off by default; revive-pair, docs/plan-pairing.md): with "only paired computers" on, the iMac sends
+# "pair <challenge>" (after the password, if one is set) and does nothing else until the Mac answers
+# "pairproof <pubhex> <hmachex>" with a trusted key ("pair refused not paired" otherwise; "pairadd" works there too).
+# Revive Display password (revive-auth): if one is set, the iMac first sends "auth <challenge>" and does nothing else
+# until the Mac answers "auth <HMAC-SHA256(password, challenge)>" ("auth ok"; wrong: "auth failed" and a new
+# challenge). Without a password it sends "password no". Then: "password yes|no", "airplay code yes|no", brightness.
+bl=/run/reviveos/backlight                  # revive-brightness: level 0-100, 0 = backlight off
+max=$(cat "$bl/max_brightness" 2>/dev/null); case "$max" in ''|0|*[!0-9]*) max=100 ;; esac
+# Brightness 0 = the dimmest step, the screen stays on (Mike, 2026-12-13: switching the 2015 chip's panel off
+# and on takes ~8 s). Screen sleep is separate: "sleep" / "wake" (revive-screen).
+# …and the speakers' level (Volume slider under Brightness, Mike 2026-12-19): one level for every source (the Mac
+# app, HDMI, AirPlay), saved in /etc/reviveos/settings by revive-setting.
+# (no brightness to read must not end this program: the Mac would lose the controls and the updates with it)
+report() { b=$(cat "$bl/brightness" 2>/dev/null); case "$b" in ''|*[!0-9]*) b=$max ;; esac; echo "brightness $(( b * 100 / max ))"; echo "volume $(/usr/local/sbin/revive-setting volume)"; }
+A=/usr/lib/reviveos/revive-auth
+P=/usr/lib/reviveos/revive-pair
+unhex() { python3 -c 'import sys; sys.stdout.write(bytes.fromhex(sys.argv[1]).decode("utf-8", "replace"))' "$1"; }
+tohex() { python3 -c 'import sys; print(sys.argv[1].encode().hex())' "$1"; }
+
+airpw_status() {
+    if ! uxplay -h 2>&1 | grep -q -- '-pw'; then echo "airplay password unsupported"
+    elif [ -s /etc/reviveos/airplay-password ]; then echo "airplay password set"; else echo "airplay password off"; fi
+}
+
+# Proven (or no password): this Mac may use the picture, keyboard/mouse and the drives.
+welcome() {
+    authed=1
+    # Like plugging in a display: a Mac that connects while no other Mac is connected wakes a screen that an
+    # earlier Mac put to sleep (a 14" MacBook with a broken screen connected and saw nothing, 2026-12-18).
+    # Revive Display 0.31 and later also say "sleep" or "wake" themselves right after this.
+    if [ -e /run/reviveos/screen-off ] && [ "$(systemctl list-units --state=active --no-legend 'revive-control@*' 'revive-control-tls@*' 2>/dev/null | wc -l)" -le 1 ]; then
+        /usr/lib/reviveos/revive-screen on >&2
+    fi
+    [ -n "${REMOTE_ADDR:-}" ] && /usr/lib/reviveos/revive-disk-allow "$REMOTE_ADDR" >&2
+    # the panel's size: the apps size their picture by it (21.5" 1080p, 21.5" 4K, 27" 1440p, 27" 5K)
+    echo "panel $(/usr/lib/reviveos/revive-model --panel 2>/dev/null || echo 5120x2880)"
+    if $A has-password; then echo "password yes"; else echo "password no"; fi
+    if [ -s /etc/reviveos/airplay-pin ]; then echo "airplay code yes"; else echo "airplay code no"; fi
+    airpw_status
+    echo "name $(tohex "$(/usr/local/sbin/revive-name)")"
+    echo "settings $(/usr/local/sbin/revive-setting)"
+    echo "language $(/usr/local/sbin/revive-language)"
+    pairs_line
+    [ -e /etc/reviveos/network-visible ] && echo "network chosen"      # before the status: the app asks "Who can connect?" only if nothing was chosen
+    echo "network $(/usr/lib/reviveos/revive-netvisible status)"
+    echo "firewall $(/usr/lib/reviveos/revive-firewall status)"
+    echo "tbdisplay $(/usr/lib/reviveos/revive-tb-option status 2>/dev/null || echo none)"   # display only: none = not offered on this iMac
+    echo "version $(sed -n 's/^VERSION=//p' /etc/reviveos/version 2>/dev/null | grep . || echo unknown)"
+    # drives, camera and microphones go only to a Mac on a direct Thunderbolt or Ethernet cable: is this connection one?
+    if [ -n "${REMOTE_ADDR:-}" ] && /usr/lib/reviveos/revive-direct-link "$REMOTE_ADDR"; then echo "cable yes"; else echo "cable no"; fi
+    # the Mac said its Thunderbolt ids: is it the Mac on this iMac's Thunderbolt cable? (the app then tells this iMac when
+    # the Mac wakes and sleeps, MacAwake)
+    [ -n "$tbids" ] && [ "$tbids" != - ] && { if [ -n "$tbmac" ]; then echo "tbmac yes"; else echo "tbmac no"; fi; }
+    if [ -n "${REVIVE_TLS:-}" ]; then echo "link encrypted"; else echo "link plain"; fi      # revive-tls (docs/plan-encryption.md) sets REVIVE_TLS
+    echo "boot $(/usr/lib/reviveos/revive-boot status 2>/dev/null || echo auto=off macos=no)"
+    report
+}
+
+# Revive Display update from the Mac. Nothing is installed unless the signature and the checksum are right.
+receive_update() {
+    case "$1$2" in ''|*[!0-9a-fA-F]*) echo "update refused bad request"; return ;; esac
+    # One update at a time, in a folder only root can reach: no other connection (or user) can swap the image
+    # between the checksum and the install (security audit 2026-12-15).
+    mkdir -p /run/reviveos
+    exec 9>/run/reviveos/update.lock
+    flock -n 9 || { echo "update refused another update is running"; return; }
+    d=/var/lib/reviveos/update; rm -rf "$d"; mkdir -p -m 0700 "$d"; chmod 0700 /var/lib/reviveos "$d" 2>/dev/null
+    python3 -c 'import sys; open(sys.argv[2], "wb").write(bytes.fromhex(sys.argv[1]))' "$1" "$d/manifest.json"
+    python3 -c 'import sys; open(sys.argv[2], "wb").write(bytes.fromhex(sys.argv[1]))' "$2" "$d/manifest.sig"
+    if ! openssl dgst -sha256 -verify /usr/share/reviveos/update-public.pem -signature "$d/manifest.sig" "$d/manifest.json" >/dev/null 2>&1; then
+        echo "update refused not signed by Revive Display"; rm -rf "$d"; return
+    fi
+    eval "$(python3 -c 'import json, sys, shlex
+w = json.load(open(sys.argv[1]))["reviveos"]
+print("nv=%s size=%d sha=%s" % (shlex.quote(w["version"]), int(w["size"]), shlex.quote(w["sha256"])))' "$d/manifest.json")" || { echo "update refused bad manifest"; return; }
+    # never back to an older or the same version (old signed updates stay downloadable)
+    cur=$(sed -n 's/^VERSION=//p' /etc/reviveos/version 2>/dev/null)
+    # (test builds end in "b": 0.71.2b)
+    case "${nv%b}" in ''|*[!0-9.]*) echo "update refused bad version"; rm -rf "$d"; return ;; esac
+    if [ -n "$cur" ] && [ "$(printf '%s\n%s\n' "$cur" "$nv" | sort -V | tail -1)" != "$nv" -o "$cur" = "$nv" ]; then
+        echo "update refused not newer than $cur"; rm -rf "$d"; return
+    fi
+    # the image, plus the backup of the running system (about the system's size), plus 1 GB. The backup from the last
+    # update makes way for the new one (revive-update), so it counts as free, not as used.
+    old=$(stat -c %s /var/backups/reviveos-previous.tar 2>/dev/null || echo 0)
+    used=$(( $(df --output=used -B1 / | tail -1) - old ))
+    free=$(( $(df --output=avail -B1 "$d" | tail -1) + old ))
+    [ "$free" -gt $((size + used + 1073741824)) ] || { echo "update refused not enough space on the iMac"; rm -rf "$d"; return; }
+    echo "update ready $size"
+    head -c "$size" > "$d/root.img"
+    got=$(stat -c %s "$d/root.img")
+    [ "$got" = "$size" ] || { echo "update failed transfer stopped ($got of $size bytes)"; rm -rf "$d"; return; }
+    # What is going on, for the Mac app's window: "updating <percent> <step>". (Not "update …": apps up to 0.65 take any
+    # line that starts like that for the result.) On a USB stick this part takes many minutes, and with nothing shown
+    # it looked stalled (Mike, 2026-12-23).
+    echo "updating 5 checking"
+    [ "$(sha256sum "$d/root.img" | cut -c1-64)" = "$sha" ] || { echo "update failed checksum"; rm -rf "$d"; return; }
+    echo "updating 12 saving"
+    : > /var/log/revive-update.log
+    /usr/local/sbin/revive-update "$d/root.img" "$sha" > /var/log/revive-update.log 2>&1 &
+    up=$!; last=""
+    while kill -0 "$up" 2>/dev/null; do
+        sleep 2
+        case "$(grep -c '^== ' /var/log/revive-update.log 2>/dev/null)" in
+            0|1) b=$(stat -c %s /var/backups/reviveos-previous.tar.new 2>/dev/null || echo 0)       # the copy of the running system grows
+                 p=$(( 12 + 33 * b / (used > 0 ? used : 1) )); [ "$p" -gt 45 ] && p=45; now="$p saving" ;;
+            2) t=$(sed -n 's/^total //p' /var/log/revive-update.log | tail -n 1)
+               c=$(grep -o '#[0-9][0-9]*$' /var/log/revive-update.log | tail -n 1 | tr -d '#')      # tar: 10 KB each
+               p=50
+               case "$t$c" in ''|*[!0-9]*) ;; *) [ -n "$t" ] && [ -n "$c" ] && [ "$t" -gt 0 ] && p=$(( 50 + 38 * c * 10240 / t )) ;; esac
+               [ "$p" -gt 88 ] && p=88
+               now="$p installing" ;;
+            *) now="88 startfiles" ;;
+        esac
+        [ "$now" = "$last" ] || { echo "updating $now"; last=$now; }
+    done
+    if wait "$up"; then
+        echo "update done $nv"
+    else
+        echo "update failed $(tail -1 /var/log/revive-update.log)"
+    fi
+    rm -rf "$d"
+    exec 9>&-
+}
+
+
+# Pairing (optional): the pairs line, the challenge, and the step after the password.
+mykey=""; stage=pw; eph=/run/reviveos/pair-eph.$$
+pairs_line() {
+    only=no; $P only-paired && only=yes
+    me=-; [ -n "$mykey" ] && me=$($P fingerprint "$mykey")
+    line="pairs $only $me"
+    for e in $($P list | tr '\t' ','); do line="$line$(printf '\t%s' "$e")"; done
+    printf '%s\n' "$line"
+}
+pair_challenge() { mkdir -p /run/reviveos; if c=$($P challenge "$eph"); then echo "pair $c"; else echo "pair refused no challenge"; fi; }
+# The Mac's Thunderbolt ids, as its app says them in its first line ("tbid <sha256> ...", "tbid -" = it cannot read them;
+# apps up to 0.65 say nothing): with them a Mac on the Thunderbolt cable is known as that Mac whichever way its connection
+# comes (revive-tb-id; Mike, 2026-12-25: any Mac hardwired with a cable may connect, whichever Mac it is).
+tbids=""; tbmac=""
+tb_ids() {
+    case "$1" in -) tbids=-; return ;; ''|*[!0-9a-f\ ]*) return ;; esac
+    set -- $1; tbids=""
+    while [ $# -gt 0 ] && [ "${#tbids}" -lt 520 ]; do [ "${#1}" = 64 ] && tbids="$tbids $1"; shift; done
+    tbids=${tbids# }
+}
+after_password() {            # the password is right (or none is set): now the key, if "only paired computers" is on
+    # Who Can Connect ▸ Anyone on my Wi-Fi: a computer on the network is refused while a Mac is connected with a cable
+    if why=$(/usr/lib/reviveos/revive-cable-busy "${REMOTE_ADDR:-}" $tbids); then
+        # Refused, and the Mac has not said its Thunderbolt ids yet (no password is set, so nothing was read so far): the
+        # app says them in its first line, wait for that up to 2 s. An app that never says them stays refused.
+        if [ -z "$tbids" ] && IFS= read -r -t 2 -n 700 _l && read -r _c _a <<<"$_l" && [ "$_c" = tbid ]; then
+            tb_ids "$_a"
+            why=$(/usr/lib/reviveos/revive-cable-busy "${REMOTE_ADDR:-}" $tbids) || why=""
+        fi
+        if [ -n "$why" ]; then
+            logger -t revive-screen "settings connection from ${REMOTE_ADDR:-?} refused: $why (a Mac is on a cable, this one is not)" 2>/dev/null
+            echo "network $why"; exit 0
+        fi
+    fi
+    # is this the Mac on the Thunderbolt cable, by its id? (said in the welcome: "tbmac yes"; and for the lock screen)
+    [ -n "$tbids" ] && [ "$tbids" != - ] && tbmac=$(/usr/lib/reviveos/revive-tb-id match $tbids 2>/dev/null)
+    if $P only-paired; then stage=pair; pair_challenge; else stage=done; welcome; fi
+}
+
+# Which app is this? From 0.63 on it says so ("app 0.63"); one that never does is an older one, which needs the earlier
+# service names (revive-old-names). Noted when the connection ends.
+known=0; authed=0
+trap 'rm -f "$eph" "$eph.peer"; [ "$authed$known" = 10 ] && /usr/lib/reviveos/revive-old-names seen' EXIT
+trap 'exit 0' TERM HUP PIPE
+LOCK=/var/lib/reviveos/lockscreen
+if $A has-password; then nonce=$($A nonce); echo "auth $nonce"; else after_password; fi
+. /usr/lib/reviveos/revive-readline          # next_line: one line from the Mac, ends the connection when it is idle too long or a line is too long
+while next_line; do
+    if [ "$authed" = 0 ]; then
+        if [ "$stage" = pair ]; then                       # password done: only a trusted key (or adding one) counts now
+            case "$cmd" in
+                pairproof)
+                    set -- $arg
+                    if $P verify "$eph" "${1:-}" "${2:-}"; then mykey=$(printf %s "$1" | tr A-F a-f); stage=done; welcome
+                    else echo "pair refused not paired"; pair_challenge; fi ;;
+                pairadd)
+                    set -- $arg
+                    if [ -n "${REMOTE_ADDR:-}" ] && $P may-add "$REMOTE_ADDR" && f=$($P add "${1:-}" "${2:-}"); then
+                        echo "pair added $f"; mykey=$(printf %s "$1" | tr 'A-F' 'a-f'); stage=done; welcome
+                    else echo "pair refused not on a direct cable"; fi ;;
+            esac
+            continue
+        fi
+        [ "$cmd" = tbid ] && { tb_ids "$arg"; continue; }  # its Thunderbolt ids (hashes), before the password: only kept
+        [ "$cmd" = auth ] || continue                      # nothing else counts until the password is proved
+        if $A verify "$nonce" "$arg"; then
+            echo "auth ok"; after_password
+        else
+            echo "auth failed"; sleep 1                    # a little slower for anyone guessing
+            nonce=$($A nonce); echo "auth $nonce"
+        fi
+        continue
+    fi
+    case "$cmd" in
+        brightness)
+            case "$arg" in ''|*[!0-9]*) continue ;; esac
+            [ "$arg" -gt 100 ] && arg=100
+            v=$(( arg * max / 100 ))
+            [ -e "$bl/brightness" ] && echo "$v" > "$bl/brightness"
+            # 0 chosen on the slider: backlight off but awake. A picture starting or waking must not light it again.
+            if [ "$arg" -eq 0 ]; then touch /run/reviveos/bl-user-off; else rm -f /run/reviveos/bl-user-off; fi
+            ;;
+        get) report ;;
+        tbid)         # the Mac's Thunderbolt ids after the welcome (no password is set, so its first line was read only now)
+            tb_ids "$arg"; tbmac=""
+            [ -n "$tbids" ] && [ "$tbids" != - ] && tbmac=$(/usr/lib/reviveos/revive-tb-id match $tbids 2>/dev/null)
+            [ -n "$tbids" ] && [ "$tbids" != - ] && { if [ -n "$tbmac" ]; then echo "tbmac yes"; else echo "tbmac no"; fi; } ;;
+        volume)
+            case "$arg" in ''|*[!0-9]*) continue ;; esac
+            /usr/local/sbin/revive-setting volume "$arg" >/dev/null ;;
+        sounddelay)   # lip sync from the Mac app: the iMac's speakers wait this many ms more (revive-audiod reads it)
+            case "$arg" in ''|*[!0-9]*) continue ;; esac
+            [ "$arg" -gt 300 ] && arg=300
+            mkdir -p /run/reviveos && echo "$arg" > /run/reviveos/sound-delay-ms
+            echo "sounddelay $arg" ;;
+        update) set -- $arg; receive_update "$1" "$2" ;;
+        # The iMac as a Mac mini's / Mac Studio's only screen (2026-12-17): while that Mac sleeps or restarts, the
+        # iMac shows its lock screen (revive-lockscreen) and a key wakes it (revive-wake-mac). The Mac draws the screens.
+        wakeaddr)     # the Mac's network cards, for Wake-on-LAN: aa:bb:cc:dd:ee:ff[,…]
+            case "$arg" in ''|*[!0-9a-fA-F:,]*) continue ;; esac
+            mkdir -p "$LOCK" && echo "$arg" > "$LOCK/wakeaddr"
+            # over the Thunderbolt cable: which Mac on it this is (revive-lock-valid: another Mac there later = not
+            # this Mac's lock screen); over Wi-Fi or Ethernet: empty
+            tbid=""
+            dev=$(ip -o route get "${REMOTE_ADDR#::ffff:}" 2>/dev/null | sed -n 's/.* dev \([^ ]*\).*/\1/p')
+            case "$dev" in thunderbolt*)
+                for d in /sys/bus/thunderbolt/devices/[0-9]*-[1-9]*; do
+                    case "${d##*/}" in *.*|*:*) continue ;; esac
+                    [ -r "$d/unique_id" ] && tbid=$(cat "$d/unique_id") && break
+                done ;;
+            esac
+            # the Mac on the Thunderbolt cable whose connection came over Wi-Fi or Ethernet (display only): by its id
+            [ -z "$tbid" ] && [ -n "$tbmac" ] && tbid=$tbmac
+            echo "$tbid" > "$LOCK/tb"
+            # the Mac that proved the password (only an authorised one gets this far): all its network cards count
+            { cat /run/reviveos/authorized-macs 2>/dev/null; echo "$arg" | tr ',' '\n' | tr 'A-F' 'a-f'; } | grep -v '^$' \
+                | sort -u > /run/reviveos/authorized-macs.new && mv /run/reviveos/authorized-macs.new /run/reviveos/authorized-macs ;;
+        lockhash)     # the Mac's lock screens as it would draw them now: does the iMac have them?
+            if [ -s "$LOCK/hash" ] && [ "$(cat "$LOCK/hash")" = "$arg" ]; then echo "lockhash ok"; else echo "lockhash need"; fi ;;
+        lockimg)      # lockimg idle|waking|typing|noanswer <base64 JPEG>
+            name=${arg%% *}; data=${arg#* }
+            case "$name" in idle|waking|typing|noanswer) ;; *) continue ;; esac
+            mkdir -p "$LOCK" && printf '%s' "$data" | base64 -d > "$LOCK/$name.jpg.new" 2>/dev/null && mv "$LOCK/$name.jpg.new" "$LOCK/$name.jpg" ;;
+        lockclock)    # 12|24 and the Mac's time zone (Europe/Berlin), for the clock on the lock screen
+            set -- $arg
+            case "$1" in 12|24) ;; *) continue ;; esac
+            case "${2:-}" in *[!A-Za-z0-9_/+-]*) continue ;; esac
+            mkdir -p "$LOCK" && echo "$1" > "$LOCK/clock" && echo "${2:-}" > "$LOCK/timezone" ;;
+        lockdone) case "$arg" in *[!0-9a-f]*) continue ;; esac
+                  echo "$arg" > "$LOCK/hash"; chmod -R a+rX "$LOCK" ;;
+        lockforget) rm -rf "$LOCK" ;;
+        lockkey)      # the Mac's public key (X25519, hex): the password typed on the iMac's lock screen is kept for it
+            case "$arg" in *[!0-9a-f]*) continue ;; esac
+            [ ${#arg} -eq 64 ] && mkdir -p "$LOCK" && echo "$arg" > "$LOCK/macpub" && chmod 644 "$LOCK/macpub" ;;
+        typeahead)    # the Mac is awake and locked: what was typed on the iMac's lock screen meanwhile (encrypted to
+                      # the Mac's key; a few minutes old at most), handed over once
+            t=/run/user/$(id -u revive 2>/dev/null)/typeahead
+            if [ -s "$t" ] && [ $(( $(date +%s) - $(stat -c %Y "$t") )) -lt 180 ]; then
+                mv "$t" "$t.taken"; echo "typeahead $(base64 -w0 "$t.taken")"; : > "$t.taken"
+            else echo "typeahead none"; fi ;;
+        setlang) case "$arg" in ''|*[!a-zA-Z-]*) continue ;; esac
+                 echo "language $(/usr/local/sbin/revive-language "$arg" 2>/dev/null || /usr/local/sbin/revive-language)" ;;
+        restart) echo "restarting"; systemctl reboot --no-wall >&2 ;;
+        # Shut Down iMac… in the Mac app (it ejected the drives first): the power button's clean way, own unit
+        shutdown) echo "shutting down"; systemd-run --quiet --unit=revive-shutdown /usr/lib/reviveos/revive-power --shutdown >&2 ;;
+        restartmacos)
+            if /usr/lib/reviveos/revive-boot macos >&2; then echo "restarting macos"; sleep 1; systemctl reboot --no-wall >&2
+            else echo "restartmacos failed"; fi ;;
+        bootauto)
+            case "$arg" in on|off) ;; *) continue ;; esac
+            /usr/lib/reviveos/revive-boot auto "$arg" >&2
+            echo "boot $(/usr/lib/reviveos/revive-boot status 2>/dev/null || echo auto=off macos=no)" ;;
+        sleep|wake)      # only the Mac in use switches the screen, not one that just waits (revive-other-mac)
+            if /usr/lib/reviveos/revive-other-mac "${REMOTE_ADDR:-}"; then echo "$cmd: another Mac shows its picture: ignored" >&2
+            elif [ "$cmd" = sleep ]; then /usr/lib/reviveos/revive-screen off >&2
+            else /usr/lib/reviveos/revive-screen on >&2; fi ;;
+        setpw) if $A set "$arg" >&2; then echo "setpw ok"; else echo "setpw failed"; fi ;;
+        setpin) if $A set-pin "$arg" >&2; then echo "setpin ok"; else echo "setpin failed"; fi ;;
+        wifi)
+            set -- $arg
+            case "$1$2" in *[!0-9a-fA-F]*) echo "wifi failed bad request"; continue ;; esac
+            ssid=$(unhex "$1"); pass=$(unhex "${2:-}")
+            echo "wifi $(/usr/lib/reviveos/revive-wifi-set "$ssid" "$pass")" ;;
+        set)
+            set -- $arg
+            /usr/local/sbin/revive-setting "$1" "$2" >&2
+            echo "settings $(/usr/local/sbin/revive-setting)" ;;
+        setairpw) $A set-airpw "$arg" >&2; airpw_status ;;
+        setname)
+            case "$arg" in ''|*[!0-9a-fA-F]*) continue ;; esac
+            /usr/local/sbin/revive-name "$(unhex "$arg")" >&2
+            echo "name $(tohex "$(/usr/local/sbin/revive-name)")" ;;
+        wifiscan)
+            line="wifi networks"
+            for n in $(/usr/lib/reviveos/revive-wifi-scan 2>/dev/null | tr '\t' ','); do line="$line$(printf '\t%s' "$n")"; done
+            printf '%s\n' "$line" ;;
+        wifistatus)
+            ssid=$(iwctl station wlan0 show 2>/dev/null | sed -n 's/^ *Connected network *//p' | sed 's/ *$//' | head -n1)
+            ip=$(ip -4 -o addr show wlan0 2>/dev/null | awk '{print $4}' | cut -d/ -f1 | grep -v '^169\.254\.' | head -n1)
+            echo "wifi status $( [ -n "$ssid" ] && tohex "$ssid" || echo -) ${ip:--}" ;;
+        netvisible)
+            case "$arg" in
+                on) if [ -n "${REMOTE_ADDR:-}" ] && /usr/lib/reviveos/revive-netvisible on "$REMOTE_ADDR" >&2; then echo "network yes"
+                    else echo "network refused"; fi ;;
+                off) echo "network $(/usr/lib/reviveos/revive-netvisible off)" ;;
+            esac ;;
+        firewall)       # Block Everything Else: on only from a Mac on a direct cable (checked here), off from anywhere
+            case "$arg" in
+                on) if [ -n "${REMOTE_ADDR:-}" ] && /usr/lib/reviveos/revive-direct-link "$REMOTE_ADDR"; then echo "firewall $(/usr/lib/reviveos/revive-firewall on | tail -n1)"
+                    else echo "firewall refused"; fi ;;
+                off) echo "firewall $(/usr/lib/reviveos/revive-firewall off | tail -n1)" ;;
+            esac ;;
+        tbdisplay)      # "Thunderbolt Display" (display only): this iMac as a plain Thunderbolt screen, no app needed. Off by default.
+            case "$arg" in
+                on|off) echo "tbdisplay $(/usr/lib/reviveos/revive-tb-option "$arg" 2>/dev/null | tail -n1)" ;;
+                *) echo "tbdisplay $(/usr/lib/reviveos/revive-tb-option status 2>/dev/null || echo none)" ;;
+            esac ;;
+        pairlist) pairs_line ;;
+        pairprove) pair_challenge ;;
+        pairproof)
+            set -- $arg
+            if $P verify "$eph" "${1:-}" "${2:-}"; then mykey=$(printf %s "$1" | tr A-F a-f); echo "pair proved $($P fingerprint "$mykey")"
+            else echo "pair refused not paired"; fi ;;
+        pairadd)
+            set -- $arg
+            if [ -n "${REMOTE_ADDR:-}" ] && $P may-add "$REMOTE_ADDR" && f=$($P add "${1:-}" "${2:-}"); then
+                echo "pair added $f"; pairs_line
+            else echo "pair refused not on a direct cable"; fi ;;
+        pairremove)
+            if $P remove "$arg" >&2; then echo "pair removed"; pairs_line; else echo "pair refused bad request"; fi ;;
+        paironly)
+            case "$arg" in
+                on) if [ -n "$mykey" ] && $P is-trusted "$mykey"; then $P set-only on >&2; pairs_line
+                    else echo "pair refused pair this Mac first"; fi ;;
+                off) $P set-only off >&2; pairs_line ;;
+            esac ;;
+        app) known=1 ;;
+        hello) known=1                                 # an app from 0.60 on shows its picture: it knows the new service names
+            /usr/lib/reviveos/revive-old-names done ;;
+        diag)                                          # "Send Logs To Dev" on the Mac: one line, base64 text
+            { echo "Revive Display $(sed -n "s/^VERSION=//p" /etc/reviveos/version 2>/dev/null) on $(cat /sys/class/dmi/id/product_name 2>/dev/null), kernel $(uname -r), up $(uptime -p 2>/dev/null)"
+              /usr/local/bin/revive-diag 2>&1
+              printf '\n== Services\n'; systemctl --no-pager --failed 2>&1 | head -n 30
+              printf '\n== Journal (this boot, last 800 lines)\n'; journalctl -b --no-pager -n 800 2>&1
+              printf '\n== Kernel (last 300 lines)\n'; dmesg 2>/dev/null | tail -n 300
+            } | head -c 1500000 | base64 -w0 > /run/reviveos/diag.b64 2>/dev/null
+            printf 'diag %s\n' "$(cat /run/reviveos/diag.b64)"; rm -f /run/reviveos/diag.b64 ;;
+        disks)                                         # one write: the Mac reads whole lines
+            [ -n "${REMOTE_ADDR:-}" ] && /usr/lib/reviveos/revive-disk-allow "$REMOTE_ADDR" >&2   # its addresses can change
+            line=disks                                 # only a Mac on a direct cable is told of any drive (revive-disk-allow opens them for no other)
+            if [ -n "${REMOTE_ADDR:-}" ] && /usr/lib/reviveos/revive-direct-link "$REMOTE_ADDR"; then
+                for d in /srv/disks/*/; do [ -d "$d" ] && line="$line$(printf '\t%s' "$(basename "$d")")"; done
+            fi
+            printf '%s\n' "$line" ;;
+    esac
+done

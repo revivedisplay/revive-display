@@ -1,0 +1,402 @@
+/* Install Revive Display: 한국어. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"1. Click the monitor icon in the menu bar and choose Restart as Display." = "1. 메뉴 막대에서 모니터 아이콘을 클릭하고 '디스플레이로 재시동'을 선택하세요.";
+
+/* main.swift */
+"1. The drive is ejected: unplug it and plug it into the iMac." = "1. 드라이브가 추출되었습니다. 드라이브를 뽑아 iMac에 연결하세요.";
+
+/* main.swift */
+"2. Start the iMac and hold the Option key until the start-up disks appear, then pick Revive Display." = "2. iMac을 켜고 시동 디스크가 나타날 때까지 Option 키를 길게 누른 다음 Revive Display를 선택하세요.";
+
+/* main.swift */
+"2. The iMac starts Revive Display. If macOS starts instead, restart and hold the Option key, then pick Revive Display." = "2. iMac이 Revive Display로 시동됩니다. macOS로 시동되면 재시동하면서 Option 키를 길게 누른 다음 Revive Display를 선택하세요.";
+
+/* main.swift */
+"2. When the iMac starts, hold the Option key until the start-up disks appear, then pick Revive Display (needed once)." = "2. iMac이 시동될 때 시동 디스크가 나타날 때까지 Option 키를 길게 누른 다음 Revive Display를 선택하세요(한 번만 필요).";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on the iMac starts Revive Display by itself while the drive is plugged in." = "3. Revive Display가 스스로 설정을 마칩니다. 그 후부터는 드라이브가 연결되어 있는 동안 iMac이 Revive Display로 자동 시동됩니다.";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on this iMac starts Revive Display by itself." = "3. Revive Display가 스스로 설정을 마칩니다. 그 후부터는 이 iMac이 Revive Display로 자동 시동됩니다.";
+
+/* main.swift */
+"Adding the Revive Display menu…" = "Revive Display 메뉴 추가 중…";
+
+/* main.swift */
+"Adding the start-up files and your settings…" = "시동 파일과 설정 추가 중…";
+
+/* main.swift */
+"AirPlay password" = "AirPlay 암호";
+
+/* main.swift */
+"Asked once on each Mac that connects. Empty: no password." = "연결하는 각 Mac에서 한 번 묻습니다. 비워 두면 암호 없음.";
+
+/* main.swift */
+"Back" = "뒤로";
+
+/* main.swift */
+"Back to macOS: hold Option at start-up and pick macOS." = "macOS로 돌아가려면 시동할 때 Option 키를 길게 누르고 macOS를 선택하세요.";
+
+/* main.swift */
+"Cancel" = "취소";
+
+/* main.swift */
+"Checking what was written…" = "기록된 내용 확인 중…";
+
+/* main.swift */
+"Checking…" = "확인 중…";
+
+/* main.swift */
+"Clean Up" = "정리";
+
+/* main.swift */
+"Clean Up removes what may be left: the Revive Display menu, its settings and its files." = "'정리'는 남아 있을 수 있는 항목을 제거합니다: Revive Display 메뉴, 설정, 파일.";
+
+/* main.swift */
+"Cleaning up…" = "정리 중…";
+
+/* main.swift */
+"Confirm" = "확인";
+
+/* main.swift */
+"Continue" = "계속";
+
+/* main.swift */
+"Copy" = "복사하기";
+
+/* main.swift */
+"Cut" = "오려두기";
+
+/* main.swift */
+"Deleting the Revive Display partitions…" = "Revive Display 파티션 삭제 중…";
+
+/* main.swift */
+"Display password" = "디스플레이 암호";
+
+/* main.swift */
+"Display password: %@   AirPlay password: %@" = "디스플레이 암호: %@   AirPlay 암호: %@";
+
+/* main.swift */
+"Done" = "완료";
+
+/* main.swift */
+"Done." = "완료되었습니다.";
+
+/* main.swift */
+"Edit" = "편집";
+
+/* main.swift */
+"Erase %@?" = "%@을(를) 지우겠습니까?";
+
+/* main.swift */
+"Erasing the drive…" = "드라이브 지우는 중…";
+
+/* main.swift */
+"Everything can be undone: Remove Revive Display… in the menu deletes it and gives macOS the space back." = "모든 것을 되돌릴 수 있습니다. 메뉴의 'Revive Display 제거…'로 삭제하면 macOS가 공간을 다시 사용합니다.";
+
+/* main.swift */
+"Everything it added is cleaned up. macOS, your apps and your files were not touched." = "추가된 모든 항목이 정리되었습니다. macOS, 앱, 사용자 파일은 건드리지 않았습니다.";
+
+/* main.swift */
+"Everything on this drive is erased." = "이 드라이브의 모든 내용이 지워집니다.";
+
+/* main.swift */
+"Everything Revive Display added is cleaned up too: the Revive Display menu, its login item and settings, the start-up entries and its saved files." = "Revive Display가 추가한 모든 항목도 정리됩니다: Revive Display 메뉴, 로그인 항목과 설정, 시동 항목, 저장된 파일.";
+
+/* main.swift */
+"External drive (USB stick, SD card, external disk):" = "외장 드라이브(USB 메모리, SD 카드, 외장 디스크):";
+
+/* main.swift */
+"Giving macOS its space back…" = "macOS에 공간을 돌려주는 중…";
+
+/* main.swift */
+"How the display shows up on your Macs and for AirPlay." = "Mac과 AirPlay에서 이 디스플레이가 표시되는 이름입니다.";
+
+/* main.swift */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "이 기기의 데이터를 백업했으며, 데이터 손실에 대한 책임이 본인에게 있음에 동의합니다.";
+
+/* main.swift */
+"Install" = "설치";
+
+/* main.swift */
+"Install Revive Display" = "Install Revive Display";
+
+/* main.swift */
+"Installer, version %@" = "설치 프로그램, 버전 %@";
+
+/* main.swift */
+"Installing Revive Display" = "Revive Display 설치 중";
+
+/* main.swift */
+"iPhones, iPads and Macs ask for it once. Empty: no password." = "iPhone, iPad, Mac에서 한 번 묻습니다. 비워 두면 암호 없음.";
+
+/* main.swift */
+"Leave empty to connect with an Ethernet cable or a Thunderbolt cable." = "Ethernet 케이블이나 Thunderbolt 케이블로 연결하려면 비워 두세요.";
+
+/* main.swift */
+"macOS gives 15 GB of its free space to Revive Display. This is done without deleting anything, but any change to a disk can go wrong (power cut, a failing disk, a damaged file system)." = "macOS의 여유 공간 중 15GB를 Revive Display에 할당합니다. 아무것도 삭제하지 않지만, 디스크를 변경하는 작업은 언제든 잘못될 수 있습니다(정전, 고장 난 디스크, 손상된 파일 시스템).";
+
+/* main.swift */
+"macOS's disk was put back as it was." = "macOS 디스크가 원래대로 복원되었습니다.";
+
+/* main.swift */
+"Making room…" = "공간 확보 중…";
+
+/* main.swift */
+"Name" = "이름";
+
+/* main.swift */
+"No backup yet? Quit the installer, make a Time Machine backup, then start again." = "아직 백업하지 않았나요? 설치 프로그램을 종료하고 Time Machine 백업을 만든 다음 다시 시작하세요.";
+
+/* main.swift */
+"No Revive Display found on this Mac's disk or on a plugged-in drive." = "이 Mac의 디스크나 연결된 드라이브에서 Revive Display를 찾을 수 없습니다.";
+
+/* main.swift */
+"none" = "없음";
+
+/* main.swift */
+"None found. Plug one in: it shows up here." = "찾을 수 없습니다. 드라이브를 연결하면 여기에 나타납니다.";
+
+/* main.swift */
+"Not possible: %@" = "불가능: %@";
+
+/* main.swift */
+"optional" = "선택 사항";
+
+/* main.swift */
+"Paste" = "붙여넣기";
+
+/* main.swift */
+"Please wait until it is finished. Stopping now could leave the disk half done." = "끝날 때까지 기다려 주세요. 지금 중단하면 디스크 작업이 중간에 멈춘 상태로 남을 수 있습니다.";
+
+/* main.swift */
+"Preparing…" = "준비 중…";
+
+/* main.swift */
+"Quit" = "종료";
+
+/* main.swift */
+"Quit Installer" = "설치 프로그램 종료";
+
+/* main.swift */
+"Ready to install" = "설치 준비 완료";
+
+/* main.swift */
+"Remove" = "제거";
+
+/* main.swift */
+"Remove Revive Display" = "Revive Display 제거";
+
+/* main.swift */
+"Remove Revive Display from this iMac?" = "이 iMac에서 Revive Display를 제거하겠습니까?";
+
+/* main.swift */
+"Remove Revive Display…" = "Revive Display 제거…";
+
+/* main.swift */
+"Removing Revive Display" = "Revive Display 제거 중";
+
+/* main.swift */
+"Revive Display %@ goes onto: %@" = "Revive Display %@ 설치 위치: %@";
+
+/* main.swift */
+"Revive Display and its partitions are deleted and macOS gets its space back. macOS, your apps and your files are not touched." = "Revive Display와 해당 파티션이 삭제되고 macOS가 공간을 다시 사용합니다. macOS, 앱, 사용자 파일은 건드리지 않습니다.";
+
+/* main.swift */
+"Revive Display is being installed" = "Revive Display를 설치하는 중";
+
+/* main.swift */
+"Revive Display is installed" = "Revive Display가 설치됨";
+
+/* main.swift */
+"Revive Display is removed" = "Revive Display가 제거됨";
+
+/* main.swift */
+"Revive Display turns this iMac into a display for another Mac." = "Revive Display는 이 iMac을 다른 Mac의 디스플레이로 바꿔 줍니다.";
+
+/* main.swift */
+"Revive Display was not installed" = "Revive Display가 설치되지 않음";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display가 제거되지 않음";
+
+/* main.swift */
+"Select All" = "모두 선택";
+
+/* main.swift */
+"set" = "설정됨";
+
+/* main.swift */
+"Settings" = "설정";
+
+/* main.swift */
+"Settings (all optional, can be changed later)" = "설정(모두 선택 사항이며 나중에 변경 가능)";
+
+/* main.swift */
+"Settings for: %@" = "설정 대상: %@";
+
+/* main.swift */
+"Show passwords" = "암호 보기";
+
+/* main.swift */
+"Show the Log" = "로그 보기";
+
+/* main.swift */
+"Takes Revive Display off this iMac or off a drive, and cleans up everything it added." = "이 iMac이나 드라이브에서 Revive Display를 제거하고, 추가된 모든 항목을 정리합니다.";
+
+/* main.swift */
+"The drive is empty now and called Untitled. Everything Revive Display added to this Mac is cleaned up too." = "이제 드라이브는 비어 있으며 이름은 Untitled입니다. Revive Display가 이 Mac에 추가한 모든 항목도 정리되었습니다.";
+
+/* main.swift */
+"The drive is erased back to an empty drive (called Untitled). Everything on it is deleted." = "드라이브가 지워져 빈 드라이브(이름: Untitled)로 돌아갑니다. 드라이브의 모든 내용이 삭제됩니다.";
+
+/* main.swift */
+"The installer puts Revive Display either on this iMac's own disk, next to macOS (15 GB; macOS, your apps and your files stay as they are), or on an external drive: a USB stick, an SD card or an external disk." = "설치 프로그램은 Revive Display를 이 iMac의 자체 디스크에 macOS와 나란히 설치하거나(15GB, macOS, 앱, 사용자 파일은 그대로 유지됨), 외장 드라이브(USB 메모리, SD 카드 또는 외장 디스크)에 설치합니다.";
+
+/* main.swift */
+"The Revive Display menu (the monitor icon in the menu bar) is added: Restart as Display, Check for Updates, Remove Revive Display." = "Revive Display 메뉴(메뉴 막대의 모니터 아이콘)가 추가됩니다: 디스플레이로 재시동, 업데이트 확인, Revive Display 제거.";
+
+/* main.swift */
+"This iMac starts macOS as before." = "이 iMac은 이전처럼 macOS로 시동됩니다.";
+
+/* main.swift */
+"This iMac's disk" = "이 iMac의 디스크";
+
+/* main.swift */
+"This iMac's disk, next to macOS" = "이 iMac의 디스크, macOS와 나란히";
+
+/* main.swift */
+"this iMac's disk, next to macOS" = "이 iMac의 디스크, macOS와 나란히";
+
+/* main.swift */
+"This iMac: %@. It gets the 5K settings." = "이 iMac: %@. 5K 설정이 적용됩니다.";
+
+/* main.swift */
+"This iMac: %@. It gets the settings for its screen." = "이 iMac: %@. 이 화면에 맞는 설정이 적용됩니다.";
+
+/* main.swift */
+"This Mac (%@) is not an iMac. You can still put Revive Display onto an external drive here and start an iMac from it." = "이 Mac(%@)은 iMac이 아닙니다. 그래도 여기에서 외장 드라이브에 Revive Display를 설치하고 그 드라이브로 iMac을 시동할 수 있습니다.";
+
+/* main.swift */
+"This Mac is not an Intel iMac." = "이 Mac은 Intel iMac이 아닙니다.";
+
+/* main.swift */
+"To remove Revive Display: Revive Display menu ▸ Remove Revive Display…" = "Revive Display를 제거하려면: Revive Display 메뉴 ▸ Revive Display 제거…";
+
+/* main.swift */
+"Too small: Revive Display needs at least 16 GB." = "너무 작음: Revive Display에는 최소 16GB가 필요합니다.";
+
+/* main.swift */
+"Uses 15 GB of macOS's free space. macOS, your apps and your files stay as they are." = "macOS의 여유 공간 중 15GB를 사용합니다. macOS, 앱, 사용자 파일은 그대로 유지됩니다.";
+
+/* main.swift */
+"Waiting for the administrator password…" = "관리자 암호를 기다리는 중…";
+
+/* main.swift */
+"Welcome" = "환영합니다";
+
+/* main.swift */
+"Where" = "위치";
+
+/* main.swift */
+"Where should Revive Display go?" = "Revive Display를 어디에 설치하겠습니까?";
+
+/* main.swift */
+"Wi-Fi network" = "Wi-Fi 네트워크";
+
+/* main.swift */
+"Wi-Fi network name" = "Wi-Fi 네트워크 이름";
+
+/* main.swift */
+"Wi-Fi password" = "Wi-Fi 암호";
+
+/* main.swift */
+"Wi-Fi: %@" = "Wi-Fi: %@";
+
+/* main.swift */
+"Wi-Fi: none (Ethernet cable or Thunderbolt cable)" = "Wi-Fi: 없음(Ethernet 케이블 또는 Thunderbolt 케이블)";
+
+/* main.swift */
+"Writing Revive Display…" = "Revive Display 기록 중…";
+
+/* main.swift */
+"You can type the Wi-Fi and the passwords in beforehand, so the iMac is ready without an Ethernet cable." = "Wi-Fi와 암호를 미리 입력해 두면 Ethernet 케이블 없이도 iMac을 바로 사용할 수 있습니다.";
+
+/* main.swift */
+"You'll be asked for an administrator password. Leave the iMac on until this is finished." = "관리자 암호를 입력하라는 메시지가 나타납니다. 작업이 끝날 때까지 iMac을 켜 두세요.";
+
+/* main.swift */
+"the disk check stopped (%@)" = "디스크 확인이 중단되었습니다(%@)";
+"the disk check stopped (code %@)" = "디스크 확인이 중단되었습니다(코드 %@)";
+"Install Revive Display OS" = "Install Revive Display OS";
+"Install the New Version" = "새 버전 설치";
+"It's the monitor icon in the menu bar." = "메뉴 막대에 있는 모니터 아이콘입니다.";
+"Remove the current version first…" = "현재 버전 먼저 제거…";
+"Removes the installed Revive Display, then you can install this version. Your settings are typed in again in the next step." = "설치된 Revive Display를 제거한 다음 이 버전을 설치할 수 있습니다. 설정은 다음 단계에서 다시 입력합니다.";
+"Revive Display itself stays as it is: it gets its updates from the Revive Display app on your Mac." = "Revive Display 자체는 그대로입니다. 업데이트는 Mac의 Revive Display 앱에서 받습니다.";
+"Revive Display turns this iMac into a display for your Mac or PC." = "Revive Display는 이 iMac을 Mac이나 PC의 디스플레이로 만듭니다.";
+"The Revive Display menu is updated" = "Revive Display 메뉴가 업데이트되었습니다";
+"Update only the menu in macOS" = "macOS의 메뉴만 업데이트";
+"macOS's disk could not be put back completely. Click Show the Log: the last lines say what to do." = "macOS 디스크를 완전히 원래대로 복원하지 못했습니다. '로그 보기'를 클릭하세요. 마지막 몇 줄에 해야 할 일이 나와 있습니다.";
+
+/* main.swift */
+"If you forgot the iMac's password, or paired computers can't connect any more: removes the password and the list of paired computers." = "iMac 암호를 잊어버렸거나 페어링된 컴퓨터가 더 이상 연결되지 않을 때: 암호와 페어링된 컴퓨터 목록을 지웁니다.";
+
+/* main.swift */
+"No Revive Display disk was found. Plug in the drive Revive Display is on, or run the installer on the iMac itself, then try again." = "Revive Display 디스크를 찾을 수 없습니다. Revive Display가 들어 있는 드라이브를 연결하거나 iMac 자체에서 설치 프로그램을 실행한 다음 다시 시도하세요.";
+
+/* main.swift */
+"Password and pairing are reset" = "암호와 페어링이 재설정되었습니다";
+
+/* main.swift */
+"Password and pairing were not reset" = "암호와 페어링이 재설정되지 않았습니다";
+
+/* main.swift */
+"Reset" = "재설정";
+
+/* main.swift */
+"Reset Password and Pairing…" = "암호 및 페어링 재설정…";
+
+/* main.swift */
+"Reset the password and pairing?" = "암호와 페어링을 재설정하겠습니까?";
+
+/* main.swift */
+"Restart the iMac. When it starts, it has no password, the list of paired computers is empty and every computer can connect again. Set a new password in the Revive Display menu." = "iMac을 재시동하세요. 시동되면 암호가 없고, 페어링된 컴퓨터 목록이 비어 있으며, 모든 컴퓨터가 다시 연결할 수 있습니다. Revive Display 메뉴에서 새 암호를 설정하세요.";
+
+/* main.swift */
+"The next time the iMac starts, its password is removed, the list of paired computers is cleared and Only Paired Computers May Connect is switched off. The iMac will accept every computer again until you set a new password. Nothing else changes." = "iMac이 다음에 시동될 때 암호가 삭제되고, 페어링된 컴퓨터 목록이 지워지고, “페어링된 컴퓨터만 연결 가능”이 꺼집니다. 새 암호를 설정할 때까지 iMac은 모든 컴퓨터를 다시 받아들입니다. 그 밖에는 바뀌는 것이 없습니다.";
+
+/* SendLog.swift */
+"Send the Log to the Developer…" = "개발자에게 로그 보내기…";
+
+/* SendLog.swift */
+"Send the log to the developer?" = "개발자에게 로그를 보내겠습니까?";
+
+/* SendLog.swift */
+"The installer's log and the list of this Mac's disks go to the developer, to find the problem. What happened? (optional)" = "문제를 찾기 위해 설치 프로그램의 로그와 이 Mac의 디스크 목록이 개발자에게 전송됩니다. 무슨 일이 있었나요? (선택 사항)";
+
+/* SendLog.swift */
+"Send" = "보내기";
+
+/* SendLog.swift */
+"Sending the log…" = "로그를 보내는 중…";
+
+/* SendLog.swift */
+"Log sent. Thank you! The developer will look into it." = "로그를 보냈습니다. 감사합니다! 개발자가 살펴보겠습니다.";
+
+/* SendLog.swift */
+"Couldn't send the log. %@" = "로그를 보낼 수 없습니다. %@";
+
+/* SendLog.swift */
+"The file \"%@\" is selected in Finder. You can send it to info@revivedisplay.com." = "Finder에서 “%@” 파일이 선택되었습니다. info@revivedisplay.com으로 보내면 됩니다.";
+
+/* SendLog.swift */
+"The log couldn't be collected." = "로그를 수집할 수 없습니다.";
+
+/* SendLog.swift */
+"The server answered %@." = "서버 응답: %@.";
+
+/* SendLog.swift */
+"Too many sent in the last hour. Try again later." = "지난 한 시간 동안 너무 많이 보냈습니다. 나중에 다시 시도하세요.";

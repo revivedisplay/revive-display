@@ -1,0 +1,14 @@
+[Unit]
+Description=Revive Display: the right start entry for this iMac model (5K only on 5K iMacs)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/reviveos/revive-boot-entry
+# Start Automatically on: Revive Display first in the start-up list again (after macOS, or macOS/OpenCore moved up)
+ExecStart=-/usr/lib/reviveos/revive-boot reassert
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

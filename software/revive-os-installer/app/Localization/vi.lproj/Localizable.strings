@@ -1,0 +1,106 @@
+/* Revive Display for iMac: Tiếng Việt. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"About Revive Display" = "Giới thiệu về Revive Display";
+
+/* main.swift */
+"Cancel" = "Hủy";
+
+/* main.swift */
+"Check for Updates Automatically" = "Tự động kiểm tra bản cập nhật";
+
+/* main.swift */
+"Check for Updates…" = "Kiểm tra bản cập nhật…";
+
+/* main.swift */
+"Couldn't check for updates." = "Không thể kiểm tra bản cập nhật.";
+
+/* main.swift */
+"Couldn't restart" = "Không thể khởi động lại";
+
+/* main.swift */
+"Details: %@" = "Chi tiết: %@";
+
+/* main.swift */
+"Download" = "Tải về";
+
+/* main.swift */
+"Install it with “Install Revive Display”." = "Hãy cài đặt bằng “Install Revive Display”.";
+
+/* main.swift */
+"No release published yet." = "Chưa có bản phát hành nào.";
+
+/* main.swift */
+"Not Now" = "Không phải bây giờ";
+
+/* main.swift */
+"OK" = "OK";
+
+/* main.swift */
+"Quit Revive Display Menu" = "Thoát menu Revive Display";
+
+/* main.swift */
+"Remove" = "Gỡ bỏ";
+
+/* main.swift */
+"Remove Revive Display?" = "Gỡ bỏ Revive Display?";
+
+/* main.swift */
+"Remove Revive Display…" = "Gỡ bỏ Revive Display…";
+
+/* main.swift */
+"Restart" = "Khởi động lại";
+
+/* main.swift */
+"Restart as Display" = "Khởi động lại làm màn hình";
+
+/* main.swift */
+"Restart as Display?" = "Khởi động lại làm màn hình?";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "Revive Display và các tệp khởi động của nó sẽ bị xóa khỏi ổ đĩa của iMac này, và macOS lấy lại dung lượng. macOS và các tệp của bạn không bị động đến.\n\nBạn sẽ được yêu cầu nhập mật khẩu quản trị viên.";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "Revive Display nằm trên ổ đĩa ngoài: chỉ menu này được gỡ khỏi máy Mac. Ổ đĩa vẫn giữ nguyên (để dùng vào việc khác, hãy xóa ổ đĩa trong Tiện ích ổ đĩa).\n\nBạn sẽ được yêu cầu nhập mật khẩu quản trị viên.";
+
+/* main.swift */
+"Revive Display is removed" = "Đã gỡ bỏ Revive Display";
+
+/* main.swift */
+"Revive Display isn't installed" = "Revive Display chưa được cài đặt";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display chưa được gỡ bỏ";
+
+/* main.swift */
+"The server answered %@." = "Máy chủ trả lời %@.";
+
+/* main.swift */
+"There is nothing to remove." = "Không có gì để gỡ bỏ.";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "iMac này khởi động lại vào Revive Display và trở thành màn hình. Các ứng dụng đang mở sẽ được yêu cầu thoát trước.\n\nĐể quay lại macOS: giữ phím Option khi khởi động và chọn macOS.";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "iMac này sẽ khởi động lại. Giữ phím Option khi máy khởi động và chọn “Revive Display” (chỉ cần một lần: từ đó trở đi máy tự khởi động Revive Display).\n\nCác ứng dụng đang mở sẽ được yêu cầu thoát trước.";
+
+/* main.swift */
+"Turns this iMac into a display for another Mac." = "Biến iMac này thành màn hình cho một máy Mac khác.";
+
+/* main.swift */
+"Update available: %@" = "Có bản cập nhật: %@";
+
+/* main.swift */
+"Update Available: %@…" = "Có bản cập nhật: %@…";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "Bạn đang dùng %@. Không có gì được cài đặt nếu bạn không chọn.%@";
+
+/* main.swift */
+"You have the latest version." = "Bạn đang dùng phiên bản mới nhất.";
+"Install it with “Install Revive Display OS”." = "Hãy cài đặt bằng “Install Revive Display OS”.";
+"Restart as Display (hold Option once)" = "Khởi động lại làm màn hình (giữ Option một lần)";
+"Turns this iMac into a display for your Mac or PC." = "Biến iMac này thành màn hình cho máy Mac hoặc PC của bạn.";

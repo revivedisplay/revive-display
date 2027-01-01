@@ -1,0 +1,8 @@
+[Unit]
+Description=Revive Display: save diagnostics 30 s after start
+
+[Timer]
+OnBootSec=30
+
+[Install]
+WantedBy=timers.target

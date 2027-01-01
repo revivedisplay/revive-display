@@ -1,0 +1,39 @@
+#!/usr/bin/python3
+# Revive Display: the iMac's FaceTime HD camera as a network camera.
+#   rtsp://TEST.local:8554/camera   (open it in VLC, OBS → Virtual Camera, ffplay, …)
+# The camera only switches on while someone is watching. Its own MJPEG at 1280x720
+# is sent as RTP/JPEG, so the iMac's CPU does no encoding.
+import subprocess
+import gi
+gi.require_version("Gst", "1.0")
+gi.require_version("GstRtspServer", "1.0")
+from gi.repository import Gst, GstRtspServer, GLib
+
+
+def facetime_device():
+    """The iMac's own camera (by name), not a capture stick."""
+    import glob
+    for dev in sorted(glob.glob("/dev/video*")):
+        try:
+            info = subprocess.run(["v4l2-ctl", "-d", dev, "--info"], capture_output=True, text=True).stdout
+        except OSError:
+            continue
+        if "Video Capture" in info and ("FaceTime" in info or "iSight" in info):
+            return dev
+    return None
+
+
+Gst.init(None)
+dev = facetime_device() or "/dev/video0"
+# 1280x720 MJPEG (the camera's largest; it runs at 29.97 fps, so no exact frame rate is asked for)
+pipeline = (f"( v4l2src device={dev} ! image/jpeg,width=1280,height=720 ! jpegparse "
+            f"! rtpjpegpay name=pay0 pt=26 )")
+server = GstRtspServer.RTSPServer.new()
+server.set_service("8554")
+factory = GstRtspServer.RTSPMediaFactory.new()
+factory.set_launch(pipeline)
+factory.set_shared(True)          # several viewers share one camera stream
+server.get_mount_points().add_factory("/camera", factory)
+server.attach(None)
+print(f"FaceTime camera {dev} on rtsp://TEST.local:8554/camera", flush=True)
+GLib.MainLoop().run()

@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Revive Display for Windows: the PC side of Revive Display (the Mac app's twin). Builds on a Mac too:
+       ./build-windows.sh (EnableWindowsTargeting), output out/Revive Display for Windows <version>.zip -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Revive Display</AssemblyName>
+    <RootNamespace>ReviveDisplay</RootNamespace>
+    <Version>0.3.2</Version>
+    <Product>Revive Display</Product>
+    <Company>Revive Display</Company>
+    <Copyright>Revive Display. Designed and built by Mike Wolf in Berlin.</Copyright>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <InvariantGlobalization>false</InvariantGlobalization>   <!-- the system language picks the menu language -->
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- the installer is its own program (setup/ReviveDisplaySetup.csproj) -->
+    <Compile Remove="setup/**" />
+    <Compile Include="setup/VirtualScreen.cs" />
+    <EmbeddedResource Remove="setup/**" />
+    <None Remove="setup/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the Mac app's translations (the same menu words), and the PC-only sentences -->
+    <EmbeddedResource Include="../revive-display/Localization/**/Localizable.strings">
+      <LogicalName>Strings.$([System.String]::Copy('%(RecursiveDir)').Replace('.lproj', '').Replace('/', '').Replace('\', '')).mac.strings</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="WindowsStrings/*.strings">
+      <LogicalName>Strings.%(Filename).win.strings</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+  </ItemGroup>
+</Project>

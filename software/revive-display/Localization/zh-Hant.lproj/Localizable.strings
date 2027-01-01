@@ -1,0 +1,835 @@
+/* Revive Display: 繁體中文. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* MenuBar.swift */
+"%@ brightness" = "%@ 的亮度";
+
+/* MenuBar.swift */
+"%@ can't pick macOS by itself" = "%@ 無法自行選擇 macOS";
+
+/* MenuBar.swift */
+"%@ couldn't join the Wi-Fi" = "%@ 無法加入 Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't answer about the Wi-Fi" = "%@ 沒有回覆 Wi-Fi 狀態";
+
+/* MenuBar.swift */
+"%@ didn't take the change" = "%@ 沒有套用這項變更";
+
+/* MenuBar.swift */
+"%@ has no password now" = "%@ 現在沒有密碼了";
+
+/* MenuBar.swift */
+"%@ is on Wi-Fi" = "%@ 已連上 Wi-Fi";
+
+/* MenuBar.swift */
+"%@ needs a Revive Display update for AirPlay passwords" = "%@ 需要更新 Revive Display 才能使用 AirPlay 密碼";
+
+/* MenuBar.swift */
+"%@ needs its password. Type it and press Return." = "%@ 需要它的密碼。請輸入密碼並按下 return 鍵。";
+
+/* MenuBar.swift */
+"%@ starts macOS and stops being a display. To come back: restart it and hold Option, then pick Revive Display." = "%@ 會啟動 macOS，不再當作顯示器。若要回來：重新啟動並按住 Option 鍵，然後選擇 Revive Display。";
+
+/* MenuBar.swift */
+"%@ starts macOS once and stops being a display. Restart it again from macOS to come back to Revive Display." = "%@ 會啟動一次 macOS，不再當作顯示器。從 macOS 再重新啟動一次，即可回到 Revive Display。";
+
+/* MenuBar.swift */
+"%@'s password is set" = "%@ 的密碼已設定";
+
+/* MenuBar.swift */
+"%@: not connected" = "%@：未連線";
+
+/* MenuBar.swift */
+"%@\n\nRevive Display must be in Applications for this." = "%@\n\n為此，Revive Display 必須放在「應用程式」檔案夾中。";
+
+/* MenuBar.swift */
+"About 3.5 GB is downloaded and sent to %@. Its name, password, Wi-Fi and settings are kept, and the update can be undone. The picture keeps working until you restart it." = "將下載約 3.5 GB 並傳送到 %@。它的名稱、密碼、Wi-Fi 和設定都會保留，而且這次更新可以還原。在你重新啟動之前，畫面會繼續正常顯示。";
+
+/* MenuBar.swift */
+"Address %@. AirPlay and Revive Display now work over Wi-Fi too." = "位址 %@。AirPlay 和 Revive Display 現在也能透過 Wi-Fi 使用。";
+
+/* MenuBar.swift */
+"AirPlay" = "AirPlay";
+
+/* MenuBar.swift */
+"AirPlay code saved" = "AirPlay 代碼已儲存";
+
+/* MenuBar.swift */
+"AirPlay to %@ restarts once to use it." = "為了套用變更，%@ 的 AirPlay 會重新啟動一次。";
+
+/* MenuBar.swift */
+"Buy Me a Coffee…" = "Buy Me a Coffee…";
+
+/* MenuBar.swift */
+"Camera" = "相機";
+"Allow the iMac's Camera…" = "允許使用 iMac 的相機…";
+
+/* MenuBar.swift */
+"Cancel" = "取消";
+
+/* MenuBar.swift */
+"Change AirPlay Code…" = "更改 AirPlay 代碼…";
+
+/* MenuBar.swift */
+"Change AirPlay Password…" = "更改 AirPlay 密碼…";
+
+/* MenuBar.swift */
+"Change iMac Password…" = "更改 iMac 密碼…";
+
+/* MenuBar.swift */
+"Check Automatically" = "自動檢查";
+
+/* MenuBar.swift */
+"Check Now" = "立即檢查";
+
+/* MenuBar.swift */
+"Clamshell Mode" = "闔蓋模式";
+
+/* MenuBar.swift */
+"Connect Now" = "立即連線";
+
+/* MenuBar.swift */
+"Connection" = "連線方式";
+
+/* MenuBar.swift */
+"Couldn't change Open at Login" = "無法更改「登入時打開」";
+
+/* MenuBar.swift */
+"Drives" = "磁碟";
+
+/* MenuBar.swift */
+"Follows VoiceOver: ⌘F5 off also turns this off" = "跟隨 VoiceOver：用 ⌘F5 關閉 VoiceOver 時，此項也會關閉";
+
+/* MenuBar.swift */
+"iMac" = "iMac";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: %@…" = "iMac Wi-Fi：%@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: joining %@…" = "iMac Wi-Fi：正在加入 %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: looking for networks…" = "iMac Wi-Fi：正在尋找網路…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi…" = "iMac Wi-Fi…";
+
+/* MenuBar.swift */
+"Look at iMac Wi-Fi in this menu in a minute: it shows the network the iMac is on." = "一分鐘後請查看此選單中的「iMac Wi-Fi」：它會顯示 iMac 目前連上的網路。";
+
+/* MenuBar.swift */
+"Looking for the iMac…" = "正在尋找 iMac…";
+
+/* MenuBar.swift */
+"Microphones" = "麥克風";
+
+/* MenuBar.swift */
+"Mirror displays on/off (macOS)" = "鏡像輸出顯示器 開／關（macOS）";
+
+/* MenuBar.swift */
+"No drives on the iMac" = "iMac 上沒有磁碟";
+
+/* MenuBar.swift */
+"Not connected to %@ yet" = "尚未連線到 %@";
+
+/* MenuBar.swift */
+"Open at Login" = "登入時打開";
+
+/* MenuBar.swift */
+"Open Releases Page" = "打開發佈頁面";
+
+/* MenuBar.swift */
+"Open the iMac's Drives on This Mac" = "在這台 Mac 上打開 iMac 的磁碟";
+
+/* MenuBar.swift */
+"Other Macs need it to use %@. This Mac keeps it in its Keychain." = "其他 Mac 需要這個密碼才能使用 %@。這台 Mac 會把它保存在鑰匙圈中。";
+
+/* MenuBar.swift */
+"Quit Revive Display" = "結束 Revive Display";
+
+/* MenuBar.swift */
+"Rename" = "重新命名";
+
+/* MenuBar.swift */
+"Rename %@" = "重新命名 %@";
+
+/* MenuBar.swift */
+"Rename %@…" = "重新命名 %@…";
+
+/* MenuBar.swift */
+"Rename iMac…" = "重新命名 iMac…";
+
+/* MenuBar.swift */
+"Restart" = "重新啟動";
+
+/* MenuBar.swift */
+"Restart %@ into macOS?" = "要將 %@ 重新啟動到 macOS 嗎？";
+
+/* MenuBar.swift */
+"Restart iMac into macOS…" = "將 iMac 重新啟動到 macOS…";
+
+/* MenuBar.swift */
+"Restart the iMac and hold the Option key, then pick macOS." = "重新啟動 iMac 並按住 Option 鍵，然後選擇 macOS。";
+
+/* MenuBar.swift */
+"Revive Display: %@" = "Revive Display：%@";
+
+/* MenuBar.swift */
+"Send Logs To Dev…" = "傳送記錄檔給開發者…";
+
+/* MenuBar.swift */
+"Set AirPlay Code…" = "設定 AirPlay 代碼…";
+
+/* MenuBar.swift */
+"Set AirPlay Password…" = "設定 AirPlay 密碼…";
+
+/* MenuBar.swift */
+"Set iMac Password…" = "設定 iMac 密碼…";
+
+/* MenuBar.swift */
+"Shortcuts" = "快速鍵";
+
+/* MenuBar.swift */
+"Show in Dock" = "在 Dock 中顯示";
+
+/* MenuBar.swift */
+"Sleep iMac Display" = "讓 iMac 顯示器進入睡眠";
+
+/* MenuBar.swift */
+"Sound & Camera" = "聲音與相機";
+
+/* MenuBar.swift */
+"Speakers" = "揚聲器";
+
+/* MenuBar.swift */
+"Spoken Guidance" = "語音引導";
+
+/* MenuBar.swift */
+"Spoken guidance on." = "語音引導已開啟。";
+
+/* MenuBar.swift */
+"Standby · ⌘⌥F1 connects" = "待機 · 按 ⌘⌥F1 連線";
+
+/* MenuBar.swift */
+"Start Revive Display Automatically" = "自動啟動 Revive Display";
+
+/* MenuBar.swift */
+"The Mac keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse). Asks for an administrator password; switched off again when Revive Display stops." = "闔上螢幕後，Mac 仍會繼續運作，並顯示在 iMac 的螢幕上（使用 iMac 的鍵盤和滑鼠）。需要輸入管理者密碼；Revive Display 停止時會再次關閉。";
+
+/* MenuBar.swift */
+"The new name shows for AirPlay, Revive Display, the camera, the sound device and the drives." = "新名稱會用於 AirPlay、Revive Display、相機、聲音裝置和磁碟。";
+
+/* MenuBar.swift */
+"Uninstall Revive Display…" = "解除安裝 Revive Display…";
+
+/* MenuBar.swift */
+"Until then, use an AirPlay code (4 digits)." = "在那之前，請使用 AirPlay 代碼（4 位數字）。";
+
+/* MenuBar.swift */
+"Update" = "更新";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@?" = "要將 %@ 更新至 Revive Display %@ 嗎？";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@…" = "將 %@ 更新至 Revive Display %@…";
+
+/* MenuBar.swift */
+"Update Revive Display to %@…" = "將 Revive Display 更新至 %@…";
+
+/* MenuBar.swift */
+"Updates" = "更新項目";
+
+/* MenuBar.swift */
+"Updates (available)" = "更新項目（有可用的更新）";
+
+/* MenuBar.swift */
+"VoiceOver on/off (macOS)" = "VoiceOver 開／關（macOS）";
+
+/* MenuBar.swift */
+"Wake iMac Display" = "喚醒 iMac 顯示器";
+
+/* MenuBar.swift */
+"Wrong password. Type the password for %@ again and press Return." = "密碼不正確。請再次輸入 %@ 的密碼，然後按下 return 鍵。";
+
+/* Password.swift */
+"%@ has a Revive Display password" = "%@ 設有 Revive Display 密碼";
+
+/* Password.swift */
+"%@ joins this network by itself from now on. The password is kept on %@ only." = "從現在起，%@ 會自動加入這個網路。密碼只儲存在 %@ 上。";
+
+/* Password.swift */
+"4 digits. An iPhone, iPad or Mac asks for it the first time it uses AirPlay to %@, then remembers it. Leave empty for no code." = "4 位數字。iPhone、iPad 或 Mac 第一次透過 AirPlay 連到 %@ 時會要求輸入，之後就會記住。留空則不設代碼。";
+
+/* Password.swift */
+"AirPlay code for %@" = "%@ 的 AirPlay 代碼";
+
+/* Password.swift */
+"AirPlay password for %@" = "%@ 的 AirPlay 密碼";
+
+/* Password.swift */
+"Change" = "更改";
+
+/* Password.swift */
+"Change %@'s password" = "更改 %@ 的密碼";
+
+/* Password.swift */
+"Connect" = "連線";
+
+/* Password.swift */
+"Enter it to use %@ as a display. It's kept in your Keychain, so this Mac asks only once." = "輸入密碼後即可將 %@ 當作顯示器使用。密碼會儲存在你的鑰匙圈中，所以這台 Mac 只會詢問一次。";
+
+/* Password.swift */
+"iPhones, iPads and Macs ask for it the first time they use AirPlay to %@. Leave both fields empty for no password." = "iPhone、iPad 和 Mac 第一次透過 AirPlay 連到 %@ 時會要求輸入。兩個欄位都留空則不設密碼。";
+
+/* Password.swift */
+"Join" = "加入";
+
+/* Password.swift */
+"Network name" = "網路名稱";
+
+/* Password.swift */
+"New password" = "新密碼";
+
+/* Password.swift */
+"No networks found" = "找不到網路";
+
+/* Password.swift */
+"Only Macs that know it can use %@ as a display and open its drives. Leave both fields empty for no password." = "只有知道密碼的 Mac 才能把 %@ 當作顯示器並打開它的磁碟。兩個欄位都留空則不設密碼。";
+
+/* Password.swift */
+"Other…" = "其他…";
+
+/* Password.swift */
+"Password" = "密碼";
+
+/* Password.swift */
+"Set" = "設定";
+
+/* Password.swift */
+"Set a password for %@" = "為 %@ 設定密碼";
+
+/* Password.swift */
+"Show password" = "顯示密碼";
+
+/* Password.swift */
+"The AirPlay code must be 4 digits" = "AirPlay 代碼必須是 4 位數字";
+
+/* Password.swift */
+"The two passwords are different" = "兩次輸入的密碼不一致";
+
+/* Password.swift */
+"Type it again" = "再輸入一次";
+
+/* Password.swift */
+"Wi-Fi for %@" = "%@ 的 Wi-Fi";
+
+/* Password.swift */
+"Wi-Fi password" = "Wi-Fi 密碼";
+
+/* Password.swift */
+"Wi-Fi password (empty for an open network)" = "Wi-Fi 密碼（開放網路請留空）";
+
+/* Password.swift */
+"Wrong password for %@" = "%@ 的密碼不正確";
+
+/* SendLogs.swift */
+"Couldn't send the logs" = "無法傳送記錄檔";
+
+/* SendLogs.swift */
+"Logs sent. Thank you!" = "記錄檔已傳送。謝謝你！";
+
+/* SendLogs.swift */
+"Send" = "傳送";
+
+/* SendLogs.swift */
+"Send logs to the developer?" = "要將記錄檔傳送給開發者嗎？";
+
+/* SendLogs.swift */
+"The developer will look into it." = "開發者會查看這個問題。";
+
+/* SendLogs.swift */
+"The file \"%@\" is selected in Finder." = "檔案「%@」已在 Finder 中選取。";
+
+/* SendLogs.swift */
+"The logs couldn't be collected." = "無法收集記錄檔。";
+
+/* SendLogs.swift */
+"The server answered %@." = "伺服器回應了 %@。";
+
+/* SendLogs.swift */
+"This Mac's Revive Display log and %@'s report go to the developer, to find the problem. What happened? (optional)" = "這台 Mac 的 Revive Display 記錄檔和 %@ 的報告會傳送給開發者，用來找出問題。發生了什麼事？（選填）";
+
+/* SendLogs.swift */
+"Too many sent in the last hour. Try again later." = "過去一小時內傳送次數過多。請稍後再試。";
+
+/* Shortcuts.swift */
+"Everything onto the iMac (again: back)" = "所有內容都顯示到 iMac 上（再按一次：切回）";
+
+/* Shortcuts.swift */
+"The same, on Touch Bar Macs" = "相同功能，適用於配備觸控列的 Mac";
+
+/* Shortcuts.swift */
+"The same, with media keys" = "相同功能，使用媒體鍵";
+
+/* Uninstall.swift */
+"Everything it added is cleaned up." = "它加入的所有項目都已清除。";
+
+/* Uninstall.swift */
+"Revive Display is partly removed" = "Revive Display 已部分移除";
+
+/* Uninstall.swift */
+"Revive Display is removed from this Mac" = "Revive Display 已從這台 Mac 移除";
+
+/* Uninstall.swift */
+"Revive Display, its sound driver, its camera, its login items, its settings, the saved iMac passwords and its log are removed from this Mac. Nothing else is touched.\n\nYou'll be asked for an administrator password." = "Revive Display、它的聲音驅動程式、相機、登入項目、設定、已儲存的 iMac 密碼和記錄檔都會從這台 Mac 移除。其他任何內容都不會被更動。\n\n系統會要求你輸入管理者密碼。";
+
+/* Uninstall.swift */
+"The sound driver and the apps are still there: open Uninstall Revive Display… again and type the administrator password." = "聲音驅動程式和 App 仍然存在：請再次打開「解除安裝 Revive Display…」，並輸入管理者密碼。";
+
+/* Uninstall.swift */
+"Uninstall" = "解除安裝";
+
+/* Uninstall.swift */
+"Uninstall Revive Display?" = "要解除安裝 Revive Display 嗎？";
+
+/* Updates.swift */
+"%@ closed the connection." = "%@ 已關閉連線。";
+
+/* Updates.swift */
+"%@ has Revive Display %@. Restart it to use it." = "%@ 已有 Revive Display %@。重新啟動後即可使用。";
+
+/* Updates.swift */
+"%@ is checking and installing the update…" = "%@ 正在檢查並安裝更新…";
+
+/* Updates.swift */
+"%@ is updated to Revive Display %@" = "%@ 已更新至 Revive Display %@";
+
+/* Updates.swift */
+"%@'s password isn't known on this Mac." = "這台 Mac 不知道 %@ 的密碼。";
+
+/* Updates.swift */
+"Checking %@…" = "正在檢查 %@…";
+
+/* Updates.swift */
+"Checking for updates…" = "正在檢查更新項目…";
+
+/* Updates.swift */
+"Connecting to %@…" = "正在連線到 %@…";
+
+/* Updates.swift */
+"Couldn't check for updates. %@" = "無法檢查更新項目。%@";
+
+/* Updates.swift */
+"Couldn't update %@. %@" = "無法更新 %@。%@";
+
+/* Updates.swift */
+"Couldn't update. %@" = "無法更新。%@";
+
+/* Updates.swift */
+"Downloading %@…" = "正在下載 %@…";
+
+/* Updates.swift */
+"Downloading %@… %@" = "正在下載 %@… %@";
+
+/* Updates.swift */
+"Installed %@. Reopening…" = "已安裝 %@。正在重新打開…";
+
+/* Updates.swift */
+"Installing…" = "正在安裝…";
+
+/* Updates.swift */
+"Later" = "稍後";
+
+/* Updates.swift */
+"No update has been published yet." = "尚未發佈任何更新。";
+
+/* Updates.swift */
+"Not checked yet." = "尚未檢查。";
+
+/* Updates.swift */
+"Restart %@ now to use it? Your settings are kept." = "要現在重新啟動 %@ 以使用嗎？你的設定會保留。";
+
+/* Updates.swift */
+"Restart Now" = "立即重新啟動";
+
+/* Updates.swift */
+"Sending to %@… %@" = "正在傳送到 %@… %@";
+
+/* Updates.swift */
+"The download is damaged. Try again." = "下載的檔案已損壞。請再試一次。";
+
+/* Updates.swift */
+"The new version didn't pass the check (%@)." = "新版本沒有通過檢查（%@）。";
+
+/* Updates.swift */
+"The update list can't be read." = "無法讀取更新列表。";
+
+/* Updates.swift */
+"The update list isn't signed by Revive Display." = "更新列表沒有 Revive Display 的簽署。";
+
+/* Updates.swift */
+"Update available: %@" = "有可用的更新項目：%@";
+
+/* Updates.swift */
+"You have the latest version." = "你使用的是最新版本。";
+
+/* main.swift */
+"Automatic (Thunderbolt 3, Ethernet cable, Thunderbolt 2, then Wi-Fi)" = "自動（Thunderbolt 3、乙太網路線、Thunderbolt 2，最後是 Wi-Fi）";
+
+/* main.swift */
+"Back to your Mac's own screen." = "已回到 Mac 本身的螢幕。";
+
+/* main.swift */
+"Ethernet cable only" = "僅限乙太網路線";
+
+/* main.swift */
+"Everything is on %@." = "所有內容都已顯示在 %@ 上。";
+
+/* main.swift */
+"macOS asks again whether Revive Display may record the screen. If you can't see it: turn on VoiceOver with Command F5, then answer the question." = "macOS 會再次詢問是否允許 Revive Display 錄製螢幕。如果你看不到：請按 Command F5 開啟 VoiceOver，然後回答這個問題。";
+
+/* main.swift */
+"No iMac with Revive Display found. Check that the iMac shows Ready and is on the same network, or plug in an Ethernet or Thunderbolt cable, then press Command Option F1 again." = "找不到裝有 Revive Display 的 iMac。請檢查 iMac 是否顯示「就緒」，並且在同一個網路中，或接上乙太網路線或 Thunderbolt 連接線，然後再按一次 Command Option F1。";
+
+/* main.swift */
+"Open Settings" = "打開設定";
+
+/* main.swift */
+"Revive Display needs Screen Recording" = "Revive Display 需要「螢幕錄製」權限";
+
+/* main.swift */
+"Searching for your iMac with Revive Display." = "正在尋找裝有 Revive Display 的 iMac。";
+
+/* main.swift */
+"Show Revive Display Menu" = "顯示 Revive Display 選單";
+
+/* main.swift */
+"Thunderbolt only" = "僅限 Thunderbolt";
+
+/* main.swift */
+"To show your Mac's screen on the iMac, switch on Revive Display in System Settings ▸ Privacy & Security ▸ Screen & System Audio Recording. Revive Display starts by itself once it's allowed (macOS may ask to reopen it).\n\nAlso allow it under Accessibility, so the iMac's keyboard and mouse work." = "若要在 iMac 上顯示 Mac 的螢幕，請在「系統設定」▸「隱私權與安全性」▸「螢幕與系統錄音」中開啟 Revive Display。允許後，Revive Display 會自動啟動（macOS 可能會要求重新打開它）。\n\n也請在「輔助使用」中允許它，這樣 iMac 的鍵盤和滑鼠才能使用。";
+
+/* main.swift */
+"Type your password and press Return (or use Touch ID / your Apple Watch)." = "請輸入密碼並按下 return 鍵（或使用 Touch ID／Apple Watch）。";
+
+/* main.swift */
+"Wi-Fi only" = "僅限 Wi-Fi";
+
+/* main.swift */
+"Your Mac is locked" = "你的 Mac 已鎖定";
+
+/* main.swift */
+"Your Mac is locked. Type your password and press Return." = "你的 Mac 已鎖定。請輸入密碼並按下 return 鍵。";
+
+/* MenuBar.swift */
+"Version %@" = "版本 %@";
+"The iMac is reachable. Switching to the network picture." = "可以連到 iMac 了。正在切換到網路畫面。";
+"The Wi-Fi picture is slow. Switching to HDMI." = "Wi-Fi 畫面太慢。正在切換到 HDMI。";
+"The cable is plugged in. Switching to the network picture." = "連接線已插上。正在切換到網路畫面。";
+"%@. If you can't see this message, the mode doesn't work: the old one comes back after 15 seconds." = "%@。如果你看不到這則訊息，代表這個模式不能用：15 秒後會恢復原本的模式。";
+"%d × %d · %d Hz, sharp (looks like %d × %d)" = "%d × %d · %d Hz，清晰（看起來像 %d × %d）";
+"Go Back" = "返回";
+"Keep" = "保留";
+"Keep this HDMI mode?" = "要保留這個 HDMI 模式嗎？";
+"Lowest Lag" = "延遲最低";
+"No HDMI screen found (capture card)" = "找不到 HDMI 螢幕（擷取卡）";
+"Which screen is the HDMI capture card?" = "哪個螢幕是 HDMI 擷取卡？";
+"Choose Cancel if this is a normal monitor. Revive Display changes the resolution of the screen you choose here and shows the Mac's picture on it." = "如果這是一般顯示器，請選「取消」。Revive Display 會更改你在這裡選的螢幕的解析度，並在上面顯示 Mac 的畫面。";
+"Use This Screen" = "使用此螢幕";
+"Recommended" = "建議";
+"Sharpest" = "最清晰";
+"Continue" = "繼續";
+"Installing… (your Mac asks for your password)" = "正在安裝…（你的 Mac 會要求輸入密碼）";
+"One more step to finish the update. Press Return to continue." = "再一步就完成更新。按下 Return 鍵繼續。";
+"One more step to finish the update. Your Mac asks for its password, then for three permissions. The picture stays on the iMac while you do it." = "再一步就完成更新。你的 Mac 會要求輸入密碼，接著要求三項權限。這段期間畫面會一直留在 iMac 上。";
+"The update needs your Mac's password to replace the app." = "更新需要你 Mac 的密碼才能取代 App。";
+"Allow Changes" = "允許更改";
+"Allow Changes on the iMac's Drives" = "允許更改 iMac 上的磁碟";
+"Allow changes on the iMac's drives?" = "要允許更改 iMac 上的磁碟嗎？";
+"Automatic (Best Available)" = "自動（可用中最好的）";
+"Brightness" = "亮度";
+"Decoding" = "解碼";
+"Disconnect" = "中斷連線";
+"Ethernet Cable" = "乙太網路線";
+"Everything is up to date." = "所有項目都是最新版本。";
+"Graphics Chip" = "圖形晶片";
+"HDMI (Capture Card)" = "HDMI（擷取卡）";
+"HDMI (Capture Card) · %@" = "HDMI（擷取卡）· %@";
+"HDMI Output Mode" = "HDMI 輸出模式";
+"Its drives are ejected on this Mac first. It starts Revive Display again and connects by itself." = "會先在這台 Mac 上退出它的磁碟。它會再次啟動 Revive Display 並自動連接。";
+"Its drives are ejected on this Mac first. To switch it on again, press its power button." = "會先在這台 Mac 上退出它的磁碟。要再次開機，請按它的電源按鈕。";
+"Lock Screen and Wake on the iMac" = "在 iMac 上顯示鎖定畫面與喚醒";
+"Picks the best connection by itself: Thunderbolt, Ethernet cable, Wi-Fi, then HDMI." = "自動選擇最好的連線：Thunderbolt、乙太網路線、Wi-Fi，最後是 HDMI。";
+"Processor" = "處理器";
+"Restart %@?" = "要重新啟動 %@ 嗎？";
+"Restart iMac…" = "重新啟動 iMac…";
+"Revive Display App %@ is available." = "有 Revive Display App %@ 可用。";
+"Revive Display OS %@ is available for %@." = "%2$@ 有 Revive Display OS %1$@ 可用。";
+"Settings" = "設定";
+"Shut Down" = "關機";
+"Shut down %@?" = "要將 %@ 關機嗎？";
+"Shut Down iMac…" = "將 iMac 關機…";
+"Sound Delay" = "聲音延遲";
+"Switch to Network When the Cable Is Plugged In" = "插上連接線時切換到網路";
+"The iMac's speakers, for every picture: this app, HDMI and AirPlay." = "iMac 的揚聲器，用於所有畫面：此 App、HDMI 和 AirPlay。";
+"Then this Mac can write to them. Always eject them (Finder or this menu) before you switch the iMac off, restart it or pull the Ethernet cable. If the connection drops while something is being written, the drive can be damaged." = "之後這台 Mac 就能寫入這些磁碟。關閉 iMac、重新啟動或拔掉乙太網路線之前，請務必先退出它們（使用 Finder 或此選單）。如果寫入時連線中斷，磁碟可能會損壞。";
+"Thunderbolt" = "Thunderbolt";
+"Update %@ to Revive Display %@" = "將 %@ 更新至 Revive Display %@";
+"Volume" = "音量";
+"While HDMI is the picture, plugging in the Ethernet or Thunderbolt cable to the iMac switches to the network picture by itself." = "畫面來自 HDMI 時，將乙太網路線或 Thunderbolt 連接線插到 iMac 上，就會自動切換到網路畫面。";
+"While this Mac sleeps or restarts, the iMac shows its lock screen; a key on the iMac's keyboard wakes it (Ethernet cable and Wake for network access needed)." = "這台 Mac 睡眠或重新啟動時，iMac 會顯示它的鎖定畫面；按 iMac 鍵盤上的按鍵即可喚醒（需要乙太網路線和「喚醒以供網路取用」）。";
+"Wi-Fi" = "Wi-Fi";
+"Accessibility" = "輔助使用";
+"Done. Connecting to your iMac…" = "完成。正在連接你的 iMac…";
+"Local Network" = "區域網路";
+"Open…" = "打開…";
+"Screen Recording" = "螢幕錄製";
+"Set up Revive Display" = "設定 Revive Display";
+"So it can find your iMac." = "這樣它才能找到你的 iMac。";
+"So the iMac's keyboard and mouse work." = "這樣 iMac 的鍵盤和滑鼠才能使用。";
+"So your screen can show on the iMac." = "這樣你的螢幕才能顯示在 iMac 上。";
+"Step 1 of 3: Your Mac asks if Revive Display may find devices on your network. Click Allow." = "第 1 步，共 3 步：你的 Mac 會詢問 Revive Display 能否尋找網路上的裝置。按一下「允許」。";
+"Step 2 of 3: Your Mac asks about screen recording. Click Open System Settings, then turn on the switch next to Revive Display." = "第 2 步，共 3 步：你的 Mac 會詢問螢幕錄製權限。按一下「打開系統設定」，然後開啟 Revive Display 旁邊的開關。";
+"Step 3 of 3: Your Mac asks about Accessibility (for the iMac's keyboard and mouse). Click Open System Settings, then turn on the switch next to Revive Display." = "第 3 步，共 3 步：你的 Mac 會詢問輔助使用權限（用於 iMac 的鍵盤和滑鼠）。按一下「打開系統設定」，然後開啟 Revive Display 旁邊的開關。";
+"Your Mac has to say yes to three things first. Just follow the line at the bottom." = "你的 Mac 需要先允許三件事。照著底部那一行做就行。";
+"Mirror onto the iMac (again: back)" = "鏡像輸出到 iMac（再按一次：返回）";
+"Open Revive Display and connect to the iMac" = "打開 Revive Display 並連接到 iMac";
+"Connect and use the iMac as a second display" = "連接並將 iMac 當作第二台顯示器使用";
+"Sound Delay 10 ms later / earlier" = "聲音延後 / 提前 10 毫秒";
+"Update Revive Display to %@" = "將 Revive Display 更新至 %@";
+"There isn't enough space on %@ for this update. Start macOS on it, open the newest \"Install Revive Display OS\" from revivedisplay.com, remove Revive Display there and install it again. After that, updates work every time." = "%@ 上的空間不足，無法進行這次更新。請在上面啟動 macOS，從 revivedisplay.com 打開最新的「Install Revive Display OS」，在裡面移除 Revive Display，再重新安裝。之後每次更新都能成功。";
+"Unpacking %@…" = "正在解壓縮 %@…";
+"Unpacking %@… %@" = "正在解壓縮 %@… %@";
+"%@ didn't wake up. It needs an Ethernet cable and Wake for network access (System Settings ▸ Energy)." = "%@ 沒有喚醒。需要乙太網路線和「喚醒以供網路取用」（系統設定 ▸ 能源）。";
+"Back to HDMI." = "已切回 HDMI。";
+"Connected to %@. Press Command F1 to mirror your screen onto it." = "已連接到 %@。按下 Command F1 將螢幕鏡像輸出到上面。";
+"Enter Password" = "輸入密碼";
+"No signal from the iMac. Back to HDMI." = "沒有來自 iMac 的訊號。切回 HDMI。";
+"Nothing is shown on the iMac's screen. Back to HDMI." = "iMac 螢幕上沒有顯示任何畫面。切回 HDMI。";
+"to wake %@" = "以喚醒 %@";
+"Touch ID or Enter Password" = "Touch ID 或輸入密碼";
+"Waking %@" = "正在喚醒 %@";
+"Waking…" = "正在喚醒…";
+"Updated to Revive Display %@." = "已更新至 Revive Display %@。";
+
+/* MenuBar.swift */
+"Mouse on the iMac" = "iMac 上的滑鼠";
+
+/* MenuBar.swift */
+"Tracking Speed" = "軌跡速度";
+
+/* MenuBar.swift */
+"Scrolling Speed" = "捲動速度";
+
+/* MenuBar.swift */
+"Pointer Acceleration" = "指標加速度";
+
+/* MenuBar.swift */
+"Natural Scrolling" = "自然捲動";
+
+/* MenuBar.swift */
+"Swap Left and Right Buttons" = "對調左右按鈕";
+
+/* MenuBar.swift */
+"Standard Mouse Settings" = "標準滑鼠設定";
+"%@ is installing the update… %@" = "%@ 正在安裝更新… %@";
+"%@ is installing the update: about %@. This can take 15 minutes. So far: %@" = "%@ 正在安裝更新：大約 %@。這可能需要 15 分鐘。目前已經過：%@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable" = "%@ 正被一台用連接線連接的 Mac 使用";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable." = "%@ 正被一台用連接線連接的 Mac 使用。";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers" = "%@ 只會連接已配對的電腦";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers. This Mac is not paired. Use the Ethernet cable or Thunderbolt cable and choose Pair This Mac." = "%@ 只會連接已配對的電腦。這台 Mac 尚未配對。請使用乙太網路線或 Thunderbolt 連接線，然後選擇「配對這台 Mac」。";
+
+/* MenuBar.swift */
+"%@ only connects with a cable" = "%@ 只能透過連接線連接";
+
+/* MenuBar.swift */
+"%@ only connects with a cable. Use an Ethernet cable or a Thunderbolt cable." = "%@ 只能透過連接線連接。請使用乙太網路線或 Thunderbolt 連接線。";
+
+/* MenuBar.swift */
+"(this Mac)" = "（這台 Mac）";
+
+/* MenuBar.swift */
+"Any computer on the same Wi-Fi or network as the iMac can connect to it, but only when no Mac is connected with a cable. Choose this if your Mac and iMac are not connected by a cable." = "與 iMac 在同一個 Wi-Fi 或網路上的任何電腦都可以連接它，但只有在沒有 Mac 用連接線連接時才行。如果你的 Mac 和 iMac 沒有用連接線連接，請選擇這一項。";
+
+/* MenuBar.swift */
+"Anyone on my Wi-Fi" = "我的 Wi-Fi 上的所有人";
+
+/* MenuBar.swift */
+"Anyone on the Wi-Fi can connect only when no Mac is connected with a cable." = "Wi-Fi 上的所有人只有在沒有 Mac 用連接線連接時才能連接。";
+
+/* MenuBar.swift */
+"Block Everything Else (Firewall)" = "封鎖其他一切（防火牆）";
+
+/* MenuBar.swift */
+"Choose Pair This Mac, then switch on Only Paired Computers." = "請選擇「配對這台 Mac」，然後開啟「僅限已配對的電腦」。";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to change this." = "若要更改這一項，請用乙太網路線或 Thunderbolt 連接線把這台 Mac 連接到 iMac。";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to pair it." = "若要配對這台 Mac，請用乙太網路線或 Thunderbolt 連接線把它連接到 iMac。";
+
+/* MenuBar.swift */
+"Connection Security" = "連線安全性";
+
+/* MenuBar.swift */
+"Every computer on the list has to be paired again. Only paired computers is switched off." = "清單中的每台電腦都需要重新配對。「僅限已配對的電腦」會被關閉。";
+
+/* MenuBar.swift */
+"Extra protection (off by default)" = "額外保護（預設為關閉）";
+
+/* MenuBar.swift */
+"It can connect even when only paired computers are allowed." = "即使只允許已配對的電腦，它也可以連接。";
+
+/* MenuBar.swift */
+"It can only connect again if you pair it again." = "只有重新配對，它才能再次連接。";
+
+/* MenuBar.swift */
+"Off by default. Switch it on and this iMac talks only to the computers on this list." = "預設為關閉。開啟後，這台 iMac 只會與此清單中的電腦通訊。";
+
+/* MenuBar.swift */
+"Off by default. When it is on, the iMac ignores every computer except a Mac plugged in with an Ethernet cable or a Thunderbolt cable. They can't even see it. AirPlay is off too. If you get locked out, hold Control, Option and P for 5 seconds on the iMac." = "預設為關閉。開啟後，iMac 會忽略所有電腦，只有用乙太網路線或 Thunderbolt 連接線接上的 Mac 除外。其他電腦甚至看不到它。AirPlay 也會關閉。如果你被鎖在外面，請在 iMac 上按住 Control、Option 和 P 鍵 5 秒鐘。";
+
+/* MenuBar.swift */
+"Only a Mac plugged into the iMac with an Ethernet cable or a Thunderbolt cable can connect. Nobody else on your Wi-Fi or network can see it." = "只有用乙太網路線或 Thunderbolt 連接線接到 iMac 的 Mac 才能連接。你的 Wi-Fi 或網路上的其他任何人都看不到它。";
+
+/* MenuBar.swift */
+"Only Paired Computers May Connect" = "僅已配對的電腦可以連接";
+
+/* MenuBar.swift */
+"Only with a cable" = "僅限連接線";
+
+/* MenuBar.swift */
+"Pair This Mac" = "配對這台 Mac";
+
+/* MenuBar.swift */
+"Pair this Mac first" = "請先配對這台 Mac";
+
+/* MenuBar.swift */
+"Paired Computers" = "已配對的電腦";
+
+/* MenuBar.swift */
+"Plug this Mac into the iMac with an Ethernet cable or a Thunderbolt cable. To let Macs on your Wi-Fi connect, choose Anyone on my Wi-Fi in the iMac menu, under Connection Security." = "請用乙太網路線或 Thunderbolt 連接線把這台 Mac 接到 iMac。若要讓你的 Wi-Fi 上的 Mac 也能連接，請在 iMac 選單的「連線安全性」下選擇「我的 Wi-Fi 上的所有人」。";
+
+/* MenuBar.swift */
+"This Mac can't pair right now" = "這台 Mac 目前無法配對";
+
+/* MenuBar.swift */
+"This Mac is not paired. With an Ethernet cable or a Thunderbolt cable straight to the iMac, you can pair it now." = "這台 Mac 尚未配對。用乙太網路線或 Thunderbolt 連接線直接連到 iMac，就可以現在配對。";
+
+/* MenuBar.swift */
+"This Mac is paired with %@" = "這台 Mac 已與 %@ 配對";
+
+/* MenuBar.swift */
+"Unpair %@?" = "要取消與 %@ 的配對嗎？";
+
+/* MenuBar.swift */
+"Unpair %@…" = "取消與 %@ 的配對…";
+
+/* MenuBar.swift */
+"Unpair all computers?" = "要取消所有電腦的配對嗎？";
+
+/* MenuBar.swift */
+"Unpair All Computers…" = "取消所有電腦的配對…";
+
+/* MenuBar.swift */
+"Who can connect to your iMac?" = "誰可以連接你的 iMac？";
+
+/* MenuBar.swift */
+"You can change this any time in the iMac menu, under Connection Security." = "你可以隨時在 iMac 選單的「連線安全性」下更改這一項。";
+
+/* Password.swift */
+"OK" = "好";
+
+/* UpdatesFlow.swift */
+"%@ couldn't be reached. When it is connected, open Updates and update it there." = "聯絡不上 %@。連線之後，請打開「更新項目」，在那裡更新它。";
+
+/* Encryption.swift */
+"%@ has a different key than before" = "%@ 的安全金鑰和以前不一樣";
+
+/* UpdatesFlow.swift */
+"%@ was not changed." = "%@ 沒有被更改。";
+
+/* MenuBar.swift */
+"Connect at Login" = "登入時連線";
+
+/* Encryption.swift */
+"Don't Connect" = "不要連線";
+
+/* Encryption.swift */
+"Encrypted" = "已加密";
+
+/* Encryption.swift */
+"Forget" = "忘記";
+
+/* MenuBar.swift */
+"Forget the Saved Key…" = "忘記已儲存的安全金鑰…";
+
+/* Encryption.swift */
+"Forget the saved key of %@?" = "要忘記 %@ 已儲存的安全金鑰嗎？";
+
+/* MenuBar.swift */
+"No iMac is connected. Only Revive Display is updated." = "沒有連線任何 iMac。只會更新 Revive Display。";
+
+/* Encryption.swift */
+"Not connected. %@ used encryption before, and this Mac does not connect without it." = "未連線。%@ 以前使用過加密，這台 Mac 沒有加密就不會連線。";
+
+/* Encryption.swift */
+"Not connected. The key of %@ has changed." = "未連線。%@ 的安全金鑰已更改。";
+
+/* Encryption.swift */
+"Not encrypted. %@ did not accept an encrypted connection." = "未加密。%@ 不接受加密連線。";
+
+/* Encryption.swift */
+"Not encrypted. Please update the iMac." = "未加密。請更新 iMac。";
+
+/* MenuBar.swift */
+"Off by default. When it is on, Revive Display connects to your iMac by itself after you log in. When it is off, it waits until you press ⌘⌥F1 or choose Connect Now." = "預設為關閉。開啟後，你登入之後 Revive Display 會自己連線到你的 iMac。關閉時，它會等到你按下 ⌘⌥F1 或選擇「立即連線」。";
+
+/* MenuBar.swift */
+"Off by default. When it is on, a Mac plugged into this iMac with a Thunderbolt cable sees it as a plain display, 1920 × 1080, with no app on that Mac. When Revive Display connects, it takes over with the sharp picture. Works on the 27-inch iMac from late 2015." = "預設為關閉。開啟後，用 Thunderbolt 連接線連接到這台 iMac 的 Mac 會把它當作普通顯示器，1920 × 1080，那台 Mac 上不需要任何 App。Revive Display 連線後，會接管並顯示清晰的畫面。適用於 2015 年底的 27 吋 iMac。";
+
+/* Encryption.swift */
+"Saved key: %@. New key: %@." = "已儲存的安全金鑰：%@。新的安全金鑰：%@。";
+
+/* UpdatesFlow.swift */
+"Step 1 of 2: Revive Display app" = "第 1 步，共 2 步：Revive Display App";
+
+/* UpdatesFlow.swift */
+"Step 2 of 2: %@" = "第 2 步，共 2 步：%@";
+
+/* Encryption.swift */
+"The next connection saves the key that %@ shows then. Do this after the iMac was installed again." = "下次連線時，會儲存 %@ 當時顯示的安全金鑰。請在重新安裝 iMac 之後這樣做。";
+
+/* MenuBar.swift */
+"This Mac remembers the key of every iMac it connects to, and does not connect to an iMac that shows another one." = "這台 Mac 會記住它連線過的每台 iMac 的安全金鑰，不會連線顯示另一個金鑰的 iMac。";
+
+/* Encryption.swift */
+"This happens when the iMac was installed again. It can also mean another computer is pretending to be %@. This Mac did not connect." = "iMac 重新安裝之後會這樣。也可能是另一台電腦在冒充 %@。這台 Mac 沒有連線。";
+
+/* MenuBar.swift */
+"Thunderbolt Display" = "Thunderbolt 顯示器";
+
+/* Encryption.swift */
+"Trust the New Key" = "信任新的安全金鑰";
+
+/* MenuBar.swift */
+"Try Again" = "再試一次";
+
+/* MenuBar.swift */
+"Update Now" = "立即更新";
+"Drives, camera and microphones need a Thunderbolt or Ethernet cable straight to the iMac" = "磁碟、攝影機和麥克風需要用 Thunderbolt 連接線或 Ethernet 連接線直接連接到 iMac";
+"Show Connection Messages" = "顯示連線訊息";
+
+/* MenuBar.swift */
+"Restart this Mac to finish the camera update" = "重新啟動這部 Mac 以完成相機更新";

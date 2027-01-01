@@ -1,0 +1,835 @@
+/* Revive Display: Русский. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* MenuBar.swift */
+"%@ brightness" = "Яркость %@";
+
+/* MenuBar.swift */
+"%@ can't pick macOS by itself" = "%@ не может сам выбрать macOS";
+
+/* MenuBar.swift */
+"%@ couldn't join the Wi-Fi" = "%@: не удалось подключиться к Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't answer about the Wi-Fi" = "%@: нет ответа о Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't take the change" = "%@: изменение не применено";
+
+/* MenuBar.swift */
+"%@ has no password now" = "У %@ теперь нет пароля";
+
+/* MenuBar.swift */
+"%@ is on Wi-Fi" = "%@ подключён к Wi-Fi";
+
+/* MenuBar.swift */
+"%@ needs a Revive Display update for AirPlay passwords" = "Для паролей AirPlay на %@ нужно обновить Revive Display";
+
+/* MenuBar.swift */
+"%@ needs its password. Type it and press Return." = "Для %@ нужен пароль. Введите его и нажмите Return.";
+
+/* MenuBar.swift */
+"%@ starts macOS and stops being a display. To come back: restart it and hold Option, then pick Revive Display." = "%@ запустит macOS и перестанет быть дисплеем. Чтобы вернуться, перезагрузите его, удерживая Option, и выберите Revive Display.";
+
+/* MenuBar.swift */
+"%@ starts macOS once and stops being a display. Restart it again from macOS to come back to Revive Display." = "%@ один раз запустит macOS и перестанет быть дисплеем. Чтобы вернуться к Revive Display, снова перезагрузите его из macOS.";
+
+/* MenuBar.swift */
+"%@'s password is set" = "Пароль для %@ задан";
+
+/* MenuBar.swift */
+"%@: not connected" = "%@: не подключён";
+
+/* MenuBar.swift */
+"%@\n\nRevive Display must be in Applications for this." = "%@\n\nДля этого Revive Display должен находиться в папке «Программы».";
+
+/* MenuBar.swift */
+"About 3.5 GB is downloaded and sent to %@. Its name, password, Wi-Fi and settings are kept, and the update can be undone. The picture keeps working until you restart it." = "Около 3,5 ГБ будет загружено и отправлено на %@. Имя, пароль, Wi-Fi и настройки сохранятся, а обновление можно отменить. Изображение работает, пока вы его не перезагрузите.";
+
+/* MenuBar.swift */
+"Address %@. AirPlay and Revive Display now work over Wi-Fi too." = "Адрес %@. AirPlay и Revive Display теперь работают и по Wi-Fi.";
+
+/* MenuBar.swift */
+"AirPlay" = "AirPlay";
+
+/* MenuBar.swift */
+"AirPlay code saved" = "Код AirPlay сохранён";
+
+/* MenuBar.swift */
+"AirPlay to %@ restarts once to use it." = "AirPlay на %@ один раз перезапустится, чтобы применить изменение.";
+
+/* MenuBar.swift */
+"Buy Me a Coffee…" = "Угостить меня кофе…";
+
+/* MenuBar.swift */
+"Camera" = "Камера";
+"Allow the iMac's Camera…" = "Разрешить камеру iMac…";
+
+/* MenuBar.swift */
+"Cancel" = "Отменить";
+
+/* MenuBar.swift */
+"Change AirPlay Code…" = "Изменить код AirPlay…";
+
+/* MenuBar.swift */
+"Change AirPlay Password…" = "Изменить пароль AirPlay…";
+
+/* MenuBar.swift */
+"Change iMac Password…" = "Изменить пароль iMac…";
+
+/* MenuBar.swift */
+"Check Automatically" = "Проверять автоматически";
+
+/* MenuBar.swift */
+"Check Now" = "Проверить сейчас";
+
+/* MenuBar.swift */
+"Clamshell Mode" = "Режим с закрытой крышкой";
+
+/* MenuBar.swift */
+"Connect Now" = "Подключить сейчас";
+
+/* MenuBar.swift */
+"Connection" = "Подключение";
+
+/* MenuBar.swift */
+"Couldn't change Open at Login" = "Не удалось изменить «Открывать при входе»";
+
+/* MenuBar.swift */
+"Drives" = "Накопители";
+
+/* MenuBar.swift */
+"Follows VoiceOver: ⌘F5 off also turns this off" = "Следует за VoiceOver: если выключить VoiceOver через ⌘F5, это тоже выключится";
+
+/* MenuBar.swift */
+"iMac" = "iMac";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: %@…" = "Wi-Fi iMac: %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: joining %@…" = "Wi-Fi iMac: подключение к %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: looking for networks…" = "Wi-Fi iMac: поиск сетей…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi…" = "Wi-Fi iMac…";
+
+/* MenuBar.swift */
+"Look at iMac Wi-Fi in this menu in a minute: it shows the network the iMac is on." = "Через минуту загляните в пункт «Wi-Fi iMac» в этом меню: там видно, к какой сети подключён iMac.";
+
+/* MenuBar.swift */
+"Looking for the iMac…" = "Поиск iMac…";
+
+/* MenuBar.swift */
+"Microphones" = "Микрофоны";
+
+/* MenuBar.swift */
+"Mirror displays on/off (macOS)" = "Видеоповтор вкл./выкл. (macOS)";
+
+/* MenuBar.swift */
+"No drives on the iMac" = "На iMac нет накопителей";
+
+/* MenuBar.swift */
+"Not connected to %@ yet" = "Ещё нет подключения к %@";
+
+/* MenuBar.swift */
+"Open at Login" = "Открывать при входе";
+
+/* MenuBar.swift */
+"Open Releases Page" = "Открыть страницу релизов";
+
+/* MenuBar.swift */
+"Open the iMac's Drives on This Mac" = "Открыть накопители iMac на этом Mac";
+
+/* MenuBar.swift */
+"Other Macs need it to use %@. This Mac keeps it in its Keychain." = "Он нужен другим Mac, чтобы использовать %@. Этот Mac хранит его в Связке ключей.";
+
+/* MenuBar.swift */
+"Quit Revive Display" = "Завершить Revive Display";
+
+/* MenuBar.swift */
+"Rename" = "Переименовать";
+
+/* MenuBar.swift */
+"Rename %@" = "Переименовать %@";
+
+/* MenuBar.swift */
+"Rename %@…" = "Переименовать %@…";
+
+/* MenuBar.swift */
+"Rename iMac…" = "Переименовать iMac…";
+
+/* MenuBar.swift */
+"Restart" = "Перезагрузить";
+
+/* MenuBar.swift */
+"Restart %@ into macOS?" = "Перезагрузить %@ в macOS?";
+
+/* MenuBar.swift */
+"Restart iMac into macOS…" = "Перезагрузить iMac в macOS…";
+
+/* MenuBar.swift */
+"Restart the iMac and hold the Option key, then pick macOS." = "Перезагрузите iMac, удерживая клавишу Option, затем выберите macOS.";
+
+/* MenuBar.swift */
+"Revive Display: %@" = "Revive Display: %@";
+
+/* MenuBar.swift */
+"Send Logs To Dev…" = "Отправить логи разработчику…";
+
+/* MenuBar.swift */
+"Set AirPlay Code…" = "Задать код AirPlay…";
+
+/* MenuBar.swift */
+"Set AirPlay Password…" = "Задать пароль AirPlay…";
+
+/* MenuBar.swift */
+"Set iMac Password…" = "Задать пароль iMac…";
+
+/* MenuBar.swift */
+"Shortcuts" = "Сочетания клавиш";
+
+/* MenuBar.swift */
+"Show in Dock" = "Показывать в Dock";
+
+/* MenuBar.swift */
+"Sleep iMac Display" = "Перевести экран iMac в режим сна";
+
+/* MenuBar.swift */
+"Sound & Camera" = "Звук и камера";
+
+/* MenuBar.swift */
+"Speakers" = "Динамики";
+
+/* MenuBar.swift */
+"Spoken Guidance" = "Голосовые подсказки";
+
+/* MenuBar.swift */
+"Spoken guidance on." = "Голосовые подсказки включены.";
+
+/* MenuBar.swift */
+"Standby · ⌘⌥F1 connects" = "Ожидание · ⌘⌥F1 подключает";
+
+/* MenuBar.swift */
+"Start Revive Display Automatically" = "Запускать Revive Display автоматически";
+
+/* MenuBar.swift */
+"The Mac keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse). Asks for an administrator password; switched off again when Revive Display stops." = "Mac продолжает работать с закрытой крышкой, на экране iMac (с клавиатурой и мышью iMac). Нужен пароль администратора; режим снова выключается, когда Revive Display останавливается.";
+
+/* MenuBar.swift */
+"The new name shows for AirPlay, Revive Display, the camera, the sound device and the drives." = "Новое имя будет видно в AirPlay, в Revive Display, у камеры, звукового устройства и накопителей.";
+
+/* MenuBar.swift */
+"Uninstall Revive Display…" = "Удалить Revive Display…";
+
+/* MenuBar.swift */
+"Until then, use an AirPlay code (4 digits)." = "До тех пор используйте код AirPlay (4 цифры).";
+
+/* MenuBar.swift */
+"Update" = "Обновить";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@?" = "Обновить %@ до Revive Display %@?";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@…" = "Обновить %@ до Revive Display %@…";
+
+/* MenuBar.swift */
+"Update Revive Display to %@…" = "Обновить Revive Display до %@…";
+
+/* MenuBar.swift */
+"Updates" = "Обновления";
+
+/* MenuBar.swift */
+"Updates (available)" = "Обновления (есть новые)";
+
+/* MenuBar.swift */
+"VoiceOver on/off (macOS)" = "VoiceOver вкл./выкл. (macOS)";
+
+/* MenuBar.swift */
+"Wake iMac Display" = "Вывести экран iMac из режима сна";
+
+/* MenuBar.swift */
+"Wrong password. Type the password for %@ again and press Return." = "Неверный пароль. Введите пароль для %@ ещё раз и нажмите Return.";
+
+/* Password.swift */
+"%@ has a Revive Display password" = "У %@ есть пароль Revive Display";
+
+/* Password.swift */
+"%@ joins this network by itself from now on. The password is kept on %@ only." = "Теперь %@ сам подключается к этой сети. Пароль хранится только на %@.";
+
+/* Password.swift */
+"4 digits. An iPhone, iPad or Mac asks for it the first time it uses AirPlay to %@, then remembers it. Leave empty for no code." = "4 цифры. iPhone, iPad или Mac запросит его при первом использовании AirPlay на %@ и затем запомнит. Оставьте пустым, если код не нужен.";
+
+/* Password.swift */
+"AirPlay code for %@" = "Код AirPlay для %@";
+
+/* Password.swift */
+"AirPlay password for %@" = "Пароль AirPlay для %@";
+
+/* Password.swift */
+"Change" = "Изменить";
+
+/* Password.swift */
+"Change %@'s password" = "Изменить пароль для %@";
+
+/* Password.swift */
+"Connect" = "Подключить";
+
+/* Password.swift */
+"Enter it to use %@ as a display. It's kept in your Keychain, so this Mac asks only once." = "Введите его, чтобы использовать %@ как дисплей. Он хранится в Связке ключей, поэтому этот Mac спросит только один раз.";
+
+/* Password.swift */
+"iPhones, iPads and Macs ask for it the first time they use AirPlay to %@. Leave both fields empty for no password." = "iPhone, iPad и Mac запрашивают его при первом использовании AirPlay на %@. Оставьте оба поля пустыми, если пароль не нужен.";
+
+/* Password.swift */
+"Join" = "Подключиться";
+
+/* Password.swift */
+"Network name" = "Имя сети";
+
+/* Password.swift */
+"New password" = "Новый пароль";
+
+/* Password.swift */
+"No networks found" = "Сети не найдены";
+
+/* Password.swift */
+"Only Macs that know it can use %@ as a display and open its drives. Leave both fields empty for no password." = "Только Mac, которые знают его, могут использовать %@ как дисплей и открывать его накопители. Оставьте оба поля пустыми, если пароль не нужен.";
+
+/* Password.swift */
+"Other…" = "Другая…";
+
+/* Password.swift */
+"Password" = "Пароль";
+
+/* Password.swift */
+"Set" = "Задать";
+
+/* Password.swift */
+"Set a password for %@" = "Задайте пароль для %@";
+
+/* Password.swift */
+"Show password" = "Показать пароль";
+
+/* Password.swift */
+"The AirPlay code must be 4 digits" = "Код AirPlay должен состоять из 4 цифр";
+
+/* Password.swift */
+"The two passwords are different" = "Пароли не совпадают";
+
+/* Password.swift */
+"Type it again" = "Введите ещё раз";
+
+/* Password.swift */
+"Wi-Fi for %@" = "Wi-Fi для %@";
+
+/* Password.swift */
+"Wi-Fi password" = "Пароль Wi-Fi";
+
+/* Password.swift */
+"Wi-Fi password (empty for an open network)" = "Пароль Wi-Fi (пусто для открытой сети)";
+
+/* Password.swift */
+"Wrong password for %@" = "Неверный пароль для %@";
+
+/* SendLogs.swift */
+"Couldn't send the logs" = "Не удалось отправить логи";
+
+/* SendLogs.swift */
+"Logs sent. Thank you!" = "Логи отправлены. Спасибо!";
+
+/* SendLogs.swift */
+"Send" = "Отправить";
+
+/* SendLogs.swift */
+"Send logs to the developer?" = "Отправить логи разработчику?";
+
+/* SendLogs.swift */
+"The developer will look into it." = "Разработчик разберётся.";
+
+/* SendLogs.swift */
+"The file \"%@\" is selected in Finder." = "Файл «%@» выбран в Finder.";
+
+/* SendLogs.swift */
+"The logs couldn't be collected." = "Не удалось собрать логи.";
+
+/* SendLogs.swift */
+"The server answered %@." = "Ответ сервера: %@.";
+
+/* SendLogs.swift */
+"This Mac's Revive Display log and %@'s report go to the developer, to find the problem. What happened? (optional)" = "Лог Revive Display с этого Mac и отчёт с %@ будут отправлены разработчику, чтобы найти проблему. Что произошло? (необязательно)";
+
+/* SendLogs.swift */
+"Too many sent in the last hour. Try again later." = "За последний час отправлено слишком много. Попробуйте позже.";
+
+/* Shortcuts.swift */
+"Everything onto the iMac (again: back)" = "Всё на iMac (ещё раз: обратно)";
+
+/* Shortcuts.swift */
+"The same, on Touch Bar Macs" = "То же на Mac с Touch Bar";
+
+/* Shortcuts.swift */
+"The same, with media keys" = "То же с медиаклавишами";
+
+/* Uninstall.swift */
+"Everything it added is cleaned up." = "Всё, что было им добавлено, удалено.";
+
+/* Uninstall.swift */
+"Revive Display is partly removed" = "Revive Display удалён не полностью";
+
+/* Uninstall.swift */
+"Revive Display is removed from this Mac" = "Revive Display удалён с этого Mac";
+
+/* Uninstall.swift */
+"Revive Display, its sound driver, its camera, its login items, its settings, the saved iMac passwords and its log are removed from this Mac. Nothing else is touched.\n\nYou'll be asked for an administrator password." = "Revive Display, его звуковой драйвер, камера, объекты входа, настройки, сохранённые пароли iMac и лог будут удалены с этого Mac. Больше ничего не затрагивается.\n\nПотребуется пароль администратора.";
+
+/* Uninstall.swift */
+"The sound driver and the apps are still there: open Uninstall Revive Display… again and type the administrator password." = "Звуковой драйвер и приложения ещё на месте: снова откройте «Удалить Revive Display…» и введите пароль администратора.";
+
+/* Uninstall.swift */
+"Uninstall" = "Удалить";
+
+/* Uninstall.swift */
+"Uninstall Revive Display?" = "Удалить Revive Display?";
+
+/* Updates.swift */
+"%@ closed the connection." = "Соединение закрыто со стороны %@.";
+
+/* Updates.swift */
+"%@ has Revive Display %@. Restart it to use it." = "На %@ установлен Revive Display %@. Перезагрузите его, чтобы начать им пользоваться.";
+
+/* Updates.swift */
+"%@ is checking and installing the update…" = "%@ проверяет и устанавливает обновление…";
+
+/* Updates.swift */
+"%@ is updated to Revive Display %@" = "%@ обновлён до Revive Display %@";
+
+/* Updates.swift */
+"%@'s password isn't known on this Mac." = "Пароль для %@ на этом Mac неизвестен.";
+
+/* Updates.swift */
+"Checking %@…" = "Проверка %@…";
+
+/* Updates.swift */
+"Checking for updates…" = "Проверка обновлений…";
+
+/* Updates.swift */
+"Connecting to %@…" = "Подключение к %@…";
+
+/* Updates.swift */
+"Couldn't check for updates. %@" = "Не удалось проверить обновления. %@";
+
+/* Updates.swift */
+"Couldn't update %@. %@" = "Не удалось обновить %@. %@";
+
+/* Updates.swift */
+"Couldn't update. %@" = "Не удалось обновить. %@";
+
+/* Updates.swift */
+"Downloading %@…" = "Загрузка %@…";
+
+/* Updates.swift */
+"Downloading %@… %@" = "Загрузка %@… %@";
+
+/* Updates.swift */
+"Installed %@. Reopening…" = "Установлено: %@. Повторное открытие…";
+
+/* Updates.swift */
+"Installing…" = "Установка…";
+
+/* Updates.swift */
+"Later" = "Позже";
+
+/* Updates.swift */
+"No update has been published yet." = "Обновлений пока не опубликовано.";
+
+/* Updates.swift */
+"Not checked yet." = "Ещё не проверено.";
+
+/* Updates.swift */
+"Restart %@ now to use it? Your settings are kept." = "Перезагрузить %@ сейчас, чтобы начать им пользоваться? Ваши настройки сохранятся.";
+
+/* Updates.swift */
+"Restart Now" = "Перезагрузить сейчас";
+
+/* Updates.swift */
+"Sending to %@… %@" = "Отправка на %@… %@";
+
+/* Updates.swift */
+"The download is damaged. Try again." = "Загруженный файл повреждён. Попробуйте ещё раз.";
+
+/* Updates.swift */
+"The new version didn't pass the check (%@)." = "Новая версия не прошла проверку (%@).";
+
+/* Updates.swift */
+"The update list can't be read." = "Не удаётся прочитать список обновлений.";
+
+/* Updates.swift */
+"The update list isn't signed by Revive Display." = "Список обновлений не подписан Revive Display.";
+
+/* Updates.swift */
+"Update available: %@" = "Доступно обновление: %@";
+
+/* Updates.swift */
+"You have the latest version." = "У вас последняя версия.";
+
+/* main.swift */
+"Automatic (Thunderbolt 3, Ethernet cable, Thunderbolt 2, then Wi-Fi)" = "Автоматически (Thunderbolt 3, Ethernet-кабель, Thunderbolt 2, затем Wi-Fi)";
+
+/* main.swift */
+"Back to your Mac's own screen." = "Обратно на собственный экран Mac.";
+
+/* main.swift */
+"Ethernet cable only" = "Только Ethernet-кабель";
+
+/* main.swift */
+"Everything is on %@." = "Всё выводится на %@.";
+
+/* main.swift */
+"macOS asks again whether Revive Display may record the screen. If you can't see it: turn on VoiceOver with Command F5, then answer the question." = "macOS снова спрашивает, можно ли Revive Display записывать экран. Если вы не видите экран, включите VoiceOver сочетанием Command F5 и ответьте на вопрос.";
+
+/* main.swift */
+"No iMac with Revive Display found. Check that the iMac shows Ready and is on the same network, or plug in an Ethernet or Thunderbolt cable, then press Command Option F1 again." = "iMac с Revive Display не найден. Проверьте, что на iMac написано «Готово» и он в той же сети, или подключите Ethernet-кабель или кабель Thunderbolt, затем снова нажмите Command Option F1.";
+
+/* main.swift */
+"Open Settings" = "Открыть настройки";
+
+/* main.swift */
+"Revive Display needs Screen Recording" = "Для Revive Display нужна запись экрана";
+
+/* main.swift */
+"Searching for your iMac with Revive Display." = "Поиск вашего iMac с Revive Display.";
+
+/* main.swift */
+"Show Revive Display Menu" = "Показать меню Revive Display";
+
+/* main.swift */
+"Thunderbolt only" = "Только Thunderbolt";
+
+/* main.swift */
+"To show your Mac's screen on the iMac, switch on Revive Display in System Settings ▸ Privacy & Security ▸ Screen & System Audio Recording. Revive Display starts by itself once it's allowed (macOS may ask to reopen it).\n\nAlso allow it under Accessibility, so the iMac's keyboard and mouse work." = "Чтобы показать экран Mac на iMac, включите Revive Display в разделе «Системные настройки» ▸ «Конфиденциальность и безопасность» ▸ «Запись экрана и системного аудио». Revive Display запустится сам, как только получит разрешение (macOS может предложить открыть его заново).\n\nТакже разрешите его в разделе «Универсальный доступ», чтобы работали клавиатура и мышь iMac.";
+
+/* main.swift */
+"Type your password and press Return (or use Touch ID / your Apple Watch)." = "Введите пароль и нажмите Return (или используйте Touch ID / Apple Watch).";
+
+/* main.swift */
+"Wi-Fi only" = "Только Wi-Fi";
+
+/* main.swift */
+"Your Mac is locked" = "Ваш Mac заблокирован";
+
+/* main.swift */
+"Your Mac is locked. Type your password and press Return." = "Ваш Mac заблокирован. Введите пароль и нажмите Return.";
+
+/* MenuBar.swift */
+"Version %@" = "Версия %@";
+"The iMac is reachable. Switching to the network picture." = "iMac доступен. Переход на изображение по сети.";
+"The Wi-Fi picture is slow. Switching to HDMI." = "Изображение по Wi-Fi медленное. Переход на HDMI.";
+"The cable is plugged in. Switching to the network picture." = "Кабель подключён. Переход на изображение по сети.";
+"%@. If you can't see this message, the mode doesn't work: the old one comes back after 15 seconds." = "%@. Если вы не видите это сообщение, режим не работает: старый вернётся через 15 секунд.";
+"%d × %d · %d Hz, sharp (looks like %d × %d)" = "%d × %d · %d Hz, чётко (выглядит как %d × %d)";
+"Go Back" = "Назад";
+"Keep" = "Оставить";
+"Keep this HDMI mode?" = "Оставить этот режим HDMI?";
+"Lowest Lag" = "Минимальная задержка";
+"No HDMI screen found (capture card)" = "Экран HDMI не найден (карта захвата)";
+"Which screen is the HDMI capture card?" = "Какой экран является картой захвата HDMI?";
+"Choose Cancel if this is a normal monitor. Revive Display changes the resolution of the screen you choose here and shows the Mac's picture on it." = "Если это обычный монитор, нажмите «Отменить». Revive Display меняет разрешение экрана, который вы здесь выберете, и показывает на нём картинку с Mac.";
+"Use This Screen" = "Использовать этот экран";
+"Recommended" = "Рекомендуется";
+"Sharpest" = "Самое чёткое";
+"Continue" = "Продолжить";
+"Installing… (your Mac asks for your password)" = "Установка… (ваш Mac спросит пароль)";
+"One more step to finish the update. Press Return to continue." = "Ещё один шаг, чтобы завершить обновление. Нажмите Return, чтобы продолжить.";
+"One more step to finish the update. Your Mac asks for its password, then for three permissions. The picture stays on the iMac while you do it." = "Ещё один шаг, чтобы завершить обновление. Ваш Mac спросит пароль, а затем три разрешения. Изображение останется на iMac, пока вы это делаете.";
+"The update needs your Mac's password to replace the app." = "Чтобы заменить приложение, обновлению нужен пароль вашего Mac.";
+"Allow Changes" = "Разрешить изменения";
+"Allow Changes on the iMac's Drives" = "Разрешить изменения на накопителях iMac";
+"Allow changes on the iMac's drives?" = "Разрешить изменения на накопителях iMac?";
+"Automatic (Best Available)" = "Автоматически (лучший из доступных)";
+"Brightness" = "Яркость";
+"Decoding" = "Декодирование";
+"Disconnect" = "Отключить";
+"Ethernet Cable" = "Ethernet-кабель";
+"Everything is up to date." = "Всё обновлено.";
+"Graphics Chip" = "Графический чип";
+"HDMI (Capture Card)" = "HDMI (карта захвата)";
+"HDMI (Capture Card) · %@" = "HDMI (карта захвата) · %@";
+"HDMI Output Mode" = "Режим вывода HDMI";
+"Its drives are ejected on this Mac first. It starts Revive Display again and connects by itself." = "Сначала его накопители извлекаются на этом Mac. Он снова запустит Revive Display и подключится сам.";
+"Its drives are ejected on this Mac first. To switch it on again, press its power button." = "Сначала его накопители извлекаются на этом Mac. Чтобы снова включить его, нажмите кнопку питания.";
+"Lock Screen and Wake on the iMac" = "Блокировка экрана и пробуждение с iMac";
+"Picks the best connection by itself: Thunderbolt, Ethernet cable, Wi-Fi, then HDMI." = "Сам выбирает лучшее соединение: Thunderbolt, Ethernet-кабель, Wi-Fi, затем HDMI.";
+"Processor" = "Процессор";
+"Restart %@?" = "Перезагрузить %@?";
+"Restart iMac…" = "Перезагрузить iMac…";
+"Revive Display App %@ is available." = "Доступно приложение Revive Display %@.";
+"Revive Display OS %@ is available for %@." = "Revive Display OS %@ доступна для %@.";
+"Settings" = "Настройки";
+"Shut Down" = "Выключить";
+"Shut down %@?" = "Выключить %@?";
+"Shut Down iMac…" = "Выключить iMac…";
+"Sound Delay" = "Задержка звука";
+"Switch to Network When the Cable Is Plugged In" = "Переходить на сеть, когда подключён кабель";
+"The iMac's speakers, for every picture: this app, HDMI and AirPlay." = "Динамики iMac для любого изображения: это приложение, HDMI и AirPlay.";
+"Then this Mac can write to them. Always eject them (Finder or this menu) before you switch the iMac off, restart it or pull the Ethernet cable. If the connection drops while something is being written, the drive can be damaged." = "После этого этот Mac сможет записывать на них. Всегда извлекайте их (в Finder или в этом меню), прежде чем выключить или перезагрузить iMac или выдернуть Ethernet-кабель. Если соединение оборвётся во время записи, накопитель может повредиться.";
+"Thunderbolt" = "Thunderbolt";
+"Update %@ to Revive Display %@" = "Обновить %@ до Revive Display %@";
+"Volume" = "Громкость";
+"While HDMI is the picture, plugging in the Ethernet or Thunderbolt cable to the iMac switches to the network picture by itself." = "Пока изображение идёт по HDMI, подключение Ethernet-кабеля или кабеля Thunderbolt к iMac само переключает на изображение по сети.";
+"While this Mac sleeps or restarts, the iMac shows its lock screen; a key on the iMac's keyboard wakes it (Ethernet cable and Wake for network access needed)." = "Пока этот Mac спит или перезагружается, iMac показывает экран блокировки. Клавиша на клавиатуре iMac будит его (нужны Ethernet-кабель и «Пробуждать для доступа к сети»).";
+"Wi-Fi" = "Wi-Fi";
+"Accessibility" = "Универсальный доступ";
+"Done. Connecting to your iMac…" = "Готово. Подключение к вашему iMac…";
+"Local Network" = "Локальная сеть";
+"Open…" = "Открыть…";
+"Screen Recording" = "Запись экрана";
+"Set up Revive Display" = "Настроить Revive Display";
+"So it can find your iMac." = "Чтобы он мог найти ваш iMac.";
+"So the iMac's keyboard and mouse work." = "Чтобы работали клавиатура и мышь iMac.";
+"So your screen can show on the iMac." = "Чтобы ваш экран мог показываться на iMac.";
+"Step 1 of 3: Your Mac asks if Revive Display may find devices on your network. Click Allow." = "Шаг 1 из 3: ваш Mac спрашивает, можно ли Revive Display искать устройства в вашей сети. Нажмите «Разрешить».";
+"Step 2 of 3: Your Mac asks about screen recording. Click Open System Settings, then turn on the switch next to Revive Display." = "Шаг 2 из 3: ваш Mac спрашивает про запись экрана. Нажмите «Открыть Системные настройки», затем включите переключатель рядом с Revive Display.";
+"Step 3 of 3: Your Mac asks about Accessibility (for the iMac's keyboard and mouse). Click Open System Settings, then turn on the switch next to Revive Display." = "Шаг 3 из 3: ваш Mac спрашивает про Универсальный доступ (для клавиатуры и мыши iMac). Нажмите «Открыть Системные настройки», затем включите переключатель рядом с Revive Display.";
+"Your Mac has to say yes to three things first. Just follow the line at the bottom." = "Сначала ваш Mac должен согласиться на три вещи. Просто следуйте строке внизу.";
+"Mirror onto the iMac (again: back)" = "Дублировать на iMac (ещё раз: назад)";
+"Open Revive Display and connect to the iMac" = "Откройте Revive Display и подключитесь к iMac";
+"Connect and use the iMac as a second display" = "Подключиться и использовать iMac как второй дисплей";
+"Sound Delay 10 ms later / earlier" = "Звук на 10 мс позже / раньше";
+"Update Revive Display to %@" = "Обновить Revive Display до %@";
+"There isn't enough space on %@ for this update. Start macOS on it, open the newest \"Install Revive Display OS\" from revivedisplay.com, remove Revive Display there and install it again. After that, updates work every time." = "На %@ недостаточно места для этого обновления. Запустите на нём macOS, откройте самый новый «Install Revive Display OS» с revivedisplay.com, удалите там Revive Display и установите снова. После этого обновления будут работать каждый раз.";
+"Unpacking %@…" = "Распаковка %@…";
+"Unpacking %@… %@" = "Распаковка %@… %@";
+"%@ didn't wake up. It needs an Ethernet cable and Wake for network access (System Settings ▸ Energy)." = "%@ не проснулся. Нужны Ethernet-кабель и «Пробуждать для доступа к сети» (Системные настройки ▸ Энергосбережение).";
+"Back to HDMI." = "Снова HDMI.";
+"Connected to %@. Press Command F1 to mirror your screen onto it." = "Подключено к %@. Нажмите Command F1, чтобы дублировать на него ваш экран.";
+"Enter Password" = "Введите пароль";
+"No signal from the iMac. Back to HDMI." = "Нет сигнала от iMac. Снова HDMI.";
+"Nothing is shown on the iMac's screen. Back to HDMI." = "На экране iMac ничего не показывается. Снова HDMI.";
+"to wake %@" = "чтобы разбудить %@";
+"Touch ID or Enter Password" = "Touch ID или введите пароль";
+"Waking %@" = "Пробуждение %@";
+"Waking…" = "Пробуждение…";
+"Updated to Revive Display %@." = "Обновлено до Revive Display %@.";
+
+/* MenuBar.swift */
+"Mouse on the iMac" = "Мышь на iMac";
+
+/* MenuBar.swift */
+"Tracking Speed" = "Скорость перемещения";
+
+/* MenuBar.swift */
+"Scrolling Speed" = "Скорость прокрутки";
+
+/* MenuBar.swift */
+"Pointer Acceleration" = "Ускорение указателя";
+
+/* MenuBar.swift */
+"Natural Scrolling" = "Естественная прокрутка";
+
+/* MenuBar.swift */
+"Swap Left and Right Buttons" = "Поменять местами левую и правую кнопки";
+
+/* MenuBar.swift */
+"Standard Mouse Settings" = "Стандартные настройки мыши";
+"%@ is installing the update… %@" = "%@ устанавливает обновление… %@";
+"%@ is installing the update: about %@. This can take 15 minutes. So far: %@" = "%@ устанавливает обновление: примерно %@. Это может занять 15 минут. Прошло: %@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable" = "%@ используется Mac, подключённым кабелем";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable." = "%@ используется Mac, подключённым кабелем.";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers" = "%@ подключается только к привязанным компьютерам";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers. This Mac is not paired. Use the Ethernet cable or Thunderbolt cable and choose Pair This Mac." = "%@ подключается только к привязанным компьютерам. Этот Mac не привязан. Используйте Ethernet-кабель или кабель Thunderbolt и выберите «Привязать этот Mac».";
+
+/* MenuBar.swift */
+"%@ only connects with a cable" = "%@ подключается только по кабелю";
+
+/* MenuBar.swift */
+"%@ only connects with a cable. Use an Ethernet cable or a Thunderbolt cable." = "%@ подключается только по кабелю. Используйте Ethernet-кабель или кабель Thunderbolt.";
+
+/* MenuBar.swift */
+"(this Mac)" = "(этот Mac)";
+
+/* MenuBar.swift */
+"Any computer on the same Wi-Fi or network as the iMac can connect to it, but only when no Mac is connected with a cable. Choose this if your Mac and iMac are not connected by a cable." = "Любой компьютер в той же сети Wi-Fi или в той же сети, что и iMac, может подключиться к нему, но только когда ни один Mac не подключён кабелем. Выберите это, если ваши Mac и iMac не соединены кабелем.";
+
+/* MenuBar.swift */
+"Anyone on my Wi-Fi" = "Все в моей сети Wi-Fi";
+
+/* MenuBar.swift */
+"Anyone on the Wi-Fi can connect only when no Mac is connected with a cable." = "Все в сети Wi-Fi могут подключаться, только когда ни один Mac не подключён кабелем.";
+
+/* MenuBar.swift */
+"Block Everything Else (Firewall)" = "Блокировать всё остальное (брандмауэр)";
+
+/* MenuBar.swift */
+"Choose Pair This Mac, then switch on Only Paired Computers." = "Выберите «Привязать этот Mac», затем включите «Только привязанные компьютеры».";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to change this." = "Подключите этот Mac к iMac Ethernet-кабелем или кабелем Thunderbolt, чтобы изменить это.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to pair it." = "Подключите этот Mac к iMac Ethernet-кабелем или кабелем Thunderbolt, чтобы привязать его.";
+
+/* MenuBar.swift */
+"Connection Security" = "Безопасность подключения";
+
+/* MenuBar.swift */
+"Every computer on the list has to be paired again. Only paired computers is switched off." = "Каждый компьютер из списка придётся привязать заново. «Только привязанные компьютеры» будет выключено.";
+
+/* MenuBar.swift */
+"Extra protection (off by default)" = "Дополнительная защита (по умолчанию выключена)";
+
+/* MenuBar.swift */
+"It can connect even when only paired computers are allowed." = "Он может подключаться, даже когда разрешены только привязанные компьютеры.";
+
+/* MenuBar.swift */
+"It can only connect again if you pair it again." = "Он сможет подключиться снова, только если вы привяжете его заново.";
+
+/* MenuBar.swift */
+"Off by default. Switch it on and this iMac talks only to the computers on this list." = "По умолчанию выключено. Если включить, этот iMac будет общаться только с компьютерами из этого списка.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, the iMac ignores every computer except a Mac plugged in with an Ethernet cable or a Thunderbolt cable. They can't even see it. AirPlay is off too. If you get locked out, hold Control, Option and P for 5 seconds on the iMac." = "По умолчанию выключено. Когда это включено, iMac игнорирует все компьютеры, кроме Mac, подключённого Ethernet-кабелем или кабелем Thunderbolt. Они его даже не видят. AirPlay тоже выключен. Если вы потеряли доступ, удерживайте на iMac клавиши Control, Option и P в течение 5 секунд.";
+
+/* MenuBar.swift */
+"Only a Mac plugged into the iMac with an Ethernet cable or a Thunderbolt cable can connect. Nobody else on your Wi-Fi or network can see it." = "Подключиться может только Mac, подключённый к iMac Ethernet-кабелем или кабелем Thunderbolt. Больше никто в вашей сети Wi-Fi или сети не может его увидеть.";
+
+/* MenuBar.swift */
+"Only Paired Computers May Connect" = "Подключаться могут только привязанные компьютеры";
+
+/* MenuBar.swift */
+"Only with a cable" = "Только по кабелю";
+
+/* MenuBar.swift */
+"Pair This Mac" = "Привязать этот Mac";
+
+/* MenuBar.swift */
+"Pair this Mac first" = "Сначала привяжите этот Mac";
+
+/* MenuBar.swift */
+"Paired Computers" = "Привязанные компьютеры";
+
+/* MenuBar.swift */
+"Plug this Mac into the iMac with an Ethernet cable or a Thunderbolt cable. To let Macs on your Wi-Fi connect, choose Anyone on my Wi-Fi in the iMac menu, under Connection Security." = "Подключите этот Mac к iMac Ethernet-кабелем или кабелем Thunderbolt. Чтобы Mac в вашей сети Wi-Fi могли подключаться, выберите «Все в моей сети Wi-Fi» в меню iMac, в разделе «Безопасность подключения».";
+
+/* MenuBar.swift */
+"This Mac can't pair right now" = "Этот Mac сейчас не может привязаться";
+
+/* MenuBar.swift */
+"This Mac is not paired. With an Ethernet cable or a Thunderbolt cable straight to the iMac, you can pair it now." = "Этот Mac не привязан. Если подключить Ethernet-кабель или кабель Thunderbolt прямо к iMac, его можно привязать сейчас.";
+
+/* MenuBar.swift */
+"This Mac is paired with %@" = "Этот Mac привязан к %@";
+
+/* MenuBar.swift */
+"Unpair %@?" = "Отвязать %@?";
+
+/* MenuBar.swift */
+"Unpair %@…" = "Отвязать %@…";
+
+/* MenuBar.swift */
+"Unpair all computers?" = "Отвязать все компьютеры?";
+
+/* MenuBar.swift */
+"Unpair All Computers…" = "Отвязать все компьютеры…";
+
+/* MenuBar.swift */
+"Who can connect to your iMac?" = "Кто может подключаться к вашему iMac?";
+
+/* MenuBar.swift */
+"You can change this any time in the iMac menu, under Connection Security." = "Вы можете изменить это в любой момент в меню iMac, в разделе «Безопасность подключения».";
+
+/* Password.swift */
+"OK" = "OK";
+
+/* UpdatesFlow.swift */
+"%@ couldn't be reached. When it is connected, open Updates and update it there." = "%@ недоступен. Когда он будет подключён, откройте «Обновления» и обновите его там.";
+
+/* Encryption.swift */
+"%@ has a different key than before" = "У %@ другой ключ безопасности, чем раньше";
+
+/* UpdatesFlow.swift */
+"%@ was not changed." = "%@ не изменён.";
+
+/* MenuBar.swift */
+"Connect at Login" = "Подключаться при входе";
+
+/* Encryption.swift */
+"Don't Connect" = "Не подключать";
+
+/* Encryption.swift */
+"Encrypted" = "Зашифровано";
+
+/* Encryption.swift */
+"Forget" = "Забыть";
+
+/* MenuBar.swift */
+"Forget the Saved Key…" = "Забыть сохранённый ключ безопасности…";
+
+/* Encryption.swift */
+"Forget the saved key of %@?" = "Забыть сохранённый ключ безопасности для %@?";
+
+/* MenuBar.swift */
+"No iMac is connected. Only Revive Display is updated." = "Ни один iMac не подключён. Обновляется только Revive Display.";
+
+/* Encryption.swift */
+"Not connected. %@ used encryption before, and this Mac does not connect without it." = "Не подключено. %@ раньше использовал шифрование, а этот Mac без него не подключается.";
+
+/* Encryption.swift */
+"Not connected. The key of %@ has changed." = "Не подключено. Ключ безопасности %@ изменился.";
+
+/* Encryption.swift */
+"Not encrypted. %@ did not accept an encrypted connection." = "Не зашифровано. %@ не принял зашифрованное подключение.";
+
+/* Encryption.swift */
+"Not encrypted. Please update the iMac." = "Не зашифровано. Обновите iMac, пожалуйста.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, Revive Display connects to your iMac by itself after you log in. When it is off, it waits until you press ⌘⌥F1 or choose Connect Now." = "По умолчанию выключено. Когда это включено, Revive Display сам подключается к вашему iMac после того, как вы войдёте в систему. Когда это выключено, он ждёт, пока вы нажмёте ⌘⌥F1 или выберете «Подключить сейчас».";
+
+/* MenuBar.swift */
+"Off by default. When it is on, a Mac plugged into this iMac with a Thunderbolt cable sees it as a plain display, 1920 × 1080, with no app on that Mac. When Revive Display connects, it takes over with the sharp picture. Works on the 27-inch iMac from late 2015." = "По умолчанию выключено. Когда это включено, Mac, подключённый к этому iMac кабелем Thunderbolt, видит его как обычный дисплей 1920 × 1080, без какого-либо приложения на этом Mac. Когда Revive Display подключается, он берёт управление на себя и показывает чёткую картинку. Работает на 27-дюймовом iMac конца 2015 года.";
+
+/* Encryption.swift */
+"Saved key: %@. New key: %@." = "Сохранённый ключ безопасности: %@. Новый ключ безопасности: %@.";
+
+/* UpdatesFlow.swift */
+"Step 1 of 2: Revive Display app" = "Шаг 1 из 2: приложение Revive Display";
+
+/* UpdatesFlow.swift */
+"Step 2 of 2: %@" = "Шаг 2 из 2: %@";
+
+/* Encryption.swift */
+"The next connection saves the key that %@ shows then. Do this after the iMac was installed again." = "При следующем подключении сохранится ключ безопасности, который %@ покажет тогда. Сделайте это после того, как iMac установили заново.";
+
+/* MenuBar.swift */
+"This Mac remembers the key of every iMac it connects to, and does not connect to an iMac that shows another one." = "Этот Mac запоминает ключ безопасности каждого iMac, к которому подключается, и не подключается к iMac, который показывает другой.";
+
+/* Encryption.swift */
+"This happens when the iMac was installed again. It can also mean another computer is pretending to be %@. This Mac did not connect." = "Так бывает, если iMac установили заново. Это может также означать, что другой компьютер выдаёт себя за %@. Этот Mac не подключился.";
+
+/* MenuBar.swift */
+"Thunderbolt Display" = "Дисплей Thunderbolt";
+
+/* Encryption.swift */
+"Trust the New Key" = "Доверять новому ключу безопасности";
+
+/* MenuBar.swift */
+"Try Again" = "Попробовать снова";
+
+/* MenuBar.swift */
+"Update Now" = "Обновить сейчас";
+"Drives, camera and microphones need a Thunderbolt or Ethernet cable straight to the iMac" = "Дискам, камере и микрофонам нужен кабель Thunderbolt или кабель Ethernet, подключённый напрямую к iMac";
+"Show Connection Messages" = "Показывать сообщения о подключении";
+
+/* MenuBar.swift */
+"Restart this Mac to finish the camera update" = "Перезагрузите этот Mac, чтобы завершить обновление камеры";

@@ -1,0 +1,18 @@
+#!/bin/sh
+# revive-wifi: Wi-Fi from wifi.txt on the REVIVE OS partition (the stick's or the installed one) (editable on
+# any Mac / PC, and written by the macOS installer's settings): SSID=… and PASSWORD=… lines.
+# The network is saved for iwd (revive-wifi-set; other saved networks stay). On an installed iMac the password is
+# then removed from the file (it stays only in Revive Display, readable by root): the file can be read from macOS.
+CONF=/setup/wifi.txt
+[ -f "$CONF" ] || exit 0
+SSID=$(sed -n 's/^SSID=//p' "$CONF" | head -n1 | tr -d '\r')
+PASS=$(sed -n 's/^PASSWORD=//p' "$CONF" | head -n1 | tr -d '\r')
+[ -n "$SSID" ] || exit 0
+REVIVE_WIFI_SAVE_ONLY=1 /usr/lib/reviveos/revive-wifi-set "$SSID" "$PASS"
+# installed (not the USB stick, whose REVIVE OS partition has the same name): the password isn't kept in the file
+SRC=$(findmnt -no SOURCE /setup 2>/dev/null)
+PARENT=$(lsblk -no PKNAME "$SRC" 2>/dev/null | head -n1)
+if [ -n "$PASS" ] && [ -n "$PARENT" ] && [ "$(lsblk -dno TRAN "/dev/$PARENT" 2>/dev/null)" != usb ]; then
+    sed -i 's/^PASSWORD=.*/PASSWORD=   (saved in Revive Display; type a new one here to change it)/' "$CONF"
+fi
+exit 0

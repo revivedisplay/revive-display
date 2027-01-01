@@ -1,0 +1,835 @@
+/* Revive Display: Bahasa Indonesia. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* MenuBar.swift */
+"%@ brightness" = "Kecerahan %@";
+
+/* MenuBar.swift */
+"%@ can't pick macOS by itself" = "%@ tidak dapat memilih macOS dengan sendirinya";
+
+/* MenuBar.swift */
+"%@ couldn't join the Wi-Fi" = "%@ tidak dapat bergabung ke Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't answer about the Wi-Fi" = "%@ tidak menjawab tentang Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't take the change" = "%@ tidak menerima perubahan";
+
+/* MenuBar.swift */
+"%@ has no password now" = "%@ sekarang tidak memiliki kata sandi";
+
+/* MenuBar.swift */
+"%@ is on Wi-Fi" = "%@ tersambung ke Wi-Fi";
+
+/* MenuBar.swift */
+"%@ needs a Revive Display update for AirPlay passwords" = "%@ memerlukan pembaruan Revive Display untuk kata sandi AirPlay";
+
+/* MenuBar.swift */
+"%@ needs its password. Type it and press Return." = "%@ memerlukan kata sandinya. Ketikkan, lalu tekan Return.";
+
+/* MenuBar.swift */
+"%@ starts macOS and stops being a display. To come back: restart it and hold Option, then pick Revive Display." = "%@ memulai macOS dan berhenti menjadi layar. Untuk kembali: mulai ulang dan tahan tombol Option, lalu pilih Revive Display.";
+
+/* MenuBar.swift */
+"%@ starts macOS once and stops being a display. Restart it again from macOS to come back to Revive Display." = "%@ memulai macOS sekali dan berhenti menjadi layar. Mulai ulang lagi dari macOS untuk kembali ke Revive Display.";
+
+/* MenuBar.swift */
+"%@'s password is set" = "Kata sandi %@ sudah diatur";
+
+/* MenuBar.swift */
+"%@: not connected" = "%@: tidak tersambung";
+
+/* MenuBar.swift */
+"%@\n\nRevive Display must be in Applications for this." = "%@\n\nUntuk ini, Revive Display harus berada di folder Aplikasi.";
+
+/* MenuBar.swift */
+"About 3.5 GB is downloaded and sent to %@. Its name, password, Wi-Fi and settings are kept, and the update can be undone. The picture keeps working until you restart it." = "Sekitar 3,5 GB diunduh dan dikirim ke %@. Nama, kata sandi, Wi-Fi, dan pengaturannya tetap disimpan, dan pembaruan dapat dibatalkan. Gambar tetap berfungsi hingga Anda memulai ulang.";
+
+/* MenuBar.swift */
+"Address %@. AirPlay and Revive Display now work over Wi-Fi too." = "Alamat %@. AirPlay dan Revive Display kini juga berfungsi melalui Wi-Fi.";
+
+/* MenuBar.swift */
+"AirPlay" = "AirPlay";
+
+/* MenuBar.swift */
+"AirPlay code saved" = "Kode AirPlay disimpan";
+
+/* MenuBar.swift */
+"AirPlay to %@ restarts once to use it." = "AirPlay ke %@ dimulai ulang sekali untuk menggunakannya.";
+
+/* MenuBar.swift */
+"Buy Me a Coffee…" = "Buy Me a Coffee…";
+
+/* MenuBar.swift */
+"Camera" = "Kamera";
+"Allow the iMac's Camera…" = "Izinkan kamera iMac…";
+
+/* MenuBar.swift */
+"Cancel" = "Batalkan";
+
+/* MenuBar.swift */
+"Change AirPlay Code…" = "Ubah Kode AirPlay…";
+
+/* MenuBar.swift */
+"Change AirPlay Password…" = "Ubah Kata Sandi AirPlay…";
+
+/* MenuBar.swift */
+"Change iMac Password…" = "Ubah Kata Sandi iMac…";
+
+/* MenuBar.swift */
+"Check Automatically" = "Periksa Secara Otomatis";
+
+/* MenuBar.swift */
+"Check Now" = "Periksa Sekarang";
+
+/* MenuBar.swift */
+"Clamshell Mode" = "Mode Clamshell";
+
+/* MenuBar.swift */
+"Connect Now" = "Sambungkan Sekarang";
+
+/* MenuBar.swift */
+"Connection" = "Koneksi";
+
+/* MenuBar.swift */
+"Couldn't change Open at Login" = "Tidak dapat mengubah Buka saat Masuk";
+
+/* MenuBar.swift */
+"Drives" = "Drive";
+
+/* MenuBar.swift */
+"Follows VoiceOver: ⌘F5 off also turns this off" = "Mengikuti VoiceOver: mematikan VoiceOver dengan ⌘F5 juga mematikan ini";
+
+/* MenuBar.swift */
+"iMac" = "iMac";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: %@…" = "Wi-Fi iMac: %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: joining %@…" = "Wi-Fi iMac: bergabung ke %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: looking for networks…" = "Wi-Fi iMac: mencari jaringan…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi…" = "Wi-Fi iMac…";
+
+/* MenuBar.swift */
+"Look at iMac Wi-Fi in this menu in a minute: it shows the network the iMac is on." = "Sebentar lagi, lihat Wi-Fi iMac di menu ini: di sana ditampilkan jaringan yang digunakan iMac.";
+
+/* MenuBar.swift */
+"Looking for the iMac…" = "Mencari iMac…";
+
+/* MenuBar.swift */
+"Microphones" = "Mikrofon";
+
+/* MenuBar.swift */
+"Mirror displays on/off (macOS)" = "Cerminkan layar nyala/mati (macOS)";
+
+/* MenuBar.swift */
+"No drives on the iMac" = "Tidak ada drive di iMac";
+
+/* MenuBar.swift */
+"Not connected to %@ yet" = "Belum tersambung ke %@";
+
+/* MenuBar.swift */
+"Open at Login" = "Buka saat Masuk";
+
+/* MenuBar.swift */
+"Open Releases Page" = "Buka Halaman Rilis";
+
+/* MenuBar.swift */
+"Open the iMac's Drives on This Mac" = "Buka Drive iMac di Mac Ini";
+
+/* MenuBar.swift */
+"Other Macs need it to use %@. This Mac keeps it in its Keychain." = "Mac lain memerlukannya untuk menggunakan %@. Mac ini menyimpannya di Rantai Kunci.";
+
+/* MenuBar.swift */
+"Quit Revive Display" = "Keluar dari Revive Display";
+
+/* MenuBar.swift */
+"Rename" = "Ubah Nama";
+
+/* MenuBar.swift */
+"Rename %@" = "Ubah Nama %@";
+
+/* MenuBar.swift */
+"Rename %@…" = "Ubah Nama %@…";
+
+/* MenuBar.swift */
+"Rename iMac…" = "Ubah Nama iMac…";
+
+/* MenuBar.swift */
+"Restart" = "Mulai Ulang";
+
+/* MenuBar.swift */
+"Restart %@ into macOS?" = "Mulai ulang %@ ke macOS?";
+
+/* MenuBar.swift */
+"Restart iMac into macOS…" = "Mulai Ulang iMac ke macOS…";
+
+/* MenuBar.swift */
+"Restart the iMac and hold the Option key, then pick macOS." = "Mulai ulang iMac dan tahan tombol Option, lalu pilih macOS.";
+
+/* MenuBar.swift */
+"Revive Display: %@" = "Revive Display: %@";
+
+/* MenuBar.swift */
+"Send Logs To Dev…" = "Kirim Log ke Pengembang…";
+
+/* MenuBar.swift */
+"Set AirPlay Code…" = "Atur Kode AirPlay…";
+
+/* MenuBar.swift */
+"Set AirPlay Password…" = "Atur Kata Sandi AirPlay…";
+
+/* MenuBar.swift */
+"Set iMac Password…" = "Atur Kata Sandi iMac…";
+
+/* MenuBar.swift */
+"Shortcuts" = "Pintasan";
+
+/* MenuBar.swift */
+"Show in Dock" = "Tampilkan di Dock";
+
+/* MenuBar.swift */
+"Sleep iMac Display" = "Tidurkan Layar iMac";
+
+/* MenuBar.swift */
+"Sound & Camera" = "Suara & Kamera";
+
+/* MenuBar.swift */
+"Speakers" = "Speaker";
+
+/* MenuBar.swift */
+"Spoken Guidance" = "Panduan Suara";
+
+/* MenuBar.swift */
+"Spoken guidance on." = "Panduan suara aktif.";
+
+/* MenuBar.swift */
+"Standby · ⌘⌥F1 connects" = "Siaga · ⌘⌥F1 menyambungkan";
+
+/* MenuBar.swift */
+"Start Revive Display Automatically" = "Mulai Revive Display Secara Otomatis";
+
+/* MenuBar.swift */
+"The Mac keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse). Asks for an administrator password; switched off again when Revive Display stops." = "Mac tetap berjalan dengan penutup tertutup, di layar iMac (dengan papan ketik dan mouse iMac). Meminta kata sandi administrator; dimatikan lagi saat Revive Display berhenti.";
+
+/* MenuBar.swift */
+"The new name shows for AirPlay, Revive Display, the camera, the sound device and the drives." = "Nama baru ditampilkan untuk AirPlay, Revive Display, kamera, perangkat suara, dan drive.";
+
+/* MenuBar.swift */
+"Uninstall Revive Display…" = "Hapus Instalan Revive Display…";
+
+/* MenuBar.swift */
+"Until then, use an AirPlay code (4 digits)." = "Sementara itu, gunakan kode AirPlay (4 digit).";
+
+/* MenuBar.swift */
+"Update" = "Perbarui";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@?" = "Perbarui %@ ke Revive Display %@?";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@…" = "Perbarui %@ ke Revive Display %@…";
+
+/* MenuBar.swift */
+"Update Revive Display to %@…" = "Perbarui Revive Display ke %@…";
+
+/* MenuBar.swift */
+"Updates" = "Pembaruan";
+
+/* MenuBar.swift */
+"Updates (available)" = "Pembaruan (tersedia)";
+
+/* MenuBar.swift */
+"VoiceOver on/off (macOS)" = "VoiceOver nyala/mati (macOS)";
+
+/* MenuBar.swift */
+"Wake iMac Display" = "Bangunkan Layar iMac";
+
+/* MenuBar.swift */
+"Wrong password. Type the password for %@ again and press Return." = "Kata sandi salah. Ketikkan lagi kata sandi untuk %@ dan tekan Return.";
+
+/* Password.swift */
+"%@ has a Revive Display password" = "%@ memiliki kata sandi Revive Display";
+
+/* Password.swift */
+"%@ joins this network by itself from now on. The password is kept on %@ only." = "Mulai sekarang %@ bergabung ke jaringan ini dengan sendirinya. Kata sandi hanya disimpan di %@.";
+
+/* Password.swift */
+"4 digits. An iPhone, iPad or Mac asks for it the first time it uses AirPlay to %@, then remembers it. Leave empty for no code." = "4 digit. iPhone, iPad, atau Mac memintanya saat pertama kali menggunakan AirPlay ke %@, lalu mengingatnya. Biarkan kosong jika tanpa kode.";
+
+/* Password.swift */
+"AirPlay code for %@" = "Kode AirPlay untuk %@";
+
+/* Password.swift */
+"AirPlay password for %@" = "Kata sandi AirPlay untuk %@";
+
+/* Password.swift */
+"Change" = "Ubah";
+
+/* Password.swift */
+"Change %@'s password" = "Ubah kata sandi %@";
+
+/* Password.swift */
+"Connect" = "Sambungkan";
+
+/* Password.swift */
+"Enter it to use %@ as a display. It's kept in your Keychain, so this Mac asks only once." = "Masukkan untuk menggunakan %@ sebagai layar. Kata sandi disimpan di Rantai Kunci Anda, jadi Mac ini hanya memintanya sekali.";
+
+/* Password.swift */
+"iPhones, iPads and Macs ask for it the first time they use AirPlay to %@. Leave both fields empty for no password." = "iPhone, iPad, dan Mac memintanya saat pertama kali menggunakan AirPlay ke %@. Biarkan kedua kolom kosong jika tanpa kata sandi.";
+
+/* Password.swift */
+"Join" = "Gabung";
+
+/* Password.swift */
+"Network name" = "Nama jaringan";
+
+/* Password.swift */
+"New password" = "Kata sandi baru";
+
+/* Password.swift */
+"No networks found" = "Tidak ada jaringan ditemukan";
+
+/* Password.swift */
+"Only Macs that know it can use %@ as a display and open its drives. Leave both fields empty for no password." = "Hanya Mac yang mengetahuinya yang dapat menggunakan %@ sebagai layar dan membuka drive-nya. Biarkan kedua kolom kosong jika tanpa kata sandi.";
+
+/* Password.swift */
+"Other…" = "Lainnya…";
+
+/* Password.swift */
+"Password" = "Kata Sandi";
+
+/* Password.swift */
+"Set" = "Atur";
+
+/* Password.swift */
+"Set a password for %@" = "Atur kata sandi untuk %@";
+
+/* Password.swift */
+"Show password" = "Tampilkan kata sandi";
+
+/* Password.swift */
+"The AirPlay code must be 4 digits" = "Kode AirPlay harus 4 digit";
+
+/* Password.swift */
+"The two passwords are different" = "Kedua kata sandi berbeda";
+
+/* Password.swift */
+"Type it again" = "Ketik lagi";
+
+/* Password.swift */
+"Wi-Fi for %@" = "Wi-Fi untuk %@";
+
+/* Password.swift */
+"Wi-Fi password" = "Kata sandi Wi-Fi";
+
+/* Password.swift */
+"Wi-Fi password (empty for an open network)" = "Kata sandi Wi-Fi (kosongkan untuk jaringan terbuka)";
+
+/* Password.swift */
+"Wrong password for %@" = "Kata sandi salah untuk %@";
+
+/* SendLogs.swift */
+"Couldn't send the logs" = "Tidak dapat mengirim log";
+
+/* SendLogs.swift */
+"Logs sent. Thank you!" = "Log terkirim. Terima kasih!";
+
+/* SendLogs.swift */
+"Send" = "Kirim";
+
+/* SendLogs.swift */
+"Send logs to the developer?" = "Kirim log ke pengembang?";
+
+/* SendLogs.swift */
+"The developer will look into it." = "Pengembang akan memeriksanya.";
+
+/* SendLogs.swift */
+"The file \"%@\" is selected in Finder." = "File “%@” dipilih di Finder.";
+
+/* SendLogs.swift */
+"The logs couldn't be collected." = "Log tidak dapat dikumpulkan.";
+
+/* SendLogs.swift */
+"The server answered %@." = "Server menjawab %@.";
+
+/* SendLogs.swift */
+"This Mac's Revive Display log and %@'s report go to the developer, to find the problem. What happened? (optional)" = "Log Revive Display Mac ini dan laporan %@ dikirim ke pengembang untuk menemukan masalahnya. Apa yang terjadi? (opsional)";
+
+/* SendLogs.swift */
+"Too many sent in the last hour. Try again later." = "Terlalu banyak terkirim dalam satu jam terakhir. Coba lagi nanti.";
+
+/* Shortcuts.swift */
+"Everything onto the iMac (again: back)" = "Semuanya ke iMac (lagi: kembali)";
+
+/* Shortcuts.swift */
+"The same, on Touch Bar Macs" = "Sama, di Mac dengan Touch Bar";
+
+/* Shortcuts.swift */
+"The same, with media keys" = "Sama, dengan tombol media";
+
+/* Uninstall.swift */
+"Everything it added is cleaned up." = "Semua yang ditambahkannya sudah dibersihkan.";
+
+/* Uninstall.swift */
+"Revive Display is partly removed" = "Revive Display terhapus sebagian";
+
+/* Uninstall.swift */
+"Revive Display is removed from this Mac" = "Revive Display telah dihapus dari Mac ini";
+
+/* Uninstall.swift */
+"Revive Display, its sound driver, its camera, its login items, its settings, the saved iMac passwords and its log are removed from this Mac. Nothing else is touched.\n\nYou'll be asked for an administrator password." = "Revive Display, driver suaranya, kameranya, item masuknya, pengaturannya, kata sandi iMac yang disimpan, dan log-nya dihapus dari Mac ini. Tidak ada hal lain yang disentuh.\n\nAnda akan diminta memasukkan kata sandi administrator.";
+
+/* Uninstall.swift */
+"The sound driver and the apps are still there: open Uninstall Revive Display… again and type the administrator password." = "Driver suara dan app masih ada: buka Hapus Instalan Revive Display… lagi dan ketikkan kata sandi administrator.";
+
+/* Uninstall.swift */
+"Uninstall" = "Hapus Instalan";
+
+/* Uninstall.swift */
+"Uninstall Revive Display?" = "Hapus instalan Revive Display?";
+
+/* Updates.swift */
+"%@ closed the connection." = "%@ menutup koneksi.";
+
+/* Updates.swift */
+"%@ has Revive Display %@. Restart it to use it." = "%@ memiliki Revive Display %@. Mulai ulang untuk menggunakannya.";
+
+/* Updates.swift */
+"%@ is checking and installing the update…" = "%@ sedang memeriksa dan menginstal pembaruan…";
+
+/* Updates.swift */
+"%@ is updated to Revive Display %@" = "%@ telah diperbarui ke Revive Display %@";
+
+/* Updates.swift */
+"%@'s password isn't known on this Mac." = "Kata sandi %@ tidak diketahui di Mac ini.";
+
+/* Updates.swift */
+"Checking %@…" = "Memeriksa %@…";
+
+/* Updates.swift */
+"Checking for updates…" = "Memeriksa pembaruan…";
+
+/* Updates.swift */
+"Connecting to %@…" = "Menyambungkan ke %@…";
+
+/* Updates.swift */
+"Couldn't check for updates. %@" = "Tidak dapat memeriksa pembaruan. %@";
+
+/* Updates.swift */
+"Couldn't update %@. %@" = "Tidak dapat memperbarui %@. %@";
+
+/* Updates.swift */
+"Couldn't update. %@" = "Tidak dapat memperbarui. %@";
+
+/* Updates.swift */
+"Downloading %@…" = "Mengunduh %@…";
+
+/* Updates.swift */
+"Downloading %@… %@" = "Mengunduh %@… %@";
+
+/* Updates.swift */
+"Installed %@. Reopening…" = "%@ terinstal. Membuka ulang…";
+
+/* Updates.swift */
+"Installing…" = "Menginstal…";
+
+/* Updates.swift */
+"Later" = "Nanti";
+
+/* Updates.swift */
+"No update has been published yet." = "Belum ada pembaruan yang diterbitkan.";
+
+/* Updates.swift */
+"Not checked yet." = "Belum diperiksa.";
+
+/* Updates.swift */
+"Restart %@ now to use it? Your settings are kept." = "Mulai ulang %@ sekarang untuk menggunakannya? Pengaturan Anda tetap disimpan.";
+
+/* Updates.swift */
+"Restart Now" = "Mulai Ulang Sekarang";
+
+/* Updates.swift */
+"Sending to %@… %@" = "Mengirim ke %@… %@";
+
+/* Updates.swift */
+"The download is damaged. Try again." = "Unduhan rusak. Coba lagi.";
+
+/* Updates.swift */
+"The new version didn't pass the check (%@)." = "Versi baru tidak lolos pemeriksaan (%@).";
+
+/* Updates.swift */
+"The update list can't be read." = "Daftar pembaruan tidak dapat dibaca.";
+
+/* Updates.swift */
+"The update list isn't signed by Revive Display." = "Daftar pembaruan tidak ditandatangani oleh Revive Display.";
+
+/* Updates.swift */
+"Update available: %@" = "Pembaruan tersedia: %@";
+
+/* Updates.swift */
+"You have the latest version." = "Anda memiliki versi terbaru.";
+
+/* main.swift */
+"Automatic (Thunderbolt 3, Ethernet cable, Thunderbolt 2, then Wi-Fi)" = "Otomatis (Thunderbolt 3, kabel Ethernet, Thunderbolt 2, lalu Wi-Fi)";
+
+/* main.swift */
+"Back to your Mac's own screen." = "Kembali ke layar Mac Anda sendiri.";
+
+/* main.swift */
+"Ethernet cable only" = "Hanya kabel Ethernet";
+
+/* main.swift */
+"Everything is on %@." = "Semuanya ada di %@.";
+
+/* main.swift */
+"macOS asks again whether Revive Display may record the screen. If you can't see it: turn on VoiceOver with Command F5, then answer the question." = "macOS bertanya lagi apakah Revive Display boleh merekam layar. Jika Anda tidak dapat melihatnya: nyalakan VoiceOver dengan Command F5, lalu jawab pertanyaannya.";
+
+/* main.swift */
+"No iMac with Revive Display found. Check that the iMac shows Ready and is on the same network, or plug in an Ethernet or Thunderbolt cable, then press Command Option F1 again." = "Tidak ditemukan iMac dengan Revive Display. Pastikan iMac menampilkan Siap dan berada di jaringan yang sama, atau colokkan kabel Ethernet atau kabel Thunderbolt, lalu tekan Command Option F1 lagi.";
+
+/* main.swift */
+"Open Settings" = "Buka Pengaturan";
+
+/* main.swift */
+"Revive Display needs Screen Recording" = "Revive Display memerlukan Perekaman Layar";
+
+/* main.swift */
+"Searching for your iMac with Revive Display." = "Mencari iMac Anda yang menjalankan Revive Display.";
+
+/* main.swift */
+"Show Revive Display Menu" = "Tampilkan Menu Revive Display";
+
+/* main.swift */
+"Thunderbolt only" = "Hanya Thunderbolt";
+
+/* main.swift */
+"To show your Mac's screen on the iMac, switch on Revive Display in System Settings ▸ Privacy & Security ▸ Screen & System Audio Recording. Revive Display starts by itself once it's allowed (macOS may ask to reopen it).\n\nAlso allow it under Accessibility, so the iMac's keyboard and mouse work." = "Untuk menampilkan layar Mac Anda di iMac, nyalakan Revive Display di Pengaturan Sistem ▸ Privasi & Keamanan ▸ Perekaman Layar & Audio Sistem. Revive Display dimulai dengan sendirinya setelah diizinkan (macOS mungkin meminta untuk membukanya ulang).\n\nIzinkan juga di Aksesibilitas, agar papan ketik dan mouse iMac berfungsi.";
+
+/* main.swift */
+"Type your password and press Return (or use Touch ID / your Apple Watch)." = "Ketikkan kata sandi Anda dan tekan Return (atau gunakan Touch ID / Apple Watch Anda).";
+
+/* main.swift */
+"Wi-Fi only" = "Hanya Wi-Fi";
+
+/* main.swift */
+"Your Mac is locked" = "Mac Anda terkunci";
+
+/* main.swift */
+"Your Mac is locked. Type your password and press Return." = "Mac Anda terkunci. Ketikkan kata sandi Anda dan tekan Return.";
+
+/* MenuBar.swift */
+"Version %@" = "Versi %@";
+"The iMac is reachable. Switching to the network picture." = "iMac bisa dijangkau. Beralih ke gambar jaringan.";
+"The Wi-Fi picture is slow. Switching to HDMI." = "Gambar lewat Wi-Fi lambat. Beralih ke HDMI.";
+"The cable is plugged in. Switching to the network picture." = "Kabel sudah dicolokkan. Beralih ke gambar jaringan.";
+"%@. If you can't see this message, the mode doesn't work: the old one comes back after 15 seconds." = "%@. Jika Anda tidak bisa melihat pesan ini, mode ini tidak berfungsi: mode lama kembali setelah 15 detik.";
+"%d × %d · %d Hz, sharp (looks like %d × %d)" = "%d × %d · %d Hz, tajam (terlihat seperti %d × %d)";
+"Go Back" = "Kembali";
+"Keep" = "Pertahankan";
+"Keep this HDMI mode?" = "Pertahankan mode HDMI ini?";
+"Lowest Lag" = "Jeda Terendah";
+"No HDMI screen found (capture card)" = "Tidak ditemukan layar HDMI (kartu capture)";
+"Which screen is the HDMI capture card?" = "Layar mana yang merupakan kartu capture HDMI?";
+"Choose Cancel if this is a normal monitor. Revive Display changes the resolution of the screen you choose here and shows the Mac's picture on it." = "Pilih Batalkan jika ini monitor biasa. Revive Display mengubah resolusi layar yang Anda pilih di sini dan menampilkan gambar Mac di layar itu.";
+"Use This Screen" = "Gunakan Layar Ini";
+"Recommended" = "Disarankan";
+"Sharpest" = "Paling Tajam";
+"Continue" = "Lanjutkan";
+"Installing… (your Mac asks for your password)" = "Menginstal… (Mac Anda meminta kata sandi)";
+"One more step to finish the update. Press Return to continue." = "Tinggal satu langkah untuk menyelesaikan pembaruan. Tekan Return untuk melanjutkan.";
+"One more step to finish the update. Your Mac asks for its password, then for three permissions. The picture stays on the iMac while you do it." = "Tinggal satu langkah untuk menyelesaikan pembaruan. Mac Anda meminta kata sandi, lalu tiga izin. Gambar tetap di iMac selama Anda melakukannya.";
+"The update needs your Mac's password to replace the app." = "Pembaruan perlu kata sandi Mac Anda untuk mengganti app.";
+"Allow Changes" = "Izinkan Perubahan";
+"Allow Changes on the iMac's Drives" = "Izinkan Perubahan di Drive iMac";
+"Allow changes on the iMac's drives?" = "Izinkan perubahan di drive iMac?";
+"Automatic (Best Available)" = "Otomatis (Terbaik yang Ada)";
+"Brightness" = "Kecerahan";
+"Decoding" = "Dekode";
+"Disconnect" = "Putuskan Sambungan";
+"Ethernet Cable" = "Kabel Ethernet";
+"Everything is up to date." = "Semuanya sudah terbaru.";
+"Graphics Chip" = "Chip Grafis";
+"HDMI (Capture Card)" = "HDMI (Kartu Capture)";
+"HDMI (Capture Card) · %@" = "HDMI (Kartu Capture) · %@";
+"HDMI Output Mode" = "Mode Keluaran HDMI";
+"Its drives are ejected on this Mac first. It starts Revive Display again and connects by itself." = "Drive-nya dikeluarkan dulu di Mac ini. Lalu Revive Display dimulai lagi dan tersambung sendiri.";
+"Its drives are ejected on this Mac first. To switch it on again, press its power button." = "Drive-nya dikeluarkan dulu di Mac ini. Untuk menyalakannya lagi, tekan tombol dayanya.";
+"Lock Screen and Wake on the iMac" = "Layar Terkunci dan Bangunkan di iMac";
+"Picks the best connection by itself: Thunderbolt, Ethernet cable, Wi-Fi, then HDMI." = "Memilih sambungan terbaik sendiri: Thunderbolt, kabel Ethernet, Wi-Fi, lalu HDMI.";
+"Processor" = "Prosesor";
+"Restart %@?" = "Mulai ulang %@?";
+"Restart iMac…" = "Mulai Ulang iMac…";
+"Revive Display App %@ is available." = "Revive Display App %@ tersedia.";
+"Revive Display OS %@ is available for %@." = "Revive Display OS %@ tersedia untuk %@.";
+"Settings" = "Pengaturan";
+"Shut Down" = "Matikan";
+"Shut down %@?" = "Matikan %@?";
+"Shut Down iMac…" = "Matikan iMac…";
+"Sound Delay" = "Jeda Suara";
+"Switch to Network When the Cable Is Plugged In" = "Beralih ke Jaringan Saat Kabel Dicolokkan";
+"The iMac's speakers, for every picture: this app, HDMI and AirPlay." = "Speaker iMac, untuk semua gambar: app ini, HDMI, dan AirPlay.";
+"Then this Mac can write to them. Always eject them (Finder or this menu) before you switch the iMac off, restart it or pull the Ethernet cable. If the connection drops while something is being written, the drive can be damaged." = "Lalu Mac ini bisa menulis ke drive itu. Selalu keluarkan drive (Finder atau menu ini) sebelum mematikan iMac, memulai ulang, atau mencabut kabel Ethernet. Jika sambungan putus saat sedang menulis, drive bisa rusak.";
+"Thunderbolt" = "Thunderbolt";
+"Update %@ to Revive Display %@" = "Perbarui %@ ke Revive Display %@";
+"Volume" = "Volume";
+"While HDMI is the picture, plugging in the Ethernet or Thunderbolt cable to the iMac switches to the network picture by itself." = "Saat gambar lewat HDMI, mencolokkan kabel Ethernet atau Thunderbolt ke iMac otomatis beralih ke gambar jaringan.";
+"While this Mac sleeps or restarts, the iMac shows its lock screen; a key on the iMac's keyboard wakes it (Ethernet cable and Wake for network access needed)." = "Saat Mac ini tidur atau dimulai ulang, iMac menampilkan layar terkuncinya. Tombol di papan ketik iMac membangunkannya (perlu kabel Ethernet dan Bangunkan untuk akses jaringan).";
+"Wi-Fi" = "Wi-Fi";
+"Accessibility" = "Aksesibilitas";
+"Done. Connecting to your iMac…" = "Selesai. Menyambungkan ke iMac Anda…";
+"Local Network" = "Jaringan Lokal";
+"Open…" = "Buka…";
+"Screen Recording" = "Perekaman Layar";
+"Set up Revive Display" = "Siapkan Revive Display";
+"So it can find your iMac." = "Agar bisa menemukan iMac Anda.";
+"So the iMac's keyboard and mouse work." = "Agar papan ketik dan mouse iMac berfungsi.";
+"So your screen can show on the iMac." = "Agar layar Anda bisa tampil di iMac.";
+"Step 1 of 3: Your Mac asks if Revive Display may find devices on your network. Click Allow." = "Langkah 1 dari 3: Mac Anda bertanya apakah Revive Display boleh mencari perangkat di jaringan Anda. Klik Izinkan.";
+"Step 2 of 3: Your Mac asks about screen recording. Click Open System Settings, then turn on the switch next to Revive Display." = "Langkah 2 dari 3: Mac Anda bertanya tentang perekaman layar. Klik Buka Pengaturan Sistem, lalu nyalakan tombol di sebelah Revive Display.";
+"Step 3 of 3: Your Mac asks about Accessibility (for the iMac's keyboard and mouse). Click Open System Settings, then turn on the switch next to Revive Display." = "Langkah 3 dari 3: Mac Anda bertanya tentang Aksesibilitas (untuk papan ketik dan mouse iMac). Klik Buka Pengaturan Sistem, lalu nyalakan tombol di sebelah Revive Display.";
+"Your Mac has to say yes to three things first. Just follow the line at the bottom." = "Mac Anda harus menyetujui tiga hal dulu. Cukup ikuti baris di bagian bawah.";
+"Mirror onto the iMac (again: back)" = "Cerminkan ke iMac (sekali lagi: kembali)";
+"Open Revive Display and connect to the iMac" = "Buka Revive Display dan sambungkan ke iMac";
+"Connect and use the iMac as a second display" = "Sambungkan dan gunakan iMac sebagai layar kedua";
+"Sound Delay 10 ms later / earlier" = "Jeda Suara 10 ms lebih lambat / cepat";
+"Update Revive Display to %@" = "Perbarui Revive Display ke %@";
+"There isn't enough space on %@ for this update. Start macOS on it, open the newest \"Install Revive Display OS\" from revivedisplay.com, remove Revive Display there and install it again. After that, updates work every time." = "Ruang di %@ tidak cukup untuk pembaruan ini. Mulai macOS di sana, buka “Install Revive Display OS” terbaru dari revivedisplay.com, hapus Revive Display di situ dan instal lagi. Setelah itu, pembaruan selalu berfungsi.";
+"Unpacking %@…" = "Mengekstrak %@…";
+"Unpacking %@… %@" = "Mengekstrak %@… %@";
+"%@ didn't wake up. It needs an Ethernet cable and Wake for network access (System Settings ▸ Energy)." = "%@ tidak bangun. Perlu kabel Ethernet dan Bangunkan untuk akses jaringan (Pengaturan Sistem ▸ Energi).";
+"Back to HDMI." = "Kembali ke HDMI.";
+"Connected to %@. Press Command F1 to mirror your screen onto it." = "Tersambung ke %@. Tekan Command F1 untuk mencerminkan layar Anda ke sana.";
+"Enter Password" = "Masukkan Kata Sandi";
+"No signal from the iMac. Back to HDMI." = "Tidak ada sinyal dari iMac. Kembali ke HDMI.";
+"Nothing is shown on the iMac's screen. Back to HDMI." = "Tidak ada yang tampil di layar iMac. Kembali ke HDMI.";
+"to wake %@" = "untuk membangunkan %@";
+"Touch ID or Enter Password" = "Touch ID atau Masukkan Kata Sandi";
+"Waking %@" = "Membangunkan %@";
+"Waking…" = "Membangunkan…";
+"Updated to Revive Display %@." = "Diperbarui ke Revive Display %@.";
+
+/* MenuBar.swift */
+"Mouse on the iMac" = "Mouse di iMac";
+
+/* MenuBar.swift */
+"Tracking Speed" = "Kecepatan melacak";
+
+/* MenuBar.swift */
+"Scrolling Speed" = "Kecepatan Menggulir";
+
+/* MenuBar.swift */
+"Pointer Acceleration" = "Akselerasi Penunjuk";
+
+/* MenuBar.swift */
+"Natural Scrolling" = "Pengguliran alami";
+
+/* MenuBar.swift */
+"Swap Left and Right Buttons" = "Tukar Tombol Kiri dan Kanan";
+
+/* MenuBar.swift */
+"Standard Mouse Settings" = "Pengaturan Mouse Standar";
+"%@ is installing the update… %@" = "%@ sedang menginstal pembaruan… %@";
+"%@ is installing the update: about %@. This can take 15 minutes. So far: %@" = "%@ sedang menginstal pembaruan: sekitar %@. Ini bisa memakan waktu 15 menit. Sejauh ini: %@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable" = "%@ sedang digunakan oleh sebuah Mac yang tersambung dengan kabel";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable." = "%@ sedang digunakan oleh sebuah Mac yang tersambung dengan kabel.";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers" = "%@ hanya tersambung ke komputer yang dipasangkan";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers. This Mac is not paired. Use the Ethernet cable or Thunderbolt cable and choose Pair This Mac." = "%@ hanya tersambung ke komputer yang dipasangkan. Mac ini belum dipasangkan. Gunakan kabel Ethernet atau kabel Thunderbolt, lalu pilih “Pasangkan Mac Ini”.";
+
+/* MenuBar.swift */
+"%@ only connects with a cable" = "%@ hanya tersambung dengan kabel";
+
+/* MenuBar.swift */
+"%@ only connects with a cable. Use an Ethernet cable or a Thunderbolt cable." = "%@ hanya tersambung dengan kabel. Gunakan kabel Ethernet atau kabel Thunderbolt.";
+
+/* MenuBar.swift */
+"(this Mac)" = "(Mac ini)";
+
+/* MenuBar.swift */
+"Any computer on the same Wi-Fi or network as the iMac can connect to it, but only when no Mac is connected with a cable. Choose this if your Mac and iMac are not connected by a cable." = "Komputer mana pun di Wi-Fi atau jaringan yang sama dengan iMac dapat tersambung ke iMac, tetapi hanya jika tidak ada Mac yang tersambung dengan kabel. Pilih ini jika Mac dan iMac Anda tidak dihubungkan dengan kabel.";
+
+/* MenuBar.swift */
+"Anyone on my Wi-Fi" = "Siapa pun di Wi-Fi saya";
+
+/* MenuBar.swift */
+"Anyone on the Wi-Fi can connect only when no Mac is connected with a cable." = "Siapa pun di Wi-Fi dapat tersambung hanya jika tidak ada Mac yang tersambung dengan kabel.";
+
+/* MenuBar.swift */
+"Block Everything Else (Firewall)" = "Blokir Semua yang Lain (Firewall)";
+
+/* MenuBar.swift */
+"Choose Pair This Mac, then switch on Only Paired Computers." = "Pilih “Pasangkan Mac Ini”, lalu aktifkan “Hanya Komputer yang Dipasangkan”.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to change this." = "Sambungkan Mac ini ke iMac dengan kabel Ethernet atau kabel Thunderbolt untuk mengubah ini.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to pair it." = "Sambungkan Mac ini ke iMac dengan kabel Ethernet atau kabel Thunderbolt untuk memasangkannya.";
+
+/* MenuBar.swift */
+"Connection Security" = "Keamanan koneksi";
+
+/* MenuBar.swift */
+"Every computer on the list has to be paired again. Only paired computers is switched off." = "Setiap komputer dalam daftar harus dipasangkan lagi. “Hanya komputer yang dipasangkan” dinonaktifkan.";
+
+/* MenuBar.swift */
+"Extra protection (off by default)" = "Perlindungan tambahan (nonaktif secara default)";
+
+/* MenuBar.swift */
+"It can connect even when only paired computers are allowed." = "Mac ini tetap bisa tersambung meskipun hanya komputer yang dipasangkan yang diizinkan.";
+
+/* MenuBar.swift */
+"It can only connect again if you pair it again." = "Komputer ini hanya bisa tersambung lagi jika Anda memasangkannya lagi.";
+
+/* MenuBar.swift */
+"Off by default. Switch it on and this iMac talks only to the computers on this list." = "Nonaktif secara default. Jika diaktifkan, iMac ini hanya berkomunikasi dengan komputer dalam daftar ini.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, the iMac ignores every computer except a Mac plugged in with an Ethernet cable or a Thunderbolt cable. They can't even see it. AirPlay is off too. If you get locked out, hold Control, Option and P for 5 seconds on the iMac." = "Nonaktif secara default. Jika diaktifkan, iMac mengabaikan semua komputer kecuali Mac yang tersambung dengan kabel Ethernet atau kabel Thunderbolt. Komputer lain bahkan tidak bisa melihatnya. AirPlay juga nonaktif. Jika Anda terkunci dari iMac, tahan Control, Option, dan P selama 5 detik di iMac.";
+
+/* MenuBar.swift */
+"Only a Mac plugged into the iMac with an Ethernet cable or a Thunderbolt cable can connect. Nobody else on your Wi-Fi or network can see it." = "Hanya Mac yang dicolokkan ke iMac dengan kabel Ethernet atau kabel Thunderbolt yang bisa tersambung. Tidak ada orang lain di Wi-Fi atau jaringan Anda yang bisa melihatnya.";
+
+/* MenuBar.swift */
+"Only Paired Computers May Connect" = "Hanya Komputer yang Dipasangkan yang Boleh Tersambung";
+
+/* MenuBar.swift */
+"Only with a cable" = "Hanya dengan kabel";
+
+/* MenuBar.swift */
+"Pair This Mac" = "Pasangkan Mac Ini";
+
+/* MenuBar.swift */
+"Pair this Mac first" = "Pasangkan Mac ini dulu";
+
+/* MenuBar.swift */
+"Paired Computers" = "Komputer yang Dipasangkan";
+
+/* MenuBar.swift */
+"Plug this Mac into the iMac with an Ethernet cable or a Thunderbolt cable. To let Macs on your Wi-Fi connect, choose Anyone on my Wi-Fi in the iMac menu, under Connection Security." = "Sambungkan Mac ini ke iMac dengan kabel Ethernet atau kabel Thunderbolt. Agar Mac di Wi-Fi Anda bisa tersambung, pilih “Siapa pun di Wi-Fi saya” di menu iMac, di bawah “Keamanan koneksi”.";
+
+/* MenuBar.swift */
+"This Mac can't pair right now" = "Mac ini tidak bisa dipasangkan saat ini";
+
+/* MenuBar.swift */
+"This Mac is not paired. With an Ethernet cable or a Thunderbolt cable straight to the iMac, you can pair it now." = "Mac ini belum dipasangkan. Dengan kabel Ethernet atau kabel Thunderbolt langsung ke iMac, Anda bisa memasangkannya sekarang.";
+
+/* MenuBar.swift */
+"This Mac is paired with %@" = "Mac ini dipasangkan dengan %@";
+
+/* MenuBar.swift */
+"Unpair %@?" = "Batalkan pemasangan %@?";
+
+/* MenuBar.swift */
+"Unpair %@…" = "Batalkan Pemasangan %@…";
+
+/* MenuBar.swift */
+"Unpair all computers?" = "Batalkan pemasangan semua komputer?";
+
+/* MenuBar.swift */
+"Unpair All Computers…" = "Batalkan Pemasangan Semua Komputer…";
+
+/* MenuBar.swift */
+"Who can connect to your iMac?" = "Siapa yang bisa tersambung ke iMac Anda?";
+
+/* MenuBar.swift */
+"You can change this any time in the iMac menu, under Connection Security." = "Anda dapat mengubah ini kapan saja di menu iMac, di bawah “Keamanan koneksi”.";
+
+/* Password.swift */
+"OK" = "OKE";
+
+/* UpdatesFlow.swift */
+"%@ couldn't be reached. When it is connected, open Updates and update it there." = "%@ tidak dapat dijangkau. Setelah tersambung, buka Pembaruan dan perbarui di sana.";
+
+/* Encryption.swift */
+"%@ has a different key than before" = "%@ memiliki kunci keamanan yang berbeda dari sebelumnya";
+
+/* UpdatesFlow.swift */
+"%@ was not changed." = "%@ tidak diubah.";
+
+/* MenuBar.swift */
+"Connect at Login" = "Sambungkan saat Masuk";
+
+/* Encryption.swift */
+"Don't Connect" = "Jangan Sambungkan";
+
+/* Encryption.swift */
+"Encrypted" = "Terenkripsi";
+
+/* Encryption.swift */
+"Forget" = "Lupakan";
+
+/* MenuBar.swift */
+"Forget the Saved Key…" = "Lupakan Kunci Keamanan yang Tersimpan…";
+
+/* Encryption.swift */
+"Forget the saved key of %@?" = "Lupakan kunci keamanan %@ yang tersimpan?";
+
+/* MenuBar.swift */
+"No iMac is connected. Only Revive Display is updated." = "Tidak ada iMac yang tersambung. Hanya Revive Display yang diperbarui.";
+
+/* Encryption.swift */
+"Not connected. %@ used encryption before, and this Mac does not connect without it." = "Tidak tersambung. %@ pernah memakai enkripsi, dan Mac ini tidak tersambung tanpanya.";
+
+/* Encryption.swift */
+"Not connected. The key of %@ has changed." = "Tidak tersambung. Kunci keamanan %@ telah berubah.";
+
+/* Encryption.swift */
+"Not encrypted. %@ did not accept an encrypted connection." = "Tidak terenkripsi. %@ tidak menerima sambungan terenkripsi.";
+
+/* Encryption.swift */
+"Not encrypted. Please update the iMac." = "Tidak terenkripsi. Mohon perbarui iMac.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, Revive Display connects to your iMac by itself after you log in. When it is off, it waits until you press ⌘⌥F1 or choose Connect Now." = "Nonaktif secara default. Jika diaktifkan, Revive Display tersambung sendiri ke iMac Anda setelah Anda masuk. Jika dinonaktifkan, Revive Display menunggu sampai Anda menekan ⌘⌥F1 atau memilih Sambungkan Sekarang.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, a Mac plugged into this iMac with a Thunderbolt cable sees it as a plain display, 1920 × 1080, with no app on that Mac. When Revive Display connects, it takes over with the sharp picture. Works on the 27-inch iMac from late 2015." = "Nonaktif secara default. Jika diaktifkan, Mac yang dicolokkan ke iMac ini dengan kabel Thunderbolt melihatnya sebagai layar biasa, 1920 × 1080, tanpa app di Mac itu. Saat Revive Display tersambung, Revive Display mengambil alih dengan gambar yang tajam. Berfungsi pada iMac 27 inci dari akhir 2015.";
+
+/* Encryption.swift */
+"Saved key: %@. New key: %@." = "Kunci keamanan tersimpan: %@. Kunci keamanan baru: %@.";
+
+/* UpdatesFlow.swift */
+"Step 1 of 2: Revive Display app" = "Langkah 1 dari 2: app Revive Display";
+
+/* UpdatesFlow.swift */
+"Step 2 of 2: %@" = "Langkah 2 dari 2: %@";
+
+/* Encryption.swift */
+"The next connection saves the key that %@ shows then. Do this after the iMac was installed again." = "Sambungan berikutnya menyimpan kunci keamanan yang ditampilkan %@ saat itu. Lakukan ini setelah iMac diinstal ulang.";
+
+/* MenuBar.swift */
+"This Mac remembers the key of every iMac it connects to, and does not connect to an iMac that shows another one." = "Mac ini mengingat kunci keamanan setiap iMac yang disambungkan dengannya, dan tidak tersambung ke iMac yang menampilkan kunci lain.";
+
+/* Encryption.swift */
+"This happens when the iMac was installed again. It can also mean another computer is pretending to be %@. This Mac did not connect." = "Ini terjadi saat iMac diinstal ulang. Ini juga bisa berarti komputer lain berpura-pura menjadi %@. Mac ini tidak tersambung.";
+
+/* MenuBar.swift */
+"Thunderbolt Display" = "Layar Thunderbolt";
+
+/* Encryption.swift */
+"Trust the New Key" = "Percayai Kunci Keamanan Baru";
+
+/* MenuBar.swift */
+"Try Again" = "Coba Lagi";
+
+/* MenuBar.swift */
+"Update Now" = "Perbarui Sekarang";
+"Drives, camera and microphones need a Thunderbolt or Ethernet cable straight to the iMac" = "Drive, kamera, dan mikrofon memerlukan kabel Thunderbolt atau kabel Ethernet yang langsung ke iMac";
+"Show Connection Messages" = "Tampilkan Pesan Koneksi";
+
+/* MenuBar.swift */
+"Restart this Mac to finish the camera update" = "Mulai ulang Mac ini untuk menyelesaikan pembaruan kamera";

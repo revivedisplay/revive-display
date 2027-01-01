@@ -1,0 +1,23 @@
+# iMac1 (2017) as the Mac's Thunderbolt display, started by itself when iMac1 starts. Installed by display-imac1.sh install.
+# Off: display-imac1.sh off (the file /var/lib/revive-tb/off). The driver is built for one kernel.
+[Unit]
+Description=Revive Display: iMac1 as a Mac's Thunderbolt display (tb-display-imac1.py)
+After=revive-display.service revive-thunderbolt-power.service network.target
+ConditionPathExists=/var/lib/revive-tb/tb-screen.ko
+ConditionPathExists=!/var/lib/revive-tb/off
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+EnvironmentFile=-/var/lib/revive-tb/imac1.env
+ExecStart=/usr/bin/python3 /var/lib/revive-tb/tb-display-imac1.py
+# never leave the hold on iMac1's own picture session behind (tb-display-imac1.py, hold())
+ExecStopPost=-/bin/rm -f /run/revive-tb/hold
+KillMode=mixed
+TimeoutStopSec=120
+Restart=on-failure
+RestartSec=10
+RestartPreventExitStatus=2 3
+
+[Install]
+WantedBy=multi-user.target

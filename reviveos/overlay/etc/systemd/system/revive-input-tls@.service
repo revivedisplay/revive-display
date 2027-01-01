@@ -1,0 +1,9 @@
+[Unit]
+Description=Keyboard and mouse to the Mac, encrypted (%i)
+
+[Service]
+# as revive-input@.service (the checks there are the --pre lines here), behind revive-tls
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+ExecStart=/usr/lib/reviveos/revive-tls --child-stdout socket --pre "/usr/lib/reviveos/revive-auth wait-allowed" --pre-ignore "/usr/bin/pkill -x revive-input" -- /usr/local/bin/revive-input

@@ -1,0 +1,32 @@
+#!/bin/bash
+# revive-firstboot: the first start of Revive Display after the installer ("Install Revive Display") wrote it onto the iMac's internal disk
+# from macOS. Runs only when the installer's marker /setup/reviveos/firstboot is there, then removes it:
+#   - the system partition grows to its full size (the installer writes a small file system);
+#   - revive-finish-install: own partitions in fstab, slim boot package, start file with the revive picture,
+#     Revive Display first in the firmware's start-up list (old settings saved on REVIVE OS for revive-uninstall).
+set -euo pipefail
+ROOTP=$(findmnt -no SOURCE /)
+DISK=/dev/$(lsblk -no PKNAME "$ROOTP")
+BOOTP=$(lsblk -lnpo NAME,LABEL "$DISK" | awk '{n=$1; $1=""; sub(/^ +/,""); if ($0=="REVIVE OS") {print n; exit}}')
+[ -b "${BOOTP:-}" ] || exit 0                       # not an installed system (USB stick): nothing to do
+mountpoint -q /setup || mount "$BOOTP" /setup
+if [ ! -f /setup/reviveos/firstboot ]; then
+    # A stick or external drive set up on another kind of iMac: its start files carry that iMac's settings (a 5K iMac's
+    # split a 4K iMac's picture; a 4K iMac's give a 5K iMac no 5K). Make this iMac's, then start again with them.
+    MADE=/setup/reviveos/made-for
+    NOW=$(/usr/lib/reviveos/revive-model --made-for 2>/dev/null) || exit 0
+    [ -s "$MADE" ] && [ "$(cat "$MADE")" != "$NOW" ] || exit 0
+    echo "these start files were made for another iMac ($(cat "$MADE")); this is $NOW: making this iMac's"
+    /usr/lib/reviveos/revive-finish-install --root / --boot /setup --disk "$DISK" --rootpart "$ROOTP" --bootpart "$BOOTP"
+    sync
+    if [ "$(cat "$MADE" 2>/dev/null)" = "$NOW" ]; then echo "done: starting again with them"; systemctl --no-block reboot; fi
+    exit 0
+fi
+echo "first start after the macOS installer: finishing the install on $DISK"
+resize2fs "$ROOTP"
+/usr/lib/reviveos/revive-finish-install --root / --boot /setup --disk "$DISK" --rootpart "$ROOTP" --bootpart "$BOOTP"
+# a new install starts with "Only with a cable" (Who Can Connect); an existing choice stays
+[ -e /etc/reviveos/network-visible ] || { mkdir -p /etc/reviveos; echo off > /etc/reviveos/network-visible; }
+rm -f /setup/reviveos/firstboot
+sync
+echo "done: Revive Display now starts by itself"

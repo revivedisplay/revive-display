@@ -1,0 +1,20 @@
+#!/bin/sh
+# FaceTime camera feed for the Mac camera driver: JPEG frames back to back on stdout (the TCP socket).
+# The iMac's own camera, by name (not a capture stick).
+# Only to a Mac on a direct Thunderbolt or Ethernet cable (Mike, 2026-12-24; the feed is not encrypted): anyone else gets
+# a connection that closes at once, and the camera never switches on.
+if ! "${REVIVE_DIRECT_LINK_BIN:-/usr/lib/reviveos/revive-direct-link}" "${REMOTE_ADDR:-}"; then
+    echo "camera feed refused: ${REMOTE_ADDR:-?} is not on a direct cable" >&2
+    exit 0
+fi
+dev=/dev/video0
+for d in /dev/video*; do
+    info=$(v4l2-ctl -d "$d" --info 2>/dev/null)
+    echo "$info" | grep -q "Video Capture" || continue
+    echo "$info" | grep -qiE "FaceTime|iSight" && { dev=$d; break; }
+done
+echo "camera feed from $dev to ${REMOTE_ADDR:-?}" >&2
+# leaky one-frame queue: if the link is busy (Wi-Fi), older frames are dropped instead of queued: the picture
+# stays live (no growing lag), it just gets fewer frames per second.
+exec gst-launch-1.0 -q v4l2src device="$dev" ! image/jpeg,width=1280,height=720 ! jpegparse \
+    ! queue max-size-buffers=1 max-size-bytes=0 max-size-time=0 leaky=downstream ! fdsink fd=1 sync=false

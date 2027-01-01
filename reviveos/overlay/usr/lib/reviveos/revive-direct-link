@@ -1,0 +1,32 @@
+#!/bin/sh
+# revive-direct-link <address>: exit 0 if this address is a Mac on a DIRECT Thunderbolt or Ethernet cable, and nothing else:
+# the iMac checks this itself (docs/plan-network-opt-in.md, "Opening it only works over a direct cable"), the app's word
+# counts for nothing. Used to allow pairing a computer and, later, switching "Visible on the Network" on.
+#   Thunderbolt: the link is thunderbolt*.
+#   Ethernet: the link is en*/eth*, no router answered there (no default route and no DHCP lease on it), and exactly one
+#             other computer is on it.
+#   revive-direct-link --dev <interface>   the same question about a whole link (used by revive-firewall)
+# Also the gate for what is not encrypted (Mike, 2026-12-24): the drives (revive-disk-allow, revive-control "disks"),
+# the camera (revive-camera-feed, revive-av) and the microphones (revive-audiod) go only to a Mac for which this says yes.
+if [ "$1" = "--dev" ]; then dev=$2; else
+a=${1%%%*}; a=${a#::ffff:}
+case "$a" in ''|*[!0-9a-fA-F:.]*) exit 1 ;; esac
+# An address of the kind every link has (fe80::...) comes with the link it arrived on ("fe80::1%thunderbolt0", from the
+# kernel through systemd's REMOTE_ADDR): that link counts. Without it "ip route get" answers with whichever link is first,
+# and a Mac on the Thunderbolt cable was taken for one on the Ethernet (2026-12-24).
+dev=""
+case "$1" in fe80:*%*|FE80:*%*) s=${1##*%}; case "$s" in *[!A-Za-z0-9_.-]*|'') ;; *) [ -e "${REVIVE_SYS_NET:-/sys/class/net}/$s" ] && dev=$s ;; esac ;; esac
+[ -n "$dev" ] || dev=$(ip -o route get "$a" 2>/dev/null | sed -n 's/.* dev \([^ ]*\).*/\1/p' | head -n1)
+[ -n "$dev" ] || dev=$(ip neigh show to "$a" 2>/dev/null | sed -n 's/.* dev \([^ ]*\).*/\1/p' | head -n1)
+fi
+case "$dev" in
+    thunderbolt*) exit 0 ;;
+    en*|eth*)
+        ip route show default 2>/dev/null | grep -q " dev $dev " && exit 1
+        ip -6 route show default dev "$dev" 2>/dev/null | grep -q . && exit 1
+        idx=$(cat "/sys/class/net/$dev/ifindex" 2>/dev/null)
+        [ -n "$idx" ] && [ -s "/run/systemd/netif/leases/$idx" ] && exit 1
+        n=$(ip neigh show dev "$dev" 2>/dev/null | grep -v FAILED | grep -v '^fe80::.* router' | awk '{print $5}' | sort -u | grep -c .)
+        [ "$n" -le 1 ] ;;
+    *) exit 1 ;;
+esac

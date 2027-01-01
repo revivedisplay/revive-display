@@ -1,0 +1,33 @@
+[Unit]
+Description=iMac speakers and microphones for the Mac audio driver (revive-audiod, UDP 47801)
+# Runs on its own (not inside the display session), so sound keeps going while Revive Display uses the
+# direct output. Needs user revive's PipeWire (user manager kept running by linger, see setup-image.sh).
+After=user@1000.service network.target revive-sound.service
+Wants=user@1000.service
+
+[Service]
+# a sound program stuck on its devices (the sound server restarted under it) must not hold up a restart for 90 s
+TimeoutStopSec=5
+User=revive
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+# Sound delay (ms) so it lines up with the Revive Display picture (measured ~45 ms, 2026-12-12):
+# /etc/reviveos/audio.conf LATENCY_MS=…
+Environment=LATENCY_MS=45
+Environment=MIC_DELAY_MS=0
+EnvironmentFile=-/etc/reviveos/audio.conf
+# the iMac's name (revive-name); "iMac" until one is set
+Environment=REVIVE_NAME=iMac
+EnvironmentFile=-/etc/reviveos/name.env
+# The iMac's speakers at the level of the menu's Volume slider (revive-setting volume, default 100 %). Never PipeWire's
+# own default for a new device (40 %): the Mac could only ever reach 40 % of the iMac's speakers.
+ExecStartPre=-+/usr/local/sbin/revive-setting volume apply
+# …and never left muted (a mute saved by WirePlumber, e.g. from a headphone test, silenced the 2017's speakers)
+# Not when the user switched the speakers off (Sound & Camera ▸ Speakers): this line used to switch them back on at
+# every connection.
+ExecStartPre=-/bin/sh -c 'grep -q "^speakers=off" /etc/reviveos/settings 2>/dev/null || /usr/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ 0'
+ExecStart=/usr/local/bin/revive-audiod --name "${REVIVE_NAME}" --latency-ms ${LATENCY_MS} --mic-delay-ms ${MIC_DELAY_MS}
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

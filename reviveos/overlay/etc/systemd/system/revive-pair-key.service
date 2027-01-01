@@ -1,0 +1,10 @@
+[Unit]
+Description=Hold Control + Option + P for 5 s on the iMac's keyboard: only paired computers off, pairing window open
+
+[Service]
+ExecStart=/usr/lib/reviveos/revive-pair-key
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+#!/bin/sh
+# revive-netvisible: "Visible on the Network" (docs/plan-network-opt-in.md items 1-3, docs/plan-pairing.md).
+#   revive-netvisible status        prints yes or no
+#   revive-netvisible on <address>  yes, but only if <address> is a Mac on a direct Thunderbolt or Ethernet cable
+#                                   (revive-direct-link): the iMac checks this itself, the app's word counts for nothing
+#   revive-netvisible off           no, from anywhere
+# File: /etc/reviveos/network-visible holds "on" or "off". NO FILE = visible, as every iMac up to now: an update never
+# cuts an iMac off from its network. A new image can ship the file with "off" once Mike has decided that (open question).
+# Wi-Fi means: any computer on the network, but only while no Mac is connected with a cable (revive-cable-busy,
+# asked by revive-control when a Mac connects).
+# This script only keeps the setting. What closes the services on a router network when it says "no" is a firewall
+# step that is not built yet (see the plan: needs nftables in the image, and a test on real iMacs).
+F=${REVIVE_NETVISIBLE_FILE:-/etc/reviveos/network-visible}
+case "$1" in
+    status) if [ "$(cat "$F" 2>/dev/null)" = off ]; then echo no; else echo yes; fi ;;
+    on)
+        # Already visible as before (no file): choosing it only records the choice, nothing opens, so a Mac on Wi-Fi
+        # may say so (the one-time question "Who can connect to your iMac?"). Opening what was closed needs the cable.
+        if [ -e "$F" ]; then
+            "${REVIVE_DIRECT_LINK_BIN:-/usr/lib/reviveos/revive-direct-link}" "$2" || { echo refused; exit 1; }
+        fi
+        mkdir -p "$(dirname "$F")"; echo on > "$F"; echo yes ;;
+    off) mkdir -p "$(dirname "$F")"; echo off > "$F"; echo no ;;
+    *) echo "usage: revive-netvisible status|on <address>|off" >&2; exit 2 ;;
+esac

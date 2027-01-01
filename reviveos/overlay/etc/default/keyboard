@@ -1,0 +1,6 @@
+# Apple keyboard, UK English (Mac layout) for the text console (console-setup) and as the default elsewhere.
+XKBMODEL="pc105"
+XKBLAYOUT="gb"
+XKBVARIANT="mac"
+XKBOPTIONS="numpad:mac"
+BACKSPACE="guess"

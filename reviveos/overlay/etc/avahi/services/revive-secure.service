@@ -1,0 +1,19 @@
+<?xml version="1.0" standalone='no'?>
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+<!-- The encrypted twins of the picture and settings services in revive-display.service (docs/plan-encryption.md).
+     Only Mac apps with encryption look for these two types, so older apps and Windows never see them and use the plain
+     ones. Same name as the plain services (revive-name keeps both), TLS 1.3 on the plain port plus one.
+     revive-announce adds the Thunderbolt generation and this iMac's id (from its key) and removes this file when the
+     iMac has no key. Not copied into the older service names (revive-old-names). -->
+<service-group>
+  <name>iMac</name>
+  <service>
+    <type>_revivedisplays._tcp</type>
+    <port>47811</port>
+    <txt-record>v=1</txt-record>
+  </service>
+  <service>
+    <type>_revivecontrols._tcp</type>
+    <port>47841</port>
+  </service>
+</service-group>

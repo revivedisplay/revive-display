@@ -1,0 +1,9 @@
+# Revive Disk: drives passed through unchanged to the connected Mac (revive-disk@.service), which mounts and writes
+# them itself (APFS, HFS+, exFAT…). Revive Display never mounts them, so there is only ever one writer.
+#   - whole USB and FireWire drives;
+#   - the iMac's own internal disks (e.g. its hard disk), whole, except the disk Revive Display runs from;
+#   - on the disk Revive Display runs from: only its macOS partitions (APFS / HFS+), never Revive Display's own.
+# revive-disk decides the last two (it knows which disk Revive Display runs from) and skips everything else.
+ACTION=="add", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", SUBSYSTEMS=="usb|firewire", TAG+="systemd", ENV{SYSTEMD_WANTS}+="revive-disk@%k.service"
+ACTION=="add", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd*|nvme*", ENV{ID_BUS}=="ata|nvme", TAG+="systemd", ENV{SYSTEMD_WANTS}+="revive-disk@%k.service"
+ACTION=="add", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", ENV{ID_FS_TYPE}=="apfs|hfsplus", ENV{ID_BUS}=="ata|nvme", TAG+="systemd", ENV{SYSTEMD_WANTS}+="revive-disk@%k.service"

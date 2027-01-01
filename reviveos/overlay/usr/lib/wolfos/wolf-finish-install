@@ -1,0 +1,54 @@
+#!/bin/bash
+# Stand-in for the updater of Revive Display 0.67 and older (docs/rename-migration.md). That updater wants this file in
+# the new system and runs it once the new files are in place, while the old system is still running:
+#   1. this iMac's settings move to the new folder, and its name and language go into the new files;
+#   2. the old programs come back from the updater's own backup: it deletes everything the new system doesn't have, and
+#      the old system still needs them until the restart (connections from the Mac, "Restart Now", the camera switch);
+#   3. the new boot package and start file, as after every update.
+# revive-migrate removes all of it, and this file, at the next start.
+set -euo pipefail
+OLD=/etc/wolfos NEW=/etc/reviveos BK=/var/backups/wolfos-previous.tar U=wolf
+B=/setup; a=("$@"); for ((i = 0; i < ${#a[@]}; i++)); do [ "${a[i]}" = --boot ] && B=${a[i+1]}; done
+
+if [ -d "$OLD" ]; then
+    mkdir -p "$NEW"; v=$(cat "$NEW/version" 2>/dev/null || true)
+    cp -a "$OLD/." "$NEW/"                       # this iMac's own settings win, as with every update …
+    [ -n "$v" ] && echo "$v" > "$NEW/version"     # … only the version is the new system's
+    rm -f "$NEW/name.env"                        # written again by revive-name
+    # until the restart the old programs go on using the old folder: from here on it is the new one, so a password or
+    # name changed in between isn't lost
+    rm -rf "$OLD" && ln -s "$NEW" "$OLD"
+fi
+mkdir -p /var/lib/systemd/linger && touch /var/lib/systemd/linger/revive   # the updater doesn't touch /var/lib/systemd
+if [ -s "$NEW/name" ]; then /usr/local/sbin/revive-name "$(cat "$NEW/name")" >/dev/null 2>&1 || true; fi
+if [ -s "$NEW/language" ]; then /usr/local/sbin/revive-language "$(cat "$NEW/language")" >/dev/null 2>&1 || true; fi
+
+# the drives: the new sharing settings (in use at once) read the list of allowed Macs here, the old programs write it there
+[ -e /run/reviveos ] || ln -s /run/wolfos /run/reviveos
+if [ -s "$NEW/name" ]; then echo "WOLF_NAME=$(cat "$NEW/name")" >> "$NEW/name.env"; fi     # the old services' own spelling
+
+# the old system's own announcement comes back below: two under the same names would get this iMac renamed "… #2"
+rm -f /etc/avahi/services/old-names.service
+
+if [ -f "$BK" ]; then
+    # not the *.wants links (nothing old may start at the next start) and no udev rules (the new ones are there)
+    tar -C / --numeric-owner --wildcards --keep-old-files --exclude='*.wants/*' --exclude='./var/lib/wolfos/update*' -xpf "$BK" \
+        './usr/lib/wolfos/*' './usr/share/wolfos/*' './usr/local/bin/wolf-*' './usr/local/sbin/wolf-*' \
+        './etc/systemd/system/wolf-*' './etc/avahi/services/wolf-*' './var/lib/wolfos/*' >/dev/null 2>&1 || true
+    if ! id "$U" >/dev/null 2>&1 && id revive >/dev/null 2>&1; then     # the old services run as this user: same number
+        n=$(id -u revive)
+        echo "$U:x:$n:$n::/home/$U:/usr/sbin/nologin" >> /etc/passwd
+        echo "$U:!:1::::::" >> /etc/shadow
+        echo "$U:x:$n:" >> /etc/group
+        for g in video audio input render; do sed -i -E "s/^($g:[^:]*:[^:]*:.*[^:])$/\1,$U/; s/^($g:[^:]*:[^:]*:)$/\1$U/" /etc/group; done
+    fi
+fi
+
+# Room for the new start files next to the old ones (which stay until the new ones have started once)
+need=$(( $(du -sk "$B/wolfos" "$B/EFI/Linux" 2>/dev/null | awk '{s += $1} END {print s + 0}') * 5 / 4 + 20480 ))
+if [ "$(df -Pk "$B" | awk 'NR==2 {print $4}')" -lt "$need" ]; then rm -rf "$B/wolfos"; fi   # its start file (one piece) stays
+/usr/lib/reviveos/revive-finish-install "$@"
+
+# The firmware's own note of what to start (written by the USB stick) may name an old entry: loader.conf decides now
+V=/sys/firmware/efi/efivars/LoaderEntryDefault-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
+if [ -f "$V" ] && cat "$V" | tail -c +5 | tr -d '\0' | grep -q '^wolfos'; then chattr -i "$V" 2>/dev/null || true; rm -f "$V" || true; fi

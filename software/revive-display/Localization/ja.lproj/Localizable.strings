@@ -1,0 +1,835 @@
+/* Revive Display: 日本語. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* MenuBar.swift */
+"%@ brightness" = "%@ の明るさ";
+
+/* MenuBar.swift */
+"%@ can't pick macOS by itself" = "%@ は自分で macOS を選択できません";
+
+/* MenuBar.swift */
+"%@ couldn't join the Wi-Fi" = "%@ は Wi-Fi に接続できませんでした";
+
+/* MenuBar.swift */
+"%@ didn't answer about the Wi-Fi" = "%@ から Wi-Fi についての応答がありませんでした";
+
+/* MenuBar.swift */
+"%@ didn't take the change" = "%@ は変更を受け付けませんでした";
+
+/* MenuBar.swift */
+"%@ has no password now" = "%@ のパスワードを解除しました";
+
+/* MenuBar.swift */
+"%@ is on Wi-Fi" = "%@ は Wi-Fi に接続しています";
+
+/* MenuBar.swift */
+"%@ needs a Revive Display update for AirPlay passwords" = "AirPlay パスワードを使うには、%@ の Revive Display をアップデートする必要があります";
+
+/* MenuBar.swift */
+"%@ needs its password. Type it and press Return." = "%@ のパスワードが必要です。入力して Return キーを押してください。";
+
+/* MenuBar.swift */
+"%@ starts macOS and stops being a display. To come back: restart it and hold Option, then pick Revive Display." = "%@ は macOS を起動し、ディスプレイとしての動作を終了します。戻るには、Option キーを押したまま再起動し、Revive Display を選んでください。";
+
+/* MenuBar.swift */
+"%@ starts macOS once and stops being a display. Restart it again from macOS to come back to Revive Display." = "%@ は macOS を一度だけ起動し、ディスプレイとしての動作を終了します。Revive Display に戻るには、macOS からもう一度再起動してください。";
+
+/* MenuBar.swift */
+"%@'s password is set" = "%@ のパスワードを設定しました";
+
+/* MenuBar.swift */
+"%@: not connected" = "%@：未接続";
+
+/* MenuBar.swift */
+"%@\n\nRevive Display must be in Applications for this." = "%@\n\nこの操作には、Revive Display が「アプリケーション」フォルダに入っている必要があります。";
+
+/* MenuBar.swift */
+"About 3.5 GB is downloaded and sent to %@. Its name, password, Wi-Fi and settings are kept, and the update can be undone. The picture keeps working until you restart it." = "約 3.5 GB をダウンロードして %@ に送信します。名前、パスワード、Wi-Fi、設定はそのまま保持され、アップデートは取り消せます。再起動するまで、映像はそのまま表示されます。";
+
+/* MenuBar.swift */
+"Address %@. AirPlay and Revive Display now work over Wi-Fi too." = "アドレス %@。AirPlay と Revive Display が Wi-Fi でも使えるようになりました。";
+
+/* MenuBar.swift */
+"AirPlay" = "AirPlay";
+
+/* MenuBar.swift */
+"AirPlay code saved" = "AirPlay コードを保存しました";
+
+/* MenuBar.swift */
+"AirPlay to %@ restarts once to use it." = "反映するため、%@ の AirPlay が一度再起動します。";
+
+/* MenuBar.swift */
+"Buy Me a Coffee…" = "Buy Me a Coffee…";
+
+/* MenuBar.swift */
+"Camera" = "カメラ";
+"Allow the iMac's Camera…" = "iMacのカメラを許可…";
+
+/* MenuBar.swift */
+"Cancel" = "キャンセル";
+
+/* MenuBar.swift */
+"Change AirPlay Code…" = "AirPlay コードを変更…";
+
+/* MenuBar.swift */
+"Change AirPlay Password…" = "AirPlay パスワードを変更…";
+
+/* MenuBar.swift */
+"Change iMac Password…" = "iMac のパスワードを変更…";
+
+/* MenuBar.swift */
+"Check Automatically" = "自動的に確認";
+
+/* MenuBar.swift */
+"Check Now" = "今すぐ確認";
+
+/* MenuBar.swift */
+"Clamshell Mode" = "クラムシェルモード";
+
+/* MenuBar.swift */
+"Connect Now" = "今すぐ接続";
+
+/* MenuBar.swift */
+"Connection" = "接続";
+
+/* MenuBar.swift */
+"Couldn't change Open at Login" = "「ログイン時に開く」を変更できませんでした";
+
+/* MenuBar.swift */
+"Drives" = "ドライブ";
+
+/* MenuBar.swift */
+"Follows VoiceOver: ⌘F5 off also turns this off" = "VoiceOver に連動：⌘F5 で VoiceOver をオフにすると、これもオフになります";
+
+/* MenuBar.swift */
+"iMac" = "iMac";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: %@…" = "iMac の Wi-Fi：%@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: joining %@…" = "iMac の Wi-Fi：%@ に接続中…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: looking for networks…" = "iMac の Wi-Fi：ネットワークを検索中…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi…" = "iMac の Wi-Fi…";
+
+/* MenuBar.swift */
+"Look at iMac Wi-Fi in this menu in a minute: it shows the network the iMac is on." = "しばらくしてから、このメニューの「iMac の Wi-Fi」を見てください。iMac が接続しているネットワークが表示されます。";
+
+/* MenuBar.swift */
+"Looking for the iMac…" = "iMac を探しています…";
+
+/* MenuBar.swift */
+"Microphones" = "マイク";
+
+/* MenuBar.swift */
+"Mirror displays on/off (macOS)" = "ディスプレイのミラーリングのオン/オフ（macOS）";
+
+/* MenuBar.swift */
+"No drives on the iMac" = "iMac にドライブがありません";
+
+/* MenuBar.swift */
+"Not connected to %@ yet" = "%@ にはまだ接続していません";
+
+/* MenuBar.swift */
+"Open at Login" = "ログイン時に開く";
+
+/* MenuBar.swift */
+"Open Releases Page" = "リリースページを開く";
+
+/* MenuBar.swift */
+"Open the iMac's Drives on This Mac" = "iMac のドライブをこの Mac で開く";
+
+/* MenuBar.swift */
+"Other Macs need it to use %@. This Mac keeps it in its Keychain." = "ほかの Mac が %@ を使うにはこのパスワードが必要です。この Mac ではキーチェーンに保存されます。";
+
+/* MenuBar.swift */
+"Quit Revive Display" = "Revive Display を終了";
+
+/* MenuBar.swift */
+"Rename" = "名前を変更";
+
+/* MenuBar.swift */
+"Rename %@" = "%@ の名前を変更";
+
+/* MenuBar.swift */
+"Rename %@…" = "%@ の名前を変更…";
+
+/* MenuBar.swift */
+"Rename iMac…" = "iMac の名前を変更…";
+
+/* MenuBar.swift */
+"Restart" = "再起動";
+
+/* MenuBar.swift */
+"Restart %@ into macOS?" = "%@ を macOS で再起動しますか？";
+
+/* MenuBar.swift */
+"Restart iMac into macOS…" = "iMac を macOS で再起動…";
+
+/* MenuBar.swift */
+"Restart the iMac and hold the Option key, then pick macOS." = "Option キーを押したまま iMac を再起動し、macOS を選んでください。";
+
+/* MenuBar.swift */
+"Revive Display: %@" = "Revive Display：%@";
+
+/* MenuBar.swift */
+"Send Logs To Dev…" = "ログを開発者に送信…";
+
+/* MenuBar.swift */
+"Set AirPlay Code…" = "AirPlay コードを設定…";
+
+/* MenuBar.swift */
+"Set AirPlay Password…" = "AirPlay パスワードを設定…";
+
+/* MenuBar.swift */
+"Set iMac Password…" = "iMac のパスワードを設定…";
+
+/* MenuBar.swift */
+"Shortcuts" = "ショートカット";
+
+/* MenuBar.swift */
+"Show in Dock" = "Dock に表示";
+
+/* MenuBar.swift */
+"Sleep iMac Display" = "iMac のディスプレイをスリープ";
+
+/* MenuBar.swift */
+"Sound & Camera" = "サウンドとカメラ";
+
+/* MenuBar.swift */
+"Speakers" = "スピーカー";
+
+/* MenuBar.swift */
+"Spoken Guidance" = "音声ガイド";
+
+/* MenuBar.swift */
+"Spoken guidance on." = "音声ガイドをオンにしました。";
+
+/* MenuBar.swift */
+"Standby · ⌘⌥F1 connects" = "スタンバイ · ⌘⌥F1 で接続";
+
+/* MenuBar.swift */
+"Start Revive Display Automatically" = "Revive Display を自動的に起動";
+
+/* MenuBar.swift */
+"The Mac keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse). Asks for an administrator password; switched off again when Revive Display stops." = "Mac は蓋を閉じたまま動作し続け、iMac の画面に表示されます（iMac のキーボードとマウスを使います）。管理者パスワードの入力を求められます。Revive Display を停止すると、再びオフになります。";
+
+/* MenuBar.swift */
+"The new name shows for AirPlay, Revive Display, the camera, the sound device and the drives." = "新しい名前は、AirPlay、Revive Display、カメラ、サウンドデバイス、ドライブに表示されます。";
+
+/* MenuBar.swift */
+"Uninstall Revive Display…" = "Revive Display をアンインストール…";
+
+/* MenuBar.swift */
+"Until then, use an AirPlay code (4 digits)." = "それまでは、AirPlay コード（4 桁の数字）を使ってください。";
+
+/* MenuBar.swift */
+"Update" = "アップデート";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@?" = "%@ を Revive Display %@ にアップデートしますか？";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@…" = "%@ を Revive Display %@ にアップデート…";
+
+/* MenuBar.swift */
+"Update Revive Display to %@…" = "Revive Display を %@ にアップデート…";
+
+/* MenuBar.swift */
+"Updates" = "アップデート";
+
+/* MenuBar.swift */
+"Updates (available)" = "アップデート（あり）";
+
+/* MenuBar.swift */
+"VoiceOver on/off (macOS)" = "VoiceOver のオン/オフ（macOS）";
+
+/* MenuBar.swift */
+"Wake iMac Display" = "iMac のディスプレイをスリープ解除";
+
+/* MenuBar.swift */
+"Wrong password. Type the password for %@ again and press Return." = "パスワードが違います。%@ のパスワードをもう一度入力して Return キーを押してください。";
+
+/* Password.swift */
+"%@ has a Revive Display password" = "%@ には Revive Display のパスワードが設定されています";
+
+/* Password.swift */
+"%@ joins this network by itself from now on. The password is kept on %@ only." = "%@ は今後、このネットワークに自動で接続します。パスワードは %@ にのみ保存されます。";
+
+/* Password.swift */
+"4 digits. An iPhone, iPad or Mac asks for it the first time it uses AirPlay to %@, then remembers it. Leave empty for no code." = "4 桁の数字です。iPhone、iPad、Mac が初めて %@ に AirPlay で接続するときに入力を求められ、以後は記憶されます。コードを使わない場合は空欄のままにしてください。";
+
+/* Password.swift */
+"AirPlay code for %@" = "%@ の AirPlay コード";
+
+/* Password.swift */
+"AirPlay password for %@" = "%@ の AirPlay パスワード";
+
+/* Password.swift */
+"Change" = "変更";
+
+/* Password.swift */
+"Change %@'s password" = "%@ のパスワードを変更";
+
+/* Password.swift */
+"Connect" = "接続";
+
+/* Password.swift */
+"Enter it to use %@ as a display. It's kept in your Keychain, so this Mac asks only once." = "%@ をディスプレイとして使うには、このパスワードを入力してください。キーチェーンに保存されるので、この Mac で尋ねられるのは一度だけです。";
+
+/* Password.swift */
+"iPhones, iPads and Macs ask for it the first time they use AirPlay to %@. Leave both fields empty for no password." = "iPhone、iPad、Mac は、初めて %@ に AirPlay で接続するときにこのパスワードを求めます。パスワードを使わない場合は、両方の欄を空欄のままにしてください。";
+
+/* Password.swift */
+"Join" = "接続";
+
+/* Password.swift */
+"Network name" = "ネットワーク名";
+
+/* Password.swift */
+"New password" = "新しいパスワード";
+
+/* Password.swift */
+"No networks found" = "ネットワークが見つかりません";
+
+/* Password.swift */
+"Only Macs that know it can use %@ as a display and open its drives. Leave both fields empty for no password." = "パスワードを知っている Mac だけが、%@ をディスプレイとして使ったり、そのドライブを開いたりできます。パスワードを使わない場合は、両方の欄を空欄のままにしてください。";
+
+/* Password.swift */
+"Other…" = "その他…";
+
+/* Password.swift */
+"Password" = "パスワード";
+
+/* Password.swift */
+"Set" = "設定";
+
+/* Password.swift */
+"Set a password for %@" = "%@ のパスワードを設定";
+
+/* Password.swift */
+"Show password" = "パスワードを表示";
+
+/* Password.swift */
+"The AirPlay code must be 4 digits" = "AirPlay コードは 4 桁の数字にしてください";
+
+/* Password.swift */
+"The two passwords are different" = "2 つのパスワードが一致しません";
+
+/* Password.swift */
+"Type it again" = "もう一度入力";
+
+/* Password.swift */
+"Wi-Fi for %@" = "%@ の Wi-Fi";
+
+/* Password.swift */
+"Wi-Fi password" = "Wi-Fi パスワード";
+
+/* Password.swift */
+"Wi-Fi password (empty for an open network)" = "Wi-Fi パスワード（オープンネットワークの場合は空欄）";
+
+/* Password.swift */
+"Wrong password for %@" = "%@ のパスワードが違います";
+
+/* SendLogs.swift */
+"Couldn't send the logs" = "ログを送信できませんでした";
+
+/* SendLogs.swift */
+"Logs sent. Thank you!" = "ログを送信しました。ありがとうございます！";
+
+/* SendLogs.swift */
+"Send" = "送信";
+
+/* SendLogs.swift */
+"Send logs to the developer?" = "ログを開発者に送信しますか？";
+
+/* SendLogs.swift */
+"The developer will look into it." = "開発者が調査します。";
+
+/* SendLogs.swift */
+"The file \"%@\" is selected in Finder." = "ファイル「%@」が Finder で選択されています。";
+
+/* SendLogs.swift */
+"The logs couldn't be collected." = "ログを収集できませんでした。";
+
+/* SendLogs.swift */
+"The server answered %@." = "サーバの応答：%@。";
+
+/* SendLogs.swift */
+"This Mac's Revive Display log and %@'s report go to the developer, to find the problem. What happened? (optional)" = "問題を調べるため、この Mac の Revive Display のログと %@ のレポートが開発者に送信されます。何が起きましたか？（任意）";
+
+/* SendLogs.swift */
+"Too many sent in the last hour. Try again later." = "過去 1 時間の送信が多すぎます。しばらくしてからもう一度お試しください。";
+
+/* Shortcuts.swift */
+"Everything onto the iMac (again: back)" = "すべてを iMac に表示（もう一度押すと元に戻る）";
+
+/* Shortcuts.swift */
+"The same, on Touch Bar Macs" = "同じ機能（Touch Bar 搭載の Mac）";
+
+/* Shortcuts.swift */
+"The same, with media keys" = "同じ機能（メディアキー使用）";
+
+/* Uninstall.swift */
+"Everything it added is cleaned up." = "追加されたものはすべて削除されました。";
+
+/* Uninstall.swift */
+"Revive Display is partly removed" = "Revive Display は一部しか削除されていません";
+
+/* Uninstall.swift */
+"Revive Display is removed from this Mac" = "Revive Display をこの Mac から削除しました";
+
+/* Uninstall.swift */
+"Revive Display, its sound driver, its camera, its login items, its settings, the saved iMac passwords and its log are removed from this Mac. Nothing else is touched.\n\nYou'll be asked for an administrator password." = "Revive Display、サウンドドライバ、カメラ、ログイン項目、設定、保存されている iMac のパスワード、ログをこの Mac から削除します。ほかのものには一切触れません。\n\n管理者パスワードの入力を求められます。";
+
+/* Uninstall.swift */
+"The sound driver and the apps are still there: open Uninstall Revive Display… again and type the administrator password." = "サウンドドライバとアプリはまだ残っています。「Revive Display をアンインストール…」をもう一度開き、管理者パスワードを入力してください。";
+
+/* Uninstall.swift */
+"Uninstall" = "アンインストール";
+
+/* Uninstall.swift */
+"Uninstall Revive Display?" = "Revive Display をアンインストールしますか？";
+
+/* Updates.swift */
+"%@ closed the connection." = "%@ が接続を切断しました。";
+
+/* Updates.swift */
+"%@ has Revive Display %@. Restart it to use it." = "%@ に Revive Display %@ が入りました。使うには再起動してください。";
+
+/* Updates.swift */
+"%@ is checking and installing the update…" = "%@ がアップデートを確認してインストールしています…";
+
+/* Updates.swift */
+"%@ is updated to Revive Display %@" = "%@ は Revive Display %@ にアップデートされました";
+
+/* Updates.swift */
+"%@'s password isn't known on this Mac." = "%@ のパスワードはこの Mac に保存されていません。";
+
+/* Updates.swift */
+"Checking %@…" = "%@ を確認中…";
+
+/* Updates.swift */
+"Checking for updates…" = "アップデートを確認中…";
+
+/* Updates.swift */
+"Connecting to %@…" = "%@ に接続中…";
+
+/* Updates.swift */
+"Couldn't check for updates. %@" = "アップデートを確認できませんでした。%@";
+
+/* Updates.swift */
+"Couldn't update %@. %@" = "%@ をアップデートできませんでした。%@";
+
+/* Updates.swift */
+"Couldn't update. %@" = "アップデートできませんでした。%@";
+
+/* Updates.swift */
+"Downloading %@…" = "%@ をダウンロード中…";
+
+/* Updates.swift */
+"Downloading %@… %@" = "%@ をダウンロード中… %@";
+
+/* Updates.swift */
+"Installed %@. Reopening…" = "%@ をインストールしました。もう一度開いています…";
+
+/* Updates.swift */
+"Installing…" = "インストール中…";
+
+/* Updates.swift */
+"Later" = "あとで";
+
+/* Updates.swift */
+"No update has been published yet." = "アップデートはまだ公開されていません。";
+
+/* Updates.swift */
+"Not checked yet." = "まだ確認していません。";
+
+/* Updates.swift */
+"Restart %@ now to use it? Your settings are kept." = "反映するため、%@ を今すぐ再起動しますか？設定はそのまま保持されます。";
+
+/* Updates.swift */
+"Restart Now" = "今すぐ再起動";
+
+/* Updates.swift */
+"Sending to %@… %@" = "%@ に送信中… %@";
+
+/* Updates.swift */
+"The download is damaged. Try again." = "ダウンロードしたファイルが壊れています。もう一度お試しください。";
+
+/* Updates.swift */
+"The new version didn't pass the check (%@)." = "新しいバージョンがチェックに合格しませんでした（%@）。";
+
+/* Updates.swift */
+"The update list can't be read." = "アップデートリストを読み込めません。";
+
+/* Updates.swift */
+"The update list isn't signed by Revive Display." = "アップデートリストに Revive Display の署名がありません。";
+
+/* Updates.swift */
+"Update available: %@" = "アップデートがあります：%@";
+
+/* Updates.swift */
+"You have the latest version." = "最新バージョンを使用しています。";
+
+/* main.swift */
+"Automatic (Thunderbolt 3, Ethernet cable, Thunderbolt 2, then Wi-Fi)" = "自動（Thunderbolt 3、Ethernet ケーブル、Thunderbolt 2、最後に Wi-Fi）";
+
+/* main.swift */
+"Back to your Mac's own screen." = "Mac 本体の画面に戻ります。";
+
+/* main.swift */
+"Ethernet cable only" = "Ethernet ケーブルのみ";
+
+/* main.swift */
+"Everything is on %@." = "すべて %@ に表示されています。";
+
+/* main.swift */
+"macOS asks again whether Revive Display may record the screen. If you can't see it: turn on VoiceOver with Command F5, then answer the question." = "Revive Display に画面の収録を許可するかどうか、macOS がもう一度尋ねます。表示が見えない場合は、Command F5 で VoiceOver をオンにしてから答えてください。";
+
+/* main.swift */
+"No iMac with Revive Display found. Check that the iMac shows Ready and is on the same network, or plug in an Ethernet or Thunderbolt cable, then press Command Option F1 again." = "Revive Display を使っている iMac が見つかりません。iMac に「準備完了」と表示され、同じネットワークに接続されていることを確認するか、Ethernet ケーブルまたは Thunderbolt ケーブルをつないでから、もう一度 Command Option F1 を押してください。";
+
+/* main.swift */
+"Open Settings" = "設定を開く";
+
+/* main.swift */
+"Revive Display needs Screen Recording" = "Revive Display には画面収録の許可が必要です";
+
+/* main.swift */
+"Searching for your iMac with Revive Display." = "Revive Display を使っている iMac を探しています。";
+
+/* main.swift */
+"Show Revive Display Menu" = "Revive Display メニューを表示";
+
+/* main.swift */
+"Thunderbolt only" = "Thunderbolt のみ";
+
+/* main.swift */
+"To show your Mac's screen on the iMac, switch on Revive Display in System Settings ▸ Privacy & Security ▸ Screen & System Audio Recording. Revive Display starts by itself once it's allowed (macOS may ask to reopen it).\n\nAlso allow it under Accessibility, so the iMac's keyboard and mouse work." = "Mac の画面を iMac に表示するには、システム設定 ▸ プライバシーとセキュリティ ▸ 画面収録とシステムオーディオ録音 で Revive Display をオンにしてください。許可されると Revive Display は自動で起動します（macOS から再度開くよう求められる場合があります）。\n\niMac のキーボードとマウスが使えるよう、「アクセシビリティ」でも許可してください。";
+
+/* main.swift */
+"Type your password and press Return (or use Touch ID / your Apple Watch)." = "パスワードを入力して Return キーを押してください（または Touch ID / Apple Watch を使ってください）。";
+
+/* main.swift */
+"Wi-Fi only" = "Wi-Fi のみ";
+
+/* main.swift */
+"Your Mac is locked" = "Mac がロックされています";
+
+/* main.swift */
+"Your Mac is locked. Type your password and press Return." = "Mac がロックされています。パスワードを入力して Return キーを押してください。";
+
+/* MenuBar.swift */
+"Version %@" = "バージョン %@";
+"The iMac is reachable. Switching to the network picture." = "iMac につながるようになりました。ネットワークの映像に切り替えます。";
+"The Wi-Fi picture is slow. Switching to HDMI." = "Wi-Fi の映像が遅いため、HDMI に切り替えます。";
+"The cable is plugged in. Switching to the network picture." = "ケーブルがつながりました。ネットワークの映像に切り替えます。";
+"%@. If you can't see this message, the mode doesn't work: the old one comes back after 15 seconds." = "%@。このメッセージが見えない場合、このモードは使えません。15 秒後に元のモードに戻ります。";
+"%d × %d · %d Hz, sharp (looks like %d × %d)" = "%d × %d · %d Hz、くっきり（見た目は %d × %d）";
+"Go Back" = "戻る";
+"Keep" = "このまま使う";
+"Keep this HDMI mode?" = "この HDMI モードを使いますか？";
+"Lowest Lag" = "低遅延優先";
+"No HDMI screen found (capture card)" = "HDMI の画面が見つかりません（キャプチャカード）";
+"Which screen is the HDMI capture card?" = "どの画面が HDMI キャプチャカードですか？";
+"Choose Cancel if this is a normal monitor. Revive Display changes the resolution of the screen you choose here and shows the Mac's picture on it." = "普通のモニタの場合は「キャンセル」を選んでください。Revive Display は、ここで選んだ画面の解像度を変えて、そこに Mac の画面を映します。";
+"Use This Screen" = "この画面を使う";
+"Recommended" = "おすすめ";
+"Sharpest" = "最も鮮明";
+"Continue" = "続ける";
+"Installing… (your Mac asks for your password)" = "インストール中…（Mac がパスワードを尋ねます）";
+"One more step to finish the update. Press Return to continue." = "アップデート完了まであと 1 ステップです。Return キーを押して続けてください。";
+"One more step to finish the update. Your Mac asks for its password, then for three permissions. The picture stays on the iMac while you do it." = "アップデート完了まであと 1 ステップです。Mac がパスワードと 3 つの許可を求めます。その間も映像は iMac に表示されたままです。";
+"The update needs your Mac's password to replace the app." = "アプリを置き換えるため、アップデートには Mac のパスワードが必要です。";
+"Allow Changes" = "変更を許可";
+"Allow Changes on the iMac's Drives" = "iMac のドライブへの変更を許可";
+"Allow changes on the iMac's drives?" = "iMac のドライブへの変更を許可しますか？";
+"Automatic (Best Available)" = "自動（使える中で最適）";
+"Brightness" = "明るさ";
+"Decoding" = "デコード";
+"Disconnect" = "接続を解除";
+"Ethernet Cable" = "Ethernet ケーブル";
+"Everything is up to date." = "すべて最新です。";
+"Graphics Chip" = "グラフィックスチップ";
+"HDMI (Capture Card)" = "HDMI（キャプチャカード）";
+"HDMI (Capture Card) · %@" = "HDMI（キャプチャカード）· %@";
+"HDMI Output Mode" = "HDMI 出力モード";
+"Its drives are ejected on this Mac first. It starts Revive Display again and connects by itself." = "先にこの Mac でドライブを取り出します。Revive Display がもう一度起動して、自動で接続します。";
+"Its drives are ejected on this Mac first. To switch it on again, press its power button." = "先にこの Mac でドライブを取り出します。もう一度入れるには電源ボタンを押してください。";
+"Lock Screen and Wake on the iMac" = "iMac でロック画面とスリープ解除";
+"Picks the best connection by itself: Thunderbolt, Ethernet cable, Wi-Fi, then HDMI." = "最適な接続を自動で選びます：Thunderbolt、Ethernet ケーブル、Wi-Fi、HDMI の順です。";
+"Processor" = "プロセッサ";
+"Restart %@?" = "%@ を再起動しますか？";
+"Restart iMac…" = "iMac を再起動…";
+"Revive Display App %@ is available." = "Revive Display App %@ があります。";
+"Revive Display OS %@ is available for %@." = "%2$@ 用の Revive Display OS %1$@ があります。";
+"Settings" = "設定";
+"Shut Down" = "システム終了";
+"Shut down %@?" = "%@ をシステム終了しますか？";
+"Shut Down iMac…" = "iMac をシステム終了…";
+"Sound Delay" = "音声の遅延";
+"Switch to Network When the Cable Is Plugged In" = "ケーブルをつないだらネットワークに切り替え";
+"The iMac's speakers, for every picture: this app, HDMI and AirPlay." = "iMac のスピーカー。このアプリ、HDMI、AirPlay のどの映像でも使えます。";
+"Then this Mac can write to them. Always eject them (Finder or this menu) before you switch the iMac off, restart it or pull the Ethernet cable. If the connection drops while something is being written, the drive can be damaged." = "この Mac からドライブに書き込めるようになります。iMac の電源を切る、再起動する、Ethernet ケーブルを抜く前に、必ず取り出してください（Finder かこのメニュー）。書き込み中に接続が切れると、ドライブが壊れることがあります。";
+"Thunderbolt" = "Thunderbolt";
+"Update %@ to Revive Display %@" = "%@ を Revive Display %@ にアップデート";
+"Volume" = "音量";
+"While HDMI is the picture, plugging in the Ethernet or Thunderbolt cable to the iMac switches to the network picture by itself." = "映像が HDMI のときに、iMac に Ethernet か Thunderbolt のケーブルをつなぐと、自動でネットワークの映像に切り替わります。";
+"While this Mac sleeps or restarts, the iMac shows its lock screen; a key on the iMac's keyboard wakes it (Ethernet cable and Wake for network access needed)." = "この Mac がスリープや再起動をしている間、iMac はロック画面を表示します。iMac のキーボードのキーを押すと復帰します（Ethernet ケーブルと「ネットワークアクセスによるスリープ解除」が必要です）。";
+"Wi-Fi" = "Wi-Fi";
+"Accessibility" = "アクセシビリティ";
+"Done. Connecting to your iMac…" = "完了しました。iMac に接続中…";
+"Local Network" = "ローカルネットワーク";
+"Open…" = "開く…";
+"Screen Recording" = "画面収録";
+"Set up Revive Display" = "Revive Display を設定";
+"So it can find your iMac." = "iMac を見つけるためです。";
+"So the iMac's keyboard and mouse work." = "iMac のキーボードとマウスを使えるようにするためです。";
+"So your screen can show on the iMac." = "画面を iMac に表示するためです。";
+"Step 1 of 3: Your Mac asks if Revive Display may find devices on your network. Click Allow." = "ステップ 1/3：Revive Display がネットワーク上のデバイスを探してよいか、Mac が尋ねます。「許可」をクリックしてください。";
+"Step 2 of 3: Your Mac asks about screen recording. Click Open System Settings, then turn on the switch next to Revive Display." = "ステップ 2/3：Mac が画面収録について尋ねます。「システム設定を開く」をクリックして、Revive Display の横のスイッチをオンにしてください。";
+"Step 3 of 3: Your Mac asks about Accessibility (for the iMac's keyboard and mouse). Click Open System Settings, then turn on the switch next to Revive Display." = "ステップ 3/3：Mac がアクセシビリティについて尋ねます（iMac のキーボードとマウス用）。「システム設定を開く」をクリックして、Revive Display の横のスイッチをオンにしてください。";
+"Your Mac has to say yes to three things first. Just follow the line at the bottom." = "先に Mac で 3 つのことを許可する必要があります。下の行のとおりに進めてください。";
+"Mirror onto the iMac (again: back)" = "iMac にミラーリング（もう一度で戻る）";
+"Open Revive Display and connect to the iMac" = "Revive Display を開いて iMac に接続";
+"Connect and use the iMac as a second display" = "接続して iMac を 2 台目のディスプレイとして使う";
+"Sound Delay 10 ms later / earlier" = "音声を 10 ms 遅く / 早く";
+"Update Revive Display to %@" = "Revive Display を %@ にアップデート";
+"There isn't enough space on %@ for this update. Start macOS on it, open the newest \"Install Revive Display OS\" from revivedisplay.com, remove Revive Display there and install it again. After that, updates work every time." = "%@ にはこのアップデートに必要な空き容量がありません。その iMac で macOS を起動し、revivedisplay.com から最新の「Install Revive Display OS」を開いて、Revive Display を削除してから入れ直してください。その後はアップデートが毎回うまくいきます。";
+"Unpacking %@…" = "%@ を展開中…";
+"Unpacking %@… %@" = "%@ を展開中… %@";
+"%@ didn't wake up. It needs an Ethernet cable and Wake for network access (System Settings ▸ Energy)." = "%@ がスリープから復帰しませんでした。Ethernet ケーブルと「ネットワークアクセスによるスリープ解除」が必要です（システム設定 ▸ エネルギー）。";
+"Back to HDMI." = "HDMI に戻りました。";
+"Connected to %@. Press Command F1 to mirror your screen onto it." = "%@ に接続しました。Command F1 を押すと画面をミラーリングします。";
+"Enter Password" = "パスワードを入力";
+"No signal from the iMac. Back to HDMI." = "iMac から信号がありません。HDMI に戻ります。";
+"Nothing is shown on the iMac's screen. Back to HDMI." = "iMac の画面に何も表示されていません。HDMI に戻ります。";
+"to wake %@" = "%@ のスリープを解除します";
+"Touch ID or Enter Password" = "Touch ID かパスワードを入力";
+"Waking %@" = "%@ のスリープを解除中";
+"Waking…" = "スリープ解除中…";
+"Updated to Revive Display %@." = "Revive Display %@ にアップデートしました。";
+
+/* MenuBar.swift */
+"Mouse on the iMac" = "iMacのマウス";
+
+/* MenuBar.swift */
+"Tracking Speed" = "軌跡の速さ";
+
+/* MenuBar.swift */
+"Scrolling Speed" = "スクロールの速さ";
+
+/* MenuBar.swift */
+"Pointer Acceleration" = "ポインタの加速";
+
+/* MenuBar.swift */
+"Natural Scrolling" = "ナチュラルなスクロール";
+
+/* MenuBar.swift */
+"Swap Left and Right Buttons" = "左右のボタンを入れ替える";
+
+/* MenuBar.swift */
+"Standard Mouse Settings" = "標準のマウス設定";
+"%@ is installing the update… %@" = "%@ がアップデートをインストールしています… %@";
+"%@ is installing the update: about %@. This can take 15 minutes. So far: %@" = "%@ がアップデートをインストールしています：約 %@。15 分かかることがあります。経過時間：%@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable" = "ケーブルでつないだ Mac が %@ を使用中です";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable." = "ケーブルでつないだ Mac が %@ を使用中です。";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers" = "%@ は、ペアリング済みのコンピュータにしか接続しません";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers. This Mac is not paired. Use the Ethernet cable or Thunderbolt cable and choose Pair This Mac." = "%@ は、ペアリング済みのコンピュータにしか接続しません。この Mac はペアリングされていません。Ethernet ケーブルまたは Thunderbolt ケーブルを使って、「この Mac をペアリング」を選んでください。";
+
+/* MenuBar.swift */
+"%@ only connects with a cable" = "%@ は、ケーブルでしか接続しません";
+
+/* MenuBar.swift */
+"%@ only connects with a cable. Use an Ethernet cable or a Thunderbolt cable." = "%@ は、ケーブルでしか接続しません。Ethernet ケーブルまたは Thunderbolt ケーブルを使ってください。";
+
+/* MenuBar.swift */
+"(this Mac)" = "（この Mac）";
+
+/* MenuBar.swift */
+"Any computer on the same Wi-Fi or network as the iMac can connect to it, but only when no Mac is connected with a cable. Choose this if your Mac and iMac are not connected by a cable." = "iMac と同じ Wi-Fi またはネットワークにあるコンピュータなら、どれでも iMac に接続できます。ただし、ケーブルでつないでいる Mac が 1 台もないときだけです。Mac と iMac をケーブルでつないでいない場合は、こちらを選んでください。";
+
+/* MenuBar.swift */
+"Anyone on my Wi-Fi" = "自分の Wi-Fi にいる全員";
+
+/* MenuBar.swift */
+"Anyone on the Wi-Fi can connect only when no Mac is connected with a cable." = "Wi-Fi にいる全員が接続できるのは、ケーブルでつないでいる Mac が 1 台もないときだけです。";
+
+/* MenuBar.swift */
+"Block Everything Else (Firewall)" = "それ以外をすべてブロック（ファイアウォール）";
+
+/* MenuBar.swift */
+"Choose Pair This Mac, then switch on Only Paired Computers." = "「この Mac をペアリング」を選んでから、「ペアリング済みのコンピュータのみ」をオンにしてください。";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to change this." = "これを変更するには、この Mac を Ethernet ケーブルまたは Thunderbolt ケーブルで iMac につないでください。";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to pair it." = "ペアリングするには、この Mac を Ethernet ケーブルまたは Thunderbolt ケーブルで iMac につないでください。";
+
+/* MenuBar.swift */
+"Connection Security" = "接続のセキュリティ";
+
+/* MenuBar.swift */
+"Every computer on the list has to be paired again. Only paired computers is switched off." = "リストのコンピュータは、すべてペアリングし直す必要があります。「ペアリング済みのコンピュータのみ」はオフになります。";
+
+/* MenuBar.swift */
+"Extra protection (off by default)" = "追加の保護（初期設定ではオフ）";
+
+/* MenuBar.swift */
+"It can connect even when only paired computers are allowed." = "ペアリング済みのコンピュータしか許可されていないときでも、接続できます。";
+
+/* MenuBar.swift */
+"It can only connect again if you pair it again." = "もう一度ペアリングしないと、再び接続できません。";
+
+/* MenuBar.swift */
+"Off by default. Switch it on and this iMac talks only to the computers on this list." = "初期設定ではオフです。オンにすると、この iMac はこのリストのコンピュータとだけやり取りします。";
+
+/* MenuBar.swift */
+"Off by default. When it is on, the iMac ignores every computer except a Mac plugged in with an Ethernet cable or a Thunderbolt cable. They can't even see it. AirPlay is off too. If you get locked out, hold Control, Option and P for 5 seconds on the iMac." = "初期設定ではオフです。オンにすると、iMac は、Ethernet ケーブルまたは Thunderbolt ケーブルでつないだ Mac 以外のすべてのコンピュータを無視します。ほかのコンピュータには、iMac が見えることすらありません。AirPlay もオフになります。接続できなくなったときは、iMac で Control、Option、P キーを 5 秒間押し続けてください。";
+
+/* MenuBar.swift */
+"Only a Mac plugged into the iMac with an Ethernet cable or a Thunderbolt cable can connect. Nobody else on your Wi-Fi or network can see it." = "接続できるのは、Ethernet ケーブルまたは Thunderbolt ケーブルで iMac につないだ Mac だけです。Wi-Fi やネットワークにいるほかの人には、iMac は見えません。";
+
+/* MenuBar.swift */
+"Only Paired Computers May Connect" = "ペアリング済みのコンピュータのみ接続可";
+
+/* MenuBar.swift */
+"Only with a cable" = "ケーブルのみ";
+
+/* MenuBar.swift */
+"Pair This Mac" = "この Mac をペアリング";
+
+/* MenuBar.swift */
+"Pair this Mac first" = "先にこの Mac をペアリングしてください";
+
+/* MenuBar.swift */
+"Paired Computers" = "ペアリング済みのコンピュータ";
+
+/* MenuBar.swift */
+"Plug this Mac into the iMac with an Ethernet cable or a Thunderbolt cable. To let Macs on your Wi-Fi connect, choose Anyone on my Wi-Fi in the iMac menu, under Connection Security." = "この Mac を Ethernet ケーブルまたは Thunderbolt ケーブルで iMac につないでください。Wi-Fi にいる Mac も接続できるようにするには、iMac のメニューの「接続のセキュリティ」で「自分の Wi-Fi にいる全員」を選んでください。";
+
+/* MenuBar.swift */
+"This Mac can't pair right now" = "この Mac は今はペアリングできません";
+
+/* MenuBar.swift */
+"This Mac is not paired. With an Ethernet cable or a Thunderbolt cable straight to the iMac, you can pair it now." = "この Mac はペアリングされていません。Ethernet ケーブルまたは Thunderbolt ケーブルで iMac に直接つなぐと、今ペアリングできます。";
+
+/* MenuBar.swift */
+"This Mac is paired with %@" = "この Mac は %@ とペアリングされています";
+
+/* MenuBar.swift */
+"Unpair %@?" = "%@ のペアリングを解除しますか？";
+
+/* MenuBar.swift */
+"Unpair %@…" = "%@ のペアリングを解除…";
+
+/* MenuBar.swift */
+"Unpair all computers?" = "すべてのコンピュータのペアリングを解除しますか？";
+
+/* MenuBar.swift */
+"Unpair All Computers…" = "すべてのコンピュータのペアリングを解除…";
+
+/* MenuBar.swift */
+"Who can connect to your iMac?" = "iMac に接続できるのはだれですか？";
+
+/* MenuBar.swift */
+"You can change this any time in the iMac menu, under Connection Security." = "これはいつでも、iMac のメニューの「接続のセキュリティ」で変更できます。";
+
+/* Password.swift */
+"OK" = "OK";
+
+/* UpdatesFlow.swift */
+"%@ couldn't be reached. When it is connected, open Updates and update it there." = "%@ に接続できませんでした。接続できるようになったら、「アップデート」を開いて、そこでアップデートしてください。";
+
+/* Encryption.swift */
+"%@ has a different key than before" = "%@ のセキュリティキーが以前と違います";
+
+/* UpdatesFlow.swift */
+"%@ was not changed." = "%@ は変更されませんでした。";
+
+/* MenuBar.swift */
+"Connect at Login" = "ログイン時に接続";
+
+/* Encryption.swift */
+"Don't Connect" = "接続しない";
+
+/* Encryption.swift */
+"Encrypted" = "暗号化済み";
+
+/* Encryption.swift */
+"Forget" = "忘れる";
+
+/* MenuBar.swift */
+"Forget the Saved Key…" = "保存したセキュリティキーを忘れる…";
+
+/* Encryption.swift */
+"Forget the saved key of %@?" = "%@ の保存したセキュリティキーを忘れますか？";
+
+/* MenuBar.swift */
+"No iMac is connected. Only Revive Display is updated." = "接続されている iMac がありません。アップデートされるのは Revive Display だけです。";
+
+/* Encryption.swift */
+"Not connected. %@ used encryption before, and this Mac does not connect without it." = "接続されていません。%@ は以前に暗号化を使っていて、この Mac は暗号化なしでは接続しません。";
+
+/* Encryption.swift */
+"Not connected. The key of %@ has changed." = "接続されていません。%@ のセキュリティキーが変わりました。";
+
+/* Encryption.swift */
+"Not encrypted. %@ did not accept an encrypted connection." = "暗号化されていません。%@ は暗号化された接続を受け付けませんでした。";
+
+/* Encryption.swift */
+"Not encrypted. Please update the iMac." = "暗号化されていません。iMac をアップデートしてください。";
+
+/* MenuBar.swift */
+"Off by default. When it is on, Revive Display connects to your iMac by itself after you log in. When it is off, it waits until you press ⌘⌥F1 or choose Connect Now." = "初期設定ではオフです。オンにすると、ログイン後に Revive Display が自動で iMac に接続します。オフのときは、⌘⌥F1 を押すか「今すぐ接続」を選ぶまで待ちます。";
+
+/* MenuBar.swift */
+"Off by default. When it is on, a Mac plugged into this iMac with a Thunderbolt cable sees it as a plain display, 1920 × 1080, with no app on that Mac. When Revive Display connects, it takes over with the sharp picture. Works on the 27-inch iMac from late 2015." = "初期設定ではオフです。オンにすると、Thunderbolt ケーブルでこの iMac につないだ Mac には、iMac が 1920 × 1080 の普通のディスプレイとして見え、その Mac にアプリは必要ありません。Revive Display が接続すると、引き継いでくっきりした映像を表示します。2015 年末の 27 インチ iMac で使えます。";
+
+/* Encryption.swift */
+"Saved key: %@. New key: %@." = "保存したセキュリティキー：%@。新しいセキュリティキー：%@。";
+
+/* UpdatesFlow.swift */
+"Step 1 of 2: Revive Display app" = "ステップ 1/2：Revive Display App";
+
+/* UpdatesFlow.swift */
+"Step 2 of 2: %@" = "ステップ 2/2：%@";
+
+/* Encryption.swift */
+"The next connection saves the key that %@ shows then. Do this after the iMac was installed again." = "次に接続したとき、%@ がそのとき示すセキュリティキーが保存されます。iMac を再インストールしたあとで行ってください。";
+
+/* MenuBar.swift */
+"This Mac remembers the key of every iMac it connects to, and does not connect to an iMac that shows another one." = "この Mac は、接続した iMac ごとにセキュリティキーを覚えていて、別のセキュリティキーを示す iMac には接続しません。";
+
+/* Encryption.swift */
+"This happens when the iMac was installed again. It can also mean another computer is pretending to be %@. This Mac did not connect." = "iMac を再インストールしたときに起こります。ほかのコンピュータが %@ になりすましている場合もあります。この Mac は接続しませんでした。";
+
+/* MenuBar.swift */
+"Thunderbolt Display" = "Thunderbolt ディスプレイ";
+
+/* Encryption.swift */
+"Trust the New Key" = "新しいセキュリティキーを信頼する";
+
+/* MenuBar.swift */
+"Try Again" = "もう一度試す";
+
+/* MenuBar.swift */
+"Update Now" = "今すぐアップデート";
+"Drives, camera and microphones need a Thunderbolt or Ethernet cable straight to the iMac" = "ドライブ、カメラ、マイクには、iMac に直接つないだ Thunderbolt ケーブルまたは Ethernet ケーブルが必要です";
+"Show Connection Messages" = "接続メッセージを表示";
+
+/* MenuBar.swift */
+"Restart this Mac to finish the camera update" = "カメラのアップデートを完了するには、このMacを再起動してください";

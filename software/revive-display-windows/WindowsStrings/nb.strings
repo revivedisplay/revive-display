@@ -1,0 +1,184 @@
+/* Revive Display for Windows: Norsk bokmål. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "Åpne iMacens disker på denne PC-en";
+
+/* App.cs */
+"Show in Taskbar" = "Vis på oppgavelinjen";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "Denne bærbare PC-en fortsetter å kjøre med lokket lukket, på iMacens skjerm (med iMacens tastatur og mus).";
+
+/* App.cs */
+"Screen Shown on the iMac" = "Skjerm som vises på iMacen";
+
+/* App.cs */
+"Connect to Address…" = "Koble til adresse…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "Lyden fra denne PC-en på iMacen";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "Alt over på iMacen (fungerer uten å se skjermen)";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "Det samme, hvis Win+Alt+F1 er opptatt";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "Dupliser eller utvid skjermer (Windows)";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "Lag en Revive Display-disk…";
+
+/* App.cs */
+"(main)" = "(hoved)";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "Venter · Win+Alt+F1 kobler til";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "Revive Display er av. Trykk på Windows Alt F1 for å koble til igjen.";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "Feil passord for %@. Prøv igjen:";
+
+/* App.cs */
+"%@ needs its password:" = "%@ trenger passordet sitt:";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "Andre datamaskiner trenger det for å bruke %@. Denne PC-en lagrer det kryptert for Windows-kontoen din.";
+
+/* App.cs */
+"Check for updates to see what's new." = "Se etter oppdateringer for å se hva som er nytt.";
+
+/* App.cs */
+"No release published yet." = "Ingen utgivelse er publisert ennå.";
+
+/* App.cs */
+"Couldn't check for updates." = "Kunne ikke se etter oppdateringer.";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "Du har %@. Ingenting installeres uten at du velger det.";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "Nytt passord for %@ (tomt: ingen passord):";
+
+/* App.cs */
+"Type it again:" = "Skriv det inn igjen:";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "AirPlay-passord for %@ (tomt: ingen). iPhone, iPad og Mac spør etter det én gang.";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "En 4-sifret AirPlay-kode for %@ (tomt: ingen):";
+
+/* App.cs */
+"The code is 4 digits." = "Koden er 4 sifre.";
+
+/* App.cs */
+"Network" = "Nettverk";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "iMacens adresse (tomt: finn den automatisk):";
+
+/* App.cs */
+"OK" = "OK";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "Lag en Revive Display-disk";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "En Revive Display-disk starter en iMac som skjerm: Koble den til iMacen og hold nede Tilvalg-tasten (Option) ved oppstart.";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "Disk (USB-pinne, SD-kort, ekstern disk). Alt på den slettes:";
+
+/* DriveMaker.cs */
+"Refresh" = "Oppdater";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Revive Display-bildefil (.img):";
+
+/* DriveMaker.cs */
+"Choose…" = "Velg…";
+
+/* DriveMaker.cs */
+"Name" = "Navn";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Wi-Fi-nettverk";
+
+/* DriveMaker.cs */
+"Display password" = "Skjermpassord";
+
+/* DriveMaker.cs */
+"AirPlay password" = "AirPlay-passord";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Jeg har tatt sikkerhetskopi av dataene på denne enheten, og jeg godtar at alt datatap er mitt eget ansvar.";
+
+/* DriveMaker.cs */
+"Make Drive" = "Lag disk";
+
+/* DriveMaker.cs */
+"Erase Drive" = "Slett disk";
+
+/* DriveMaker.cs */
+"Close" = "Lukk";
+
+/* DriveMaker.cs */
+"Cancelled." = "Avbrutt.";
+
+/* DriveMaker.cs */
+"Done." = "Ferdig.";
+
+/* DriveMaker.cs */
+"Stopped." = "Stoppet.";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "Velg Revive Display-bildefilen (.img) først.";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "Alt på %@ slettes.";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "Koble disken til iMacen, start iMacen og hold nede Tilvalg-tasten (Option), og velg deretter Revive Display.";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "Revive Display-disken er klar";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "%@ slettes og blir en tom disk igjen (kalt Untitled). Alt på den slettes.";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "Sletter disken…";
+
+/* DriveMaker.cs */
+"Preparing…" = "Forbereder…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "Skriver Revive Display…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "Legger til innstillingene dine…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "Innstillingene kunne ikke legges til (skriv dem inn på iMacen).";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "Revive Display ble ikke skrevet riktig (kontrollen mislyktes).";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "Loggene dine sendes til utvikleren. Du kan legge til en merknad (hva som skjedde, hva du forventet):";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "For mange sendt den siste timen. Prøv igjen senere.";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "Revive Display, innstillingene, de lagrede passordene og loggen fjernes fra denne PC-en. Ingenting annet blir rørt.";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "Revive Display er fjernet fra denne PC-en.";

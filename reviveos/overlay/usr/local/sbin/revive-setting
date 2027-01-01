@@ -1,0 +1,41 @@
+#!/bin/sh
+# revive-setting: on/off switches of this iMac, set from the Revive Display menu (Sound & Camera ▸) or here.
+#   revive-setting                     shows them: camera=on speakers=on mic=on
+#   revive-setting camera on|off       the FaceTime camera for the Mac (off: stopped; on: runs while a picture shows)
+#   revive-setting speakers on|off     the iMac's speakers (muted at the source when off)
+#   revive-setting volume [0-100]      the speakers' level (Volume slider in the menu); no number: shows it
+#   revive-setting mic on|off          the iMac's microphones (muted at the source when off: the Mac gets silence)
+# Saved in /etc/reviveos/settings (revive-av reads camera=); camera via starting/stopping its services, sound via PipeWire's mute (both survive restarts).
+F=/etc/reviveos/settings
+get() { v=$(sed -n "s/^$1=//p" "$F" 2>/dev/null | tail -n1); echo "${v:-on}"; }
+put() { mkdir -p /etc/reviveos; touch "$F"; sed -i "/^$1=/d" "$F"; echo "$1=$2" >> "$F"; }
+pw() { runuser -u revive -- env XDG_RUNTIME_DIR=/run/user/1000 wpctl "$@"; }
+if [ -z "${1:-}" ]; then echo "camera=$(get camera) speakers=$(get speakers) mic=$(get mic) volume=$(get volume)"; exit 0; fi
+if [ "$1" = volume ]; then
+    v=$(get volume); [ "$v" = on ] && v=100                       # not set yet: full level
+    if [ -z "${2:-}" ]; then echo "$v"; exit 0; fi
+    # "apply": the saved level again (revive-audiod.service at every start)
+    if [ "$2" != apply ]; then
+        case "$2" in *[!0-9]*) echo "usage: revive-setting volume 0-100|apply" >&2; exit 2 ;; esac
+        v=$2; [ "$v" -gt 100 ] && v=100
+    fi
+    pw set-volume @DEFAULT_AUDIO_SINK@ "$(awk "BEGIN{print $v/100}")"
+    put volume "$v"; echo "volume $v"; exit 0
+fi
+case "$2" in on) m=0 ;; off) m=1 ;; *) echo "usage: revive-setting camera|speakers|mic on|off" >&2; exit 2 ;; esac
+case "$1" in
+    camera)
+        if [ "$2" = off ]; then
+            systemctl stop revive-camera-feed.socket revive-camera.service 2>/dev/null
+            systemctl stop 'revive-camera-feed@*' 2>/dev/null
+            [ -f /etc/avahi/services/revive-camera.service ] && mv /etc/avahi/services/revive-camera.service /etc/avahi/services/revive-camera.service.off
+        else
+            # on: starts with the next picture (revive-av); now, if one is showing
+            { pgrep -f '^/usr/local/bin/revive-kms-present$' >/dev/null || pgrep -f "revive-display-rx --compositor" >/dev/null; } && /usr/lib/reviveos/revive-av on
+        fi ;;
+    speakers) pw set-mute @DEFAULT_AUDIO_SINK@ $m ;;
+    mic) pw set-mute @DEFAULT_AUDIO_SOURCE@ $m ;;
+    *) echo "usage: revive-setting camera|speakers|mic on|off" >&2; exit 2 ;;
+esac
+put "$1" "$2"
+echo "$1 $2"

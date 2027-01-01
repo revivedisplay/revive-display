@@ -1,0 +1,184 @@
+/* Revive Display for Windows: Nederlands. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "Open de schijven van de iMac op deze pc";
+
+/* App.cs */
+"Show in Taskbar" = "Toon in taakbalk";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "Deze laptop blijft werken met het deksel dicht, op het scherm van de iMac (met het toetsenbord en de muis van de iMac).";
+
+/* App.cs */
+"Screen Shown on the iMac" = "Scherm op de iMac";
+
+/* App.cs */
+"Connect to Address…" = "Verbind met adres…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "Geluid van deze pc op de iMac";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "Alles naar de iMac (werkt zonder het scherm te zien)";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "Hetzelfde, als Win+Alt+F1 al in gebruik is";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "Beeldschermen dupliceren of uitbreiden (Windows)";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "Maak een Revive Display-schijf…";
+
+/* App.cs */
+"(main)" = "(hoofdscherm)";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "Stand-by · Win+Alt+F1 maakt verbinding";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "Revive Display is uit. Druk op Windows Alt F1 om weer verbinding te maken.";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "Verkeerd wachtwoord voor %@. Probeer het opnieuw:";
+
+/* App.cs */
+"%@ needs its password:" = "%@ heeft zijn wachtwoord nodig:";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "Andere computers hebben het nodig om %@ te gebruiken. Deze pc bewaart het, versleuteld voor je Windows-account.";
+
+/* App.cs */
+"Check for updates to see what's new." = "Zoek naar updates om te zien wat er nieuw is.";
+
+/* App.cs */
+"No release published yet." = "Er is nog geen versie gepubliceerd.";
+
+/* App.cs */
+"Couldn't check for updates." = "Kan niet zoeken naar updates.";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "Je hebt %@. Er wordt niets geïnstalleerd tenzij je daarvoor kiest.";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "Nieuw wachtwoord voor %@ (leeg: geen wachtwoord):";
+
+/* App.cs */
+"Type it again:" = "Typ het nog een keer:";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "AirPlay-wachtwoord voor %@ (leeg: geen). iPhones, iPads en Macs vragen er één keer om.";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "Een AirPlay-code van 4 cijfers voor %@ (leeg: geen):";
+
+/* App.cs */
+"The code is 4 digits." = "De code bestaat uit 4 cijfers.";
+
+/* App.cs */
+"Network" = "Netwerk";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "Adres van de iMac (leeg: zelf zoeken):";
+
+/* App.cs */
+"OK" = "OK";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "Maak een Revive Display-schijf";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "Een Revive Display-schijf start een iMac als beeldscherm: sluit hem aan op de iMac en houd Option ingedrukt bij het opstarten.";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "Schijf (USB-stick, SD-kaart, externe schijf). Alles erop wordt gewist:";
+
+/* DriveMaker.cs */
+"Refresh" = "Vernieuw";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Revive Display-imagebestand (.img):";
+
+/* DriveMaker.cs */
+"Choose…" = "Kies…";
+
+/* DriveMaker.cs */
+"Name" = "Naam";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Wifinetwerk";
+
+/* DriveMaker.cs */
+"Display password" = "Beeldschermwachtwoord";
+
+/* DriveMaker.cs */
+"AirPlay password" = "AirPlay-wachtwoord";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Ik heb een reservekopie gemaakt van de gegevens op dit apparaat en ik ga ermee akkoord dat elk gegevensverlies mijn eigen verantwoordelijkheid is.";
+
+/* DriveMaker.cs */
+"Make Drive" = "Maak schijf";
+
+/* DriveMaker.cs */
+"Erase Drive" = "Wis schijf";
+
+/* DriveMaker.cs */
+"Close" = "Sluit";
+
+/* DriveMaker.cs */
+"Cancelled." = "Geannuleerd.";
+
+/* DriveMaker.cs */
+"Done." = "Klaar.";
+
+/* DriveMaker.cs */
+"Stopped." = "Gestopt.";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "Kies eerst het Revive Display-imagebestand (.img).";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "Alles op %@ wordt gewist.";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "Sluit de schijf aan op de iMac, start de iMac, houd de Option-toets ingedrukt en kies dan Revive Display.";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "De Revive Display-schijf is klaar";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "%@ wordt gewist tot een lege schijf (met de naam Untitled). Alles erop wordt verwijderd.";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "Schijf wissen…";
+
+/* DriveMaker.cs */
+"Preparing…" = "Voorbereiden…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "Revive Display schrijven…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "Je instellingen toevoegen…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "De instellingen konden niet worden toegevoegd (voer ze in op de iMac).";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "Revive Display is niet goed geschreven (controle mislukt).";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "Je logs worden naar de ontwikkelaar gestuurd. Je kunt een notitie toevoegen (wat er gebeurde, wat je verwachtte):";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "Te veel verstuurd in het afgelopen uur. Probeer het later opnieuw.";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "Revive Display, de instellingen, de bewaarde wachtwoorden en het logbestand worden van deze pc verwijderd. Verder wordt er niets aangeraakt.";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "Revive Display is van deze pc verwijderd.";

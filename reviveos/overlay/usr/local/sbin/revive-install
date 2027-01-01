@@ -1,0 +1,144 @@
+#!/bin/bash
+# revive-install: installs the running Revive Display (from its USB stick/SSD) onto the iMac's internal disk, into FREE
+# space next to macOS, so the iMac boots Revive Display without the stick and macOS stays as it is.
+#
+#   revive-install                 shows the plan for the internal disk, changes nothing
+#   revive-install --yes           does it
+#   revive-install --disk /dev/X   another disk (e.g. a test image on a loop device: add --test)
+#
+# Before: free the space in macOS (e.g. 30 GB):  sudo diskutil apfs resizeContainer disk0s2 220g
+#
+# Safety rules (any doubt = stop, nothing written):
+#   - only free space at the end of the disk is used; existing partitions are never touched or moved;
+#   - the partition table is saved first (to /setup/ on the stick) so it can be put back;
+#   - never the disk Revive Display runs from, never a USB/FireWire disk (unless --test);
+#   - at least 8 GB of free space needed.
+# Result: two new partitions in the free space:
+#   REVIVE OS 512 MB FAT32  boot menu (systemd-boot), kernels, wifi.txt   → the Mac shows it as "EFI Boot"
+#   reviveos    the rest, ext4  the system
+set -euo pipefail
+
+DISK=""; YES=0; TEST=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --yes) YES=1 ;;
+        --test) TEST=1 ;;
+        --disk) DISK=$2; shift ;;
+        *) echo "usage: revive-install [--disk /dev/sdX] [--yes] [--test]"; exit 2 ;;
+    esac
+    shift
+done
+
+die() { echo "revive-install: $*" >&2; exit 1; }
+[ "$(id -u)" = 0 ] || die "run as root"
+
+ROOTPART=$(findmnt -no SOURCE /)
+ROOTDISK=/dev/$(lsblk -no PKNAME "$ROOTPART")
+
+# The internal disk: the non-USB disk with a macOS (APFS) partition, unless given.
+if [ -z "$DISK" ]; then
+    for d in $(lsblk -dnpo NAME,TRAN | awk '$2=="sata" || $2=="nvme" || $2=="" {print $1}'); do
+        [ "$d" = "$ROOTDISK" ] && continue
+        lsblk -no FSTYPE "$d" | grep -qx apfs && { DISK=$d; break; }
+    done
+    [ -n "$DISK" ] || die "no internal macOS disk found"
+fi
+[ -b "$DISK" ] || die "$DISK is not a disk"
+[ "$DISK" = "$ROOTDISK" ] && die "$DISK is the disk Revive Display runs from"
+TRAN=$(lsblk -dno TRAN "$DISK")
+if [ "$TEST" = 0 ] && { [ "$TRAN" = usb ] || [ "$TRAN" = ieee1394 ]; }; then die "$DISK is a $TRAN disk, not the internal one"; fi
+case "$DISK" in /dev/loop*) [ "$TEST" = 1 ] || die "loop devices only with --test" ;; esac
+[ "$(blkid -o value -s PTTYPE "$DISK")" = gpt ] || die "$DISK has no GPT partition table"
+if lsblk -no LABEL,PARTLABEL "$DISK" | grep -qiE "^(REVIVE OS|WOLFBOOT|reviveos)"; then die "$DISK already has Revive Display partitions"; fi
+# The internal disk may be shared with the Mac (Revive Disk). Never change it while a Mac has it open.
+SVC="revive-disk@$(basename "$DISK").service"
+if systemctl is-active -q "$SVC"; then
+    if smbstatus -L 2>/dev/null | grep -q "/srv/disks"; then die "$DISK is open on the Mac (drive sharing): eject it there first"; fi
+    [ "$YES" = 1 ] && { systemctl stop "$SVC"; echo "stopped sharing $DISK with the Mac (drive sharing)"; }
+fi
+
+# Free space at the end of the disk (sectors), from sfdisk.
+SECTOR=$(blockdev --getss "$DISK")
+FREE=$(sfdisk -F "$DISK" 2>/dev/null | awk '/^ *[0-9]+ +[0-9]+ +[0-9]+/ {s=$1; e=$2; n=$3} END {print s, e, n}')
+read -r FSTART FEND FCOUNT <<<"$FREE"
+[ -n "${FCOUNT:-}" ] || die "no free space on $DISK (free some in macOS first)"
+FREEB=$((FCOUNT * SECTOR))
+LASTEND=$(sfdisk -d "$DISK" | awk -F'[=,]' '/start=/ {s=$2+0; n=$4+0; e=s+n-1; if (e>m) m=e} END {print m}')
+[ "$FSTART" -gt "$LASTEND" ] || die "the free space is not after the last partition: not touching it"
+[ "$FREEB" -ge $((8 * 1024 * 1024 * 1024)) ] || die "only $((FREEB / 1048576)) MB free on $DISK, need 8 GB"
+
+echo "Disk:        $DISK ($(lsblk -dno MODEL,SIZE "$DISK" | xargs))"
+echo "Partitions now (kept exactly as they are):"
+lsblk -no NAME,SIZE,FSTYPE,LABEL "$DISK" | sed 's/^/    /'
+echo "Free space used: $((FREEB / 1073741824)) GB at the end of the disk"
+echo "New:  REVIVE OS 512 MB (boot)  +  reviveos $(( (FREEB / 1048576 - 513) / 1024 )) GB (system)"
+echo "Copied from: the running Revive Display ($ROOTPART)"
+[ "$YES" = 1 ] || { echo; echo "Nothing changed. Run again with --yes to install."; exit 0; }
+
+# 1. Save the partition table (to the stick's /setup and next to it here).
+STAMP=$(date +%Y%m%d-%H%M%S)
+SAVE=/setup; [ -w /setup ] || SAVE=/root
+TABLE="$SAVE/partition-table-$(basename "$DISK")-$STAMP.txt"
+sfdisk -d "$DISK" > "$TABLE"
+echo "saved the partition table: $TABLE"
+
+# From here on, any failure puts the saved partition table back (the new partitions disappear again;
+# nothing else on the disk was written), so a half-finished install is never left behind.
+T=""; B=""; E=""; EMOUNTED=0; DONE=0
+undo() {
+    [ -n "$T" ] && umount -q "$T" 2>/dev/null; [ -n "$B" ] && umount -q "$B" 2>/dev/null
+    [ "$EMOUNTED" = 1 ] && umount -q "$E" 2>/dev/null
+    rmdir "$T" "$B" "$E" 2>/dev/null || true
+    if [ "$DONE" != 1 ]; then
+        echo "revive-install: something failed: restoring the saved partition table" >&2
+        sfdisk --no-reread --no-tell-kernel -q "$DISK" < "$TABLE" && partx -u "$DISK" 2>/dev/null || true
+        udevadm settle
+        echo "revive-install: partition table restored: the disk is as it was" >&2
+    fi
+}
+trap undo EXIT
+
+# 2. Two new partitions in the free space only (append; existing entries untouched).
+BOOTSECT=$((512 * 1048576 / SECTOR))
+sfdisk --append --no-reread --no-tell-kernel "$DISK" <<EOF
+start=$FSTART, size=$BOOTSECT, type=EBD0A0A2-B9E5-4433-87C0-68B6B72699C7, name="REVIVE OS"
+start=$((FSTART + BOOTSECT)), type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="reviveos"
+EOF
+partx -u "$DISK" 2>/dev/null || partprobe "$DISK" 2>/dev/null || true
+udevadm settle
+N=$(sfdisk -d "$DISK" | grep -c "start=")
+BOOTP=$(lsblk -lnpo NAME,PARTLABEL "$DISK" | awk '{n=$1; $1=""; sub(/^ +/,""); if ($0=="REVIVE OS" || $0=="WOLFBOOT") {print n; exit}}')
+ROOTP=$(lsblk -lnpo NAME,PARTLABEL "$DISK" | awk '$2=="reviveos"{print $1}')
+[ -b "$BOOTP" ] && [ -b "$ROOTP" ] || die "new partitions not found (table saved; nothing else written)"
+echo "created $BOOTP (REVIVE OS) and $ROOTP (reviveos); $N partitions on the disk now"
+
+# 3. File systems.
+mkfs.vfat -F 32 -n "REVIVE OS" "$BOOTP" >/dev/null
+mkfs.ext4 -q -F -L reviveos "$ROOTP"
+ROOTUUID=$(blkid -o value -s PARTUUID "$ROOTP")
+BOOTUUID=$(blkid -o value -s PARTUUID "$BOOTP")
+
+# 4. Copy the system and the boot files.
+T=$(mktemp -d); B=$(mktemp -d)
+mount "$ROOTP" "$T"; mount "$BOOTP" "$B"
+STICKESP=$(lsblk -lnpo NAME "$ROOTDISK" | sed -n 2p)      # partition 1 of the stick: its boot files
+E=$(findmnt -no TARGET "$STICKESP" 2>/dev/null | head -1 || true)
+if [ -z "$E" ]; then E=$(mktemp -d); mount -o ro "$STICKESP" "$E"; EMOUNTED=1; fi
+[ -d "$E/loader/entries" ] || die "the stick's boot files are missing ($STICKESP)"
+echo "copying the system (a few minutes)…"
+cp -ax / "$T"/
+# cp -x leaves out other file systems entirely: create their mount points again
+mkdir -p "$T"/proc "$T"/sys "$T"/dev "$T"/run "$T"/setup "$T"/srv/disks
+install -d -m 1777 "$T"/tmp
+rm -rf "$T"/srv/disks/*
+cp -a "$E"/. "$B"/
+[ -d /setup ] && cp -a /setup/wifi.txt /setup/README.txt "$B"/ 2>/dev/null || true
+
+# 5. The rest is the same as for the macOS installer: own partitions, slim boot package, start file with the
+#    revive picture, Revive Display first in the firmware's start-up list (old settings saved on REVIVE OS).
+/usr/lib/reviveos/revive-finish-install --root "$T" --boot "$B" --disk "$DISK" --rootpart "$ROOTP" --bootpart "$BOOTP" --stamp "$STAMP"
+DONE=1
+echo
+echo "Done. Revive Display is on the internal disk and starts by itself (hold Space for the menu, Option for macOS)."
+echo "macOS is unchanged. To undo everything: revive-uninstall (removes Revive Display from the internal disk and puts the"
+echo "start-up settings back), then in macOS: sudo diskutil apfs resizeContainer <APFS partition> 0"

@@ -1,0 +1,11 @@
+[Unit]
+Description=Settings from the Mac, encrypted (%i)
+# the installer's settings (passwords) are in place before the first answer
+After=revive-settings.service
+
+[Service]
+# as revive-control@.service, behind revive-tls. The program sees REVIVE_TLS=1 and says "link encrypted" in its welcome.
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+ExecStart=/usr/lib/reviveos/revive-tls --child-stdout socket -- /usr/lib/reviveos/revive-control

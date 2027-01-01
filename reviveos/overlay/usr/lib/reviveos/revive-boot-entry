@@ -1,0 +1,33 @@
+#!/bin/bash
+# revive-boot-entry: the right start entry for this iMac model (USB stick, which has a "5K" and a normal entry).
+# The 5K entry (newer kernel + patched amdgpu, panel driven as two tiles) is only right on the 27" 5K iMacs. On the
+# 21.5" Retina 4K (iMac19,2, 2026-12-14) it split the picture wrongly and stretched it; the normal entry is correct.
+# The choice goes into this Mac's own firmware variable (LoaderEntryDefault, via bootctl), not onto the stick, so one
+# stick works on every iMac: from the second start on, each iMac starts its own right entry.
+# Undo: chattr -i /sys/firmware/efi/efivars/LoaderEntryDefault-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f; rm it.
+set -u
+model=$(cat /sys/class/dmi/id/product_name 2>/dev/null)
+case "$(/usr/lib/reviveos/revive-model "$model")" in       # the model list lives in revive-model
+    5k) want=reviveos-5k.conf; [ "$(/usr/lib/reviveos/revive-model --driver)" = old ] && want=reviveos.conf ;;
+    standard) want=reviveos.conf ;;
+    *) exit 0 ;;
+esac
+esp=""
+for d in /efi /boot/efi /setup; do [ -d "$d/loader/entries" ] && { esp=$d; break; }; done
+[ -n "$esp" ] && [ -f "$esp/loader/entries/reviveos-5k.conf" ] || exit 0           # only the stick has both entries
+# Installed: the start file with the revive picture (EFI/Linux/reviveos.efi, made by revive-finish-install) is right on
+# every model. The stick's "reviveos-5k.conf" stayed in the firmware and beat it, so the iMac started without the
+# picture: black screen with backlight for ~8 s (iMac3, 2026-12-19).
+[ -f "$esp/EFI/Linux/reviveos.efi" ] && want=reviveos.efi
+[ -f "$esp/loader/entries/$want" ] || [ -f "$esp/EFI/Linux/$want" ] || exit 0
+var=/sys/firmware/efi/efivars/LoaderEntryDefault-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
+# current value: 4 bytes attributes, then UTF-16LE
+now=$( [ -f "$var" ] && cat "$var" | tail -c +5 | iconv -f UTF-16LE -t UTF-8 2>/dev/null | tr -d '\0')
+[ "$now" = "$want" ] && exit 0
+[ -f "$var" ] && chattr -i "$var" 2>/dev/null
+# attributes: non-volatile + boot service + runtime access (0x07); value UTF-16LE with a final NUL
+{ printf '\x07\x00\x00\x00'; printf '%s\0' "$want" | iconv -f UTF-8 -t UTF-16LE; } > /run/revive-entry.bin
+if cat /run/revive-entry.bin > "$var" 2>/dev/null; then
+    echo "revive-boot-entry: $model starts $want from now on (firmware setting of this Mac)"
+fi
+rm -f /run/revive-entry.bin

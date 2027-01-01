@@ -1,0 +1,106 @@
+/* Revive Display for iMac: ไทย. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"About Revive Display" = "เกี่ยวกับ Revive Display";
+
+/* main.swift */
+"Cancel" = "ยกเลิก";
+
+/* main.swift */
+"Check for Updates Automatically" = "ตรวจหาอัปเดตโดยอัตโนมัติ";
+
+/* main.swift */
+"Check for Updates…" = "ตรวจหาอัปเดต…";
+
+/* main.swift */
+"Couldn't check for updates." = "ไม่สามารถตรวจหาอัปเดตได้";
+
+/* main.swift */
+"Couldn't restart" = "ไม่สามารถรีสตาร์ทได้";
+
+/* main.swift */
+"Details: %@" = "รายละเอียด: %@";
+
+/* main.swift */
+"Download" = "ดาวน์โหลด";
+
+/* main.swift */
+"Install it with “Install Revive Display”." = "ติดตั้งด้วย “Install Revive Display”";
+
+/* main.swift */
+"No release published yet." = "ยังไม่มีการเผยแพร่รุ่นใดๆ";
+
+/* main.swift */
+"Not Now" = "ไม่ใช่ตอนนี้";
+
+/* main.swift */
+"OK" = "ตกลง";
+
+/* main.swift */
+"Quit Revive Display Menu" = "ออกจากเมนู Revive Display";
+
+/* main.swift */
+"Remove" = "ลบ";
+
+/* main.swift */
+"Remove Revive Display?" = "ลบ Revive Display ใช่ไหม?";
+
+/* main.swift */
+"Remove Revive Display…" = "ลบ Revive Display…";
+
+/* main.swift */
+"Restart" = "รีสตาร์ท";
+
+/* main.swift */
+"Restart as Display" = "รีสตาร์ทเป็นจอแสดงผล";
+
+/* main.swift */
+"Restart as Display?" = "รีสตาร์ทเป็นจอแสดงผลใช่ไหม?";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "Revive Display และไฟล์เริ่มระบบจะถูกลบออกจากดิสก์ของ iMac เครื่องนี้ และ macOS จะได้พื้นที่คืน macOS และไฟล์ของคุณจะไม่ถูกแตะต้อง\n\nระบบจะขอรหัสผ่านผู้ดูแลระบบ";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "Revive Display อยู่บนไดรฟ์ภายนอก: จะลบเฉพาะเมนูนี้ออกจาก Mac ไดรฟ์จะยังคงอยู่เหมือนเดิม (หากต้องการใช้ทำอย่างอื่น ให้ลบข้อมูลในยูทิลิตี้ดิสก์)\n\nระบบจะขอรหัสผ่านผู้ดูแลระบบ";
+
+/* main.swift */
+"Revive Display is removed" = "ลบ Revive Display แล้ว";
+
+/* main.swift */
+"Revive Display isn't installed" = "ไม่ได้ติดตั้ง Revive Display";
+
+/* main.swift */
+"Revive Display was not removed" = "ไม่ได้ลบ Revive Display";
+
+/* main.swift */
+"The server answered %@." = "เซิร์ฟเวอร์ตอบกลับ %@";
+
+/* main.swift */
+"There is nothing to remove." = "ไม่มีอะไรให้ลบ";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "iMac เครื่องนี้จะรีสตาร์ทเข้าสู่ Revive Display และกลายเป็นจอแสดงผล แอปที่เปิดอยู่จะถูกขอให้ปิดก่อน\n\nหากต้องการกลับไปที่ macOS: กด Option ค้างไว้ขณะเริ่มระบบแล้วเลือก macOS";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "iMac เครื่องนี้จะรีสตาร์ท กดปุ่ม Option ค้างไว้ขณะเริ่มระบบแล้วเลือก “Revive Display” (ทำเพียงครั้งเดียว: หลังจากนั้นจะเริ่ม Revive Display เอง)\n\nแอปที่เปิดอยู่จะถูกขอให้ปิดก่อน";
+
+/* main.swift */
+"Turns this iMac into a display for another Mac." = "เปลี่ยน iMac เครื่องนี้ให้เป็นจอแสดงผลสำหรับ Mac เครื่องอื่น";
+
+/* main.swift */
+"Update available: %@" = "มีอัปเดต: %@";
+
+/* main.swift */
+"Update Available: %@…" = "มีอัปเดต: %@…";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "คุณมี %@ จะไม่มีการติดตั้งสิ่งใดจนกว่าคุณจะเลือก%@";
+
+/* main.swift */
+"You have the latest version." = "คุณมีเวอร์ชั่นล่าสุดแล้ว";
+"Install it with “Install Revive Display OS”." = "ติดตั้งด้วย “Install Revive Display OS”";
+"Restart as Display (hold Option once)" = "รีสตาร์ทเป็นจอแสดงผล (กด Option ค้างไว้หนึ่งครั้ง)";
+"Turns this iMac into a display for your Mac or PC." = "ทำให้ iMac เครื่องนี้เป็นจอแสดงผลสำหรับ Mac หรือ PC ของคุณ";

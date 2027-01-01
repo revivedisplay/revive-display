@@ -1,0 +1,264 @@
+#!/usr/bin/python3
+# revive-lockscreen: the iMac's own lock screen, for the Mac that uses it as its only screen (a Mac mini or Mac Studio,
+# 2026-12-17). Shown by revive-session instead of "Ready" once a Mac has sent its lock screens, i.e. while that Mac
+# sleeps, restarts or is off. Looks like the Mac's lock screen (the Mac draws it: desktop picture, account picture,
+# name, its language and font); this program adds the clock.
+#   - A key, a click or a mouse movement on the iMac sends the wake packet (revive-wake-mac) and shows "Waking…".
+#   - The Mac wakes, Revive Display reconnects and its picture (the real lock screen) replaces this one.
+#   - No Mac after 40 s: "<Mac> didn't wake up…" with what it needs; the next key tries again.
+#   - Type-ahead: the password can be typed while the Mac wakes (dots in the field). Kept only encrypted to the
+#     Mac's own key, it is typed into the Mac's lock screen when the Mac is back: one unlock.
+# Runs as user revive inside the display session (cage); shows the pictures with mpv, reads the keyboards and mice
+# directly (group input) without taking them away from anyone.
+import glob, json, os, select, signal, socket, struct, subprocess, sys, time
+from datetime import datetime
+
+D = "/var/lib/reviveos/lockscreen"
+RUN = os.environ.get("XDG_RUNTIME_DIR", "/tmp")
+SOCK = os.path.join(RUN, "lockscreen-mpv.sock")
+WAKE_TIMEOUT = 40
+RESEND = 8
+
+def read(name, default=""):
+    try:
+        return open(os.path.join(D, name)).read().strip()
+    except OSError:
+        return default
+
+class Mpv:
+    def __init__(self, image):
+        try: os.unlink(SOCK)
+        except OSError: pass
+        self.p = subprocess.Popen(["mpv", "--no-osc", "--no-input-default-bindings", "--really-quiet", "--vo=gpu",
+                                   "--gpu-context=wayland", "--image-display-duration=inf", "--keep-open=yes",
+                                   "--force-window=yes", "--no-osd-bar", f"--input-ipc-server={SOCK}", image])
+        self.s = None
+        for _ in range(50):
+            try:
+                self.s = socket.socket(socket.AF_UNIX); self.s.connect(SOCK); break
+            except OSError:
+                self.s = None; time.sleep(0.1)
+
+    def cmd(self, *args):
+        if not self.s: return
+        try: self.s.sendall((json.dumps({"command": list(args)}) + "\n").encode())
+        except OSError: pass
+
+    def overlay(self, ass):
+        if not self.s: return
+        msg = {"command": {"name": "osd-overlay", "id": 1, "format": "ass-events", "data": ass,
+                           "res_x": 2560, "res_y": 1440}}
+        try: self.s.sendall((json.dumps(msg) + "\n").encode())
+        except OSError: pass
+
+    def overlay2(self, ass):   # the dots in the password field
+        if not self.s: return
+        msg = {"command": {"name": "osd-overlay", "id": 2, "format": "ass-events" if ass else "none", "data": ass,
+                           "res_x": 2560, "res_y": 1440}}
+        try: self.s.sendall((json.dumps(msg) + "\n").encode())
+        except OSError: pass
+
+    def drain(self):
+        if not self.s: return
+        try:
+            while select.select([self.s], [], [], 0)[0]:
+                if not self.s.recv(65536): self.s = None; return
+        except OSError: pass
+
+    def stop(self):
+        try: self.p.terminate(); self.p.wait(2)
+        except Exception:
+            try: self.p.kill()
+            except Exception: pass
+
+def clock_text():
+    tz = read("timezone")
+    try:
+        from zoneinfo import ZoneInfo
+        now = datetime.now(ZoneInfo(tz)) if tz else datetime.now()
+    except Exception:
+        now = datetime.now()
+    if read("clock", "24") == "12":
+        return f"{(now.hour % 12) or 12}:{now.minute:02d}"
+    return f"{now.hour}:{now.minute:02d}"
+
+def clock_ass(t):
+    # where the Mac draws the time on its lock screen: centred, about a fifth down, bold, slightly see-through
+    return ("{\\an5\\pos(1280,312)\\fnDejaVu Sans\\b1\\fs220\\bord0\\shad0\\1c&HFFFFFF&\\1a&H1A&}" + t)
+
+# ---- Type-ahead: the password typed here while the Mac wakes, kept only encrypted to the Mac's key (see the Mac
+# app's TypeAhead.swift for the format). The Mac fetches it through revive-control once it is awake and still locked.
+P25519 = 2**255 - 19
+
+def x25519(k, u):
+    k = bytearray(k); k[0] &= 248; k[31] &= 127; k[31] |= 64
+    k = int.from_bytes(k, "little"); u = int.from_bytes(u, "little") & ((1 << 255) - 1)
+    x1, x2, z2, x3, z3, swap = u, 1, 0, u, 1, 0
+    for t in reversed(range(255)):
+        kt = (k >> t) & 1; swap ^= kt
+        if swap: x2, x3, z2, z3 = x3, x2, z3, z2
+        swap = kt
+        A = (x2 + z2) % P25519; AA = A * A % P25519; B = (x2 - z2) % P25519; BB = B * B % P25519; E = (AA - BB) % P25519
+        C = (x3 + z3) % P25519; D = (x3 - z3) % P25519; DA = D * A % P25519; CB = C * B % P25519
+        x3 = (DA + CB) ** 2 % P25519; z3 = x1 * (DA - CB) ** 2 % P25519
+        x2 = AA * BB % P25519; z2 = E * (AA + 121665 * E) % P25519
+    if swap: x2, x3, z2, z3 = x3, x2, z3, z2
+    return (x2 * pow(z2, P25519 - 2, P25519) % P25519).to_bytes(32, "little")
+
+def seal(mac_pub, plaintext):
+    import hashlib, hmac
+    eph = os.urandom(32)
+    eph_pub = x25519(eph, (9).to_bytes(32, "little"))
+    shared = x25519(eph, mac_pub)
+    prk = hmac.new(eph_pub + mac_pub, shared, hashlib.sha256).digest()              # HKDF extract
+    okm, t = b"", b""
+    for i in (1, 2):                                                                # HKDF expand, 64 bytes
+        t = hmac.new(prk, t + b"revive-typeahead" + bytes([i]), hashlib.sha256).digest(); okm += t
+    enc, mk = okm[:32], okm[32:]
+    stream = b"".join(hmac.new(enc, n.to_bytes(8, "big"), hashlib.sha256).digest() for n in range(len(plaintext) // 32 + 1))
+    ct = bytes(a ^ b for a, b in zip(plaintext, stream))
+    return eph_pub + hmac.new(mk, eph_pub + ct, hashlib.sha256).digest() + ct
+
+TYPEAHEAD = os.path.join(RUN, "typeahead")
+
+class TypedKeys:
+    """The keys typed on this lock screen (the one that woke the Mac included), and the dots for them."""
+    def __init__(self):
+        self.events, self.down, self.dots, self.done = [], set(), 0, False
+        try: self.mac_pub = bytes.fromhex(read("macpub"))
+        except ValueError: self.mac_pub = b""
+        for f in (TYPEAHEAD, TYPEAHEAD + ".taken"):
+            try: os.unlink(f)
+            except OSError: pass
+
+    def taken(self):   # the Mac fetched what was typed: anything typed now goes to the Mac directly
+        return os.path.exists(TYPEAHEAD + ".taken")
+
+    def key(self, code, val, first_counts=False):
+        """One key event while waking; True when the dots changed."""
+        if self.done or len(self.mac_pub) != 32 or self.taken(): return False
+        if val == 1: self.down.add(code)
+        elif val == 0:
+            if code not in self.down: return False       # the release of a key pressed before (screen asleep)
+            self.down.discard(code)
+        else: return False                               # auto-repeat
+        self.events.append((code, val))
+        before = self.dots
+        if val == 1:
+            if code == 14: self.dots = max(0, self.dots - 1)
+            elif code in (1, 28, 96): self.dots = 0
+            elif 2 <= code <= 13 or 16 <= code <= 27 or 30 <= code <= 41 or 43 <= code <= 53 or code == 57 or 71 <= code <= 83:
+                self.dots += 1
+        if val == 0 and code in (28, 96): self.done = True   # Return: the password is complete
+        self.save()
+        return self.dots != before or self.done
+
+    def save(self):
+        data = seal(self.mac_pub, ",".join(f"{c} {v}" for c, v in self.events).encode())
+        tmp = TYPEAHEAD + ".new"
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        os.write(fd, data); os.close(fd)
+        os.replace(tmp, TYPEAHEAD)
+
+def dots_ass(n):
+    # in the field (the Mac draws it empty for this): one dot per character, as on the Mac's lock screen
+    return "{\\an5\\pos(1280,1241)\\fnDejaVu Sans\\fs24\\bord0\\shad0\\1c&HFFFFFF&}" + "\u25cf" * min(n, 24) if n else ""
+
+class Inputs:
+    """Every keyboard and mouse, read without grabbing (the Mac's revive-input may still hold them)."""
+    def __init__(self):
+        self.fds = {}
+        self.scan()
+
+    def scan(self):
+        for path in glob.glob("/dev/input/event*"):
+            if path in self.fds.values(): continue
+            try:
+                fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK)
+                self.fds[fd] = path
+            except OSError:
+                pass
+
+    def poll(self, timeout):
+        """(someone pressed a key or a button or moved a mouse, [(key code, value)…])"""
+        if not self.fds:
+            time.sleep(timeout); return False, []
+        r = select.select(list(self.fds), [], [], timeout)[0]
+        hit, keys = False, []
+        for fd in r:
+            try:
+                data = os.read(fd, 24 * 64)
+            except OSError:
+                os.close(fd); self.fds.pop(fd, None); continue
+            for i in range(0, len(data) - 23, 24):
+                typ, code, val = struct.unpack_from("HHi", data, i + 16)
+                if typ == 1 and code != 116 and code < 0x100:   # a key on a keyboard (not the power button)
+                    keys.append((code, val))
+                if typ == 1 and val == 1 and code != 116:   # EV_KEY pressed (not the power button)
+                    hit = True
+                elif typ == 2 and code in (0, 1) and abs(val) > 2:   # EV_REL X/Y: the mouse moved
+                    hit = True
+        return hit, keys
+
+def main():
+    img = {s: os.path.join(D, s + ".jpg") for s in ("idle", "waking", "noanswer", "typing")}
+    if not os.path.isfile(img["typing"]): img["typing"] = img["waking"]   # from an older Mac app
+    if not all(os.path.isfile(p) for p in img.values()):
+        return 1
+    typed = TypedKeys()
+    state, since = "idle", 0.0
+    try:   # a key woke the screen a moment ago (revive-screen on sent the wake packet): carry on waking
+        sent = os.path.getmtime("/run/reviveos/wake-sent")
+        if time.time() - sent < WAKE_TIMEOUT:
+            state, since = "waking", sent
+    except OSError:
+        pass
+    mpv = Mpv(img[state])
+    signal.signal(signal.SIGTERM, lambda *a: (mpv.stop(), sys.exit(0)))
+    inputs = Inputs()
+    shown_clock, last_scan, last_send, typing_shown = "", time.time(), since, False
+    while mpv.p.poll() is None:
+        hit, keys = inputs.poll(0.25)
+        if hit:
+            now = time.time()
+            if state != "waking" or now - last_send > RESEND:
+                subprocess.Popen(["/usr/lib/reviveos/revive-wake-mac"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                last_send = now
+                if state != "waking":
+                    if state == "noanswer": typed = TypedKeys()   # a new try: what was typed before is dropped
+                    state, since = "waking", now
+                    mpv.cmd("loadfile", img[state], "replace")
+                    shown_clock = ""
+        if state == "waking" and keys:      # the password, typed while the Mac wakes: from the very first key on
+            changed = False                 # (the screen asks "Enter Password", Mike 2026-12-18), the waking key too
+            for code, val in keys:
+                changed |= typed.key(code, val, first_counts=True)
+            if changed:
+                if typed.dots and not typing_shown:
+                    mpv.cmd("loadfile", img["typing"], "replace"); typing_shown = True; shown_clock = ""
+                mpv.overlay2(dots_ass(typed.dots))
+            keys = []
+        if state == "waking" and time.time() - since > WAKE_TIMEOUT:
+            state = "noanswer"
+            mpv.cmd("loadfile", img[state], "replace")
+            mpv.overlay2(""); typing_shown = False
+            shown_clock = ""
+        t = clock_text()
+        if t != shown_clock:
+            mpv.overlay(clock_ass(t)); shown_clock = t
+        if time.time() - last_scan > 2:
+            inputs.scan(); last_scan = time.time()
+            # another Mac on the Thunderbolt cable now: not this Mac's lock screen any more, Ready instead (revive-session)
+            if subprocess.run(["/usr/lib/reviveos/revive-lock-valid"]).returncode != 0:
+                try:      # every change of the screen in one place: journalctl -t revive-screen
+                    try: said = open("/run/revive-tb-mac").read().strip()
+                    except OSError: said = "nothing"
+                    subprocess.run(["logger", "-t", "revive-screen", "the Mac's lock screen ends, Ready follows: it no longer counts "
+                                    "(the Mac on the cable said: %s; or another Mac is on the cable now)" % said], timeout=5)
+                except Exception: pass
+                break
+        mpv.drain()
+    mpv.stop()
+    return 0
+
+sys.exit(main())

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Saves diagnostics onto the stick's REVIVE OS partition (readable on any Mac / PC).
+OUT=/setup
+[ -w "$OUT" ] || exit 0
+/usr/local/bin/revive-diag > "$OUT/revive-diag.txt" 2>&1
+{ echo; echo "== display session log"; journalctl -b -u revive-display --no-pager | tail -n 200; } >> "$OUT/revive-diag.txt"
+dmesg > "$OUT/revive-dmesg.txt" 2>&1
+cat /proc/cmdline > "$OUT/cmdline.txt"
+for e in /sys/class/drm/card*-*/edid; do
+    [ -s "$e" ] && cp "$e" "$OUT/edid-$(basename "$(dirname "$e")").bin"
+done
+sync

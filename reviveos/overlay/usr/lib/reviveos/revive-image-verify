@@ -1,0 +1,10 @@
+#!/bin/sh
+# revive-image-verify <file> <sha256>: succeeds only if the file's SHA-256 is that one (exit 1: it is not, 2: not a SHA-256).
+# revive-update calls it right before it writes an update image's files (the caller checked the image earlier).
+f=${1:-}; want=${2:-}
+[ -n "$f" ] || exit 2
+case "$want" in ''|*[!0-9a-fA-F]*) exit 2 ;; esac
+[ ${#want} -eq 64 ] || exit 2
+want=$(printf %s "$want" | tr A-F a-f)
+got=$(sha256sum "$f" 2>/dev/null | cut -c1-64)
+[ -n "$got" ] && [ "$got" = "$want" ]

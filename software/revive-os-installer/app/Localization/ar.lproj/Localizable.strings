@@ -1,0 +1,106 @@
+/* Revive Display for iMac: العربية. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"About Revive Display" = "حول Revive Display";
+
+/* main.swift */
+"Cancel" = "إلغاء";
+
+/* main.swift */
+"Check for Updates Automatically" = "البحث عن تحديثات تلقائيًا";
+
+/* main.swift */
+"Check for Updates…" = "البحث عن تحديثات…";
+
+/* main.swift */
+"Couldn't check for updates." = "تعذّر البحث عن تحديثات.";
+
+/* main.swift */
+"Couldn't restart" = "تعذّرت إعادة التشغيل";
+
+/* main.swift */
+"Details: %@" = "التفاصيل: %@";
+
+/* main.swift */
+"Download" = "تنزيل";
+
+/* main.swift */
+"Install it with “Install Revive Display”." = "ثبّته باستخدام “Install Revive Display”.";
+
+/* main.swift */
+"No release published yet." = "لم يُنشر أي إصدار بعد.";
+
+/* main.swift */
+"Not Now" = "ليس الآن";
+
+/* main.swift */
+"OK" = "حسنًا";
+
+/* main.swift */
+"Quit Revive Display Menu" = "إنهاء قائمة Revive Display";
+
+/* main.swift */
+"Remove" = "إزالة";
+
+/* main.swift */
+"Remove Revive Display?" = "إزالة Revive Display؟";
+
+/* main.swift */
+"Remove Revive Display…" = "إزالة Revive Display…";
+
+/* main.swift */
+"Restart" = "إعادة التشغيل";
+
+/* main.swift */
+"Restart as Display" = "إعادة التشغيل كشاشة";
+
+/* main.swift */
+"Restart as Display?" = "إعادة التشغيل كشاشة؟";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "يُحذف Revive Display وملفات بدء التشغيل الخاصة به من قرص iMac هذا، ويستعيد macOS المساحة. لا يُمس macOS ولا ملفاتك.\n\nسيُطلب منك إدخال كلمة سر المسؤول.";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "Revive Display موجود على قرص خارجي: تُزال هذه القائمة فقط من Mac. يبقى القرص كما هو (لاستخدامه لشيء آخر، امسحه في أداة القرص).\n\nسيُطلب منك إدخال كلمة سر المسؤول.";
+
+/* main.swift */
+"Revive Display is removed" = "تمت إزالة Revive Display";
+
+/* main.swift */
+"Revive Display isn't installed" = "Revive Display غير مثبّت";
+
+/* main.swift */
+"Revive Display was not removed" = "لم تتم إزالة Revive Display";
+
+/* main.swift */
+"The server answered %@." = "ردّ الخادم بـ %@.";
+
+/* main.swift */
+"There is nothing to remove." = "لا يوجد شيء لإزالته.";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "يُعاد تشغيل iMac هذا في Revive Display ويصبح شاشة. يُطلب من التطبيقات المفتوحة الإنهاء أولًا.\n\nللعودة إلى macOS: اضغط مطولًا على Option عند بدء التشغيل واختر macOS.";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "يُعاد تشغيل iMac هذا. اضغط مطولًا على مفتاح Option عند بدء تشغيله واختر “Revive Display” (مرة واحدة فقط: بعدها يبدأ Revive Display من تلقاء نفسه).\n\nيُطلب من التطبيقات المفتوحة الإنهاء أولًا.";
+
+/* main.swift */
+"Turns this iMac into a display for another Mac." = "يحوّل iMac هذا إلى شاشة لجهاز Mac آخر.";
+
+/* main.swift */
+"Update available: %@" = "يتوفر تحديث: %@";
+
+/* main.swift */
+"Update Available: %@…" = "يتوفر تحديث: %@…";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "لديك %@. لا يُثبَّت أي شيء إلا إذا اخترت ذلك.%@";
+
+/* main.swift */
+"You have the latest version." = "لديك أحدث إصدار.";
+"Install it with “Install Revive Display OS”." = "ثبّته باستخدام «Install Revive Display OS».";
+"Restart as Display (hold Option once)" = "إعادة التشغيل كشاشة (اضغط مطولاً على Option مرة)";
+"Turns this iMac into a display for your Mac or PC." = "يحوّل جهاز iMac هذا إلى شاشة لـ Mac أو PC.";

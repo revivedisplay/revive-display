@@ -1,0 +1,106 @@
+/* Revive Display menu: English master. Made by make-strings.py, do not edit by hand. %@ = a name or text filled in. */
+
+/* main.swift */
+"About Revive Display" = "关于 Revive Display";
+
+/* main.swift */
+"Cancel" = "取消";
+
+/* main.swift */
+"Check for Updates Automatically" = "自动检查更新";
+
+/* main.swift */
+"Check for Updates…" = "检查更新…";
+
+/* main.swift */
+"Couldn't check for updates." = "无法检查更新。";
+
+/* main.swift */
+"Couldn't restart" = "无法重新启动";
+
+/* main.swift */
+"Details: %@" = "详细信息：%@";
+
+/* main.swift */
+"Download" = "下载";
+
+/* main.swift */
+"Install it with “Install Revive Display”." = "请用“Install Revive Display”来安装。";
+
+/* main.swift */
+"No release published yet." = "尚未发布任何版本。";
+
+/* main.swift */
+"Not Now" = "暂不";
+
+/* main.swift */
+"OK" = "好";
+
+/* main.swift */
+"Quit Revive Display Menu" = "退出 Revive Display 菜单";
+
+/* main.swift */
+"Remove" = "移除";
+
+/* main.swift */
+"Remove Revive Display?" = "要移除 Revive Display 吗？";
+
+/* main.swift */
+"Remove Revive Display…" = "移除 Revive Display…";
+
+/* main.swift */
+"Restart" = "重新启动";
+
+/* main.swift */
+"Restart as Display" = "重新启动为显示器";
+
+/* main.swift */
+"Restart as Display?" = "要重新启动为显示器吗？";
+
+/* main.swift */
+"The server answered %@." = "服务器回复了 %@。";
+
+/* main.swift */
+"There is nothing to remove." = "没有可移除的内容。";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "这台 iMac 会重新启动进入 Revive Display，并变成一台显示器。打开的 App 会先被要求退出。\n\n要回到 macOS：启动时按住选项键，然后选择 macOS。";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "这台 iMac 会重新启动。启动时请按住选项键，然后选择“Revive Display”（只需做一次，之后它会自动启动 Revive Display）。\n\n打开的 App 会先被要求退出。";
+
+/* main.swift */
+"Turns this iMac into a display for another Mac." = "把这台 iMac 变成另一台 Mac 的显示器。";
+
+/* main.swift */
+"Update available: %@" = "有可用的更新：%@";
+
+/* main.swift */
+"Update Available: %@…" = "有可用的更新：%@…";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "Revive Display 及其启动文件会从这台 iMac 的磁盘中删除，空间会还给 macOS。macOS 和你的文件不会受到影响。\n\n系统会要求你输入管理员密码。";
+
+/* main.swift */
+"Revive Display is removed" = "Revive Display 已移除";
+
+/* main.swift */
+"Revive Display isn't installed" = "尚未安装 Revive Display";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display 未被移除";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "你使用的是 %@。除非你选择安装，否则不会安装任何内容。%@";
+
+/* main.swift */
+"You have the latest version." = "你使用的是最新版本。";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "Revive Display 位于外置驱动器上：只会从 Mac 上移除这个菜单。驱动器保持原样（如需另作他用，请在“磁盘工具”中抹掉它）。\n\n系统会要求你输入管理员密码。";
+"Install it with “Install Revive Display OS”." = "用“Install Revive Display OS”安装。";
+"Restart as Display (hold Option once)" = "重新启动为显示器（按住 Option 一次）";
+"Turns this iMac into a display for your Mac or PC." = "把这台 iMac 变成你的 Mac 或 PC 的显示器。";

@@ -1,0 +1,97 @@
+# Plus the newest kernel from trixie-backports (second boot entry): see inside.sh.
+# Revive Display v0.1 packages (Debian 13 "trixie", amd64). One per line; '#' starts a comment.
+
+# base system
+systemd-sysv
+systemd-resolved
+systemd-boot-efi
+libpam-systemd
+dbus
+dbus-user-session
+udev
+kmod
+iproute2
+procps
+less
+ca-certificates
+
+# kernel, firmware, boot screen
+linux-image-amd64
+initramfs-tools
+firmware-amd-graphics
+firmware-misc-nonfree
+firmware-linux-free
+firmware-brcm80211
+intel-microcode
+plymouth
+
+# keyboard: Apple UK English on the console (see overlay/etc/default/keyboard)
+keyboard-configuration
+console-setup
+
+# graphics and video
+libgl1-mesa-dri
+mesa-va-drivers
+cage
+mpv
+v4l-utils
+
+# capture view: GStreamer pipeline (gst-launch, GL sink), lowest latency on these iMacs
+gstreamer1.0-tools
+gstreamer1.0-gl
+
+# AirPlay receiver
+uxplay
+avahi-daemon
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
+gstreamer1.0-libav
+
+# sound
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+alsa-utils
+
+# Wi-Fi (Broadcom BCM43602 in the 2015 iMacs: brcmfmac + firmware-brcm80211)
+iwd
+wireless-regdb
+
+# Thunderbolt link speed test, remote login with the project test key (test builds)
+iperf3
+openssh-server
+
+# Mac fan control (applesmc + coretemp)
+mbpfan
+
+# FaceTime camera as a network camera (rtsp://reviveos.local:8554/camera): GStreamer's RTSP server
+gstreamer1.0-rtsp
+gir1.2-gst-rtsp-server-1.0
+python3-gi
+
+# Revive Display hardware decoding test (DECODER=va in /etc/reviveos/display.conf)
+gstreamer1.0-vaapi
+
+# Revive Disk: whole drives plugged into the iMac, passed through to the Mac (Samba share of nbdfuse files)
+samba
+samba-vfs-modules
+nbdkit
+libnbd-bin
+fuse3
+
+# revive-install: Revive Display onto the iMac's internal disk (free space next to macOS)
+fdisk
+dosfstools
+# ext4 tools: file system check at boot (fsck.ext4) and revive-install
+e2fsprogs
+# start-up system in the Mac firmware (revive-install: Revive Display by default; "restart into macOS")
+efibootmgr
+systemd-ukify
+
+# fast boot-package compression (initramfs: COMPRESS=zstd; without it, it falls back to slow gzip)
+zstd
+
+# "Block Everything Else (Firewall)": incoming traffic filter (revive-firewall; off by default, first version only logs)
+nftables

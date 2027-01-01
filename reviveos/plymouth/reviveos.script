@@ -1,0 +1,72 @@
+// Revive Display boot screen: the Revive Display logo (still) with a thin progress bar underneath, until the system is up.
+// Start-up: the start file shows the wordmark (splash-4k.bmp), then this screen shows it again
+// Revive Display logo with the progress bar, then the Ready screen takes over without a black frame.
+// Shutdown / restart: only a short text ("Shutting down" / "Restarting"), no logo.
+// The logo is 31.25 % of the screen width (1600 px at 5K, 1200 px at 4K) at any resolution.
+
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+// 5K iMacs on the 5K driver: two side-by-side halves → treat them as one screen.
+tiled = 0;
+if (Window.GetWidth(1) > 0 && Window.GetWidth(0) == Window.GetWidth(1) &&
+    Window.GetHeight(0) == Window.GetHeight(1) && Window.GetWidth(0) < Window.GetHeight(0)) {
+    Window.SetX(0, 0); Window.SetY(0, 0);
+    Window.SetX(1, Window.GetWidth(0)); Window.SetY(1, 0);
+    tiled = 1;
+}
+if (tiled) { sx = 0; sy = 0; sw = Window.GetWidth(0) * 2; sh = Window.GetHeight(0); }
+else { sx = Window.GetX(); sy = Window.GetY(); sw = Window.GetWidth(); sh = Window.GetHeight(); }
+
+mode = Plymouth.GetMode();
+if (mode == "shutdown" || mode == "reboot") {
+    if (mode == "reboot") msg = Image("restart.png"); else msg = Image("shutdown.png");
+    th = Math.Int(sh / 45);   // text height: 64 px at 2880
+    msg = msg.Scale(msg.GetWidth() * th / msg.GetHeight(), th);
+    text = Sprite(msg);
+    text.SetX(sx + sw / 2 - msg.GetWidth() / 2);
+    text.SetY(sy + sh / 2 - msg.GetHeight() / 2);
+} else {
+    img = Image("logo.png");
+    lw = sw * 0.16;   // same size as splash-4k.bmp (make_boot_static.py LOCKUP_FRACTION)
+    img = img.Scale(lw, img.GetHeight() * lw / img.GetWidth());
+    logo = Sprite(img);
+    logo.SetX(sx + sw / 2 - img.GetWidth() / 2);
+    logo.SetY(sy + sh / 2 - img.GetHeight() / 2);
+
+    // progress bar: dark track, purple fill (#6e00ff), half the logo's width, under the logo
+    bw = Math.Int(lw * 0.5);
+    bh = Math.Int(sh / 360); if (bh < 3) bh = 3;
+    bx = sx + sw / 2 - bw / 2;
+    by = sy + sh / 2 + img.GetHeight() / 2 + sh / 30;
+    track = Sprite(Image("track.png").Scale(bw, bh));
+    track.SetX(bx); track.SetY(by);
+    fill_img = Image("fill.png");
+    fill = Sprite();
+    fill.SetX(bx); fill.SetY(by); fill.SetZ(1);
+}
+
+// The bar only appears when the start is already about half done (the start picture covers the first half), so it
+// starts empty there and is full at the hand-over (the start's end is when the picture session takes over).
+start_progress = -1;
+fun progress_callback(duration, progress) {
+    if (start_progress < 0) start_progress = progress;
+    if (start_progress > 0.95) start_progress = 0;
+    p = (progress - start_progress) / (1 - start_progress);
+    if (p > 1) p = 1;
+    w = Math.Int(bw * p);
+    if (w < 1) w = 1;
+    fill.SetImage(fill_img.Scale(w, bh));
+}
+if (mode != "shutdown" && mode != "reboot") Plymouth.SetBootProgressFunction(progress_callback);
+
+// The system is often ready before the bar's estimate ends (Mike, 2026-12-19: "it loads faster than the loading
+// bar"): the picture session sends "ready" just before it takes the screen, and the bar shows full.
+fun status_callback(status) {
+    if (status == "ready" && mode != "shutdown" && mode != "reboot") fill.SetImage(fill_img.Scale(bw, bh));
+}
+Plymouth.SetUpdateStatusFunction(status_callback);
+fun quit_callback() {
+    if (mode != "shutdown" && mode != "reboot") fill.SetImage(fill_img.Scale(bw, bh));
+}
+Plymouth.SetQuitFunction(quit_callback);

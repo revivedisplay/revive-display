@@ -1,0 +1,10 @@
+[Unit]
+Description=Settings from the Mac (%i)
+# the installer's settings (passwords) are in place before the first answer
+After=revive-settings.service
+
+[Service]
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+ExecStart=/usr/lib/reviveos/revive-control

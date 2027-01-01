@@ -1,0 +1,12 @@
+[Unit]
+Description=Revive Display: keep the Thunderbolt ports powered (so a cable is detected)
+After=systemd-modules-load.service
+ConditionPathIsDirectory=/sys/bus/thunderbolt
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 3
+ExecStart=/usr/lib/reviveos/revive-thunderbolt-power
+
+[Install]
+WantedBy=multi-user.target

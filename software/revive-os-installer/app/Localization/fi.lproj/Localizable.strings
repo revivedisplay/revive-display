@@ -1,0 +1,106 @@
+/* Revive Display for iMac: Suomi. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"About Revive Display" = "Tietoja Revive Displaysta";
+
+/* main.swift */
+"Cancel" = "Kumoa";
+
+/* main.swift */
+"Check for Updates Automatically" = "Etsi päivityksiä automaattisesti";
+
+/* main.swift */
+"Check for Updates…" = "Etsi päivityksiä…";
+
+/* main.swift */
+"Couldn't check for updates." = "Päivityksiä ei voitu tarkistaa.";
+
+/* main.swift */
+"Couldn't restart" = "Uudelleenkäynnistys epäonnistui";
+
+/* main.swift */
+"Details: %@" = "Tiedot: %@";
+
+/* main.swift */
+"Download" = "Lataa";
+
+/* main.swift */
+"Install it with “Install Revive Display”." = "Asenna se ”Install Revive Display” -apilla.";
+
+/* main.swift */
+"No release published yet." = "Versiota ei ole vielä julkaistu.";
+
+/* main.swift */
+"Not Now" = "Ei nyt";
+
+/* main.swift */
+"OK" = "OK";
+
+/* main.swift */
+"Quit Revive Display Menu" = "Lopeta Revive Display -valikko";
+
+/* main.swift */
+"Remove" = "Poista";
+
+/* main.swift */
+"Remove Revive Display?" = "Poistetaanko Revive Display?";
+
+/* main.swift */
+"Remove Revive Display…" = "Poista Revive Display…";
+
+/* main.swift */
+"Restart" = "Käynnistä uudelleen";
+
+/* main.swift */
+"Restart as Display" = "Käynnistä uudelleen näyttönä";
+
+/* main.swift */
+"Restart as Display?" = "Käynnistetäänkö uudelleen näyttönä?";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "Revive Display ja sen käynnistystiedostot poistetaan tämän iMacin levyltä, ja macOS saa tilan takaisin. macOS:ään ja tiedostoihisi ei kosketa.\n\nSinulta kysytään ylläpitäjän salasanaa.";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "Revive Display on ulkoisella asemalla: vain tämä valikko poistetaan Macista. Asema pysyy ennallaan (jos haluat käyttää sitä muuhun, tyhjennä se Levytyökalussa).\n\nSinulta kysytään ylläpitäjän salasanaa.";
+
+/* main.swift */
+"Revive Display is removed" = "Revive Display on poistettu";
+
+/* main.swift */
+"Revive Display isn't installed" = "Revive Displayta ei ole asennettu";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Displayta ei poistettu";
+
+/* main.swift */
+"The server answered %@." = "Palvelin vastasi %@.";
+
+/* main.swift */
+"There is nothing to remove." = "Poistettavaa ei ole.";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "Tämä iMac käynnistyy uudelleen Revive Displayhin ja muuttuu näytöksi. Avoimia appeja pyydetään ensin lopettamaan.\n\nPalataksesi macOS:ään: pidä Optio-näppäintä painettuna käynnistyksen aikana ja valitse macOS.";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "Tämä iMac käynnistyy uudelleen. Pidä Optio-näppäintä painettuna, kun se käynnistyy, ja valitse ”Revive Display” (tarvitaan kerran: siitä lähtien se käynnistää Revive Displayn itsestään).\n\nAvoimia appeja pyydetään ensin lopettamaan.";
+
+/* main.swift */
+"Turns this iMac into a display for another Mac." = "Muuttaa tämän iMacin näytöksi toiselle Macille.";
+
+/* main.swift */
+"Update available: %@" = "Päivitys saatavilla: %@";
+
+/* main.swift */
+"Update Available: %@…" = "Päivitys saatavilla: %@…";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "Sinulla on %@. Mitään ei asenneta, ellet itse valitse niin.%@";
+
+/* main.swift */
+"You have the latest version." = "Sinulla on uusin versio.";
+"Install it with “Install Revive Display OS”." = "Asenna se apilla ”Install Revive Display OS”.";
+"Restart as Display (hold Option once)" = "Käynnistä uudelleen näyttönä (pidä Optio painettuna kerran)";
+"Turns this iMac into a display for your Mac or PC." = "Tekee tästä iMacista näytön Macillesi tai PC:llesi.";

@@ -1,0 +1,66 @@
+#!/bin/sh
+# revive-capture: the HDMI fallback straight to the screen. While an HDMI capture stick is plugged in and no Mac sends
+# a network picture, revive-kms-present --v4l2 shows the stick full screen with direct access to the graphics chip
+# (like the network picture): no compositor, no GL window, colours converted once with the right colour space and
+# range, scaled up by the display engine (Mike, 2026-12-18: "speed up HDMI and make it look better").
+# The stick's sound goes to the speakers (alsaloop into PipeWire, as user revive).
+# Started by udev when a stick appears (71-revive-capture.rules) and by revive-display-rx after a network picture
+# ends. A network picture always wins: revive-display-rx stops this service. When the stick goes away, the picture
+# session (Ready / lock screen) comes back. If the direct output fails, /run/reviveos/capture-kms-failed makes the
+# picture session show the stick the old way (GStreamer window) until the next start.
+set -u
+FAILED=/run/reviveos/capture-kms-failed
+
+# Same rule as revive-session: only known capture sticks, never cameras (a Razer Kiyo was shown full screen once).
+find_capture() {
+    for dev in /dev/video*; do
+        [ -e "$dev" ] || continue
+        info=$(v4l2-ctl -d "$dev" --info 2>/dev/null)
+        echo "$info" | grep -q "Video Capture" || continue
+        usb=$(readlink -f "/sys/class/video4linux/$(basename "$dev")/device/..")
+        id="$(cat "$usb/idVendor" 2>/dev/null):$(cat "$usb/idProduct" 2>/dev/null)"
+        name="$(cat "$usb/product" 2>/dev/null) $(echo "$info" | sed -n 's/.*Card type *: *//p')"
+        case "$id" in
+            534d:*|345f:*|0fd9:*|07ca:*|2935:*) ;;
+            *) echo "$name" | grep -qiE "cam link|usb3? video|hdmi|capture" || continue ;;
+        esac
+        echo "$dev"
+        return
+    done
+}
+# A network picture is showing while its revive-kms-present runs (it is started with no arguments). Not "a
+# revive-display-rx unit is active": the stream that just ended starts this service from its own, still active, unit,
+# so every switch from network to HDMI was refused and the iMac showed the lock screen (2026-12-18).
+stream_running() { pgrep -f '^/usr/local/bin/revive-kms-present$' >/dev/null; }
+session_back() { stream_running || systemctl start revive-display.service; }
+
+[ -e "$FAILED" ] && exit 0                 # the picture session shows it the old way
+dev=$(find_capture)
+# a stick that was just plugged in settles a moment; one that was already there (a stream just ended) goes at once
+if [ -n "$dev" ] && [ $(( $(date +%s) - $(stat -c %Z "$dev" 2>/dev/null || echo 0) )) -lt 3 ]; then
+    sleep 1; dev=$(find_capture)
+fi
+[ -n "$dev" ] || exit 0
+if stream_running; then echo "revive-capture: a network picture is showing: not now"; exit 0; fi
+[ -x /usr/local/bin/revive-kms-present ] || exit 0
+
+echo "revive-capture: $dev straight to the screen"
+systemctl stop revive-display.service revive-blank.service revive-cover.service 2>/dev/null
+# the stick's sound to the speakers
+LOOP=""
+card=$(arecord -l 2>/dev/null | grep -i "usb" | head -n1 | sed -n 's/^card \([0-9]*\):.*/\1/p')
+if [ -n "$card" ]; then
+    runuser -u revive -- env XDG_RUNTIME_DIR=/run/user/1000 alsaloop -C "hw:$card,0" -P pipewire -t 50000 >/dev/null 2>&1 &
+    LOOP=$!
+fi
+started=$(date +%s)
+/usr/local/bin/revive-kms-present --v4l2 "$dev"
+rc=$?
+[ -n "$LOOP" ] && kill "$LOOP" 2>/dev/null
+# failed at once (not stopped by a network picture: 143/137): the old way until the next start
+if [ "$rc" -ne 0 ] && [ "$rc" -ne 143 ] && [ "$rc" -ne 137 ] && [ $(( $(date +%s) - started )) -lt 5 ]; then
+    mkdir -p /run/reviveos && touch "$FAILED"
+    echo "revive-capture: direct output failed ($rc): the picture session shows the stick until the next start"
+fi
+session_back
+exit 0

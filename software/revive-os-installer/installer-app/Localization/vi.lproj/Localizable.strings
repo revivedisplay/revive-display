@@ -1,0 +1,402 @@
+/* Install Revive Display: Tiếng Việt. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"1. Click the monitor icon in the menu bar and choose Restart as Display." = "1. Nhấp vào biểu tượng màn hình trên thanh menu và chọn Khởi động lại làm màn hình.";
+
+/* main.swift */
+"1. The drive is ejected: unplug it and plug it into the iMac." = "1. Ổ đĩa đã được tháo ra: hãy rút ổ đĩa và cắm vào iMac.";
+
+/* main.swift */
+"2. Start the iMac and hold the Option key until the start-up disks appear, then pick Revive Display." = "2. Bật iMac và giữ phím Option cho đến khi các ổ khởi động hiện ra, rồi chọn Revive Display.";
+
+/* main.swift */
+"2. The iMac starts Revive Display. If macOS starts instead, restart and hold the Option key, then pick Revive Display." = "2. iMac khởi động Revive Display. Nếu macOS khởi động thay vào đó, hãy khởi động lại và giữ phím Option, rồi chọn Revive Display.";
+
+/* main.swift */
+"2. When the iMac starts, hold the Option key until the start-up disks appear, then pick Revive Display (needed once)." = "2. Khi iMac khởi động, giữ phím Option cho đến khi các ổ khởi động hiện ra, rồi chọn Revive Display (chỉ cần một lần).";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on the iMac starts Revive Display by itself while the drive is plugged in." = "3. Revive Display tự hoàn tất thiết lập. Từ đó trở đi, iMac tự khởi động Revive Display khi ổ đĩa đang được cắm.";
+
+/* main.swift */
+"3. Revive Display finishes setting itself up. From then on this iMac starts Revive Display by itself." = "3. Revive Display tự hoàn tất thiết lập. Từ đó trở đi, iMac này tự khởi động Revive Display.";
+
+/* main.swift */
+"Adding the Revive Display menu…" = "Đang thêm menu Revive Display…";
+
+/* main.swift */
+"Adding the start-up files and your settings…" = "Đang thêm các tệp khởi động và cài đặt của bạn…";
+
+/* main.swift */
+"AirPlay password" = "Mật khẩu AirPlay";
+
+/* main.swift */
+"Asked once on each Mac that connects. Empty: no password." = "Mỗi máy Mac kết nối sẽ hỏi một lần. Để trống: không có mật khẩu.";
+
+/* main.swift */
+"Back" = "Quay lại";
+
+/* main.swift */
+"Back to macOS: hold Option at start-up and pick macOS." = "Quay lại macOS: giữ phím Option khi khởi động và chọn macOS.";
+
+/* main.swift */
+"Cancel" = "Hủy";
+
+/* main.swift */
+"Checking what was written…" = "Đang kiểm tra dữ liệu đã ghi…";
+
+/* main.swift */
+"Checking…" = "Đang kiểm tra…";
+
+/* main.swift */
+"Clean Up" = "Dọn dẹp";
+
+/* main.swift */
+"Clean Up removes what may be left: the Revive Display menu, its settings and its files." = "Dọn dẹp sẽ gỡ bỏ những gì có thể còn sót lại: menu Revive Display, cài đặt và các tệp của nó.";
+
+/* main.swift */
+"Cleaning up…" = "Đang dọn dẹp…";
+
+/* main.swift */
+"Confirm" = "Xác nhận";
+
+/* main.swift */
+"Continue" = "Tiếp tục";
+
+/* main.swift */
+"Copy" = "Sao chép";
+
+/* main.swift */
+"Cut" = "Cắt";
+
+/* main.swift */
+"Deleting the Revive Display partitions…" = "Đang xóa các phân vùng Revive Display…";
+
+/* main.swift */
+"Display password" = "Mật khẩu màn hình";
+
+/* main.swift */
+"Display password: %@   AirPlay password: %@" = "Mật khẩu màn hình: %@   Mật khẩu AirPlay: %@";
+
+/* main.swift */
+"Done" = "Xong";
+
+/* main.swift */
+"Done." = "Xong.";
+
+/* main.swift */
+"Edit" = "Sửa";
+
+/* main.swift */
+"Erase %@?" = "Xóa %@?";
+
+/* main.swift */
+"Erasing the drive…" = "Đang xóa ổ đĩa…";
+
+/* main.swift */
+"Everything can be undone: Remove Revive Display… in the menu deletes it and gives macOS the space back." = "Mọi thứ đều có thể hoàn tác: Gỡ bỏ Revive Display… trong menu sẽ xóa nó và trả lại dung lượng cho macOS.";
+
+/* main.swift */
+"Everything it added is cleaned up. macOS, your apps and your files were not touched." = "Mọi thứ đã thêm đều đã được dọn sạch. macOS, ứng dụng và tệp của bạn không bị động đến.";
+
+/* main.swift */
+"Everything on this drive is erased." = "Mọi dữ liệu trên ổ đĩa này sẽ bị xóa.";
+
+/* main.swift */
+"Everything Revive Display added is cleaned up too: the Revive Display menu, its login item and settings, the start-up entries and its saved files." = "Mọi thứ Revive Display đã thêm cũng được dọn sạch: menu Revive Display, mục đăng nhập và cài đặt của nó, các mục khởi động và các tệp đã lưu.";
+
+/* main.swift */
+"External drive (USB stick, SD card, external disk):" = "Ổ đĩa ngoài (ổ USB, thẻ SD, ổ cứng ngoài):";
+
+/* main.swift */
+"Giving macOS its space back…" = "Đang trả lại dung lượng cho macOS…";
+
+/* main.swift */
+"How the display shows up on your Macs and for AirPlay." = "Tên của màn hình này trên các máy Mac của bạn và trong AirPlay.";
+
+/* main.swift */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Tôi đã sao lưu dữ liệu trên thiết bị này và đồng ý rằng mọi mất mát dữ liệu là trách nhiệm của tôi.";
+
+/* main.swift */
+"Install" = "Cài đặt";
+
+/* main.swift */
+"Install Revive Display" = "Install Revive Display";
+
+/* main.swift */
+"Installer, version %@" = "Trình cài đặt, phiên bản %@";
+
+/* main.swift */
+"Installing Revive Display" = "Đang cài đặt Revive Display";
+
+/* main.swift */
+"iPhones, iPads and Macs ask for it once. Empty: no password." = "iPhone, iPad và máy Mac sẽ hỏi một lần. Để trống: không có mật khẩu.";
+
+/* main.swift */
+"Leave empty to connect with an Ethernet cable or a Thunderbolt cable." = "Để trống nếu kết nối bằng cáp Ethernet hoặc cáp Thunderbolt.";
+
+/* main.swift */
+"macOS gives 15 GB of its free space to Revive Display. This is done without deleting anything, but any change to a disk can go wrong (power cut, a failing disk, a damaged file system)." = "macOS nhường 15 GB dung lượng trống cho Revive Display. Việc này không xóa gì cả, nhưng mọi thay đổi trên ổ đĩa đều có thể gặp sự cố (mất điện, ổ đĩa sắp hỏng, hệ thống tệp bị hỏng).";
+
+/* main.swift */
+"macOS's disk was put back as it was." = "Ổ đĩa của macOS đã được khôi phục như cũ.";
+
+/* main.swift */
+"Making room…" = "Đang tạo chỗ trống…";
+
+/* main.swift */
+"Name" = "Tên";
+
+/* main.swift */
+"No backup yet? Quit the installer, make a Time Machine backup, then start again." = "Chưa sao lưu? Hãy thoát trình cài đặt, tạo bản sao lưu Time Machine, rồi bắt đầu lại.";
+
+/* main.swift */
+"No Revive Display found on this Mac's disk or on a plugged-in drive." = "Không tìm thấy Revive Display trên ổ đĩa của máy Mac này hoặc trên ổ đĩa đang cắm.";
+
+/* main.swift */
+"none" = "không có";
+
+/* main.swift */
+"None found. Plug one in: it shows up here." = "Không tìm thấy. Hãy cắm một ổ đĩa vào: ổ đĩa sẽ hiện ở đây.";
+
+/* main.swift */
+"Not possible: %@" = "Không thể thực hiện: %@";
+
+/* main.swift */
+"optional" = "không bắt buộc";
+
+/* main.swift */
+"Paste" = "Dán";
+
+/* main.swift */
+"Please wait until it is finished. Stopping now could leave the disk half done." = "Vui lòng chờ đến khi xong. Dừng lại bây giờ có thể khiến ổ đĩa bị dở dang.";
+
+/* main.swift */
+"Preparing…" = "Đang chuẩn bị…";
+
+/* main.swift */
+"Quit" = "Thoát";
+
+/* main.swift */
+"Quit Installer" = "Thoát Trình cài đặt";
+
+/* main.swift */
+"Ready to install" = "Sẵn sàng cài đặt";
+
+/* main.swift */
+"Remove" = "Gỡ bỏ";
+
+/* main.swift */
+"Remove Revive Display" = "Gỡ bỏ Revive Display";
+
+/* main.swift */
+"Remove Revive Display from this iMac?" = "Gỡ bỏ Revive Display khỏi iMac này?";
+
+/* main.swift */
+"Remove Revive Display…" = "Gỡ bỏ Revive Display…";
+
+/* main.swift */
+"Removing Revive Display" = "Đang gỡ bỏ Revive Display";
+
+/* main.swift */
+"Revive Display %@ goes onto: %@" = "Revive Display %@ sẽ được cài lên: %@";
+
+/* main.swift */
+"Revive Display and its partitions are deleted and macOS gets its space back. macOS, your apps and your files are not touched." = "Revive Display và các phân vùng của nó sẽ bị xóa, và macOS lấy lại dung lượng. macOS, ứng dụng và tệp của bạn không bị động đến.";
+
+/* main.swift */
+"Revive Display is being installed" = "Revive Display đang được cài đặt";
+
+/* main.swift */
+"Revive Display is installed" = "Đã cài đặt Revive Display";
+
+/* main.swift */
+"Revive Display is removed" = "Đã gỡ bỏ Revive Display";
+
+/* main.swift */
+"Revive Display turns this iMac into a display for another Mac." = "Revive Display biến iMac này thành màn hình cho một máy Mac khác.";
+
+/* main.swift */
+"Revive Display was not installed" = "Revive Display chưa được cài đặt";
+
+/* main.swift */
+"Revive Display was not removed" = "Revive Display chưa được gỡ bỏ";
+
+/* main.swift */
+"Select All" = "Chọn tất cả";
+
+/* main.swift */
+"set" = "đã đặt";
+
+/* main.swift */
+"Settings" = "Cài đặt";
+
+/* main.swift */
+"Settings (all optional, can be changed later)" = "Cài đặt (đều không bắt buộc, có thể thay đổi sau)";
+
+/* main.swift */
+"Settings for: %@" = "Cài đặt cho: %@";
+
+/* main.swift */
+"Show passwords" = "Hiện mật khẩu";
+
+/* main.swift */
+"Show the Log" = "Hiện nhật ký";
+
+/* main.swift */
+"Takes Revive Display off this iMac or off a drive, and cleans up everything it added." = "Gỡ Revive Display khỏi iMac này hoặc khỏi một ổ đĩa, và dọn sạch mọi thứ nó đã thêm.";
+
+/* main.swift */
+"The drive is empty now and called Untitled. Everything Revive Display added to this Mac is cleaned up too." = "Ổ đĩa giờ đã trống và có tên Untitled. Mọi thứ Revive Display đã thêm vào máy Mac này cũng đã được dọn sạch.";
+
+/* main.swift */
+"The drive is erased back to an empty drive (called Untitled). Everything on it is deleted." = "Ổ đĩa sẽ được xóa về trạng thái trống (tên Untitled). Mọi dữ liệu trên đó sẽ bị xóa.";
+
+/* main.swift */
+"The installer puts Revive Display either on this iMac's own disk, next to macOS (15 GB; macOS, your apps and your files stay as they are), or on an external drive: a USB stick, an SD card or an external disk." = "Trình cài đặt đặt Revive Display hoặc trên ổ đĩa của chính iMac này, cạnh macOS (15 GB; macOS, ứng dụng và tệp của bạn vẫn giữ nguyên), hoặc trên ổ đĩa ngoài: ổ USB, thẻ SD hoặc ổ cứng ngoài.";
+
+/* main.swift */
+"The Revive Display menu (the monitor icon in the menu bar) is added: Restart as Display, Check for Updates, Remove Revive Display." = "Menu Revive Display (biểu tượng màn hình trên thanh menu) sẽ được thêm: Khởi động lại làm màn hình, Kiểm tra bản cập nhật, Gỡ bỏ Revive Display.";
+
+/* main.swift */
+"This iMac starts macOS as before." = "iMac này khởi động macOS như trước.";
+
+/* main.swift */
+"This iMac's disk" = "Ổ đĩa của iMac này";
+
+/* main.swift */
+"This iMac's disk, next to macOS" = "Ổ đĩa của iMac này, cạnh macOS";
+
+/* main.swift */
+"this iMac's disk, next to macOS" = "ổ đĩa của iMac này, cạnh macOS";
+
+/* main.swift */
+"This iMac: %@. It gets the 5K settings." = "iMac này: %@. Máy sẽ nhận cài đặt 5K.";
+
+/* main.swift */
+"This iMac: %@. It gets the settings for its screen." = "iMac này: %@. Máy sẽ nhận cài đặt phù hợp với màn hình của nó.";
+
+/* main.swift */
+"This Mac (%@) is not an iMac. You can still put Revive Display onto an external drive here and start an iMac from it." = "Máy Mac này (%@) không phải là iMac. Bạn vẫn có thể cài Revive Display lên ổ đĩa ngoài tại đây và khởi động iMac từ ổ đó.";
+
+/* main.swift */
+"This Mac is not an Intel iMac." = "Máy Mac này không phải là iMac Intel.";
+
+/* main.swift */
+"To remove Revive Display: Revive Display menu ▸ Remove Revive Display…" = "Để gỡ bỏ Revive Display: menu Revive Display ▸ Gỡ bỏ Revive Display…";
+
+/* main.swift */
+"Too small: Revive Display needs at least 16 GB." = "Quá nhỏ: Revive Display cần ít nhất 16 GB.";
+
+/* main.swift */
+"Uses 15 GB of macOS's free space. macOS, your apps and your files stay as they are." = "Dùng 15 GB dung lượng trống của macOS. macOS, ứng dụng và tệp của bạn vẫn giữ nguyên.";
+
+/* main.swift */
+"Waiting for the administrator password…" = "Đang chờ mật khẩu quản trị viên…";
+
+/* main.swift */
+"Welcome" = "Chào mừng";
+
+/* main.swift */
+"Where" = "Vị trí";
+
+/* main.swift */
+"Where should Revive Display go?" = "Cài Revive Display vào đâu?";
+
+/* main.swift */
+"Wi-Fi network" = "Mạng Wi-Fi";
+
+/* main.swift */
+"Wi-Fi network name" = "Tên mạng Wi-Fi";
+
+/* main.swift */
+"Wi-Fi password" = "Mật khẩu Wi-Fi";
+
+/* main.swift */
+"Wi-Fi: %@" = "Wi-Fi: %@";
+
+/* main.swift */
+"Wi-Fi: none (Ethernet cable or Thunderbolt cable)" = "Wi-Fi: không có (cáp Ethernet hoặc cáp Thunderbolt)";
+
+/* main.swift */
+"Writing Revive Display…" = "Đang ghi Revive Display…";
+
+/* main.swift */
+"You can type the Wi-Fi and the passwords in beforehand, so the iMac is ready without an Ethernet cable." = "Bạn có thể nhập trước Wi-Fi và mật khẩu, để iMac sẵn sàng mà không cần cáp Ethernet.";
+
+/* main.swift */
+"You'll be asked for an administrator password. Leave the iMac on until this is finished." = "Bạn sẽ được yêu cầu nhập mật khẩu quản trị viên. Hãy để iMac bật cho đến khi xong.";
+
+/* main.swift */
+"the disk check stopped (%@)" = "việc kiểm tra ổ đĩa đã dừng (%@)";
+"the disk check stopped (code %@)" = "việc kiểm tra ổ đĩa đã dừng (mã %@)";
+"Install Revive Display OS" = "Install Revive Display OS";
+"Install the New Version" = "Cài đặt phiên bản mới";
+"It's the monitor icon in the menu bar." = "Đó là biểu tượng màn hình trên thanh menu.";
+"Remove the current version first…" = "Gỡ phiên bản hiện tại trước…";
+"Removes the installed Revive Display, then you can install this version. Your settings are typed in again in the next step." = "Gỡ Revive Display đang cài, sau đó bạn có thể cài phiên bản này. Cài đặt của bạn sẽ được nhập lại ở bước tiếp theo.";
+"Revive Display itself stays as it is: it gets its updates from the Revive Display app on your Mac." = "Bản thân Revive Display giữ nguyên: nó nhận bản cập nhật từ ứng dụng Revive Display trên máy Mac của bạn.";
+"Revive Display turns this iMac into a display for your Mac or PC." = "Revive Display biến iMac này thành màn hình cho máy Mac hoặc PC của bạn.";
+"The Revive Display menu is updated" = "Đã cập nhật menu Revive Display";
+"Update only the menu in macOS" = "Chỉ cập nhật menu trong macOS";
+"macOS's disk could not be put back completely. Click Show the Log: the last lines say what to do." = "Không thể khôi phục hoàn toàn ổ đĩa của macOS. Nhấp vào Hiện nhật ký: các dòng cuối cho biết cần làm gì.";
+
+/* main.swift */
+"If you forgot the iMac's password, or paired computers can't connect any more: removes the password and the list of paired computers." = "Nếu bạn quên mật khẩu của iMac, hoặc các máy tính đã ghép đôi không thể kết nối nữa: xóa mật khẩu và danh sách máy tính đã ghép đôi.";
+
+/* main.swift */
+"No Revive Display disk was found. Plug in the drive Revive Display is on, or run the installer on the iMac itself, then try again." = "Không tìm thấy ổ đĩa Revive Display. Hãy cắm ổ đĩa có Revive Display, hoặc chạy trình cài đặt ngay trên iMac, rồi thử lại.";
+
+/* main.swift */
+"Password and pairing are reset" = "Đã đặt lại mật khẩu và ghép đôi";
+
+/* main.swift */
+"Password and pairing were not reset" = "Chưa đặt lại mật khẩu và ghép đôi";
+
+/* main.swift */
+"Reset" = "Đặt lại";
+
+/* main.swift */
+"Reset Password and Pairing…" = "Đặt lại mật khẩu và ghép đôi…";
+
+/* main.swift */
+"Reset the password and pairing?" = "Đặt lại mật khẩu và ghép đôi?";
+
+/* main.swift */
+"Restart the iMac. When it starts, it has no password, the list of paired computers is empty and every computer can connect again. Set a new password in the Revive Display menu." = "Hãy khởi động lại iMac. Khi khởi động, iMac sẽ không có mật khẩu, danh sách máy tính đã ghép đôi sẽ trống và mọi máy tính lại có thể kết nối. Hãy đặt mật khẩu mới trong menu Revive Display.";
+
+/* main.swift */
+"The next time the iMac starts, its password is removed, the list of paired computers is cleared and Only Paired Computers May Connect is switched off. The iMac will accept every computer again until you set a new password. Nothing else changes." = "Lần tới iMac khởi động, mật khẩu của nó sẽ bị xóa, danh sách máy tính đã ghép đôi sẽ được xóa sạch và “Chỉ máy tính đã ghép đôi mới được kết nối” sẽ bị tắt. iMac sẽ lại chấp nhận mọi máy tính cho đến khi bạn đặt mật khẩu mới. Không có gì khác thay đổi.";
+
+/* SendLog.swift */
+"Send the Log to the Developer…" = "Gửi nhật ký cho nhà phát triển…";
+
+/* SendLog.swift */
+"Send the log to the developer?" = "Gửi nhật ký cho nhà phát triển?";
+
+/* SendLog.swift */
+"The installer's log and the list of this Mac's disks go to the developer, to find the problem. What happened? (optional)" = "Nhật ký của trình cài đặt và danh sách ổ đĩa của máy Mac này sẽ được gửi cho nhà phát triển để tìm ra sự cố. Đã xảy ra chuyện gì? (không bắt buộc)";
+
+/* SendLog.swift */
+"Send" = "Gửi";
+
+/* SendLog.swift */
+"Sending the log…" = "Đang gửi nhật ký…";
+
+/* SendLog.swift */
+"Log sent. Thank you! The developer will look into it." = "Đã gửi nhật ký. Cảm ơn bạn! Nhà phát triển sẽ xem xét.";
+
+/* SendLog.swift */
+"Couldn't send the log. %@" = "Không thể gửi nhật ký. %@";
+
+/* SendLog.swift */
+"The file \"%@\" is selected in Finder. You can send it to info@revivedisplay.com." = "Tệp “%@” đã được chọn trong Finder. Bạn có thể gửi tệp đến info@revivedisplay.com.";
+
+/* SendLog.swift */
+"The log couldn't be collected." = "Không thể thu thập nhật ký.";
+
+/* SendLog.swift */
+"The server answered %@." = "Máy chủ trả lời %@.";
+
+/* SendLog.swift */
+"Too many sent in the last hour. Try again later." = "Đã gửi quá nhiều trong một giờ qua. Hãy thử lại sau.";

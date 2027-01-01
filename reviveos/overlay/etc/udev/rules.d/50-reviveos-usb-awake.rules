@@ -1,0 +1,4 @@
+# Revive Display: USB devices never go into power saving (runtime autosuspend). With it, the keyboard hub of an Apple
+# keyboard (keyboard + mouse plugged into it) went to sleep and didn't wake: keys and mouse stopped reaching the Mac until
+# the hub was re-plugged (iMac13,2 and iMac19,2, 2026-12-14). An iMac used as a display doesn't need USB power saving.
+ACTION=="add", SUBSYSTEM=="usb", TEST=="power/control", ATTR{power/control}="on"

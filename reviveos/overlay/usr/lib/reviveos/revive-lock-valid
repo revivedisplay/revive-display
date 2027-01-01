@@ -1,0 +1,29 @@
+#!/bin/sh
+# revive-lock-valid: does the stored lock screen still belong to the Mac that uses this iMac? Exit 0 = show it (and a
+# key may send that Mac the wake packet); 1 = show Ready, wake nobody.
+# Mike, 2026-12-23: iMac3 showed the MacBook Air's lock screen ("Waking MacBook Air…") for hours, the Air switched off,
+# while a MacBook Pro was the Mac on the Thunderbolt cable. So: revive-control notes, when the lock screen's Mac
+# connects, which Mac on the Thunderbolt cable it is ("tb": its Thunderbolt id, empty when it came over Wi-Fi or
+# Ethernet). Another Mac on the cable now = someone else uses this iMac: not that Mac's lock screen.
+# Mike, 2026-12-24: the lock screen only when the Mac is actually locked or asleep. iMac3 showed it in every gap of the
+# Thunderbolt picture while the MacBook Pro was awake and unlocked. The Mac on the cable says "awake" / "asleep" every 30 s
+# (Revive Wake helper -> tb-display.py -> /run/revive-tb-mac, read there at least every 10 s).
+# Mike, 2026-12-24 21:37: the MacBook Pro shut down, and 16 s later iMac3 showed its lock screen (the word "awake" was
+# older than 90 s, so it no longer counted). A Mac that is shut down is not locked. So once a Mac's helper has been
+# heard, its last word decides at any age: "awake" (also from a Mac that then went silent: shut down or crashed) = Ready;
+# only "asleep" = the lock screen. /run/revive-lock-test (made by hand) shows the lock screen for a lock screen test.
+S=/run/revive-tb-mac
+if [ ! -e /run/revive-lock-test ] && [ -e "$S" ]; then
+    [ "$(cat "$S" 2>/dev/null)" = asleep ] || exit 1
+fi
+L=/var/lib/reviveos/lockscreen
+[ -s "$L/hash" ] && [ -s "$L/wakeaddr" ] || exit 1
+mine=$(cat "$L/tb" 2>/dev/null)
+other=0
+for d in /sys/bus/thunderbolt/devices/[0-9]*-[1-9]*; do      # the Macs on the cable (x-0 is this iMac itself)
+    case "${d##*/}" in *.*|*:*) continue ;; esac              # their ports and services, not Macs
+    [ -r "$d/unique_id" ] || continue
+    [ -n "$mine" ] && [ "$(cat "$d/unique_id")" = "$mine" ] && exit 0
+    other=1
+done
+[ $other = 0 ]

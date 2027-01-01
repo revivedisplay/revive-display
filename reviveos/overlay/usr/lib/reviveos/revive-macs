@@ -1,0 +1,20 @@
+# revive-macs: which Mac is using this iMac? Read in with "." by revive-disk-allow and revive-other-mac, after they set
+#   addrs   the asking Mac's addresses, with spaces between them
+#   mac     its network card's hardware address (may be empty)
+# Afterwards: pic = who shows a picture (addresses), mine=1 the asking Mac shows it, other=1 clearly another Mac does.
+# The picture can come over Wi-Fi and the settings over the Ethernet cable of the same Mac: a picture whose network card
+# has no settings connection of its own therefore doesn't count as another Mac's.
+peers() {    # the addresses connected to the ports given (the plain port and its encrypted twin, docs/plan-encryption.md)
+    _f=""; for _p in "$@"; do _f="$_f${_f:+ or }sport = :$_p"; done      # (this file is sourced: names that nobody else uses)
+    ss -tnH state established "( $_f )" 2>/dev/null | awk '{print $NF}' \
+        | sed -e 's/:[0-9]*$//' -e 's/%.*//' -e 's/^\[//' -e 's/\]$//' -e 's/^::ffff://' | sort -u
+}
+card() { ip neigh show to "$1" 2>/dev/null | sed -n 's/.* lladdr \([0-9a-fA-F:]*\).*/\1/p' | head -n1; }
+is_me() { case " $addrs " in *" $1 "*) return 0 ;; esac; [ -n "$mac" ] && [ "$(card "$1")" = "$mac" ]; }
+has_settings() {    # is a Mac with this address (or its network card) connected to the settings?
+    c=$(card "$1")
+    for q in $ctl; do [ "$q" = "$1" ] && return 0; [ -n "$c" ] && [ "$(card "$q")" = "$c" ] && return 0; done
+    return 1
+}
+ctl=$(peers 47840 47841); pic=$(peers 47810 47811); mine=0; other=0
+for x in $pic; do if is_me "$x"; then mine=1; elif has_settings "$x"; then other=1; fi; done

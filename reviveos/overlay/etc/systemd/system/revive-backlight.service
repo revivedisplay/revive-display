@@ -1,0 +1,12 @@
+[Unit]
+Description=Revive Display: screen brightness through the Mac firmware where the graphics driver has none (NVIDIA iMacs 2012-2013)
+After=local-fs.target revive-firstboot.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/reviveos/revive-backlight
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

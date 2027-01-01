@@ -1,0 +1,184 @@
+/* Revive Display for Windows: Română. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "Deschide unitățile iMac-ului pe acest PC";
+
+/* App.cs */
+"Show in Taskbar" = "Afișează în bara de activități";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "Acest laptop continuă să funcționeze cu capacul închis, pe ecranul iMac-ului (cu tastatura și mausul iMac-ului).";
+
+/* App.cs */
+"Screen Shown on the iMac" = "Ecranul afișat pe iMac";
+
+/* App.cs */
+"Connect to Address…" = "Conectare la adresă…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "Sunetul acestui PC pe iMac";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "Totul pe iMac (funcționează fără să vezi ecranul)";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "La fel, dacă Win+Alt+F1 este ocupat";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "Dublează sau extinde afișajele (Windows)";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "Creează o unitate Revive Display…";
+
+/* App.cs */
+"(main)" = "(principal)";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "Standby · Win+Alt+F1 conectează";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "Revive Display este oprit. Apasă Windows Alt F1 ca să te conectezi din nou.";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "Parolă greșită pentru %@. Încearcă din nou:";
+
+/* App.cs */
+"%@ needs its password:" = "%@ are nevoie de parola sa:";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "Celelalte computere au nevoie de ea ca să folosească %@. Acest PC o păstrează, criptată pentru contul tău Windows.";
+
+/* App.cs */
+"Check for updates to see what's new." = "Caută actualizări ca să vezi ce e nou.";
+
+/* App.cs */
+"No release published yet." = "Nu a fost publicată încă nicio versiune.";
+
+/* App.cs */
+"Couldn't check for updates." = "Nu s-au putut căuta actualizări.";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "Ai %@. Nu se instalează nimic dacă nu alegi tu.";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "Parolă nouă pentru %@ (gol: fără parolă):";
+
+/* App.cs */
+"Type it again:" = "Tasteaz-o din nou:";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "Parolă AirPlay pentru %@ (gol: niciuna). iPhone-urile, iPad-urile și Mac-urile o cer o singură dată.";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "Un cod AirPlay de 4 cifre pentru %@ (gol: niciunul):";
+
+/* App.cs */
+"The code is 4 digits." = "Codul are 4 cifre.";
+
+/* App.cs */
+"Network" = "Rețea";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "Adresa iMac-ului (gol: o găsește singur):";
+
+/* App.cs */
+"OK" = "OK";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "Creează o unitate Revive Display";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "O unitate Revive Display pornește un iMac ca afișaj: conecteaz-o la iMac și ține apăsată tasta Opțiune la pornire.";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "Unitate (stick USB, card SD, unitate externă). Tot ce este pe ea se șterge:";
+
+/* DriveMaker.cs */
+"Refresh" = "Reîmprospătează";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Imagine Revive Display (.img):";
+
+/* DriveMaker.cs */
+"Choose…" = "Alege…";
+
+/* DriveMaker.cs */
+"Name" = "Nume";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Rețea Wi-Fi";
+
+/* DriveMaker.cs */
+"Display password" = "Parolă afișaj";
+
+/* DriveMaker.cs */
+"AirPlay password" = "Parolă AirPlay";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Am făcut o copie de rezervă a datelor de pe acest dispozitiv și accept că orice pierdere de date este responsabilitatea mea.";
+
+/* DriveMaker.cs */
+"Make Drive" = "Creează unitatea";
+
+/* DriveMaker.cs */
+"Erase Drive" = "Șterge unitatea";
+
+/* DriveMaker.cs */
+"Close" = "Închide";
+
+/* DriveMaker.cs */
+"Cancelled." = "Anulat.";
+
+/* DriveMaker.cs */
+"Done." = "Gata.";
+
+/* DriveMaker.cs */
+"Stopped." = "Oprit.";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "Alege mai întâi imaginea Revive Display (.img).";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "Tot ce este pe %@ se șterge.";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "Conectează unitatea la iMac, pornește iMac-ul și ține apăsată tasta Opțiune, apoi alege Revive Display.";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "Unitatea Revive Display este gata";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "%@ este ștearsă și devine o unitate goală (numită Untitled). Tot ce este pe ea se șterge.";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "Se șterge unitatea…";
+
+/* DriveMaker.cs */
+"Preparing…" = "Se pregătește…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "Se scrie Revive Display…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "Se adaugă configurările tale…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "Configurările nu au putut fi adăugate (introdu-le pe iMac).";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "Revive Display nu a fost scris corect (verificarea a eșuat).";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "Jurnalele tale sunt trimise dezvoltatorului. Poți adăuga o notă (ce s-a întâmplat, la ce te așteptai):";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "Prea multe trimiteri în ultima oră. Te rugăm să încerci din nou mai târziu.";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "Revive Display, configurările, parolele salvate și jurnalul său sunt eliminate de pe acest PC. Nimic altceva nu este atins.";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "Revive Display a fost eliminat de pe acest PC.";

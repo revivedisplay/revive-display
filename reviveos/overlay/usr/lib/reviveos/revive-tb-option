@@ -1,0 +1,64 @@
+#!/bin/sh
+# revive-tb-option: the switch for "display only": this iMac as a Mac's plain Thunderbolt screen (1920 x 1080 at 60 Hz, the
+# Mac needs no app for it). The work is done by revive-tb-display (tb-display.py, software/revive-thunderbolt-display).
+#
+# OFF by default and never switched on by an update (file /etc/reviveos/tb-display: there = switched on).
+# Only offered where it was built and tested: the Thunderbolt 2 chip DSL5520 at the place the programs expect it
+# (27-inch Late 2015, iMac17,1) and a driver built for the kernel that runs. Everywhere else the answer is "none" and
+# nothing here touches the chip. (tb-display.py checks the chip again before every try.)
+#
+#   revive-tb-option status       none | on | off
+#   revive-tb-option why          the reason for "none", in words (for the logs)
+#   revive-tb-option on|off       switch it; the service starts or stops at once. Prints the new status.
+#   revive-tb-option driver       the driver file for the running kernel (revive-tb-display)
+#   revive-tb-option announce     make the Bonjour announcement match the switch (revive-tb-display, at every start)
+F=${REVIVE_TB_FILE:-/etc/reviveos/tb-display}
+# While it is on the iMac announces _revivewake._udp (port 47811): the Revive Display app on the Mac that has this iMac
+# as its Thunderbolt screen sends "revive-mac awake" / "revive-mac asleep" there (MacAwake.swift; tb-display.py listens).
+# ".off" = not announced; avahi reads the folder again by itself. revive-name keeps the name in both.
+W=${REVIVE_TB_WAKE:-/etc/avahi/services/revive-wake.service}
+MAIN=${REVIVE_TB_MAIN:-/etc/avahi/services/revive-display.service}
+announce() {
+    if [ "$1" = on ]; then [ -e "$W.off" ] && mv -f "$W.off" "$W"; else [ -e "$W" ] && mv -f "$W" "$W.off"; fi
+    # under the same name as the iMac's main announcement (a file that came with an update still says "iMac")
+    n=$(sed -n 's|.*<name[^>]*>\(.*\)</name>.*|\1|p' "$MAIN" 2>/dev/null | head -n1)
+    for f in "$W" "$W.off"; do
+        [ -e "$f" ] && [ -n "$n" ] || continue
+        grep -qF "<name>$n</name>" "$f" || sed -i "s|<name[^>]*>.*</name>|<name>$(printf '%s' "$n" | sed 's/[|&]/\\&/g')</name>|" "$f"
+    done
+    return 0
+}
+D=${REVIVE_TB_DIR:-/usr/lib/reviveos/tb}
+PCI=${REVIVE_TB_PCI:-/sys/bus/pci/devices}
+KVER=${REVIVE_TB_KVER:-$(uname -r)}
+BRIDGE=0000:05:00.0                    # tb-chip.py talks to the chip through this bridge's own registers
+
+id() { echo "$(cat "$PCI/$1/vendor" 2>/dev/null):$(cat "$PCI/$1/device" 2>/dev/null)"; }
+why() {
+    [ "$(id "$BRIDGE")" = 0x8086:0x156d ] || { echo "no Thunderbolt 2 chip DSL5520 at $BRIDGE (only that one is built and tested; or its power is off)"; return 1; }
+    [ -f "$D/$KVER/tb-screen.ko" ] || { echo "no driver for kernel $KVER in this system"; return 1; }
+    [ -x "$D/tb-show" ] && [ -f "$D/tb-display.py" ] || { echo "the programs are not in this system"; return 1; }
+    return 0
+}
+status() { if ! why >/dev/null; then echo none; elif [ -e "$F" ]; then echo on; else echo off; fi; }
+
+case "${1:-status}" in
+    status) status ;;
+    why) why && echo "offered on this iMac" ;;
+    driver) echo "$D/$KVER/tb-screen.ko" ;;
+    announce) announce "$(status)" ;;
+    on)
+        if why >/dev/null; then
+            mkdir -p "$(dirname "$F")" && echo on > "$F"
+            announce on
+            [ -n "${REVIVE_TB_FILE:-}" ] || systemctl start --no-block revive-tb-display.service 2>/dev/null
+        fi
+        status ;;
+    off)
+        rm -f "$F"
+        announce off
+        # stopping takes the test driver out and gives the chip back to Linux' own driver (up to 2 minutes while a picture runs)
+        [ -n "${REVIVE_TB_FILE:-}" ] || systemctl stop --no-block revive-tb-display.service 2>/dev/null
+        status ;;
+    *) echo "usage: revive-tb-option status|why|on|off|driver" >&2; exit 2 ;;
+esac

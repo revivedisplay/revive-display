@@ -1,0 +1,14 @@
+[Unit]
+Description=FaceTime camera feed (%i)
+
+[Service]
+# One connection = the camera runs (its light is on) until the Mac stops reading.
+# Stream: the camera's own JPEG frames back to back (1280x720, ~30 fps), no container.
+User=revive
+SupplementaryGroups=video
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+# only the Mac that proved the Revive Display password (security audit 2026-12-15)
+ExecStartPre=/usr/lib/reviveos/revive-auth wait-allowed
+ExecStart=/usr/lib/reviveos/revive-camera-feed

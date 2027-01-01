@@ -1,0 +1,106 @@
+/* Revive Display for iMac: Magyar. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* main.swift */
+"About Revive Display" = "A Revive Display névjegye";
+
+/* main.swift */
+"Cancel" = "Mégsem";
+
+/* main.swift */
+"Check for Updates Automatically" = "Frissítések automatikus keresése";
+
+/* main.swift */
+"Check for Updates…" = "Frissítések keresése…";
+
+/* main.swift */
+"Couldn't check for updates." = "Nem sikerült frissítéseket keresni.";
+
+/* main.swift */
+"Couldn't restart" = "Nem sikerült újraindítani";
+
+/* main.swift */
+"Details: %@" = "Részletek: %@";
+
+/* main.swift */
+"Download" = "Letöltés";
+
+/* main.swift */
+"Install it with “Install Revive Display”." = "Telepítsd az „Install Revive Display” appal.";
+
+/* main.swift */
+"No release published yet." = "Még nem jelent meg kiadás.";
+
+/* main.swift */
+"Not Now" = "Most nem";
+
+/* main.swift */
+"OK" = "OK";
+
+/* main.swift */
+"Quit Revive Display Menu" = "Kilépés a Revive Display menüből";
+
+/* main.swift */
+"Remove" = "Eltávolítás";
+
+/* main.swift */
+"Remove Revive Display?" = "Revive Display eltávolítása?";
+
+/* main.swift */
+"Remove Revive Display…" = "Revive Display eltávolítása…";
+
+/* main.swift */
+"Restart" = "Újraindítás";
+
+/* main.swift */
+"Restart as Display" = "Újraindítás kijelzőként";
+
+/* main.swift */
+"Restart as Display?" = "Újraindítás kijelzőként?";
+
+/* main.swift */
+"Revive Display %@" = "Revive Display %@";
+
+/* main.swift */
+"Revive Display and its start-up files are deleted from this iMac's disk, and macOS gets the space back. macOS and your files are not touched.\n\nYou'll be asked for an administrator password." = "A Revive Display és az indítófájljai törlődnek az iMac lemezéről, és a macOS visszakapja a helyet. A macOS-hez és a fájljaidhoz nem nyúl.\n\nMeg kell adnod egy rendszergazdai jelszót.";
+
+/* main.swift */
+"Revive Display is on an external drive: only this menu is removed from the Mac. The drive stays as it is (to use it for something else, erase it in Disk Utility).\n\nYou'll be asked for an administrator password." = "A Revive Display külső meghajtón van: csak ez a menü törlődik a Macről. A meghajtó változatlan marad (ha másra szeretnéd használni, töröld a Lemezkezelőben).\n\nMeg kell adnod egy rendszergazdai jelszót.";
+
+/* main.swift */
+"Revive Display is removed" = "A Revive Display el lett távolítva";
+
+/* main.swift */
+"Revive Display isn't installed" = "A Revive Display nincs telepítve";
+
+/* main.swift */
+"Revive Display was not removed" = "A Revive Display nem lett eltávolítva";
+
+/* main.swift */
+"The server answered %@." = "A szerver válasza: %@.";
+
+/* main.swift */
+"There is nothing to remove." = "Nincs mit eltávolítani.";
+
+/* main.swift */
+"This iMac restarts into Revive Display and becomes a display. Open apps are asked to quit first.\n\nTo come back to macOS: hold Option at start-up and pick macOS." = "Ez az iMac újraindul a Revive Display rendszerbe, és kijelzővé válik. A nyitott appok előbb felszólítást kapnak a kilépésre.\n\nVissza a macOS-hez: indításkor tartsd lenyomva az Option billentyűt, és válaszd a macOS-t.";
+
+/* main.swift */
+"This iMac restarts. Hold the Option key when it starts and pick “Revive Display” (needed once: from then on it starts Revive Display by itself).\n\nOpen apps are asked to quit first." = "Ez az iMac újraindul. Indításkor tartsd lenyomva az Option billentyűt, és válaszd a „Revive Display” lehetőséget (csak egyszer kell: utána magától a Revive Display indul).\n\nA nyitott appok előbb felszólítást kapnak a kilépésre.";
+
+/* main.swift */
+"Turns this iMac into a display for another Mac." = "Ezt az iMacet egy másik Mac kijelzőjévé alakítja.";
+
+/* main.swift */
+"Update available: %@" = "Frissítés érhető el: %@";
+
+/* main.swift */
+"Update Available: %@…" = "Frissítés érhető el: %@…";
+
+/* main.swift */
+"You have %@. Nothing is installed unless you choose to.%@" = "Telepített verzió: %@. Semmi sem települ, hacsak te nem döntesz így.%@";
+
+/* main.swift */
+"You have the latest version." = "A legújabb verziót használod.";
+"Install it with “Install Revive Display OS”." = "Telepítsd az „Install Revive Display OS” appal.";
+"Restart as Display (hold Option once)" = "Újraindítás kijelzőként (egyszer tartsd nyomva az Optiont)";
+"Turns this iMac into a display for your Mac or PC." = "Ezt az iMacet a Maced vagy PC-d kijelzőjévé teszi.";

@@ -1,0 +1,32 @@
+#!/bin/sh
+# revive-tls-keys: this iMac's own key for encrypted connections (docs/plan-encryption.md). Made once, at the first
+# start, on the iMac itself: never in the image, never in git, never copied off the iMac. A new key means the Mac
+# apps see a different iMac (they remember the key of every iMac, like SSH).
+#   /etc/reviveos/tls/key.pem          private key (P-256), root only
+#   /etc/reviveos/tls/cert.pem         self-signed certificate for that key (nothing checks the date or the name)
+#   /etc/reviveos/tls/fingerprint      SHA-256 of the public key (SubjectPublicKeyInfo), 64 hex digits
+#   /etc/reviveos/tls/id               a random name for this iMac (16 hex digits) that revive-announce puts into the
+#                                      Bonjour record, so the Mac apps can tell two iMacs with the same name apart
+# P-256 and not Ed25519: Apple's Network.framework (the Mac app), Windows and OpenSSL all sign and check it everywhere.
+# (The Mac's X25519 key from TypeAhead.swift can only agree on secrets, not sign a certificate; it stays as it is.)
+# Updates keep /etc/reviveos, so the key stays the same through updates; the installer's "Remove ... first" and a new
+# install make a new one. REVIVE_TLS_DIR and OPENSSL are for the offline test.
+D=${REVIVE_TLS_DIR:-/etc/reviveos/tls}
+OPENSSL=${OPENSSL:-openssl}
+if [ -s "$D/key.pem" ] && [ -s "$D/cert.pem" ] && [ -s "$D/fingerprint" ] && [ -s "$D/id" ]; then exit 0; fi
+umask 077
+mkdir -p "$D" || exit 1
+chmod 755 "$D"
+T=$(mktemp -d "$D/.new.XXXXXX") || exit 1
+trap 'rm -rf "$T"' EXIT
+$OPENSSL req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -sha256 -days 36500 \
+    -subj "/CN=Revive Display" -keyout "$T/key.pem" -out "$T/cert.pem" >/dev/null 2>&1 || { echo "revive-tls-keys: openssl could not make a key" >&2; exit 1; }
+$OPENSSL pkey -in "$T/key.pem" -pubout -outform DER 2>/dev/null | $OPENSSL dgst -sha256 -r | cut -d' ' -f1 > "$T/fingerprint"
+[ "$(wc -c < "$T/fingerprint")" -eq 65 ] || { echo "revive-tls-keys: no fingerprint" >&2; exit 1; }
+head -c 8 /dev/urandom | od -An -tx1 | tr -d ' \n' > "$T/id"
+chmod 600 "$T/key.pem"; chmod 644 "$T/cert.pem" "$T/fingerprint" "$T/id"
+# the id goes last: it is what says "complete" (a start that was cut off half way makes everything again)
+rm -f "$D/id" "$D/fingerprint"
+mv "$T/key.pem" "$D/key.pem" && mv "$T/cert.pem" "$D/cert.pem" && mv "$T/fingerprint" "$D/fingerprint" && mv "$T/id" "$D/id" || exit 1
+sync
+echo "revive-tls-keys: made this iMac's key $(cut -c1-16 "$D/fingerprint")"

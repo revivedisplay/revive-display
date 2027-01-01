@@ -1,0 +1,43 @@
+#!/bin/sh
+# revive-tb-id: which Mac is on this iMac's Thunderbolt cable, by its Thunderbolt id.
+# Mike, 2026-12-25: any Mac hardwired with a cable may connect, whichever Mac it is. In display only the Thunderbolt cable
+# is no network, so the app of the Mac on the cable arrives over Wi-Fi or Ethernet. Until now that Mac was known by the
+# address its wake helper sent from: a new Mac on the cable (the MacBook Air) was told "busy", and the Mac that had been
+# on the cable before (the MacBook Pro, its helper still talking) was let in over Wi-Fi and took the screen from it.
+# Now the Mac proves it: every Mac has a Thunderbolt id per port ("Domain UUID"), and the iMac sees the id of the Mac on
+# its cable (unique_id). Only that Mac and this iMac know it. The app says the SHA-256 of each of its ids ("tbid …" on the
+# settings connection, the first 16 characters in its "revive-mac awake" words); the id itself never leaves the Mac.
+#
+#   revive-tb-id list            the ids of the Macs on the cable, one per line (nothing = none known)
+#   revive-tb-id hashes          their SHA-256 (hex, lower case, of the id without dashes), one per line
+#   revive-tb-id match <h>...    exit 0 and print the id if one of these hashes is a Mac on the cable; exit 1 if not
+#
+# Where the ids come from: the kernel's own Thunderbolt driver lists the Mac while it has the chip; while the Mac has the
+# chip (display only shows its picture) nothing is listed, so tb-display.py writes the ids into its mark
+# (/run/revive-tb-cable) each time it sees them, and the mark stays while that Mac is on the cable.
+SYS=${REVIVE_TB_SYS:-/sys/bus/thunderbolt/devices}
+MARK=${REVIVE_TB_CABLE_MARK:-/run/revive-tb-cable}
+list() {
+    {
+        for d in "$SYS"/[0-9]*-[1-9]*; do                     # the Macs on the cable (x-0 is this iMac itself)
+            case "${d##*/}" in *.*|*:*) continue ;; esac      # their ports and services, not Macs
+            [ -r "$d/unique_id" ] && cat "$d/unique_id"
+        done
+        # the mark only while tb-display.py runs: one left behind by a crash is not believed
+        pgrep -f tb-display.py >/dev/null 2>&1 && cat "$MARK" 2>/dev/null
+    } | tr 'A-F' 'a-f' | grep -E '^[0-9a-f-]{32,36}$' | sort -u
+}
+hash() { printf %s "$1" | tr -d '-' | sha256sum | cut -c1-64; }
+case "${1:-list}" in
+    list) list ;;
+    hashes) for i in $(list); do hash "$i"; done ;;
+    match)
+        shift
+        [ $# -gt 0 ] || exit 1
+        for i in $(list); do
+            h=$(hash "$i")
+            for a in "$@"; do [ "$a" = "$h" ] && { echo "$i"; exit 0; }; done
+        done
+        exit 1 ;;
+    *) echo "usage: revive-tb-id list|hashes|match <sha256>..." >&2; exit 2 ;;
+esac

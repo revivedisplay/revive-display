@@ -1,0 +1,19 @@
+<?xml version="1.0" standalone='no'?>
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+<!-- Lets the Revive Display Mac app find this iMac by itself (Bonjour). -->
+<service-group>
+  <name>iMac</name>
+  <service>
+    <type>_revivedisplay._tcp</type>
+    <port>47810</port>
+    <txt-record>v=1</txt-record>
+  </service>
+  <service>
+    <type>_reviveinput._tcp</type>
+    <port>47830</port>
+  </service>
+  <service>
+    <type>_revivecontrol._tcp</type>
+    <port>47840</port>
+  </service>
+</service-group>

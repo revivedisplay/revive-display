@@ -1,0 +1,96 @@
+#!/bin/sh
+# revive-pair: the computers this iMac trusts (optional pairing), and the switch "only paired computers may connect".
+# Off by default: with no switch file this iMac behaves exactly as before. See docs/plan-pairing.md.
+#
+# One identity per computer: its X25519 key pair (a Mac keeps it in its Keychain, see TypeAhead.swift). The iMac stores
+# only the public keys, 32 bytes as 64 hex digits, one file each: $DIR/<fingerprint>.pub with three lines
+#   <public key hex>
+#   <name, hex of UTF-8>
+#   <date added, unix seconds>
+# The fingerprint is the first 16 hex digits of SHA-256(public key). The iMac shows and speaks it in groups of four.
+#
+#   revive-pair only-paired            exit 0 while "only paired computers" is on (and at least one computer is paired)
+#   revive-pair set-only on|off        on only works with at least one paired computer
+#   revive-pair add <pubhex> <hexname> trust this computer (adding the same key again only renames it)
+#   revive-pair remove <fingerprint>|all
+#   revive-pair list                   one line per computer: <fingerprint><TAB><hexname><TAB><added>
+#   revive-pair fingerprint <pubhex>
+#   revive-pair is-trusted <pubhex>
+#   revive-pair challenge <file>       new random challenge: its private half goes to <file>, the public half (hex) is printed
+#   revive-pair verify <file> <pubhex> <hmachex>   exit 0 if the computer owns the trusted key (see below), then deletes <file>
+#   revive-pair may-add <address>      exit 0 if a computer at this address may be added now (direct cable, or the
+#                                      pairing window opened on the iMac itself)
+#   revive-pair window [seconds]       open the pairing window from the iMac itself (default 120 s)
+#   revive-pair recover                way back in: "only paired computers" off, the list kept (called by revive-settings
+#                                      from a file on the REVIVE OS partition, and by the iMac's own key combination)
+#   revive-pair recover-all            the same, and the list is emptied
+#
+# Proof of the key (nothing secret travels, nothing but the key pair is needed, the same shared secret can later key the
+# encryption): the iMac sends a fresh X25519 public key E. The computer answers with its public key M and
+#   HMAC-SHA256(key = X25519(m_private, E), message = "revive-pair-v1" | E | M)     (E and M as 32 raw bytes each).
+# The iMac derives the same secret as X25519(e_private, M), so only the owner of M's private key can answer.
+DIR=${REVIVE_PAIR_DIR:-/etc/reviveos/paired}
+ONLY=${REVIVE_PAIR_ONLY:-/etc/reviveos/only-paired}
+WIN=${REVIVE_PAIR_WINDOW:-/run/reviveos/pair-window}
+DER_PREFIX=302a300506032b656e032100        # DER header of a raw X25519 public key
+
+hex2bin() { python3 -c 'import sys; sys.stdout.buffer.write(bytes.fromhex(sys.argv[1]))' "$1"; }
+bin2hex() { od -An -tx1 | tr -d ' \n'; }
+valid32() { case "$1" in *[!0-9a-f]*|'') return 1 ;; esac; [ ${#1} -eq 64 ]; }
+fp() { printf %s "$1" | python3 -c 'import sys,hashlib; print(hashlib.sha256(bytes.fromhex(sys.stdin.read())).hexdigest()[:16])'; }
+count() { n=0; for f in "$DIR"/*.pub; do [ -f "$f" ] && n=$((n + 1)); done; echo "$n"; }
+
+case "$1" in
+    only-paired) [ -e "$ONLY" ] && [ "$(count)" -gt 0 ] ;;
+    set-only)
+        case "$2" in
+            on)  [ "$(count)" -gt 0 ] || { echo "no paired computer" >&2; exit 1; }
+                 mkdir -p "$(dirname "$ONLY")"; : > "$ONLY"; echo "only paired computers: on" ;;
+            off) rm -f "$ONLY"; echo "only paired computers: off" ;;
+            *) exit 2 ;;
+        esac ;;
+    fingerprint) valid32 "$2" || exit 1; fp "$2" ;;
+    is-trusted) valid32 "$2" || exit 1; [ -f "$DIR/$(fp "$2").pub" ] ;;
+    add)
+        pub=$(printf %s "$2" | tr 'A-F' 'a-f'); valid32 "$pub" || { echo "bad key" >&2; exit 1; }
+        case "$3" in *[!0-9a-fA-F]*) exit 1 ;; esac
+        [ "$(count)" -lt 32 ] || [ -f "$DIR/$(fp "$pub").pub" ] || { echo "too many computers" >&2; exit 1; }
+        mkdir -p "$DIR"; chmod 700 "$DIR" 2>/dev/null
+        f="$DIR/$(fp "$pub").pub"
+        old=; [ -f "$f" ] && old=$(sed -n 3p "$f")
+        printf '%s\n%s\n%s\n' "$pub" "$3" "${old:-$(date +%s)}" > "$f.new" && mv "$f.new" "$f"
+        fp "$pub" ;;
+    remove)
+        case "$2" in
+            all) rm -f "$DIR"/*.pub; rm -f "$ONLY" ;;
+            *[!0-9a-f]*|'') exit 1 ;;
+            *) rm -f "$DIR/$2.pub"; [ "$(count)" -gt 0 ] || rm -f "$ONLY" ;;   # an empty list can never lock anyone out
+        esac ;;
+    list)
+        for f in "$DIR"/*.pub; do
+            [ -f "$f" ] || continue
+            printf '%s\t%s\t%s\n' "$(basename "$f" .pub)" "$(sed -n 2p "$f")" "$(sed -n 3p "$f")"
+        done ;;
+    challenge)
+        [ -n "$2" ] || exit 2
+        ( umask 077; openssl genpkey -algorithm X25519 -out "$2" 2>/dev/null ) || exit 1
+        openssl pkey -in "$2" -pubout -outform DER 2>/dev/null | tail -c 32 | bin2hex; echo ;;
+    verify)
+        eph=$2; pub=$(printf %s "$3" | tr 'A-F' 'a-f'); mac=$(printf %s "$4" | tr 'A-F' 'a-f')
+        trap 'rm -f "$eph" "$eph.peer"' EXIT
+        [ -f "$eph" ] && valid32 "$pub" && valid32 "$mac" || exit 1
+        [ -f "$DIR/$(fp "$pub").pub" ] || exit 1
+        ephpub=$(openssl pkey -in "$eph" -pubout -outform DER 2>/dev/null | tail -c 32 | bin2hex)
+        { hex2bin "$DER_PREFIX$pub"; } > "$eph.peer"
+        key=$(openssl pkeyutl -derive -inkey "$eph" -peerkey "$eph.peer" -peerform DER 2>/dev/null | bin2hex)
+        valid32 "$key" || exit 1
+        want=$( { printf revive-pair-v1; hex2bin "$ephpub"; hex2bin "$pub"; } | openssl dgst -sha256 -mac HMAC -macopt "hexkey:$key" -r | cut -d' ' -f1)
+        [ "$want" = "$mac" ] ;;
+    may-add)
+        [ -e "$WIN" ] && [ "$(date +%s)" -lt "$(cat "$WIN" 2>/dev/null || echo 0)" ] && exit 0
+        "${REVIVE_DIRECT_LINK_BIN:-/usr/lib/reviveos/revive-direct-link}" "$2" ;;
+    window) mkdir -p "$(dirname "$WIN")"; echo $(( $(date +%s) + ${2:-120} )) > "$WIN"; echo "pairing window open for ${2:-120} s" ;;
+    recover) rm -f "$ONLY"; echo "only paired computers: off" ;;
+    recover-all) rm -f "$ONLY" "$DIR"/*.pub; echo "only paired computers: off, list emptied" ;;
+    *) echo "usage: revive-pair only-paired|set-only|add|remove|list|fingerprint|is-trusted|challenge|verify|may-add|window|recover|recover-all" >&2; exit 2 ;;
+esac

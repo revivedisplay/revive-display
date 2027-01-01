@@ -1,0 +1,130 @@
+#!/bin/sh
+# Revive Display v0.1 display session. Runs inside the cage kiosk compositor as user "revive".
+#
+#   - AirPlay receiver in the background: while a Mac / iPhone mirrors, its picture is on top.
+#   - HDMI capture stick: shown full screen as soon as one is plugged in (its sound plays too).
+#   - Otherwise the "Ready" screen.
+#   - revive-audiod: the iMac's speakers and mics for the Mac driver.
+#   - Revive Display (the Mac app, over Thunderbolt or the network) is started by systemd per connection
+#     (revive-display-rx.socket) and opens its own window on top.
+
+# No --fs / -fs: a full-screen request puts the window on ONE output, i.e. one half of a 5K panel (two tiles).
+# Without it, cage stretches every window across all outputs: the whole screen.
+MPV="mpv --no-osc --no-input-default-bindings --really-quiet --vo=gpu --gpu-context=wayland"
+NAME=$(cat /etc/reviveos/name 2>/dev/null || hostname)      # revive-name sets it
+
+# revive-audiod (speakers + mics for the Mac driver) runs as its own service: revive-audiod.service
+# AirPlay: mirroring (software decoding: the 2015 Radeon's hardware H.264 decoder fails; asks the Mac for
+# 1440p to keep the CPU load and lag down; audio and video kept in sync: -vsync no breaks lip sync), AirPlay audio, and YouTube videos sent
+# with the AirPlay button (-hls). Copy-protected apps (Netflix, Apple TV) can't play on any non-Apple receiver.
+AIRPLAY_LOG="${XDG_RUNTIME_DIR:-/tmp}/airplay.log"
+: > "$AIRPLAY_LOG"
+( while true; do   # restart the receiver if it ever exits; -p = fixed ports, so Macs never hold a stale one
+    echo "=== uxplay start $(date)" >> "$AIRPLAY_LOG"
+    # AirPlay password (any text, UxPlay 1.72+ "-pw") or else the 4-digit AirPlay code: each iPhone/Mac asks once
+    # (-reg remembers devices that entered the code).
+    PIN=""; PW=""
+    if [ -s /etc/reviveos/airplay-password ] && uxplay -h 2>&1 | grep -q -- '-pw'; then PW=$(cat /etc/reviveos/airplay-password)
+    elif [ -r /etc/reviveos/airplay-pin ]; then PIN="-pin $(cat /etc/reviveos/airplay-pin) -reg"; fi
+    NAME=$(cat /etc/reviveos/name 2>/dev/null || hostname)   # read again: a rename restarts AirPlay
+    uxplay -n "$NAME" -nh -p -vs waylandsink -avdec -s 2560x1440@60 -hls $PIN ${PW:+-pw "$PW"} >> "$AIRPLAY_LOG" 2>&1
+    echo "=== uxplay exited with $? $(date)" >> "$AIRPLAY_LOG"
+    sleep 1
+  done ) &
+
+# First video capture device that is an HDMI capture stick. Only known capture sticks count: webcams are cameras
+# (the iMac's own FaceTime camera, a Razer Kiyo, a Logitech…) and must not take over the screen (Mike plugged a Razer
+# Kiyo X into a 2017 iMac and it was shown full screen, 2026-12-14). Known: MacroSilicon MS2109/MS2130 (most cheap
+# sticks, also UGREEN/Hagibis/…), Elgato Cam Link / HD60, AVerMedia, Magewell; else by name ("Cam Link", "USB3 Video",
+# "HDMI", "Capture").
+find_capture() {
+    for dev in /dev/video*; do
+        [ -e "$dev" ] || continue
+        info=$(v4l2-ctl -d "$dev" --info 2>/dev/null)
+        echo "$info" | grep -q "Video Capture" || continue
+        usb=$(readlink -f "/sys/class/video4linux/$(basename "$dev")/device/..")
+        id="$(cat "$usb/idVendor" 2>/dev/null):$(cat "$usb/idProduct" 2>/dev/null)"
+        name="$(cat "$usb/product" 2>/dev/null) $(echo "$info" | sed -n 's/.*Card type *: *//p')"
+        case "$id" in
+            534d:*|345f:*|0fd9:*|07ca:*|2935:*) ;;                       # capture-stick makers
+            *) echo "$name" | grep -qiE "cam link|usb3? video|hdmi|capture" || continue ;;
+        esac
+        echo "$dev"
+        return
+    done
+}
+
+# The capture stick's sound: loop its USB audio input to the speakers (best effort).
+LOOP_PID=""
+start_capture_audio() {
+    card=$(arecord -l 2>/dev/null | grep -i "usb" | head -n1 | sed -n 's/^card \([0-9]*\):.*/\1/p')
+    if [ -n "$card" ]; then
+        alsaloop -C "hw:$card,0" -P pipewire -t 50000 >/dev/null 2>&1 &
+        LOOP_PID=$!
+    fi
+}
+stop_capture_audio() {
+    [ -n "$LOOP_PID" ] && kill "$LOOP_PID" 2>/dev/null
+    LOOP_PID=""
+}
+
+while true; do
+    # A capture stick is shown by revive-capture, straight on the screen (no compositor). Only when that failed on this
+    # iMac (/run/reviveos/capture-kms-failed) does the session show it here, the old way.
+    dev=""
+    [ -e /run/reviveos/capture-kms-failed ] && dev=$(find_capture)
+    if [ -n "$dev" ]; then
+        start_capture_audio
+        # Low latency: no read-ahead, no cache, no audio clock, every frame shown at once. The capture stick
+        # delivers whatever the source sends (Cam Link: uncompressed NV12/YUYV at the source's mode);
+        # MS2130 sticks are asked for 1080p60 MJPEG first. Player messages: $XDG_RUNTIME_DIR/capture.log
+        LOG="${XDG_RUNTIME_DIR:-/tmp}/capture.log"
+        L="--profile=low-latency --untimed --no-cache --no-audio --demuxer-readahead-secs=0 --demuxer-lavf-o-add=fflags=+nobuffer --video-latency-hacks=yes"
+        { v4l2-ctl -d "$dev" --info --get-fmt-video --get-parm; } > "$LOG" 2>&1
+        # GStreamer first: one-frame queue that drops stale frames, colour conversion on the CPU (the GPU
+        # conversion of NV12 shows red on the 2015 Radeon), then to the screen with no clock sync.
+        if command -v gst-launch-1.0 >/dev/null; then
+            gst-launch-1.0 v4l2src device="$dev" \
+                ! queue max-size-buffers=1 max-size-time=0 max-size-bytes=0 leaky=downstream \
+                ! videoconvert n-threads=4 ! video/x-raw,format=BGRx \
+                ! glimagesink sync=false >> "$LOG" 2>&1
+        else
+            $MPV $L --demuxer-lavf-o-add=input_format=mjpeg,video_size=1920x1080,framerate=60 "av://v4l2:$dev" >> "$LOG" 2>&1 \
+              || $MPV $L "av://v4l2:$dev" >> "$LOG" 2>&1
+        fi
+        stop_capture_audio
+    else
+        # A Mac that uses this iMac as its only screen (Mac mini, Mac Studio) sent its lock screens: while it sleeps,
+        # restarts or is off, show that lock screen (a key wakes the Mac) instead of Ready. Only when no Mac picture
+        # has come for LOCK_AFTER seconds: an awake, unlocked Mac connects within a few, and its picture must come
+        # straight after Ready, not after its own lock screen (Mike, 2026-12-19: iMac3 showed the 14"'s lock screen
+        # at every start although the 14" was unlocked).
+        img=/usr/share/reviveos/screens/$(cat /etc/reviveos/language 2>/dev/null || echo en)/ready.png
+        [ -f "$img" ] || img=/usr/share/reviveos/ready.png
+        # Not when another Mac is on the Thunderbolt cable now (revive-lock-valid; 2026-12-23: the MacBook Air's lock
+        # screen for hours, the Air switched off, a MacBook Pro on the cable).
+        if /usr/lib/reviveos/revive-lock-valid; then
+            logger -t revive-screen "Ready is on the screen; the Mac's lock screen follows in ${LOCK_AFTER:-10} s if no picture comes" 2>/dev/null
+            $MPV --image-display-duration=inf "$img" &
+            ready=$!
+            i=0
+            while [ $i -lt "${LOCK_AFTER:-10}" ] && kill -0 "$ready" 2>/dev/null && [ -z "$(find_capture)" ]; do
+                sleep 1; i=$((i + 1))
+            done
+            kill "$ready" 2>/dev/null; wait "$ready" 2>/dev/null
+            [ -z "$(find_capture)" ] && /usr/lib/reviveos/revive-lock-valid \
+                && { logger -t revive-screen "the Mac's lock screen is on the screen (the Mac on the cable said: $(cat /run/revive-tb-mac 2>/dev/null || echo nothing))" 2>/dev/null; :; } \
+                && /usr/lib/reviveos/revive-lockscreen &
+        else
+            logger -t revive-screen "Ready is on the screen (no lock screen: the Mac on the cable said: $(cat /run/revive-tb-mac 2>/dev/null || echo nothing))" 2>/dev/null
+            $MPV --image-display-duration=inf "$img" &
+        fi
+        ready=$!
+        while kill -0 "$ready" 2>/dev/null && [ -z "$(find_capture)" ]; do
+            sleep 1
+        done
+        kill "$ready" 2>/dev/null
+        wait "$ready" 2>/dev/null
+    fi
+    sleep 0.5
+done

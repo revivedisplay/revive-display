@@ -1,0 +1,16 @@
+[Unit]
+Description=Revive Display stream (%i)
+
+[Service]
+# 143 / 137: a newer stream (the Mac reconnected) replaced this one, a normal end
+SuccessExitStatus=143 137 SIGTERM SIGKILL
+# Root: the direct (KMS) output pauses the display session and takes the graphics chip; the compositor
+# path drops to user revive (see the script).
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+# A new connection from the Mac always wins: end any older one (a stale one would block it).
+# check first: a stranger's connect must not stop the running picture (security audit 2026-12-15)
+ExecStartPre=/usr/lib/reviveos/revive-auth wait-allowed
+ExecStartPre=-/usr/bin/pkill -f ^/usr/local/bin/revive-kms-present$$
+ExecStart=/usr/lib/reviveos/revive-display-rx

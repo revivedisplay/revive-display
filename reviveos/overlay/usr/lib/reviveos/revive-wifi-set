@@ -1,0 +1,55 @@
+#!/bin/sh
+# revive-wifi-set <ssid> [password]: saves a Wi-Fi network for Revive Display (iwd, readable only by root) and joins it.
+# Other saved networks stay. Prints "connected <IPv4>" or "failed <reason>" (a refusal at once, else waits up to ~30 s).
+# Used by revive-control ("iMac Wi-Fi…" in the Revive Display menu) and revive-wifi (wifi.txt / installer settings).
+SSID=$1; PASS=$2
+[ -n "$SSID" ] || { echo "failed no network name"; exit 1; }
+# no control characters (a line break in the password would add lines to iwd's settings file)
+case "$SSID$PASS" in *[[:cntrl:]]*) echo "failed the name or password contains control characters"; exit 1 ;; esac
+if [ -n "$PASS" ] && { [ ${#PASS} -lt 8 ] || [ ${#PASS} -gt 63 ]; }; then echo "failed the Wi-Fi password must be 8 to 63 characters"; exit 1; fi
+mkdir -p /var/lib/iwd && chmod 700 /var/lib/iwd
+# iwd file name: the SSID itself if it is plain (letters, digits, space, - and _), otherwise "=" + hex of the SSID.
+if printf '%s' "$SSID" | grep -q '^[A-Za-z0-9 _-]*$'; then NAME="$SSID"
+else NAME="=$(printf '%s' "$SSID" | od -An -tx1 | tr -d ' \n')"; fi
+rm -f "/var/lib/iwd/$NAME.psk" "/var/lib/iwd/$NAME.open"
+umask 077
+if [ -n "$PASS" ]; then printf '[Security]\nPassphrase=%s\n' "$PASS" > "/var/lib/iwd/$NAME.psk"
+else : > "/var/lib/iwd/$NAME.open"; fi
+# At start-up (revive-wifi, ordered before iwd) only save it: iwd joins saved networks by itself when it starts.
+# Starting iwd from here then waited for revive-wifi itself, which waited for this: the whole start hung for good
+# (shop iMac 2026-12-21, Wi-Fi set in the installer).
+[ -n "${REVIVE_WIFI_SAVE_ONLY:-}" ] && { echo "saved"; exit 0; }
+systemctl is-active -q iwd || systemctl start iwd
+joined() { iwctl station wlan0 show 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g' | sed -n 's/^ *Connected network *//p' | sed 's/ *$//' | head -n1; }
+addr() { ip -4 -o addr show wlan0 2>/dev/null | awk '{print $4}' | cut -d/ -f1 | grep -v '^169\.254\.' | head -n1; }
+before=$(joined)
+start=$(date '+%Y-%m-%d %H:%M:%S')
+iwctl station wlan0 scan >/dev/null 2>&1; sleep 3
+# iwctl returns once the attempt is over: a refusal shows up here at once, no need to wait for an address.
+if iwctl station wlan0 connect "$SSID" >/dev/null 2>&1 || [ "$(joined)" = "$SSID" ]; then
+    # On another network now: the old DHCP address would stay (networkd keeps it across an SSID change). Ask anew.
+    [ "$before" != "$SSID" ] && networkctl reconfigure wlan0 >/dev/null 2>&1
+    i=0
+    while [ $i -lt 25 ]; do
+        [ "$(joined)" = "$SSID" ] && ip=$(addr) && [ -n "$ip" ] && { echo "connected $ip"; exit 0; }
+        sleep 1; i=$((i + 1))
+    done
+fi
+state=$(iwctl station wlan0 show 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g' | sed -n 's/.*State *\([a-z]*\).*/\1/p' | head -n1)
+case "$state" in
+    connected) echo "failed joined \"$SSID\" but got no address" ;;
+    *)  # why: iwd's log since we started. The 2015 Broadcom chip's firmware refuses at once ("connect-failed,
+        # status: 16") networks that require "protected management frames" (WPA2 PSK-SHA256 / WPA3 only) and
+        # Wi-Fi 6-only bands (ASUS "Wireless Mode: AX only"; found 2026-12-14 on Mike's TUF-AX3000).
+        log=$(journalctl -u iwd --since "$start" --no-pager 2>/dev/null)
+        if ! iwctl station wlan0 get-networks 2>/dev/null | sed 's/\x1b\[[0-9;]*m//g' | grep -qF -- "$SSID"; then
+            echo "failed couldn't find \"$SSID\" (out of range, or the name is different)"
+        elif printf '%s' "$log" | grep -q "connect-failed, status: 16"; then
+            echo "failed \"$SSID\" doesn't accept this iMac's Wi-Fi. In the router's Wi-Fi settings, set Wireless Mode to Auto (not \"AX only\" / Wi-Fi 6 only) and Protected Management Frames to Capable (not Required)."
+        elif printf '%s' "$log" | grep -qiE "handshake|4-way|reason: (2|15|23)"; then
+            echo "failed couldn't join \"$SSID\": wrong password"
+        else
+            echo "failed couldn't join \"$SSID\" (wrong password, or out of range)"
+        fi ;;
+esac
+exit 1

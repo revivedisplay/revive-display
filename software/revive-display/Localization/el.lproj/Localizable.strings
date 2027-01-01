@@ -1,0 +1,835 @@
+/* Revive Display: Ελληνικά. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* MenuBar.swift */
+"%@ brightness" = "Φωτεινότητα %@";
+
+/* MenuBar.swift */
+"%@ can't pick macOS by itself" = "Το %@ δεν μπορεί να επιλέξει μόνο του το macOS";
+
+/* MenuBar.swift */
+"%@ couldn't join the Wi-Fi" = "Το %@ δεν μπόρεσε να συνδεθεί στο Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't answer about the Wi-Fi" = "Το %@ δεν απάντησε σχετικά με το Wi-Fi";
+
+/* MenuBar.swift */
+"%@ didn't take the change" = "Το %@ δεν δέχτηκε την αλλαγή";
+
+/* MenuBar.swift */
+"%@ has no password now" = "Το %@ δεν έχει πλέον συνθηματικό";
+
+/* MenuBar.swift */
+"%@ is on Wi-Fi" = "Το %@ είναι στο Wi-Fi";
+
+/* MenuBar.swift */
+"%@ needs a Revive Display update for AirPlay passwords" = "Το %@ χρειάζεται ενημέρωση του Revive Display για τα συνθηματικά AirPlay";
+
+/* MenuBar.swift */
+"%@ needs its password. Type it and press Return." = "Το %@ χρειάζεται το συνθηματικό του. Πληκτρολογήστε το και πατήστε Return.";
+
+/* MenuBar.swift */
+"%@ starts macOS and stops being a display. To come back: restart it and hold Option, then pick Revive Display." = "Το %@ ξεκινά το macOS και δεν λειτουργεί πλέον ως οθόνη. Για να επιστρέψετε: επανεκκινήστε το κρατώντας πατημένο το Option και επιλέξτε Revive Display.";
+
+/* MenuBar.swift */
+"%@ starts macOS once and stops being a display. Restart it again from macOS to come back to Revive Display." = "Το %@ ξεκινά μία φορά το macOS και δεν λειτουργεί πλέον ως οθόνη. Επανεκκινήστε το ξανά από το macOS για να επιστρέψετε στο Revive Display.";
+
+/* MenuBar.swift */
+"%@'s password is set" = "Το συνθηματικό του %@ ορίστηκε";
+
+/* MenuBar.swift */
+"%@: not connected" = "%@: δεν είναι συνδεδεμένο";
+
+/* MenuBar.swift */
+"%@\n\nRevive Display must be in Applications for this." = "%@\n\nΓια αυτό, το Revive Display πρέπει να βρίσκεται στις Εφαρμογές.";
+
+/* MenuBar.swift */
+"About 3.5 GB is downloaded and sent to %@. Its name, password, Wi-Fi and settings are kept, and the update can be undone. The picture keeps working until you restart it." = "Περίπου 3,5 GB λαμβάνονται και στέλνονται στο %@. Το όνομα, το συνθηματικό, το Wi-Fi και οι ρυθμίσεις του διατηρούνται, και η ενημέρωση μπορεί να αναιρεθεί. Η εικόνα συνεχίζει να λειτουργεί μέχρι να το επανεκκινήσετε.";
+
+/* MenuBar.swift */
+"Address %@. AirPlay and Revive Display now work over Wi-Fi too." = "Διεύθυνση %@. Το AirPlay και το Revive Display λειτουργούν τώρα και μέσω Wi-Fi.";
+
+/* MenuBar.swift */
+"AirPlay" = "AirPlay";
+
+/* MenuBar.swift */
+"AirPlay code saved" = "Ο κωδικός AirPlay αποθηκεύτηκε";
+
+/* MenuBar.swift */
+"AirPlay to %@ restarts once to use it." = "Το AirPlay στο %@ επανεκκινείται μία φορά για να το εφαρμόσει.";
+
+/* MenuBar.swift */
+"Buy Me a Coffee…" = "Buy Me a Coffee…";
+
+/* MenuBar.swift */
+"Camera" = "Κάμερα";
+"Allow the iMac's Camera…" = "Να επιτρέπεται η κάμερα του iMac…";
+
+/* MenuBar.swift */
+"Cancel" = "Ακύρωση";
+
+/* MenuBar.swift */
+"Change AirPlay Code…" = "Αλλαγή κωδικού AirPlay…";
+
+/* MenuBar.swift */
+"Change AirPlay Password…" = "Αλλαγή συνθηματικού AirPlay…";
+
+/* MenuBar.swift */
+"Change iMac Password…" = "Αλλαγή συνθηματικού iMac…";
+
+/* MenuBar.swift */
+"Check Automatically" = "Αυτόματος έλεγχος";
+
+/* MenuBar.swift */
+"Check Now" = "Έλεγχος τώρα";
+
+/* MenuBar.swift */
+"Clamshell Mode" = "Λειτουργία με κλειστό καπάκι";
+
+/* MenuBar.swift */
+"Connect Now" = "Σύνδεση τώρα";
+
+/* MenuBar.swift */
+"Connection" = "Τρόπος σύνδεσης";
+
+/* MenuBar.swift */
+"Couldn't change Open at Login" = "Δεν ήταν δυνατή η αλλαγή του «Άνοιγμα κατά τη σύνδεση»";
+
+/* MenuBar.swift */
+"Drives" = "Δίσκοι";
+
+/* MenuBar.swift */
+"Follows VoiceOver: ⌘F5 off also turns this off" = "Ακολουθεί το VoiceOver: αν απενεργοποιήσετε το VoiceOver με ⌘F5, απενεργοποιείται και αυτό";
+
+/* MenuBar.swift */
+"iMac" = "iMac";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: %@…" = "Wi-Fi iMac: %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: joining %@…" = "Wi-Fi iMac: σύνδεση στο %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: looking for networks…" = "Wi-Fi iMac: αναζήτηση δικτύων…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi…" = "Wi-Fi iMac…";
+
+/* MenuBar.swift */
+"Look at iMac Wi-Fi in this menu in a minute: it shows the network the iMac is on." = "Σε ένα λεπτό, δείτε το «Wi-Fi iMac» σε αυτό το μενού: δείχνει το δίκτυο στο οποίο είναι συνδεδεμένο το iMac.";
+
+/* MenuBar.swift */
+"Looking for the iMac…" = "Αναζήτηση του iMac…";
+
+/* MenuBar.swift */
+"Microphones" = "Μικρόφωνα";
+
+/* MenuBar.swift */
+"Mirror displays on/off (macOS)" = "Κατοπτρισμός οθονών ενεργ./απενεργ. (macOS)";
+
+/* MenuBar.swift */
+"No drives on the iMac" = "Δεν υπάρχουν δίσκοι στο iMac";
+
+/* MenuBar.swift */
+"Not connected to %@ yet" = "Δεν έχει συνδεθεί ακόμα στο %@";
+
+/* MenuBar.swift */
+"Open at Login" = "Άνοιγμα κατά τη σύνδεση";
+
+/* MenuBar.swift */
+"Open Releases Page" = "Άνοιγμα σελίδας εκδόσεων";
+
+/* MenuBar.swift */
+"Open the iMac's Drives on This Mac" = "Άνοιγμα των δίσκων του iMac σε αυτό το Mac";
+
+/* MenuBar.swift */
+"Other Macs need it to use %@. This Mac keeps it in its Keychain." = "Τα άλλα Mac το χρειάζονται για να χρησιμοποιούν το %@. Αυτό το Mac το φυλάσσει στην Κλειδοθήκη του.";
+
+/* MenuBar.swift */
+"Quit Revive Display" = "Τερματισμός Revive Display";
+
+/* MenuBar.swift */
+"Rename" = "Μετονομασία";
+
+/* MenuBar.swift */
+"Rename %@" = "Μετονομασία του %@";
+
+/* MenuBar.swift */
+"Rename %@…" = "Μετονομασία του %@…";
+
+/* MenuBar.swift */
+"Rename iMac…" = "Μετονομασία iMac…";
+
+/* MenuBar.swift */
+"Restart" = "Επανεκκίνηση";
+
+/* MenuBar.swift */
+"Restart %@ into macOS?" = "Επανεκκίνηση του %@ σε macOS;";
+
+/* MenuBar.swift */
+"Restart iMac into macOS…" = "Επανεκκίνηση iMac σε macOS…";
+
+/* MenuBar.swift */
+"Restart the iMac and hold the Option key, then pick macOS." = "Επανεκκινήστε το iMac κρατώντας πατημένο το πλήκτρο Option και μετά επιλέξτε macOS.";
+
+/* MenuBar.swift */
+"Revive Display: %@" = "Revive Display: %@";
+
+/* MenuBar.swift */
+"Send Logs To Dev…" = "Αποστολή αρχείων καταγραφής στον προγραμματιστή…";
+
+/* MenuBar.swift */
+"Set AirPlay Code…" = "Ορισμός κωδικού AirPlay…";
+
+/* MenuBar.swift */
+"Set AirPlay Password…" = "Ορισμός συνθηματικού AirPlay…";
+
+/* MenuBar.swift */
+"Set iMac Password…" = "Ορισμός συνθηματικού iMac…";
+
+/* MenuBar.swift */
+"Shortcuts" = "Συντομεύσεις";
+
+/* MenuBar.swift */
+"Show in Dock" = "Εμφάνιση στο Dock";
+
+/* MenuBar.swift */
+"Sleep iMac Display" = "Ύπνος οθόνης iMac";
+
+/* MenuBar.swift */
+"Sound & Camera" = "Ήχος και κάμερα";
+
+/* MenuBar.swift */
+"Speakers" = "Ηχεία";
+
+/* MenuBar.swift */
+"Spoken Guidance" = "Φωνητική καθοδήγηση";
+
+/* MenuBar.swift */
+"Spoken guidance on." = "Η φωνητική καθοδήγηση είναι ενεργή.";
+
+/* MenuBar.swift */
+"Standby · ⌘⌥F1 connects" = "Αναμονή · Το ⌘⌥F1 συνδέει";
+
+/* MenuBar.swift */
+"Start Revive Display Automatically" = "Αυτόματη έναρξη Revive Display";
+
+/* MenuBar.swift */
+"The Mac keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse). Asks for an administrator password; switched off again when Revive Display stops." = "Το Mac συνεχίζει να λειτουργεί με κλειστό καπάκι, στην οθόνη του iMac (με το πληκτρολόγιο και το ποντίκι του iMac). Ζητά συνθηματικό διαχειριστή· απενεργοποιείται ξανά όταν σταματήσει το Revive Display.";
+
+/* MenuBar.swift */
+"The new name shows for AirPlay, Revive Display, the camera, the sound device and the drives." = "Το νέο όνομα εμφανίζεται για το AirPlay, το Revive Display, την κάμερα, τη συσκευή ήχου και τους δίσκους.";
+
+/* MenuBar.swift */
+"Uninstall Revive Display…" = "Απεγκατάσταση Revive Display…";
+
+/* MenuBar.swift */
+"Until then, use an AirPlay code (4 digits)." = "Μέχρι τότε, χρησιμοποιήστε κωδικό AirPlay (4 ψηφία).";
+
+/* MenuBar.swift */
+"Update" = "Ενημέρωση";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@?" = "Ενημέρωση του %@ σε Revive Display %@;";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@…" = "Ενημέρωση του %@ σε Revive Display %@…";
+
+/* MenuBar.swift */
+"Update Revive Display to %@…" = "Ενημέρωση του Revive Display σε %@…";
+
+/* MenuBar.swift */
+"Updates" = "Ενημερώσεις";
+
+/* MenuBar.swift */
+"Updates (available)" = "Ενημερώσεις (διαθέσιμες)";
+
+/* MenuBar.swift */
+"VoiceOver on/off (macOS)" = "VoiceOver ενεργ./απενεργ. (macOS)";
+
+/* MenuBar.swift */
+"Wake iMac Display" = "Αφύπνιση οθόνης iMac";
+
+/* MenuBar.swift */
+"Wrong password. Type the password for %@ again and press Return." = "Λάθος συνθηματικό. Πληκτρολογήστε ξανά το συνθηματικό για το %@ και πατήστε Return.";
+
+/* Password.swift */
+"%@ has a Revive Display password" = "Το %@ έχει συνθηματικό Revive Display";
+
+/* Password.swift */
+"%@ joins this network by itself from now on. The password is kept on %@ only." = "Το %@ θα συνδέεται από εδώ και πέρα μόνο του σε αυτό το δίκτυο. Το συνθηματικό φυλάσσεται μόνο στο %@.";
+
+/* Password.swift */
+"4 digits. An iPhone, iPad or Mac asks for it the first time it uses AirPlay to %@, then remembers it. Leave empty for no code." = "4 ψηφία. Ένα iPhone, iPad ή Mac τον ζητά την πρώτη φορά που χρησιμοποιεί AirPlay στο %@ και μετά τον θυμάται. Αφήστε το κενό για να μην υπάρχει κωδικός.";
+
+/* Password.swift */
+"AirPlay code for %@" = "Κωδικός AirPlay για το %@";
+
+/* Password.swift */
+"AirPlay password for %@" = "Συνθηματικό AirPlay για το %@";
+
+/* Password.swift */
+"Change" = "Αλλαγή";
+
+/* Password.swift */
+"Change %@'s password" = "Αλλαγή συνθηματικού του %@";
+
+/* Password.swift */
+"Connect" = "Σύνδεση";
+
+/* Password.swift */
+"Enter it to use %@ as a display. It's kept in your Keychain, so this Mac asks only once." = "Εισαγάγετέ το για να χρησιμοποιήσετε το %@ ως οθόνη. Φυλάσσεται στην Κλειδοθήκη σας, οπότε αυτό το Mac το ζητά μόνο μία φορά.";
+
+/* Password.swift */
+"iPhones, iPads and Macs ask for it the first time they use AirPlay to %@. Leave both fields empty for no password." = "Τα iPhone, iPad και Mac το ζητούν την πρώτη φορά που χρησιμοποιούν AirPlay στο %@. Αφήστε και τα δύο πεδία κενά για να μην υπάρχει συνθηματικό.";
+
+/* Password.swift */
+"Join" = "Σύνδεση";
+
+/* Password.swift */
+"Network name" = "Όνομα δικτύου";
+
+/* Password.swift */
+"New password" = "Νέο συνθηματικό";
+
+/* Password.swift */
+"No networks found" = "Δεν βρέθηκαν δίκτυα";
+
+/* Password.swift */
+"Only Macs that know it can use %@ as a display and open its drives. Leave both fields empty for no password." = "Μόνο τα Mac που το γνωρίζουν μπορούν να χρησιμοποιούν το %@ ως οθόνη και να ανοίγουν τους δίσκους του. Αφήστε και τα δύο πεδία κενά για να μην υπάρχει συνθηματικό.";
+
+/* Password.swift */
+"Other…" = "Άλλο…";
+
+/* Password.swift */
+"Password" = "Συνθηματικό";
+
+/* Password.swift */
+"Set" = "Ορισμός";
+
+/* Password.swift */
+"Set a password for %@" = "Ορισμός συνθηματικού για το %@";
+
+/* Password.swift */
+"Show password" = "Εμφάνιση συνθηματικού";
+
+/* Password.swift */
+"The AirPlay code must be 4 digits" = "Ο κωδικός AirPlay πρέπει να έχει 4 ψηφία";
+
+/* Password.swift */
+"The two passwords are different" = "Τα δύο συνθηματικά διαφέρουν";
+
+/* Password.swift */
+"Type it again" = "Πληκτρολογήστε το ξανά";
+
+/* Password.swift */
+"Wi-Fi for %@" = "Wi-Fi για το %@";
+
+/* Password.swift */
+"Wi-Fi password" = "Συνθηματικό Wi-Fi";
+
+/* Password.swift */
+"Wi-Fi password (empty for an open network)" = "Συνθηματικό Wi-Fi (κενό για ανοιχτό δίκτυο)";
+
+/* Password.swift */
+"Wrong password for %@" = "Λάθος συνθηματικό για το %@";
+
+/* SendLogs.swift */
+"Couldn't send the logs" = "Δεν ήταν δυνατή η αποστολή των αρχείων καταγραφής";
+
+/* SendLogs.swift */
+"Logs sent. Thank you!" = "Τα αρχεία καταγραφής στάλθηκαν. Ευχαριστούμε!";
+
+/* SendLogs.swift */
+"Send" = "Αποστολή";
+
+/* SendLogs.swift */
+"Send logs to the developer?" = "Αποστολή αρχείων καταγραφής στον προγραμματιστή;";
+
+/* SendLogs.swift */
+"The developer will look into it." = "Ο προγραμματιστής θα το εξετάσει.";
+
+/* SendLogs.swift */
+"The file \"%@\" is selected in Finder." = "Το αρχείο «%@» είναι επιλεγμένο στο Finder.";
+
+/* SendLogs.swift */
+"The logs couldn't be collected." = "Δεν ήταν δυνατή η συλλογή των αρχείων καταγραφής.";
+
+/* SendLogs.swift */
+"The server answered %@." = "Ο διακομιστής απάντησε %@.";
+
+/* SendLogs.swift */
+"This Mac's Revive Display log and %@'s report go to the developer, to find the problem. What happened? (optional)" = "Το αρχείο καταγραφής Revive Display αυτού του Mac και η αναφορά του %@ στέλνονται στον προγραμματιστή, για να βρεθεί το πρόβλημα. Τι συνέβη; (προαιρετικό)";
+
+/* SendLogs.swift */
+"Too many sent in the last hour. Try again later." = "Στάλθηκαν πάρα πολλά την τελευταία ώρα. Δοκιμάστε ξανά αργότερα.";
+
+/* Shortcuts.swift */
+"Everything onto the iMac (again: back)" = "Όλα στο iMac (ξανά: πίσω)";
+
+/* Shortcuts.swift */
+"The same, on Touch Bar Macs" = "Το ίδιο, σε Mac με Touch Bar";
+
+/* Shortcuts.swift */
+"The same, with media keys" = "Το ίδιο, με πλήκτρα πολυμέσων";
+
+/* Uninstall.swift */
+"Everything it added is cleaned up." = "Ό,τι πρόσθεσε έχει καθαριστεί.";
+
+/* Uninstall.swift */
+"Revive Display is partly removed" = "Το Revive Display αφαιρέθηκε εν μέρει";
+
+/* Uninstall.swift */
+"Revive Display is removed from this Mac" = "Το Revive Display αφαιρέθηκε από αυτό το Mac";
+
+/* Uninstall.swift */
+"Revive Display, its sound driver, its camera, its login items, its settings, the saved iMac passwords and its log are removed from this Mac. Nothing else is touched.\n\nYou'll be asked for an administrator password." = "Το Revive Display, το πρόγραμμα οδήγησης ήχου, η κάμερα, τα στοιχεία σύνδεσης, οι ρυθμίσεις, τα αποθηκευμένα συνθηματικά iMac και το αρχείο καταγραφής του αφαιρούνται από αυτό το Mac. Τίποτε άλλο δεν αγγίζεται.\n\nΘα σας ζητηθεί συνθηματικό διαχειριστή.";
+
+/* Uninstall.swift */
+"The sound driver and the apps are still there: open Uninstall Revive Display… again and type the administrator password." = "Το πρόγραμμα οδήγησης ήχου και οι εφαρμογές είναι ακόμα εκεί: ανοίξτε ξανά την «Απεγκατάσταση Revive Display…» και πληκτρολογήστε το συνθηματικό διαχειριστή.";
+
+/* Uninstall.swift */
+"Uninstall" = "Απεγκατάσταση";
+
+/* Uninstall.swift */
+"Uninstall Revive Display?" = "Απεγκατάσταση του Revive Display;";
+
+/* Updates.swift */
+"%@ closed the connection." = "Το %@ έκλεισε τη σύνδεση.";
+
+/* Updates.swift */
+"%@ has Revive Display %@. Restart it to use it." = "Το %@ έχει το Revive Display %@. Επανεκκινήστε το για να το χρησιμοποιήσετε.";
+
+/* Updates.swift */
+"%@ is checking and installing the update…" = "Το %@ ελέγχει και εγκαθιστά την ενημέρωση…";
+
+/* Updates.swift */
+"%@ is updated to Revive Display %@" = "Το %@ ενημερώθηκε στο Revive Display %@";
+
+/* Updates.swift */
+"%@'s password isn't known on this Mac." = "Το συνθηματικό του %@ δεν είναι γνωστό σε αυτό το Mac.";
+
+/* Updates.swift */
+"Checking %@…" = "Έλεγχος του %@…";
+
+/* Updates.swift */
+"Checking for updates…" = "Έλεγχος για ενημερώσεις…";
+
+/* Updates.swift */
+"Connecting to %@…" = "Σύνδεση στο %@…";
+
+/* Updates.swift */
+"Couldn't check for updates. %@" = "Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις. %@";
+
+/* Updates.swift */
+"Couldn't update %@. %@" = "Δεν ήταν δυνατή η ενημέρωση του %@. %@";
+
+/* Updates.swift */
+"Couldn't update. %@" = "Δεν ήταν δυνατή η ενημέρωση. %@";
+
+/* Updates.swift */
+"Downloading %@…" = "Λήψη %@…";
+
+/* Updates.swift */
+"Downloading %@… %@" = "Λήψη %@… %@";
+
+/* Updates.swift */
+"Installed %@. Reopening…" = "Εγκαταστάθηκε το %@. Γίνεται επανάνοιγμα…";
+
+/* Updates.swift */
+"Installing…" = "Εγκατάσταση…";
+
+/* Updates.swift */
+"Later" = "Αργότερα";
+
+/* Updates.swift */
+"No update has been published yet." = "Δεν έχει δημοσιευτεί ακόμα καμία ενημέρωση.";
+
+/* Updates.swift */
+"Not checked yet." = "Δεν έχει ελεγχθεί ακόμα.";
+
+/* Updates.swift */
+"Restart %@ now to use it? Your settings are kept." = "Επανεκκίνηση του %@ τώρα για να το χρησιμοποιήσετε; Οι ρυθμίσεις σας διατηρούνται.";
+
+/* Updates.swift */
+"Restart Now" = "Επανεκκίνηση τώρα";
+
+/* Updates.swift */
+"Sending to %@… %@" = "Αποστολή στο %@… %@";
+
+/* Updates.swift */
+"The download is damaged. Try again." = "Η λήψη είναι κατεστραμμένη. Δοκιμάστε ξανά.";
+
+/* Updates.swift */
+"The new version didn't pass the check (%@)." = "Η νέα έκδοση δεν πέρασε τον έλεγχο (%@).";
+
+/* Updates.swift */
+"The update list can't be read." = "Η λίστα ενημερώσεων δεν μπορεί να διαβαστεί.";
+
+/* Updates.swift */
+"The update list isn't signed by Revive Display." = "Η λίστα ενημερώσεων δεν είναι υπογεγραμμένη από το Revive Display.";
+
+/* Updates.swift */
+"Update available: %@" = "Διαθέσιμη ενημέρωση: %@";
+
+/* Updates.swift */
+"You have the latest version." = "Έχετε την πιο πρόσφατη έκδοση.";
+
+/* main.swift */
+"Automatic (Thunderbolt 3, Ethernet cable, Thunderbolt 2, then Wi-Fi)" = "Αυτόματα (Thunderbolt 3, καλώδιο Ethernet, Thunderbolt 2, μετά Wi-Fi)";
+
+/* main.swift */
+"Back to your Mac's own screen." = "Πίσω στην οθόνη του Mac σας.";
+
+/* main.swift */
+"Ethernet cable only" = "Μόνο καλώδιο Ethernet";
+
+/* main.swift */
+"Everything is on %@." = "Όλα είναι στο %@.";
+
+/* main.swift */
+"macOS asks again whether Revive Display may record the screen. If you can't see it: turn on VoiceOver with Command F5, then answer the question." = "Το macOS ρωτά ξανά αν το Revive Display μπορεί να εγγράφει την οθόνη. Αν δεν το βλέπετε: ενεργοποιήστε το VoiceOver με Command F5 και μετά απαντήστε στην ερώτηση.";
+
+/* main.swift */
+"No iMac with Revive Display found. Check that the iMac shows Ready and is on the same network, or plug in an Ethernet or Thunderbolt cable, then press Command Option F1 again." = "Δεν βρέθηκε iMac με Revive Display. Ελέγξτε ότι το iMac δείχνει «Έτοιμο» και είναι στο ίδιο δίκτυο ή συνδέστε ένα καλώδιο Ethernet ή ένα καλώδιο Thunderbolt και μετά πατήστε ξανά Command Option F1.";
+
+/* main.swift */
+"Open Settings" = "Άνοιγμα Ρυθμίσεων";
+
+/* main.swift */
+"Revive Display needs Screen Recording" = "Το Revive Display χρειάζεται άδεια εγγραφής οθόνης";
+
+/* main.swift */
+"Searching for your iMac with Revive Display." = "Αναζήτηση του iMac σας με Revive Display.";
+
+/* main.swift */
+"Show Revive Display Menu" = "Εμφάνιση μενού Revive Display";
+
+/* main.swift */
+"Thunderbolt only" = "Μόνο Thunderbolt";
+
+/* main.swift */
+"To show your Mac's screen on the iMac, switch on Revive Display in System Settings ▸ Privacy & Security ▸ Screen & System Audio Recording. Revive Display starts by itself once it's allowed (macOS may ask to reopen it).\n\nAlso allow it under Accessibility, so the iMac's keyboard and mouse work." = "Για να εμφανίζεται η οθόνη του Mac σας στο iMac, ενεργοποιήστε το Revive Display στις Ρυθμίσεις συστήματος ▸ Απόρρητο και ασφάλεια ▸ Εγγραφή οθόνης και ήχου συστήματος. Το Revive Display ξεκινά μόνο του μόλις επιτραπεί (το macOS μπορεί να ζητήσει να το ανοίξετε ξανά).\n\nΕπιτρέψτε το επίσης στην Προσβασιμότητα, ώστε να λειτουργούν το πληκτρολόγιο και το ποντίκι του iMac.";
+
+/* main.swift */
+"Type your password and press Return (or use Touch ID / your Apple Watch)." = "Πληκτρολογήστε το συνθηματικό σας και πατήστε Return (ή χρησιμοποιήστε το Touch ID / το Apple Watch σας).";
+
+/* main.swift */
+"Wi-Fi only" = "Μόνο Wi-Fi";
+
+/* main.swift */
+"Your Mac is locked" = "Το Mac σας είναι κλειδωμένο";
+
+/* main.swift */
+"Your Mac is locked. Type your password and press Return." = "Το Mac σας είναι κλειδωμένο. Πληκτρολογήστε το συνθηματικό σας και πατήστε Return.";
+
+/* MenuBar.swift */
+"Version %@" = "Έκδοση %@";
+"The iMac is reachable. Switching to the network picture." = "Το iMac είναι προσβάσιμο. Αλλαγή στην εικόνα μέσω δικτύου.";
+"The Wi-Fi picture is slow. Switching to HDMI." = "Η εικόνα μέσω Wi-Fi είναι αργή. Αλλαγή σε HDMI.";
+"The cable is plugged in. Switching to the network picture." = "Το καλώδιο συνδέθηκε. Αλλαγή στην εικόνα μέσω δικτύου.";
+"%@. If you can't see this message, the mode doesn't work: the old one comes back after 15 seconds." = "%@. Αν δεν βλέπετε αυτό το μήνυμα, η λειτουργία δεν δουλεύει: η παλιά επιστρέφει μετά από 15 δευτερόλεπτα.";
+"%d × %d · %d Hz, sharp (looks like %d × %d)" = "%d × %d · %d Hz, ευκρινής (φαίνεται σαν %d × %d)";
+"Go Back" = "Πίσω";
+"Keep" = "Διατήρηση";
+"Keep this HDMI mode?" = "Διατήρηση αυτής της λειτουργίας HDMI;";
+"Lowest Lag" = "Ελάχιστη καθυστέρηση";
+"No HDMI screen found (capture card)" = "Δεν βρέθηκε οθόνη HDMI (κάρτα καταγραφής)";
+"Which screen is the HDMI capture card?" = "Ποια οθόνη είναι η κάρτα καταγραφής HDMI;";
+"Choose Cancel if this is a normal monitor. Revive Display changes the resolution of the screen you choose here and shows the Mac's picture on it." = "Επιλέξτε «Ακύρωση» αν αυτή είναι μια κανονική οθόνη. Το Revive Display αλλάζει την ανάλυση της οθόνης που επιλέγετε εδώ και δείχνει σε αυτήν την εικόνα του Mac.";
+"Use This Screen" = "Χρήση αυτής της οθόνης";
+"Recommended" = "Προτείνεται";
+"Sharpest" = "Πιο ευκρινής";
+"Continue" = "Συνέχεια";
+"Installing… (your Mac asks for your password)" = "Εγκατάσταση… (το Mac σας ζητά το συνθηματικό σας)";
+"One more step to finish the update. Press Return to continue." = "Ένα ακόμα βήμα για να ολοκληρωθεί η ενημέρωση. Πατήστε Return για συνέχεια.";
+"One more step to finish the update. Your Mac asks for its password, then for three permissions. The picture stays on the iMac while you do it." = "Ένα ακόμα βήμα για να ολοκληρωθεί η ενημέρωση. Το Mac σας ζητά το συνθηματικό του και μετά τρεις άδειες. Η εικόνα μένει στο iMac όσο το κάνετε.";
+"The update needs your Mac's password to replace the app." = "Η ενημέρωση χρειάζεται το συνθηματικό του Mac σας για να αντικαταστήσει την εφαρμογή.";
+"Allow Changes" = "Να επιτραπούν αλλαγές";
+"Allow Changes on the iMac's Drives" = "Να επιτραπούν αλλαγές στους δίσκους του iMac";
+"Allow changes on the iMac's drives?" = "Να επιτραπούν αλλαγές στους δίσκους του iMac;";
+"Automatic (Best Available)" = "Αυτόματα (η καλύτερη διαθέσιμη)";
+"Brightness" = "Φωτεινότητα";
+"Decoding" = "Αποκωδικοποίηση";
+"Disconnect" = "Αποσύνδεση";
+"Ethernet Cable" = "Καλώδιο Ethernet";
+"Everything is up to date." = "Όλα είναι ενημερωμένα.";
+"Graphics Chip" = "Τσιπ γραφικών";
+"HDMI (Capture Card)" = "HDMI (κάρτα καταγραφής)";
+"HDMI (Capture Card) · %@" = "HDMI (κάρτα καταγραφής) · %@";
+"HDMI Output Mode" = "Λειτουργία εξόδου HDMI";
+"Its drives are ejected on this Mac first. It starts Revive Display again and connects by itself." = "Πρώτα οι δίσκοι του αποβάλλονται σε αυτό το Mac. Ξεκινά ξανά το Revive Display και συνδέεται μόνο του.";
+"Its drives are ejected on this Mac first. To switch it on again, press its power button." = "Πρώτα οι δίσκοι του αποβάλλονται σε αυτό το Mac. Για να το ανοίξετε ξανά, πατήστε το κουμπί λειτουργίας του.";
+"Lock Screen and Wake on the iMac" = "Κλείδωμα οθόνης και αφύπνιση στο iMac";
+"Picks the best connection by itself: Thunderbolt, Ethernet cable, Wi-Fi, then HDMI." = "Διαλέγει μόνο του την καλύτερη σύνδεση: Thunderbolt, καλώδιο Ethernet, Wi-Fi και μετά HDMI.";
+"Processor" = "Επεξεργαστής";
+"Restart %@?" = "Επανεκκίνηση του %@;";
+"Restart iMac…" = "Επανεκκίνηση iMac…";
+"Revive Display App %@ is available." = "Η εφαρμογή Revive Display %@ είναι διαθέσιμη.";
+"Revive Display OS %@ is available for %@." = "Το Revive Display OS %@ είναι διαθέσιμο για το %@.";
+"Settings" = "Ρυθμίσεις";
+"Shut Down" = "Τερματισμός";
+"Shut down %@?" = "Τερματισμός του %@;";
+"Shut Down iMac…" = "Τερματισμός iMac…";
+"Sound Delay" = "Καθυστέρηση ήχου";
+"Switch to Network When the Cable Is Plugged In" = "Αλλαγή σε δίκτυο όταν συνδέεται το καλώδιο";
+"The iMac's speakers, for every picture: this app, HDMI and AirPlay." = "Τα ηχεία του iMac, για κάθε εικόνα: αυτή η εφαρμογή, HDMI και AirPlay.";
+"Then this Mac can write to them. Always eject them (Finder or this menu) before you switch the iMac off, restart it or pull the Ethernet cable. If the connection drops while something is being written, the drive can be damaged." = "Μετά αυτό το Mac μπορεί να γράφει σε αυτούς. Να τους αποβάλλετε πάντα (από το Finder ή από αυτό το μενού) πριν σβήσετε ή επανεκκινήσετε το iMac ή τραβήξετε το καλώδιο Ethernet. Αν κοπεί η σύνδεση ενώ γράφεται κάτι, ο δίσκος μπορεί να πάθει ζημιά.";
+"Thunderbolt" = "Thunderbolt";
+"Update %@ to Revive Display %@" = "Ενημέρωση του %@ σε Revive Display %@";
+"Volume" = "Ένταση ήχου";
+"While HDMI is the picture, plugging in the Ethernet or Thunderbolt cable to the iMac switches to the network picture by itself." = "Όσο η εικόνα έρχεται μέσω HDMI, αν συνδέσετε το καλώδιο Ethernet ή Thunderbolt στο iMac, αλλάζει μόνο του στην εικόνα μέσω δικτύου.";
+"While this Mac sleeps or restarts, the iMac shows its lock screen; a key on the iMac's keyboard wakes it (Ethernet cable and Wake for network access needed)." = "Όσο αυτό το Mac κοιμάται ή επανεκκινείται, το iMac δείχνει την οθόνη κλειδώματος. Ένα πλήκτρο στο πληκτρολόγιο του iMac το ξυπνά (χρειάζεται καλώδιο Ethernet και «Αφύπνιση για πρόσβαση στο δίκτυο»).";
+"Wi-Fi" = "Wi-Fi";
+"Accessibility" = "Προσβασιμότητα";
+"Done. Connecting to your iMac…" = "Έγινε. Σύνδεση στο iMac σας…";
+"Local Network" = "Τοπικό δίκτυο";
+"Open…" = "Άνοιγμα…";
+"Screen Recording" = "Εγγραφή οθόνης";
+"Set up Revive Display" = "Ρύθμιση του Revive Display";
+"So it can find your iMac." = "Για να μπορεί να βρει το iMac σας.";
+"So the iMac's keyboard and mouse work." = "Για να δουλεύουν το πληκτρολόγιο και το ποντίκι του iMac.";
+"So your screen can show on the iMac." = "Για να μπορεί να εμφανιστεί η οθόνη σας στο iMac.";
+"Step 1 of 3: Your Mac asks if Revive Display may find devices on your network. Click Allow." = "Βήμα 1 από 3: Το Mac σας ρωτά αν το Revive Display μπορεί να βρίσκει συσκευές στο δίκτυό σας. Κάντε κλικ στο «Να επιτραπεί».";
+"Step 2 of 3: Your Mac asks about screen recording. Click Open System Settings, then turn on the switch next to Revive Display." = "Βήμα 2 από 3: Το Mac σας ρωτά για την εγγραφή οθόνης. Κάντε κλικ στο «Άνοιγμα Ρυθμίσεων συστήματος» και μετά ανοίξτε τον διακόπτη δίπλα στο Revive Display.";
+"Step 3 of 3: Your Mac asks about Accessibility (for the iMac's keyboard and mouse). Click Open System Settings, then turn on the switch next to Revive Display." = "Βήμα 3 από 3: Το Mac σας ρωτά για την Προσβασιμότητα (για το πληκτρολόγιο και το ποντίκι του iMac). Κάντε κλικ στο «Άνοιγμα Ρυθμίσεων συστήματος» και μετά ανοίξτε τον διακόπτη δίπλα στο Revive Display.";
+"Your Mac has to say yes to three things first. Just follow the line at the bottom." = "Πρώτα το Mac σας πρέπει να πει ναι σε τρία πράγματα. Απλώς ακολουθήστε τη γραμμή στο κάτω μέρος.";
+"Mirror onto the iMac (again: back)" = "Κατοπτρισμός στο iMac (ξανά: πίσω)";
+"Open Revive Display and connect to the iMac" = "Ανοίξτε το Revive Display και συνδεθείτε στο iMac";
+"Connect and use the iMac as a second display" = "Σύνδεση και χρήση του iMac ως δεύτερη οθόνη";
+"Sound Delay 10 ms later / earlier" = "Ήχος 10 ms αργότερα / νωρίτερα";
+"Update Revive Display to %@" = "Ενημέρωση του Revive Display σε %@";
+"There isn't enough space on %@ for this update. Start macOS on it, open the newest \"Install Revive Display OS\" from revivedisplay.com, remove Revive Display there and install it again. After that, updates work every time." = "Δεν υπάρχει αρκετός χώρος στο %@ για αυτήν την ενημέρωση. Ξεκινήστε το macOS σε αυτό, ανοίξτε το πιο νέο «Install Revive Display OS» από το revivedisplay.com, αφαιρέστε εκεί το Revive Display και εγκαταστήστε το ξανά. Μετά από αυτό, οι ενημερώσεις δουλεύουν κάθε φορά.";
+"Unpacking %@…" = "Αποσυμπίεση %@…";
+"Unpacking %@… %@" = "Αποσυμπίεση %@… %@";
+"%@ didn't wake up. It needs an Ethernet cable and Wake for network access (System Settings ▸ Energy)." = "Το %@ δεν ξύπνησε. Χρειάζεται καλώδιο Ethernet και «Αφύπνιση για πρόσβαση στο δίκτυο» (Ρυθμίσεις συστήματος ▸ Ενέργεια).";
+"Back to HDMI." = "Πίσω στο HDMI.";
+"Connected to %@. Press Command F1 to mirror your screen onto it." = "Συνδέθηκε στο %@. Πατήστε Command F1 για να κάνετε κατοπτρισμό της οθόνης σας σε αυτό.";
+"Enter Password" = "Εισαγάγετε συνθηματικό";
+"No signal from the iMac. Back to HDMI." = "Δεν υπάρχει σήμα από το iMac. Πίσω στο HDMI.";
+"Nothing is shown on the iMac's screen. Back to HDMI." = "Δεν εμφανίζεται τίποτα στην οθόνη του iMac. Πίσω στο HDMI.";
+"to wake %@" = "για να ξυπνήσει το %@";
+"Touch ID or Enter Password" = "Touch ID ή εισαγάγετε συνθηματικό";
+"Waking %@" = "Αφύπνιση του %@";
+"Waking…" = "Αφύπνιση…";
+"Updated to Revive Display %@." = "Ενημερώθηκε σε Revive Display %@.";
+
+/* MenuBar.swift */
+"Mouse on the iMac" = "Ποντίκι στον iMac";
+
+/* MenuBar.swift */
+"Tracking Speed" = "Ταχύτητα ανίχνευσης";
+
+/* MenuBar.swift */
+"Scrolling Speed" = "Ταχύτητα κύλισης";
+
+/* MenuBar.swift */
+"Pointer Acceleration" = "Επιτάχυνση δείκτη";
+
+/* MenuBar.swift */
+"Natural Scrolling" = "Φυσική κύλιση";
+
+/* MenuBar.swift */
+"Swap Left and Right Buttons" = "Εναλλαγή αριστερού και δεξιού κουμπιού";
+
+/* MenuBar.swift */
+"Standard Mouse Settings" = "Τυπικές ρυθμίσεις ποντικιού";
+"%@ is installing the update… %@" = "Το %@ εγκαθιστά την ενημέρωση… %@";
+"%@ is installing the update: about %@. This can take 15 minutes. So far: %@" = "Το %@ εγκαθιστά την ενημέρωση: περίπου %@. Αυτό μπορεί να πάρει 15 λεπτά. Μέχρι τώρα: %@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable" = "Το %@ χρησιμοποιείται από ένα Mac που είναι συνδεδεμένο με καλώδιο";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable." = "Το %@ χρησιμοποιείται από ένα Mac που είναι συνδεδεμένο με καλώδιο.";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers" = "Το %@ συνδέεται μόνο με συζευγμένους υπολογιστές";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers. This Mac is not paired. Use the Ethernet cable or Thunderbolt cable and choose Pair This Mac." = "Το %@ συνδέεται μόνο με συζευγμένους υπολογιστές. Αυτό το Mac δεν είναι συζευγμένο. Χρησιμοποιήστε το καλώδιο Ethernet ή το καλώδιο Thunderbolt και επιλέξτε «Σύζευξη αυτού του Mac».";
+
+/* MenuBar.swift */
+"%@ only connects with a cable" = "Το %@ συνδέεται μόνο με καλώδιο";
+
+/* MenuBar.swift */
+"%@ only connects with a cable. Use an Ethernet cable or a Thunderbolt cable." = "Το %@ συνδέεται μόνο με καλώδιο. Χρησιμοποιήστε ένα καλώδιο Ethernet ή ένα καλώδιο Thunderbolt.";
+
+/* MenuBar.swift */
+"(this Mac)" = "(αυτό το Mac)";
+
+/* MenuBar.swift */
+"Any computer on the same Wi-Fi or network as the iMac can connect to it, but only when no Mac is connected with a cable. Choose this if your Mac and iMac are not connected by a cable." = "Οποιοσδήποτε υπολογιστής στο ίδιο Wi-Fi ή δίκτυο με το iMac μπορεί να συνδεθεί σε αυτό, αλλά μόνο όταν κανένα Mac δεν είναι συνδεδεμένο με καλώδιο. Επιλέξτε το αν το Mac και το iMac σας δεν είναι συνδεδεμένα με καλώδιο.";
+
+/* MenuBar.swift */
+"Anyone on my Wi-Fi" = "Όλοι στο Wi-Fi μου";
+
+/* MenuBar.swift */
+"Anyone on the Wi-Fi can connect only when no Mac is connected with a cable." = "Όλοι στο Wi-Fi μπορούν να συνδεθούν μόνο όταν κανένα Mac δεν είναι συνδεδεμένο με καλώδιο.";
+
+/* MenuBar.swift */
+"Block Everything Else (Firewall)" = "Αποκλεισμός όλων των υπολοίπων (τείχος προστασίας)";
+
+/* MenuBar.swift */
+"Choose Pair This Mac, then switch on Only Paired Computers." = "Επιλέξτε «Σύζευξη αυτού του Mac» και μετά ενεργοποιήστε το «Μόνο συζευγμένοι υπολογιστές».";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to change this." = "Συνδέστε αυτό το Mac στο iMac με καλώδιο Ethernet ή καλώδιο Thunderbolt για να το αλλάξετε.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to pair it." = "Συνδέστε αυτό το Mac στο iMac με καλώδιο Ethernet ή καλώδιο Thunderbolt για να το συζεύξετε.";
+
+/* MenuBar.swift */
+"Connection Security" = "Ασφάλεια σύνδεσης";
+
+/* MenuBar.swift */
+"Every computer on the list has to be paired again. Only paired computers is switched off." = "Κάθε υπολογιστής στη λίστα πρέπει να συζευχθεί ξανά. Το «Μόνο συζευγμένοι υπολογιστές» απενεργοποιείται.";
+
+/* MenuBar.swift */
+"Extra protection (off by default)" = "Επιπλέον προστασία (απενεργοποιημένη από προεπιλογή)";
+
+/* MenuBar.swift */
+"It can connect even when only paired computers are allowed." = "Μπορεί να συνδεθεί ακόμα και όταν επιτρέπονται μόνο συζευγμένοι υπολογιστές.";
+
+/* MenuBar.swift */
+"It can only connect again if you pair it again." = "Μπορεί να συνδεθεί ξανά μόνο αν το συζεύξετε ξανά.";
+
+/* MenuBar.swift */
+"Off by default. Switch it on and this iMac talks only to the computers on this list." = "Απενεργοποιημένο από προεπιλογή. Αν το ενεργοποιήσετε, αυτό το iMac επικοινωνεί μόνο με τους υπολογιστές αυτής της λίστας.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, the iMac ignores every computer except a Mac plugged in with an Ethernet cable or a Thunderbolt cable. They can't even see it. AirPlay is off too. If you get locked out, hold Control, Option and P for 5 seconds on the iMac." = "Απενεργοποιημένο από προεπιλογή. Όταν είναι ενεργοποιημένο, το iMac αγνοεί κάθε υπολογιστή εκτός από ένα Mac που είναι συνδεδεμένο με καλώδιο Ethernet ή καλώδιο Thunderbolt. Εκείνοι δεν μπορούν ούτε να το δουν. Το AirPlay είναι επίσης απενεργοποιημένο. Αν κλειδωθείτε έξω, κρατήστε πατημένα τα Control, Option και P για 5 δευτερόλεπτα στο iMac.";
+
+/* MenuBar.swift */
+"Only a Mac plugged into the iMac with an Ethernet cable or a Thunderbolt cable can connect. Nobody else on your Wi-Fi or network can see it." = "Μόνο ένα Mac που είναι συνδεδεμένο στο iMac με καλώδιο Ethernet ή καλώδιο Thunderbolt μπορεί να συνδεθεί. Κανείς άλλος στο Wi-Fi ή στο δίκτυό σας δεν μπορεί να το δει.";
+
+/* MenuBar.swift */
+"Only Paired Computers May Connect" = "Μόνο συζευγμένοι υπολογιστές μπορούν να συνδεθούν";
+
+/* MenuBar.swift */
+"Only with a cable" = "Μόνο με καλώδιο";
+
+/* MenuBar.swift */
+"Pair This Mac" = "Σύζευξη αυτού του Mac";
+
+/* MenuBar.swift */
+"Pair this Mac first" = "Συζεύξτε πρώτα αυτό το Mac";
+
+/* MenuBar.swift */
+"Paired Computers" = "Συζευγμένοι υπολογιστές";
+
+/* MenuBar.swift */
+"Plug this Mac into the iMac with an Ethernet cable or a Thunderbolt cable. To let Macs on your Wi-Fi connect, choose Anyone on my Wi-Fi in the iMac menu, under Connection Security." = "Συνδέστε αυτό το Mac στο iMac με καλώδιο Ethernet ή καλώδιο Thunderbolt. Για να μπορούν να συνδεθούν τα Mac στο Wi-Fi σας, επιλέξτε «Όλοι στο Wi-Fi μου» στο μενού του iMac, στην ενότητα «Ασφάλεια σύνδεσης».";
+
+/* MenuBar.swift */
+"This Mac can't pair right now" = "Αυτό το Mac δεν μπορεί να συζευχθεί αυτή τη στιγμή";
+
+/* MenuBar.swift */
+"This Mac is not paired. With an Ethernet cable or a Thunderbolt cable straight to the iMac, you can pair it now." = "Αυτό το Mac δεν είναι συζευγμένο. Με καλώδιο Ethernet ή καλώδιο Thunderbolt απευθείας στο iMac, μπορείτε να το συζεύξετε τώρα.";
+
+/* MenuBar.swift */
+"This Mac is paired with %@" = "Αυτό το Mac είναι συζευγμένο με το %@";
+
+/* MenuBar.swift */
+"Unpair %@?" = "Κατάργηση σύζευξης του %@;";
+
+/* MenuBar.swift */
+"Unpair %@…" = "Κατάργηση σύζευξης του %@…";
+
+/* MenuBar.swift */
+"Unpair all computers?" = "Κατάργηση σύζευξης όλων των υπολογιστών;";
+
+/* MenuBar.swift */
+"Unpair All Computers…" = "Κατάργηση σύζευξης όλων των υπολογιστών…";
+
+/* MenuBar.swift */
+"Who can connect to your iMac?" = "Ποιος μπορεί να συνδεθεί στο iMac σας;";
+
+/* MenuBar.swift */
+"You can change this any time in the iMac menu, under Connection Security." = "Μπορείτε να το αλλάξετε οποιαδήποτε στιγμή στο μενού του iMac, στην ενότητα «Ασφάλεια σύνδεσης».";
+
+/* Password.swift */
+"OK" = "OK";
+
+/* UpdatesFlow.swift */
+"%@ couldn't be reached. When it is connected, open Updates and update it there." = "Δεν ήταν δυνατή η επικοινωνία με το %@. Όταν συνδεθεί, ανοίξτε «Ενημερώσεις» και ενημερώστε το από εκεί.";
+
+/* Encryption.swift */
+"%@ has a different key than before" = "Το %@ έχει διαφορετικό κλειδί ασφαλείας από πριν";
+
+/* UpdatesFlow.swift */
+"%@ was not changed." = "Το %@ δεν άλλαξε.";
+
+/* MenuBar.swift */
+"Connect at Login" = "Σύνδεση κατά την είσοδο";
+
+/* Encryption.swift */
+"Don't Connect" = "Να μη γίνει σύνδεση";
+
+/* Encryption.swift */
+"Encrypted" = "Κρυπτογραφημένο";
+
+/* Encryption.swift */
+"Forget" = "Διαγραφή";
+
+/* MenuBar.swift */
+"Forget the Saved Key…" = "Διαγραφή του αποθηκευμένου κλειδιού ασφαλείας…";
+
+/* Encryption.swift */
+"Forget the saved key of %@?" = "Να διαγραφεί το αποθηκευμένο κλειδί ασφαλείας για το %@;";
+
+/* MenuBar.swift */
+"No iMac is connected. Only Revive Display is updated." = "Δεν είναι συνδεδεμένο κανένα iMac. Ενημερώνεται μόνο το Revive Display.";
+
+/* Encryption.swift */
+"Not connected. %@ used encryption before, and this Mac does not connect without it." = "Δεν έγινε σύνδεση. Το %@ χρησιμοποιούσε κρυπτογράφηση πριν και αυτό το Mac δεν συνδέεται χωρίς αυτήν.";
+
+/* Encryption.swift */
+"Not connected. The key of %@ has changed." = "Δεν έγινε σύνδεση. Το κλειδί ασφαλείας για το %@ άλλαξε.";
+
+/* Encryption.swift */
+"Not encrypted. %@ did not accept an encrypted connection." = "Δεν είναι κρυπτογραφημένο. Το %@ δεν δέχτηκε κρυπτογραφημένη σύνδεση.";
+
+/* Encryption.swift */
+"Not encrypted. Please update the iMac." = "Δεν είναι κρυπτογραφημένο. Παρακαλούμε ενημερώστε το iMac.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, Revive Display connects to your iMac by itself after you log in. When it is off, it waits until you press ⌘⌥F1 or choose Connect Now." = "Απενεργοποιημένο από προεπιλογή. Όταν είναι ενεργοποιημένο, το Revive Display συνδέεται μόνο του με το iMac σας αφού κάνετε είσοδο. Όταν είναι απενεργοποιημένο, περιμένει μέχρι να πατήσετε ⌘⌥F1 ή να επιλέξετε «Σύνδεση τώρα».";
+
+/* MenuBar.swift */
+"Off by default. When it is on, a Mac plugged into this iMac with a Thunderbolt cable sees it as a plain display, 1920 × 1080, with no app on that Mac. When Revive Display connects, it takes over with the sharp picture. Works on the 27-inch iMac from late 2015." = "Απενεργοποιημένο από προεπιλογή. Όταν είναι ενεργοποιημένο, ένα Mac που είναι συνδεδεμένο σε αυτό το iMac με καλώδιο Thunderbolt το βλέπει ως απλή οθόνη 1920 × 1080, χωρίς καμία εφαρμογή σε εκείνο το Mac. Όταν συνδεθεί το Revive Display, αναλαμβάνει με την ευκρινή εικόνα. Λειτουργεί στο iMac 27 ιντσών του τέλους του 2015.";
+
+/* Encryption.swift */
+"Saved key: %@. New key: %@." = "Αποθηκευμένο κλειδί ασφαλείας: %@. Νέο κλειδί ασφαλείας: %@.";
+
+/* UpdatesFlow.swift */
+"Step 1 of 2: Revive Display app" = "Βήμα 1 από 2: η εφαρμογή Revive Display";
+
+/* UpdatesFlow.swift */
+"Step 2 of 2: %@" = "Βήμα 2 από 2: %@";
+
+/* Encryption.swift */
+"The next connection saves the key that %@ shows then. Do this after the iMac was installed again." = "Στην επόμενη σύνδεση αποθηκεύεται το κλειδί ασφαλείας που θα δείχνει τότε το %@. Κάντε το αφού εγκατασταθεί ξανά το iMac.";
+
+/* MenuBar.swift */
+"This Mac remembers the key of every iMac it connects to, and does not connect to an iMac that shows another one." = "Αυτό το Mac θυμάται το κλειδί ασφαλείας κάθε iMac στο οποίο συνδέεται και δεν συνδέεται σε iMac που δείχνει διαφορετικό.";
+
+/* Encryption.swift */
+"This happens when the iMac was installed again. It can also mean another computer is pretending to be %@. This Mac did not connect." = "Αυτό συμβαίνει όταν το iMac έχει εγκατασταθεί ξανά. Μπορεί επίσης να σημαίνει ότι κάποιος άλλος υπολογιστής προσποιείται ότι είναι το %@. Αυτό το Mac δεν συνδέθηκε.";
+
+/* MenuBar.swift */
+"Thunderbolt Display" = "Οθόνη Thunderbolt";
+
+/* Encryption.swift */
+"Trust the New Key" = "Εμπιστευτείτε το νέο κλειδί ασφαλείας";
+
+/* MenuBar.swift */
+"Try Again" = "Δοκιμάστε ξανά";
+
+/* MenuBar.swift */
+"Update Now" = "Ενημέρωση τώρα";
+"Drives, camera and microphones need a Thunderbolt or Ethernet cable straight to the iMac" = "Οι δίσκοι, η κάμερα και τα μικρόφωνα χρειάζονται καλώδιο Thunderbolt ή καλώδιο Ethernet απευθείας στο iMac";
+"Show Connection Messages" = "Εμφάνιση μηνυμάτων σύνδεσης";
+
+/* MenuBar.swift */
+"Restart this Mac to finish the camera update" = "Κάντε επανεκκίνηση αυτού του Mac για να ολοκληρωθεί η ενημέρωση της κάμερας";

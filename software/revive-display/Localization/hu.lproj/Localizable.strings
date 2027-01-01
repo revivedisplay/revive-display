@@ -1,0 +1,835 @@
+/* Revive Display: Magyar. Keys = English (en.lproj). %@ = a name or text filled in. */
+
+/* MenuBar.swift */
+"%@ brightness" = "Fényerő: %@";
+
+/* MenuBar.swift */
+"%@ can't pick macOS by itself" = "%@ nem tudja magától kiválasztani a macOS-t";
+
+/* MenuBar.swift */
+"%@ couldn't join the Wi-Fi" = "%@ nem tudott csatlakozni a Wi-Fi-hez";
+
+/* MenuBar.swift */
+"%@ didn't answer about the Wi-Fi" = "%@ nem válaszolt a Wi-Fi-ről";
+
+/* MenuBar.swift */
+"%@ didn't take the change" = "%@ nem fogadta el a módosítást";
+
+/* MenuBar.swift */
+"%@ has no password now" = "%@: már nincs jelszó";
+
+/* MenuBar.swift */
+"%@ is on Wi-Fi" = "%@ Wi-Fi-n van";
+
+/* MenuBar.swift */
+"%@ needs a Revive Display update for AirPlay passwords" = "%@: az AirPlay-jelszavakhoz Revive Display-frissítés kell";
+
+/* MenuBar.swift */
+"%@ needs its password. Type it and press Return." = "%@: meg kell adni a jelszavát. Írd be, és nyomd meg a Return billentyűt.";
+
+/* MenuBar.swift */
+"%@ starts macOS and stops being a display. To come back: restart it and hold Option, then pick Revive Display." = "%@ elindítja a macOS-t, és már nem kijelző. Visszatérés: indítsd újra, tartsd lenyomva az Option billentyűt, majd válaszd a Revive Display lehetőséget.";
+
+/* MenuBar.swift */
+"%@ starts macOS once and stops being a display. Restart it again from macOS to come back to Revive Display." = "%@ egyszer elindítja a macOS-t, és már nem kijelző. A Revive Display-hez való visszatéréshez indítsd újra a macOS-ből.";
+
+/* MenuBar.swift */
+"%@'s password is set" = "%@: jelszó beállítva";
+
+/* MenuBar.swift */
+"%@: not connected" = "%@: nincs csatlakoztatva";
+
+/* MenuBar.swift */
+"%@\n\nRevive Display must be in Applications for this." = "%@\n\nEhhez a Revive Display appnak az Alkalmazások mappában kell lennie.";
+
+/* MenuBar.swift */
+"About 3.5 GB is downloaded and sent to %@. Its name, password, Wi-Fi and settings are kept, and the update can be undone. The picture keeps working until you restart it." = "Kb. 3,5 GB töltődik le, és kerül át ide: %@. A neve, jelszava, Wi-Fi-je és beállításai megmaradnak, a frissítés pedig visszavonható. A kép addig működik, amíg újra nem indítod.";
+
+/* MenuBar.swift */
+"Address %@. AirPlay and Revive Display now work over Wi-Fi too." = "Cím: %@. Az AirPlay és a Revive Display most már Wi-Fi-n is működik.";
+
+/* MenuBar.swift */
+"AirPlay" = "AirPlay";
+
+/* MenuBar.swift */
+"AirPlay code saved" = "AirPlay-kód mentve";
+
+/* MenuBar.swift */
+"AirPlay to %@ restarts once to use it." = "Az AirPlay egyszer újraindul ezen: %@, hogy érvénybe lépjen.";
+
+/* MenuBar.swift */
+"Buy Me a Coffee…" = "Buy Me a Coffee…";
+
+/* MenuBar.swift */
+"Camera" = "Kamera";
+"Allow the iMac's Camera…" = "Az iMac kamerájának engedélyezése…";
+
+/* MenuBar.swift */
+"Cancel" = "Mégsem";
+
+/* MenuBar.swift */
+"Change AirPlay Code…" = "AirPlay-kód módosítása…";
+
+/* MenuBar.swift */
+"Change AirPlay Password…" = "AirPlay-jelszó módosítása…";
+
+/* MenuBar.swift */
+"Change iMac Password…" = "iMac-jelszó módosítása…";
+
+/* MenuBar.swift */
+"Check Automatically" = "Automatikus ellenőrzés";
+
+/* MenuBar.swift */
+"Check Now" = "Ellenőrzés most";
+
+/* MenuBar.swift */
+"Clamshell Mode" = "Lecsukott fedeles mód";
+
+/* MenuBar.swift */
+"Connect Now" = "Csatlakozás most";
+
+/* MenuBar.swift */
+"Connection" = "Kapcsolat";
+
+/* MenuBar.swift */
+"Couldn't change Open at Login" = "Nem sikerült módosítani a Megnyitás bejelentkezéskor beállítást";
+
+/* MenuBar.swift */
+"Drives" = "Meghajtók";
+
+/* MenuBar.swift */
+"Follows VoiceOver: ⌘F5 off also turns this off" = "A VoiceOvert követi: ha a ⌘F5 billentyűparanccsal kikapcsolod a VoiceOvert, ez is kikapcsol";
+
+/* MenuBar.swift */
+"iMac" = "iMac";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: %@…" = "iMac Wi-Fi: %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: joining %@…" = "iMac Wi-Fi: csatlakozás – %@…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi: looking for networks…" = "iMac Wi-Fi: hálózatok keresése…";
+
+/* MenuBar.swift */
+"iMac Wi-Fi…" = "iMac Wi-Fi…";
+
+/* MenuBar.swift */
+"Look at iMac Wi-Fi in this menu in a minute: it shows the network the iMac is on." = "Egy perc múlva nézd meg ebben a menüben az iMac Wi-Fi menüpontot: azt a hálózatot mutatja, amelyen az iMac van.";
+
+/* MenuBar.swift */
+"Looking for the iMac…" = "Az iMac keresése…";
+
+/* MenuBar.swift */
+"Microphones" = "Mikrofonok";
+
+/* MenuBar.swift */
+"Mirror displays on/off (macOS)" = "Kijelzők tükrözése be/ki (macOS)";
+
+/* MenuBar.swift */
+"No drives on the iMac" = "Nincsenek meghajtók az iMacen";
+
+/* MenuBar.swift */
+"Not connected to %@ yet" = "Még nincs kapcsolat ezzel: %@";
+
+/* MenuBar.swift */
+"Open at Login" = "Megnyitás bejelentkezéskor";
+
+/* MenuBar.swift */
+"Open Releases Page" = "Kiadások oldalának megnyitása";
+
+/* MenuBar.swift */
+"Open the iMac's Drives on This Mac" = "Az iMac meghajtóinak megnyitása ezen a Macen";
+
+/* MenuBar.swift */
+"Other Macs need it to use %@. This Mac keeps it in its Keychain." = "A többi Macnek szüksége van rá, hogy használhassa ezt: %@. Ez a Mac a kulcskarikájában tárolja.";
+
+/* MenuBar.swift */
+"Quit Revive Display" = "Kilépés a Revive Display appból";
+
+/* MenuBar.swift */
+"Rename" = "Átnevezés";
+
+/* MenuBar.swift */
+"Rename %@" = "Átnevezés: %@";
+
+/* MenuBar.swift */
+"Rename %@…" = "Átnevezés: %@…";
+
+/* MenuBar.swift */
+"Rename iMac…" = "iMac átnevezése…";
+
+/* MenuBar.swift */
+"Restart" = "Újraindítás";
+
+/* MenuBar.swift */
+"Restart %@ into macOS?" = "%@ újraindítása macOS-be?";
+
+/* MenuBar.swift */
+"Restart iMac into macOS…" = "iMac újraindítása macOS-be…";
+
+/* MenuBar.swift */
+"Restart the iMac and hold the Option key, then pick macOS." = "Indítsd újra az iMacet, tartsd lenyomva az Option billentyűt, majd válaszd a macOS-t.";
+
+/* MenuBar.swift */
+"Revive Display: %@" = "Revive Display: %@";
+
+/* MenuBar.swift */
+"Send Logs To Dev…" = "Naplók küldése a fejlesztőnek…";
+
+/* MenuBar.swift */
+"Set AirPlay Code…" = "AirPlay-kód beállítása…";
+
+/* MenuBar.swift */
+"Set AirPlay Password…" = "AirPlay-jelszó beállítása…";
+
+/* MenuBar.swift */
+"Set iMac Password…" = "iMac-jelszó beállítása…";
+
+/* MenuBar.swift */
+"Shortcuts" = "Billentyűparancsok";
+
+/* MenuBar.swift */
+"Show in Dock" = "Megjelenítés a Dockban";
+
+/* MenuBar.swift */
+"Sleep iMac Display" = "iMac kijelzőjének altatása";
+
+/* MenuBar.swift */
+"Sound & Camera" = "Hang és kamera";
+
+/* MenuBar.swift */
+"Speakers" = "Hangszórók";
+
+/* MenuBar.swift */
+"Spoken Guidance" = "Hangos útmutatás";
+
+/* MenuBar.swift */
+"Spoken guidance on." = "Hangos útmutatás bekapcsolva.";
+
+/* MenuBar.swift */
+"Standby · ⌘⌥F1 connects" = "Készenlét · ⌘⌥F1: csatlakozás";
+
+/* MenuBar.swift */
+"Start Revive Display Automatically" = "Revive Display automatikus indítása";
+
+/* MenuBar.swift */
+"The Mac keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse). Asks for an administrator password; switched off again when Revive Display stops." = "A Mac lecsukott fedéllel is tovább fut, az iMac képernyőjén (az iMac billentyűzetével és egerével). Rendszergazdai jelszót kér; a Revive Display leállásakor újra kikapcsol.";
+
+/* MenuBar.swift */
+"The new name shows for AirPlay, Revive Display, the camera, the sound device and the drives." = "Az új név látszik az AirPlayben, a Revive Display-ben, a kameránál, a hangeszköznél és a meghajtóknál.";
+
+/* MenuBar.swift */
+"Uninstall Revive Display…" = "Revive Display eltávolítása…";
+
+/* MenuBar.swift */
+"Until then, use an AirPlay code (4 digits)." = "Addig használj AirPlay-kódot (4 számjegy).";
+
+/* MenuBar.swift */
+"Update" = "Frissítés";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@?" = "%@ frissítése erre: Revive Display %@?";
+
+/* MenuBar.swift */
+"Update %@ to Revive Display %@…" = "%@ frissítése erre: Revive Display %@…";
+
+/* MenuBar.swift */
+"Update Revive Display to %@…" = "Revive Display frissítése erre: %@…";
+
+/* MenuBar.swift */
+"Updates" = "Frissítések";
+
+/* MenuBar.swift */
+"Updates (available)" = "Frissítések (elérhető)";
+
+/* MenuBar.swift */
+"VoiceOver on/off (macOS)" = "VoiceOver be/ki (macOS)";
+
+/* MenuBar.swift */
+"Wake iMac Display" = "iMac kijelzőjének felébresztése";
+
+/* MenuBar.swift */
+"Wrong password. Type the password for %@ again and press Return." = "Hibás jelszó. Írd be újra a jelszót ehhez: %@, és nyomd meg a Return billentyűt.";
+
+/* Password.swift */
+"%@ has a Revive Display password" = "%@ Revive Display-jelszóval védett";
+
+/* Password.swift */
+"%@ joins this network by itself from now on. The password is kept on %@ only." = "%@ mostantól magától csatlakozik ehhez a hálózathoz. A jelszó csak itt van tárolva: %@.";
+
+/* Password.swift */
+"4 digits. An iPhone, iPad or Mac asks for it the first time it uses AirPlay to %@, then remembers it. Leave empty for no code." = "4 számjegy. Az iPhone, iPad vagy Mac akkor kéri, amikor először használja az AirPlayt ezzel: %@, utána megjegyzi. Hagyd üresen, ha nem kell kód.";
+
+/* Password.swift */
+"AirPlay code for %@" = "AirPlay-kód ehhez: %@";
+
+/* Password.swift */
+"AirPlay password for %@" = "AirPlay-jelszó ehhez: %@";
+
+/* Password.swift */
+"Change" = "Módosítás";
+
+/* Password.swift */
+"Change %@'s password" = "Jelszó módosítása ehhez: %@";
+
+/* Password.swift */
+"Connect" = "Csatlakozás";
+
+/* Password.swift */
+"Enter it to use %@ as a display. It's kept in your Keychain, so this Mac asks only once." = "Add meg, hogy kijelzőként használhasd ezt: %@. A kulcskarikádban marad, így ez a Mac csak egyszer kéri.";
+
+/* Password.swift */
+"iPhones, iPads and Macs ask for it the first time they use AirPlay to %@. Leave both fields empty for no password." = "Az iPhone-ok, iPadek és Macek akkor kérik, amikor először használják az AirPlayt ezzel: %@. Hagyd üresen mindkét mezőt, ha nem kell jelszó.";
+
+/* Password.swift */
+"Join" = "Csatlakozás";
+
+/* Password.swift */
+"Network name" = "Hálózat neve";
+
+/* Password.swift */
+"New password" = "Új jelszó";
+
+/* Password.swift */
+"No networks found" = "Nem található hálózat";
+
+/* Password.swift */
+"Only Macs that know it can use %@ as a display and open its drives. Leave both fields empty for no password." = "Csak az azt ismerő Macek használhatják kijelzőként ezt: %@, és nyithatják meg a meghajtóit. Hagyd üresen mindkét mezőt, ha nem kell jelszó.";
+
+/* Password.swift */
+"Other…" = "Egyéb…";
+
+/* Password.swift */
+"Password" = "Jelszó";
+
+/* Password.swift */
+"Set" = "Beállítás";
+
+/* Password.swift */
+"Set a password for %@" = "Jelszó beállítása ehhez: %@";
+
+/* Password.swift */
+"Show password" = "Jelszó megjelenítése";
+
+/* Password.swift */
+"The AirPlay code must be 4 digits" = "Az AirPlay-kódnak 4 számjegyből kell állnia";
+
+/* Password.swift */
+"The two passwords are different" = "A két jelszó nem egyezik";
+
+/* Password.swift */
+"Type it again" = "Írd be újra";
+
+/* Password.swift */
+"Wi-Fi for %@" = "Wi-Fi ehhez: %@";
+
+/* Password.swift */
+"Wi-Fi password" = "Wi-Fi-jelszó";
+
+/* Password.swift */
+"Wi-Fi password (empty for an open network)" = "Wi-Fi-jelszó (nyitott hálózatnál üres)";
+
+/* Password.swift */
+"Wrong password for %@" = "Hibás jelszó ehhez: %@";
+
+/* SendLogs.swift */
+"Couldn't send the logs" = "Nem sikerült elküldeni a naplókat";
+
+/* SendLogs.swift */
+"Logs sent. Thank you!" = "Naplók elküldve. Köszönjük!";
+
+/* SendLogs.swift */
+"Send" = "Küldés";
+
+/* SendLogs.swift */
+"Send logs to the developer?" = "Elküldöd a naplókat a fejlesztőnek?";
+
+/* SendLogs.swift */
+"The developer will look into it." = "A fejlesztő utánanéz.";
+
+/* SendLogs.swift */
+"The file \"%@\" is selected in Finder." = "A „%@” fájl ki van jelölve a Finderben.";
+
+/* SendLogs.swift */
+"The logs couldn't be collected." = "A naplókat nem sikerült összegyűjteni.";
+
+/* SendLogs.swift */
+"The server answered %@." = "A szerver válasza: %@.";
+
+/* SendLogs.swift */
+"This Mac's Revive Display log and %@'s report go to the developer, to find the problem. What happened? (optional)" = "Ennek a Macnek a Revive Display-naplója és a(z) %@ jelentése a fejlesztőhöz kerül, hogy megtalálja a hibát. Mi történt? (nem kötelező)";
+
+/* SendLogs.swift */
+"Too many sent in the last hour. Try again later." = "Túl sok küldés az elmúlt órában. Próbáld újra később.";
+
+/* Shortcuts.swift */
+"Everything onto the iMac (again: back)" = "Mindent az iMacre (újra: vissza)";
+
+/* Shortcuts.swift */
+"The same, on Touch Bar Macs" = "Ugyanez Touch Bar-os Maceken";
+
+/* Shortcuts.swift */
+"The same, with media keys" = "Ugyanez médiabillentyűkkel";
+
+/* Uninstall.swift */
+"Everything it added is cleaned up." = "Minden, amit hozzáadott, el lett távolítva.";
+
+/* Uninstall.swift */
+"Revive Display is partly removed" = "A Revive Display csak részben lett eltávolítva";
+
+/* Uninstall.swift */
+"Revive Display is removed from this Mac" = "A Revive Display el lett távolítva erről a Macről";
+
+/* Uninstall.swift */
+"Revive Display, its sound driver, its camera, its login items, its settings, the saved iMac passwords and its log are removed from this Mac. Nothing else is touched.\n\nYou'll be asked for an administrator password." = "A Revive Display, a hangillesztője, a kamerája, a bejelentkezési elemei, a beállításai, a mentett iMac-jelszavak és a naplója törlődnek erről a Macről. Semmi más nem változik.\n\nMeg kell adnod egy rendszergazdai jelszót.";
+
+/* Uninstall.swift */
+"The sound driver and the apps are still there: open Uninstall Revive Display… again and type the administrator password." = "A hangillesztő és az appok még megvannak: nyisd meg újra a Revive Display eltávolítása… menüpontot, és írd be a rendszergazdai jelszót.";
+
+/* Uninstall.swift */
+"Uninstall" = "Eltávolítás";
+
+/* Uninstall.swift */
+"Uninstall Revive Display?" = "Eltávolítod a Revive Display appot?";
+
+/* Updates.swift */
+"%@ closed the connection." = "%@ bontotta a kapcsolatot.";
+
+/* Updates.swift */
+"%@ has Revive Display %@. Restart it to use it." = "%@: Revive Display %@ telepítve. A használatához indítsd újra.";
+
+/* Updates.swift */
+"%@ is checking and installing the update…" = "%@ ellenőrzi és telepíti a frissítést…";
+
+/* Updates.swift */
+"%@ is updated to Revive Display %@" = "%@ frissítve: Revive Display %@";
+
+/* Updates.swift */
+"%@'s password isn't known on this Mac." = "Ez a Mac nem ismeri a jelszót ehhez: %@.";
+
+/* Updates.swift */
+"Checking %@…" = "Ellenőrzés: %@…";
+
+/* Updates.swift */
+"Checking for updates…" = "Frissítések keresése…";
+
+/* Updates.swift */
+"Connecting to %@…" = "Csatlakozás ehhez: %@…";
+
+/* Updates.swift */
+"Couldn't check for updates. %@" = "Nem sikerült frissítéseket keresni. %@";
+
+/* Updates.swift */
+"Couldn't update %@. %@" = "Nem sikerült frissíteni: %@. %@";
+
+/* Updates.swift */
+"Couldn't update. %@" = "Nem sikerült frissíteni. %@";
+
+/* Updates.swift */
+"Downloading %@…" = "%@ letöltése…";
+
+/* Updates.swift */
+"Downloading %@… %@" = "%@ letöltése… %@";
+
+/* Updates.swift */
+"Installed %@. Reopening…" = "Telepítve: %@. Újranyitás…";
+
+/* Updates.swift */
+"Installing…" = "Telepítés…";
+
+/* Updates.swift */
+"Later" = "Később";
+
+/* Updates.swift */
+"No update has been published yet." = "Még nem jelent meg frissítés.";
+
+/* Updates.swift */
+"Not checked yet." = "Még nincs ellenőrizve.";
+
+/* Updates.swift */
+"Restart %@ now to use it? Your settings are kept." = "%@ újraindítása most a használatához? A beállításaid megmaradnak.";
+
+/* Updates.swift */
+"Restart Now" = "Újraindítás most";
+
+/* Updates.swift */
+"Sending to %@… %@" = "Küldés ide: %@… %@";
+
+/* Updates.swift */
+"The download is damaged. Try again." = "A letöltés sérült. Próbáld újra.";
+
+/* Updates.swift */
+"The new version didn't pass the check (%@)." = "Az új verzió nem ment át az ellenőrzésen (%@).";
+
+/* Updates.swift */
+"The update list can't be read." = "A frissítési lista nem olvasható.";
+
+/* Updates.swift */
+"The update list isn't signed by Revive Display." = "A frissítési listát nem a Revive Display írta alá.";
+
+/* Updates.swift */
+"Update available: %@" = "Frissítés érhető el: %@";
+
+/* Updates.swift */
+"You have the latest version." = "A legújabb verziót használod.";
+
+/* main.swift */
+"Automatic (Thunderbolt 3, Ethernet cable, Thunderbolt 2, then Wi-Fi)" = "Automatikus (Thunderbolt 3, Ethernet-kábel, Thunderbolt 2, majd Wi-Fi)";
+
+/* main.swift */
+"Back to your Mac's own screen." = "Vissza a Mac saját képernyőjére.";
+
+/* main.swift */
+"Ethernet cable only" = "Csak Ethernet-kábel";
+
+/* main.swift */
+"Everything is on %@." = "Minden ezen van: %@.";
+
+/* main.swift */
+"macOS asks again whether Revive Display may record the screen. If you can't see it: turn on VoiceOver with Command F5, then answer the question." = "A macOS újra megkérdezi, hogy a Revive Display rögzítheti-e a képernyőt. Ha nem látod: kapcsold be a VoiceOvert a Command F5 billentyűkkel, majd válaszolj a kérdésre.";
+
+/* main.swift */
+"No iMac with Revive Display found. Check that the iMac shows Ready and is on the same network, or plug in an Ethernet or Thunderbolt cable, then press Command Option F1 again." = "Nem található iMac Revive Display rendszerrel. Ellenőrizd, hogy az iMacen a Kész felirat látható-e, és ugyanazon a hálózaton van-e, vagy csatlakoztass egy Ethernet-kábelt vagy Thunderbolt-kábelt, majd nyomd meg újra a Command Option F1 billentyűket.";
+
+/* main.swift */
+"Open Settings" = "Beállítások megnyitása";
+
+/* main.swift */
+"Revive Display needs Screen Recording" = "A Revive Display képernyőfelvételi engedélyt igényel";
+
+/* main.swift */
+"Searching for your iMac with Revive Display." = "A Revive Display-t futtató iMac keresése.";
+
+/* main.swift */
+"Show Revive Display Menu" = "Revive Display menü megjelenítése";
+
+/* main.swift */
+"Thunderbolt only" = "Csak Thunderbolt";
+
+/* main.swift */
+"To show your Mac's screen on the iMac, switch on Revive Display in System Settings ▸ Privacy & Security ▸ Screen & System Audio Recording. Revive Display starts by itself once it's allowed (macOS may ask to reopen it).\n\nAlso allow it under Accessibility, so the iMac's keyboard and mouse work." = "Ahhoz, hogy a Mac képernyője megjelenjen az iMacen, kapcsold be a Revive Display appot itt: Rendszerbeállítások ▸ Adatvédelem és biztonság ▸ Képernyő- és rendszerhang-felvétel. Az engedélyezés után a Revive Display magától elindul (a macOS kérheti az újranyitását).\n\nEngedélyezd a Kisegítő lehetőségek alatt is, hogy az iMac billentyűzete és egere működjön.";
+
+/* main.swift */
+"Type your password and press Return (or use Touch ID / your Apple Watch)." = "Írd be a jelszavad, és nyomd meg a Return billentyűt (vagy használd a Touch ID-t / az Apple Watchot).";
+
+/* main.swift */
+"Wi-Fi only" = "Csak Wi-Fi";
+
+/* main.swift */
+"Your Mac is locked" = "A Maced zárolva van";
+
+/* main.swift */
+"Your Mac is locked. Type your password and press Return." = "A Maced zárolva van. Írd be a jelszavad, és nyomd meg a Return billentyűt.";
+
+/* MenuBar.swift */
+"Version %@" = "Verzió: %@";
+"The iMac is reachable. Switching to the network picture." = "Az iMac elérhető. Váltás a hálózati képre.";
+"The Wi-Fi picture is slow. Switching to HDMI." = "A Wi-Fi-kép lassú. Váltás HDMI-re.";
+"The cable is plugged in. Switching to the network picture." = "A kábel be van dugva. Váltás a hálózati képre.";
+"%@. If you can't see this message, the mode doesn't work: the old one comes back after 15 seconds." = "%@. Ha nem látod ezt az üzenetet, a mód nem működik: 15 másodperc múlva visszajön a régi.";
+"%d × %d · %d Hz, sharp (looks like %d × %d)" = "%d × %d · %d Hz, éles (olyan, mint %d × %d)";
+"Go Back" = "Vissza";
+"Keep" = "Megtartás";
+"Keep this HDMI mode?" = "Megtartod ezt a HDMI-módot?";
+"Lowest Lag" = "Legkisebb késleltetés";
+"No HDMI screen found (capture card)" = "Nem található HDMI-képernyő (digitalizálókártya)";
+"Which screen is the HDMI capture card?" = "Melyik képernyő a HDMI-digitalizálókártya?";
+"Choose Cancel if this is a normal monitor. Revive Display changes the resolution of the screen you choose here and shows the Mac's picture on it." = "Ha ez egy sima monitor, válaszd a Mégsem gombot. A Revive Display átállítja az itt kiválasztott képernyő felbontását, és azon mutatja a Mac képét.";
+"Use This Screen" = "Ezt a képernyőt használom";
+"Recommended" = "Ajánlott";
+"Sharpest" = "Legélesebb";
+"Continue" = "Folytatás";
+"Installing… (your Mac asks for your password)" = "Telepítés… (a Maced kéri a jelszavadat)";
+"One more step to finish the update. Press Return to continue." = "Még egy lépés a frissítés befejezéséhez. A folytatáshoz nyomd meg a Return billentyűt.";
+"One more step to finish the update. Your Mac asks for its password, then for three permissions. The picture stays on the iMac while you do it." = "Még egy lépés a frissítés befejezéséhez. A Maced kéri a jelszavát, majd három engedélyt. Közben a kép az iMacen marad.";
+"The update needs your Mac's password to replace the app." = "A frissítéshez kell a Maced jelszava, hogy lecserélje az appot.";
+"Allow Changes" = "Módosítások engedélyezése";
+"Allow Changes on the iMac's Drives" = "Módosítások engedélyezése az iMac meghajtóin";
+"Allow changes on the iMac's drives?" = "Engedélyezed a módosításokat az iMac meghajtóin?";
+"Automatic (Best Available)" = "Automatikus (a legjobb elérhető)";
+"Brightness" = "Fényerő";
+"Decoding" = "Dekódolás";
+"Disconnect" = "Leválasztás";
+"Ethernet Cable" = "Ethernet-kábel";
+"Everything is up to date." = "Minden naprakész.";
+"Graphics Chip" = "Grafikus chip";
+"HDMI (Capture Card)" = "HDMI (digitalizálókártya)";
+"HDMI (Capture Card) · %@" = "HDMI (digitalizálókártya) · %@";
+"HDMI Output Mode" = "HDMI-kimeneti mód";
+"Its drives are ejected on this Mac first. It starts Revive Display again and connects by itself." = "A meghajtói előbb kiadásra kerülnek ezen a Macen. Újra elindítja a Revive Displayt, és magától csatlakozik.";
+"Its drives are ejected on this Mac first. To switch it on again, press its power button." = "A meghajtói előbb kiadásra kerülnek ezen a Macen. A visszakapcsoláshoz nyomd meg a bekapcsológombját.";
+"Lock Screen and Wake on the iMac" = "Képernyő zárolása és ébresztés az iMacen";
+"Picks the best connection by itself: Thunderbolt, Ethernet cable, Wi-Fi, then HDMI." = "Magától a legjobb kapcsolatot választja: Thunderbolt, Ethernet-kábel, Wi-Fi, majd HDMI.";
+"Processor" = "Processzor";
+"Restart %@?" = "%@ újraindítása?";
+"Restart iMac…" = "iMac újraindítása…";
+"Revive Display App %@ is available." = "Elérhető a Revive Display app új verziója: %@.";
+"Revive Display OS %@ is available for %@." = "Elérhető a Revive Display OS %@ ehhez: %@.";
+"Settings" = "Beállítások";
+"Shut Down" = "Leállítás";
+"Shut down %@?" = "%@ leállítása?";
+"Shut Down iMac…" = "iMac leállítása…";
+"Sound Delay" = "Hangkésleltetés";
+"Switch to Network When the Cable Is Plugged In" = "Váltás hálózatra, ha bedugod a kábelt";
+"The iMac's speakers, for every picture: this app, HDMI and AirPlay." = "Az iMac hangszórói minden képhez: ez az app, HDMI és AirPlay.";
+"Then this Mac can write to them. Always eject them (Finder or this menu) before you switch the iMac off, restart it or pull the Ethernet cable. If the connection drops while something is being written, the drive can be damaged." = "Ezután ez a Mac írhat rájuk. Mindig add ki őket (a Finderben vagy ebben a menüben), mielőtt kikapcsolod vagy újraindítod az iMacet, vagy kihúzod az Ethernet-kábelt. Ha írás közben megszakad a kapcsolat, a meghajtó megsérülhet.";
+"Thunderbolt" = "Thunderbolt";
+"Update %@ to Revive Display %@" = "%@ frissítése erre: Revive Display %@";
+"Volume" = "Hangerő";
+"While HDMI is the picture, plugging in the Ethernet or Thunderbolt cable to the iMac switches to the network picture by itself." = "Amíg HDMI-n jön a kép, ha bedugod az Ethernet- vagy Thunderbolt-kábelt az iMacbe, magától átvált a hálózati képre.";
+"While this Mac sleeps or restarts, the iMac shows its lock screen; a key on the iMac's keyboard wakes it (Ethernet cable and Wake for network access needed)." = "Amíg ez a Mac alszik vagy újraindul, az iMac a zárolási képernyőjét mutatja. Az iMac billentyűzetén egy billentyű felébreszti (Ethernet-kábel és Ébresztés hálózati hozzáféréshez kell hozzá).";
+"Wi-Fi" = "Wi-Fi";
+"Accessibility" = "Kisegítő lehetőségek";
+"Done. Connecting to your iMac…" = "Kész. Csatlakozás az iMachez…";
+"Local Network" = "Helyi hálózat";
+"Open…" = "Megnyitás…";
+"Screen Recording" = "Képernyőfelvétel";
+"Set up Revive Display" = "A Revive Display beállítása";
+"So it can find your iMac." = "Hogy megtalálja az iMacedet.";
+"So the iMac's keyboard and mouse work." = "Hogy működjön az iMac billentyűzete és egere.";
+"So your screen can show on the iMac." = "Hogy a képernyőd megjelenhessen az iMacen.";
+"Step 1 of 3: Your Mac asks if Revive Display may find devices on your network. Click Allow." = "1. lépés a 3-ból: A Maced megkérdezi, hogy a Revive Display kereshet-e eszközöket a hálózatodon. Kattints az Engedélyezés gombra.";
+"Step 2 of 3: Your Mac asks about screen recording. Click Open System Settings, then turn on the switch next to Revive Display." = "2. lépés a 3-ból: A Maced a képernyőfelvételről kérdez. Kattints a Rendszerbeállítások megnyitása gombra, majd kapcsold be a kapcsolót a Revive Display mellett.";
+"Step 3 of 3: Your Mac asks about Accessibility (for the iMac's keyboard and mouse). Click Open System Settings, then turn on the switch next to Revive Display." = "3. lépés a 3-ból: A Maced a Kisegítő lehetőségekről kérdez (az iMac billentyűzete és egere miatt). Kattints a Rendszerbeállítások megnyitása gombra, majd kapcsold be a kapcsolót a Revive Display mellett.";
+"Your Mac has to say yes to three things first. Just follow the line at the bottom." = "A Macednek előbb három dologra igent kell mondania. Csak kövesd az alsó sort.";
+"Mirror onto the iMac (again: back)" = "Tükrözés az iMacre (újra: vissza)";
+"Open Revive Display and connect to the iMac" = "Nyisd meg a Revive Displayt, és csatlakozz az iMachez";
+"Connect and use the iMac as a second display" = "Csatlakozás és az iMac használata második kijelzőként";
+"Sound Delay 10 ms later / earlier" = "Hang 10 ms-mal később / korábban";
+"Update Revive Display to %@" = "Revive Display frissítése erre: %@";
+"There isn't enough space on %@ for this update. Start macOS on it, open the newest \"Install Revive Display OS\" from revivedisplay.com, remove Revive Display there and install it again. After that, updates work every time." = "Nincs elég hely ezen a frissítéshez: %@. Indítsd el rajta a macOS-t, nyisd meg a legújabb „Install Revive Display OS” appot a revivedisplay.com oldalról, ott távolítsd el a Revive Displayt, majd telepítsd újra. Utána a frissítések mindig működnek.";
+"Unpacking %@…" = "%@ kicsomagolása…";
+"Unpacking %@… %@" = "%@ kicsomagolása… %@";
+"%@ didn't wake up. It needs an Ethernet cable and Wake for network access (System Settings ▸ Energy)." = "%@ nem ébredt fel. Ethernet-kábel és az Ébresztés hálózati hozzáféréshez beállítás kell hozzá (Rendszerbeállítások ▸ Energia).";
+"Back to HDMI." = "Vissza HDMI-re.";
+"Connected to %@. Press Command F1 to mirror your screen onto it." = "Csatlakozva ehhez: %@. Nyomd meg a Command F1-et, hogy tükrözd rá a képernyődet.";
+"Enter Password" = "Jelszó megadása";
+"No signal from the iMac. Back to HDMI." = "Nincs jel az iMactől. Vissza HDMI-re.";
+"Nothing is shown on the iMac's screen. Back to HDMI." = "Semmi nem látszik az iMac képernyőjén. Vissza HDMI-re.";
+"to wake %@" = "%@ felébresztéséhez";
+"Touch ID or Enter Password" = "Touch ID vagy jelszó megadása";
+"Waking %@" = "%@ ébresztése";
+"Waking…" = "Ébresztés…";
+"Updated to Revive Display %@." = "Frissítve erre: Revive Display %@.";
+
+/* MenuBar.swift */
+"Mouse on the iMac" = "Egér az iMacen";
+
+/* MenuBar.swift */
+"Tracking Speed" = "Követési sebesség";
+
+/* MenuBar.swift */
+"Scrolling Speed" = "Görgetési sebesség";
+
+/* MenuBar.swift */
+"Pointer Acceleration" = "Mutató gyorsítása";
+
+/* MenuBar.swift */
+"Natural Scrolling" = "Természetes görgetés";
+
+/* MenuBar.swift */
+"Swap Left and Right Buttons" = "Bal és jobb gomb felcserélése";
+
+/* MenuBar.swift */
+"Standard Mouse Settings" = "Szokásos egérbeállítások";
+"%@ is installing the update… %@" = "%@ telepíti a frissítést… %@";
+"%@ is installing the update: about %@. This can take 15 minutes. So far: %@" = "%@ telepíti a frissítést: kb. %@. Ez 15 percig is tarthat. Eddig eltelt: %@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable" = "Egy kábellel csatlakoztatott Mac használja ezt: %@";
+
+/* MenuBar.swift */
+"%@ is being used by a Mac with a cable." = "Egy kábellel csatlakoztatott Mac használja ezt: %@.";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers" = "%@ csak párosított számítógépekkel létesít kapcsolatot";
+
+/* MenuBar.swift */
+"%@ only connects to paired computers. This Mac is not paired. Use the Ethernet cable or Thunderbolt cable and choose Pair This Mac." = "%@ csak párosított számítógépekkel létesít kapcsolatot. Ez a Mac nincs párosítva. Használd az Ethernet-kábelt vagy a Thunderbolt-kábelt, és válaszd az „Ennek a Macnek a párosítása” lehetőséget.";
+
+/* MenuBar.swift */
+"%@ only connects with a cable" = "%@ csak kábellel létesít kapcsolatot";
+
+/* MenuBar.swift */
+"%@ only connects with a cable. Use an Ethernet cable or a Thunderbolt cable." = "%@ csak kábellel létesít kapcsolatot. Használj Ethernet-kábelt vagy Thunderbolt-kábelt.";
+
+/* MenuBar.swift */
+"(this Mac)" = "(ez a Mac)";
+
+/* MenuBar.swift */
+"Any computer on the same Wi-Fi or network as the iMac can connect to it, but only when no Mac is connected with a cable. Choose this if your Mac and iMac are not connected by a cable." = "Az iMachez bármelyik, vele azonos Wi-Fi-n vagy hálózaton lévő számítógép kapcsolódhat, de csak akkor, ha egyetlen Mac sincs kábellel csatlakoztatva. Ezt válaszd, ha a Mac és az iMac nincs kábellel összekötve.";
+
+/* MenuBar.swift */
+"Anyone on my Wi-Fi" = "Bárki a Wi-Fi hálózatomon";
+
+/* MenuBar.swift */
+"Anyone on the Wi-Fi can connect only when no Mac is connected with a cable." = "A Wi-Fi hálózaton lévők csak akkor kapcsolódhatnak, ha egyetlen Mac sincs kábellel csatlakoztatva.";
+
+/* MenuBar.swift */
+"Block Everything Else (Firewall)" = "Minden más blokkolása (tűzfal)";
+
+/* MenuBar.swift */
+"Choose Pair This Mac, then switch on Only Paired Computers." = "Válaszd az „Ennek a Macnek a párosítása” lehetőséget, majd kapcsold be a „Csak párosított számítógépek” beállítást.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to change this." = "Csatlakoztasd ezt a Macet az iMachez Ethernet-kábellel vagy Thunderbolt-kábellel, hogy ezt módosíthasd.";
+
+/* MenuBar.swift */
+"Connect this Mac to the iMac with an Ethernet cable or a Thunderbolt cable to pair it." = "Csatlakoztasd ezt a Macet az iMachez Ethernet-kábellel vagy Thunderbolt-kábellel, hogy párosíthasd.";
+
+/* MenuBar.swift */
+"Connection Security" = "Kapcsolat biztonsága";
+
+/* MenuBar.swift */
+"Every computer on the list has to be paired again. Only paired computers is switched off." = "A lista minden számítógépét újra párosítani kell. A „Csak párosított számítógépek” ki lesz kapcsolva.";
+
+/* MenuBar.swift */
+"Extra protection (off by default)" = "Extra védelem (alapból kikapcsolva)";
+
+/* MenuBar.swift */
+"It can connect even when only paired computers are allowed." = "Akkor is kapcsolódhat, ha csak párosított számítógépek engedélyezettek.";
+
+/* MenuBar.swift */
+"It can only connect again if you pair it again." = "Csak akkor tud újra kapcsolódni, ha újra párosítod.";
+
+/* MenuBar.swift */
+"Off by default. Switch it on and this iMac talks only to the computers on this list." = "Alapból kikapcsolva. Ha bekapcsolod, ez az iMac csak a listán szereplő számítógépekkel kommunikál.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, the iMac ignores every computer except a Mac plugged in with an Ethernet cable or a Thunderbolt cable. They can't even see it. AirPlay is off too. If you get locked out, hold Control, Option and P for 5 seconds on the iMac." = "Alapból kikapcsolva. Bekapcsolva az iMac minden számítógépet figyelmen kívül hagy, kivéve az Ethernet-kábellel vagy Thunderbolt-kábellel csatlakoztatott Macet. A többiek még látni sem tudják. Az AirPlay is ki van kapcsolva. Ha kizártad magad, tartsd lenyomva az iMacen 5 másodpercig a Control, az Option és a P billentyűt.";
+
+/* MenuBar.swift */
+"Only a Mac plugged into the iMac with an Ethernet cable or a Thunderbolt cable can connect. Nobody else on your Wi-Fi or network can see it." = "Csak az iMachez Ethernet-kábellel vagy Thunderbolt-kábellel csatlakoztatott Mac tud kapcsolódni. A Wi-Fi hálózatodon vagy a hálózatodon senki más nem látja.";
+
+/* MenuBar.swift */
+"Only Paired Computers May Connect" = "Csak párosított számítógépek kapcsolódhatnak";
+
+/* MenuBar.swift */
+"Only with a cable" = "Csak kábellel";
+
+/* MenuBar.swift */
+"Pair This Mac" = "Ennek a Macnek a párosítása";
+
+/* MenuBar.swift */
+"Pair this Mac first" = "Előbb párosítsd ezt a Macet";
+
+/* MenuBar.swift */
+"Paired Computers" = "Párosított számítógépek";
+
+/* MenuBar.swift */
+"Plug this Mac into the iMac with an Ethernet cable or a Thunderbolt cable. To let Macs on your Wi-Fi connect, choose Anyone on my Wi-Fi in the iMac menu, under Connection Security." = "Csatlakoztasd ezt a Macet az iMachez Ethernet-kábellel vagy Thunderbolt-kábellel. Hogy a Wi-Fi hálózaton lévő Macek is kapcsolódhassanak, válaszd az iMac menüben a „Kapcsolat biztonsága” alatt a „Bárki a Wi-Fi hálózatomon” lehetőséget.";
+
+/* MenuBar.swift */
+"This Mac can't pair right now" = "Ez a Mac most nem párosítható";
+
+/* MenuBar.swift */
+"This Mac is not paired. With an Ethernet cable or a Thunderbolt cable straight to the iMac, you can pair it now." = "Ez a Mac nincs párosítva. Ethernet-kábellel vagy Thunderbolt-kábellel közvetlenül az iMachez csatlakoztatva most párosíthatod.";
+
+/* MenuBar.swift */
+"This Mac is paired with %@" = "Ez a Mac párosítva van ezzel: %@";
+
+/* MenuBar.swift */
+"Unpair %@?" = "Megszünteted a párosítást ezzel: %@?";
+
+/* MenuBar.swift */
+"Unpair %@…" = "Párosítás megszüntetése: %@…";
+
+/* MenuBar.swift */
+"Unpair all computers?" = "Megszünteted az összes számítógép párosítását?";
+
+/* MenuBar.swift */
+"Unpair All Computers…" = "Összes számítógép párosításának megszüntetése…";
+
+/* MenuBar.swift */
+"Who can connect to your iMac?" = "Ki kapcsolódhat az iMacedhez?";
+
+/* MenuBar.swift */
+"You can change this any time in the iMac menu, under Connection Security." = "Ezt bármikor módosíthatod az iMac menüben a „Kapcsolat biztonsága” alatt.";
+
+/* Password.swift */
+"OK" = "OK";
+
+/* UpdatesFlow.swift */
+"%@ couldn't be reached. When it is connected, open Updates and update it there." = "%@ nem érhető el. Ha újra csatlakoztatva van, nyisd meg a Frissítések menüpontot, és ott frissítsd.";
+
+/* Encryption.swift */
+"%@ has a different key than before" = "%@: más a biztonsági kulcs, mint korábban";
+
+/* UpdatesFlow.swift */
+"%@ was not changed." = "%@ nem lett módosítva.";
+
+/* MenuBar.swift */
+"Connect at Login" = "Csatlakozás bejelentkezéskor";
+
+/* Encryption.swift */
+"Don't Connect" = "Ne csatlakozzon";
+
+/* Encryption.swift */
+"Encrypted" = "Titkosított";
+
+/* Encryption.swift */
+"Forget" = "Elfelejtés";
+
+/* MenuBar.swift */
+"Forget the Saved Key…" = "Mentett biztonsági kulcs elfelejtése…";
+
+/* Encryption.swift */
+"Forget the saved key of %@?" = "Elfelejted a mentett biztonsági kulcsot ehhez: %@?";
+
+/* MenuBar.swift */
+"No iMac is connected. Only Revive Display is updated." = "Nincs csatlakoztatott iMac. Csak a Revive Display frissül.";
+
+/* Encryption.swift */
+"Not connected. %@ used encryption before, and this Mac does not connect without it." = "Nincs csatlakoztatva. %@ korábban titkosítást használt, és ez a Mac titkosítás nélkül nem csatlakozik.";
+
+/* Encryption.swift */
+"Not connected. The key of %@ has changed." = "Nincs csatlakoztatva. %@: megváltozott a biztonsági kulcs.";
+
+/* Encryption.swift */
+"Not encrypted. %@ did not accept an encrypted connection." = "Nem titkosított. %@ nem fogadta el a titkosított kapcsolatot.";
+
+/* Encryption.swift */
+"Not encrypted. Please update the iMac." = "Nem titkosított. Kérlek, frissítsd az iMacet.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, Revive Display connects to your iMac by itself after you log in. When it is off, it waits until you press ⌘⌥F1 or choose Connect Now." = "Alapból kikapcsolva. Bekapcsolva a Revive Display magától csatlakozik az iMacedhez, miután bejelentkeztél. Kikapcsolva megvárja, amíg megnyomod a ⌘⌥F1-et, vagy a Csatlakozás most lehetőséget választod.";
+
+/* MenuBar.swift */
+"Off by default. When it is on, a Mac plugged into this iMac with a Thunderbolt cable sees it as a plain display, 1920 × 1080, with no app on that Mac. When Revive Display connects, it takes over with the sharp picture. Works on the 27-inch iMac from late 2015." = "Alapból kikapcsolva. Bekapcsolva az ehhez az iMachez Thunderbolt-kábellel csatlakoztatott Mac egyszerű kijelzőként látja, 1920 × 1080 felbontással, app nélkül azon a Macen. Amikor a Revive Display csatlakozik, átveszi az irányítást az éles képpel. A 2015 végi 27 hüvelykes iMacen működik.";
+
+/* Encryption.swift */
+"Saved key: %@. New key: %@." = "Mentett biztonsági kulcs: %@. Új biztonsági kulcs: %@.";
+
+/* UpdatesFlow.swift */
+"Step 1 of 2: Revive Display app" = "1. lépés a 2-ből: Revive Display app";
+
+/* UpdatesFlow.swift */
+"Step 2 of 2: %@" = "2. lépés a 2-ből: %@";
+
+/* Encryption.swift */
+"The next connection saves the key that %@ shows then. Do this after the iMac was installed again." = "A következő csatlakozáskor elmentődik az a biztonsági kulcs, amelyet %@ akkor mutat. Ezt azután tedd, hogy az iMacet újratelepítették.";
+
+/* MenuBar.swift */
+"This Mac remembers the key of every iMac it connects to, and does not connect to an iMac that shows another one." = "Ez a Mac megjegyzi minden iMac biztonsági kulcsát, amelyhez csatlakozik, és nem csatlakozik olyan iMachez, amely másikat mutat.";
+
+/* Encryption.swift */
+"This happens when the iMac was installed again. It can also mean another computer is pretending to be %@. This Mac did not connect." = "Ez akkor történik, ha az iMacet újratelepítették. Azt is jelentheti, hogy egy másik számítógép úgy tesz, mintha ő lenne ez: %@. Ez a Mac nem csatlakozott.";
+
+/* MenuBar.swift */
+"Thunderbolt Display" = "Thunderbolt-kijelző";
+
+/* Encryption.swift */
+"Trust the New Key" = "Bízz az új biztonsági kulcsban";
+
+/* MenuBar.swift */
+"Try Again" = "Próbáld újra";
+
+/* MenuBar.swift */
+"Update Now" = "Frissítés most";
+"Drives, camera and microphones need a Thunderbolt or Ethernet cable straight to the iMac" = "A meghajtókhoz, a kamerához és a mikrofonokhoz közvetlenül az iMachez csatlakozó Thunderbolt-kábel vagy Ethernet-kábel kell";
+"Show Connection Messages" = "Kapcsolati üzenetek megjelenítése";
+
+/* MenuBar.swift */
+"Restart this Mac to finish the camera update" = "Indítsd újra ezt a Macet a kamera frissítésének befejezéséhez";

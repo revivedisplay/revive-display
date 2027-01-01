@@ -1,0 +1,12 @@
+<?xml version="1.0" standalone='no'?>
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+<!-- Display only (this iMac as a Mac's plain Thunderbolt screen): where the Revive Display app on that Mac says
+     "revive-mac awake" / "revive-mac asleep" (tb-display.py). Announced only while display only is switched on:
+     revive-tb-option renames this file (".off" = not announced). The name is kept by revive-name. -->
+<service-group>
+  <name>iMac</name>
+  <service>
+    <type>_revivewake._udp</type>
+    <port>47811</port>
+  </service>
+</service-group>

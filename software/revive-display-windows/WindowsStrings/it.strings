@@ -1,0 +1,184 @@
+/* Revive Display for Windows: Italiano. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "Apri i dischi dell'iMac su questo PC";
+
+/* App.cs */
+"Show in Taskbar" = "Mostra nella barra delle applicazioni";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "Questo portatile continua a funzionare a coperchio chiuso, sullo schermo dell'iMac (con tastiera e mouse dell'iMac).";
+
+/* App.cs */
+"Screen Shown on the iMac" = "Schermo mostrato sull'iMac";
+
+/* App.cs */
+"Connect to Address…" = "Connetti a un indirizzo…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "Audio di questo PC sull'iMac";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "Tutto sull'iMac (funziona anche senza vedere lo schermo)";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "Lo stesso, se Win+Alt+F1 è già in uso";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "Duplica o estendi gli schermi (Windows)";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "Crea un'unità Revive Display…";
+
+/* App.cs */
+"(main)" = "(principale)";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "In attesa · Win+Alt+F1 per connettere";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "Revive Display è spento. Premi Windows Alt F1 per connetterti di nuovo.";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "Password errata per %@. Riprova:";
+
+/* App.cs */
+"%@ needs its password:" = "%@ richiede la sua password:";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "Gli altri computer ne hanno bisogno per usare %@. Questo PC la conserva, cifrata per il tuo account Windows.";
+
+/* App.cs */
+"Check for updates to see what's new." = "Controlla gli aggiornamenti per vedere le novità.";
+
+/* App.cs */
+"No release published yet." = "Non è ancora stata pubblicata alcuna versione.";
+
+/* App.cs */
+"Couldn't check for updates." = "Impossibile cercare aggiornamenti.";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "Hai %@. Non viene installato nulla se non lo scegli tu.";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "Nuova password per %@ (vuota: nessuna password):";
+
+/* App.cs */
+"Type it again:" = "Digitala di nuovo:";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "Password AirPlay per %@ (vuota: nessuna). iPhone, iPad e Mac la chiedono una volta.";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "Un codice AirPlay di 4 cifre per %@ (vuoto: nessuno):";
+
+/* App.cs */
+"The code is 4 digits." = "Il codice è di 4 cifre.";
+
+/* App.cs */
+"Network" = "Rete";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "Indirizzo dell'iMac (vuoto: lo trova da solo):";
+
+/* App.cs */
+"OK" = "OK";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "Crea un'unità Revive Display";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "Un'unità Revive Display avvia un iMac come schermo: collegala all'iMac e tieni premuto Opzione all'avvio.";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "Unità (chiavetta USB, scheda SD, unità esterna). Tutto il suo contenuto viene cancellato:";
+
+/* DriveMaker.cs */
+"Refresh" = "Aggiorna";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Immagine di Revive Display (.img):";
+
+/* DriveMaker.cs */
+"Choose…" = "Scegli…";
+
+/* DriveMaker.cs */
+"Name" = "Nome";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Rete Wi-Fi";
+
+/* DriveMaker.cs */
+"Display password" = "Password dello schermo";
+
+/* DriveMaker.cs */
+"AirPlay password" = "Password AirPlay";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Ho eseguito il backup dei dati su questo dispositivo e accetto che ogni eventuale perdita di dati sia una mia responsabilità.";
+
+/* DriveMaker.cs */
+"Make Drive" = "Crea unità";
+
+/* DriveMaker.cs */
+"Erase Drive" = "Cancella unità";
+
+/* DriveMaker.cs */
+"Close" = "Chiudi";
+
+/* DriveMaker.cs */
+"Cancelled." = "Annullato.";
+
+/* DriveMaker.cs */
+"Done." = "Fatto.";
+
+/* DriveMaker.cs */
+"Stopped." = "Interrotto.";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "Scegli prima l'immagine di Revive Display (.img).";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "Tutto il contenuto di %@ viene cancellato.";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "Collega l'unità all'iMac, avvia l'iMac tenendo premuto il tasto Opzione, poi scegli Revive Display.";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "L'unità Revive Display è pronta";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "L'unità %@ viene cancellata e torna vuota (con il nome Untitled). Tutto il suo contenuto viene eliminato.";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "Cancellazione dell'unità…";
+
+/* DriveMaker.cs */
+"Preparing…" = "Preparazione…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "Scrittura di Revive Display…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "Aggiunta delle tue impostazioni…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "Non è stato possibile aggiungere le impostazioni (inseriscile sull'iMac).";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "Revive Display non è stato scritto correttamente (verifica non riuscita).";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "I tuoi log vengono inviati allo sviluppatore. Puoi aggiungere una nota (cos’è successo, cosa ti aspettavi):";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "Troppi invii nell’ultima ora. Riprova più tardi.";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "Revive Display, le sue impostazioni, le sue password salvate e il suo log vengono rimossi da questo PC. Nient'altro viene toccato.";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "Revive Display è stato rimosso da questo PC.";

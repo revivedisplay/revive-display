@@ -1,0 +1,593 @@
+#!/bin/bash
+# install-reviveos: puts Revive Display onto this iMac's internal disk (next to macOS) or onto an external drive
+# (USB stick, SD card, external disk: erased). Run as root by "Install Revive Display" (the installer app), which
+# copies its payload into a folder first: root.img, boot/, the menu app, its login item, uninstall-reviveos and the
+# settings the user typed (wifi.txt, settings.txt).
+#
+#   install-reviveos --payload DIR --target internal|diskN [--status FILE] [--uninstaller FILE] [--check]
+#                    [--app-writes] [--expect-size BYTES --expect-name NAME]
+#
+# Internal disk:
+#   1. checks (any doubt = stop, nothing changed): internal SSD/disk, one APFS container (no Fusion Drive),
+#      Revive Display not there yet, enough free space (15 GB for Revive Display + 15 GB left over for macOS);
+#   2. saves the disk layout before (to /Library/Application Support/Revive Display/backup-<time>/);
+#   3. Apple's own disk tool makes the space: macOS's container shrinks by 15 GB (macOS and its files stay as
+#      they are), then REVIVE OS (512 MB, start-up files) and the Revive Display partition (Linux) go into that space;
+#   If anything fails after step 3, the new partitions are removed again and macOS gets its space back.
+# External drive: checked (external, not the drive macOS runs from, at least 16 GB), then erased: REVIVE OS (512 MB)
+#   + the Revive Display partition in the rest.
+# Both:
+#   4. writes Revive Display into its partition and the start-up files onto REVIVE OS; checks what it wrote. The
+#      first start uses the entry that fits this iMac (revive-model's list: 27" 5K or every other iMac);
+#   5. the settings (Wi-Fi, passwords, name) go onto REVIVE OS; Revive Display applies them on its first start;
+#   6. the Revive Display menu app goes into /Applications (Restart as Display, Check for Updates, Remove);
+#   7. Revive Display finishes the rest on its first start (revive-firstboot): grows into its partition, makes its
+#      own start file for this model, and makes itself the default start-up (saving the settings before).
+# Log: /Library/Logs/Revive Display Installer.log   Undo: "Remove Revive Display…" in the menu (uninstall-reviveos).
+# --status FILE: progress for the app, one line each: "STEP <percent> <what>", then "DONE" or "FAILED <reason>".
+# --check: only the checks, no root needed (the app greys out a target that can't take Revive Display).
+set -euo pipefail
+CHECK=0; PAY=""; TARGET=internal; STATUS=/dev/null; UNINST=""; APPW=0; XSIZE=""; XNAME=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --check) CHECK=1 ;;
+        --payload) PAY=$2; shift ;;
+        --target) TARGET=$2; shift ;;
+        --status) STATUS=$2; shift ;;
+        --uninstaller) UNINST=$2; shift ;;
+        --app-writes) APPW=1 ;;                 # the installer app answers "ASK" lines in the status file (askapp)
+        --expect-size) XSIZE=$2; shift ;;       # the external drive the user chose: its size in bytes and its name;
+        --expect-name) XNAME=$2; shift ;;       # another drive under the same number is never erased
+        *) echo "unknown option $1"; exit 2 ;;
+    esac
+    shift
+done
+
+# REVIVEOS_TEST_ROOT=DIR (tests only): every macOS path below lives under DIR and no root is needed
+TR=${REVIVEOS_TEST_ROOT:-}
+P="$TR/Library/Application Support/Revive Display"
+LOG="$TR/Library/Logs/Revive Display Installer.log"
+APPS="$TR/Applications"; AGENTS="$TR/Library/LaunchAgents"
+REVIVE_GB=15          # Revive Display's share (Mike, 2026-12-13: 15 GB; a later installer can repartition if more is needed)
+LEFT_GB=15          # what macOS must still have free afterwards
+EXT_MIN_GB=15       # smallest external drive: a stick sold as 16 GB often holds a little less
+LINUX_TYPE=0FC63DAF-8483-4772-8E79-3D69D8477DE4
+if [ "$CHECK" = 0 ]; then
+    mkdir -p "$P" "$(dirname "$LOG")"
+    exec >>"$LOG" 2>&1
+fi
+echo
+echo "=== install-reviveos $(date) target=$TARGET"
+
+status() { echo "$*" >> "$STATUS"; echo "-- $*"; }
+STORE=""; KIND=""; DISK=""; BOOTID=""; LINUXID=""; NEWBOOT=""; RESIZED=0; DONE=0; APPDONE=0
+undo() {
+    local rc=$?
+    if [ "$DONE" != 1 ] && [ "$RESIZED" = 1 ] && [ "$TARGET" = internal ]; then
+        echo "something failed: removing the new partitions and giving macOS its space back"
+        # a write still running keeps the partition open ("Couldn't open disk", 2026-12-18): stop it first
+        pkill -f "dd if=${PAY:-/nonexistent}/root.img" 2>/dev/null || true
+        pkill -f "authopen -w /dev/r${LINUXID:-none}" 2>/dev/null || true
+        sleep 2
+        if [ -n "$BOOTID" ]; then diskutil unmount force "$BOOTID" >/dev/null 2>&1 || true; fi
+        for id in "$NEWBOOT" "$LINUXID" "$BOOTID"; do
+            [ -n "$id" ] || continue
+            diskutil list "$DISK" | grep -q "$id\$" || continue          # gone already
+            for try in 1 2 3; do
+                diskutil unmountDisk force "$id" >/dev/null 2>&1 || true
+                diskutil eraseVolume free none "$id" && break
+                sleep 3
+            done
+        done
+        if [ "$KIND" = apfs ]; then
+            diskutil apfs resizeContainer "$STORE" 0 || true
+        else
+            diskutil resizeVolume "$STORE" R || true
+        fi
+        # say what really happened
+        if diskutil list "$DISK" | grep -qE "REVIVE OS|WOLFBOOT|Linux Filesystem|Revive Display"; then
+            echo "UNDO failed" >> "$STATUS"       # the app must not say "put back as it was"
+            echo "!! undo NOT finished: a Revive Display partition is still on $DISK. Run in Terminal:"
+            echo "!!   diskutil list $DISK   then for each REVIVE OS / Linux Filesystem partition:"
+            echo "!!   sudo diskutil eraseVolume free none <partition>   and then"
+            [ "$KIND" = apfs ] && echo "!!   sudo diskutil apfs resizeContainer $STORE 0" || echo "!!   sudo diskutil resizeVolume $STORE R"
+        else
+            echo "undo finished: macOS's disk is as it was"
+        fi
+    fi
+    if [ "$DONE" != 1 ] && [ "$CHECK" = 0 ] && [ -n "${ASKN:-}" ] && [ -n "$PAY" ]; then rm -rf "$PAY/stage" "$PAY"/reply-* 2>/dev/null || true; fi
+    if [ "$DONE" != 1 ] && [ "$APPDONE" = 1 ]; then
+        rm -rf "$APPS/Revive Display for iMac.app" "$AGENTS/com.revivedisplay.osmenu.plist"
+    fi
+    if [ "$DONE" != 1 ] && [ "$CHECK" = 0 ]; then
+        grep -q '^FAILED' "$STATUS" 2>/dev/null || echo "FAILED see $LOG" >> "$STATUS"
+    fi
+    exit $rc
+}
+trap undo EXIT
+die() { echo "STOP: $*"; [ "$CHECK" = 1 ] || echo "FAILED $*" >> "$STATUS"; exit 1; }
+# A step that fails without its own die (set -e) still says why: the installer shows the STOP line (2026-12-16:
+# "Not possible:" came up blank on an iMac).
+set -E
+# Only the script itself (not a $(…) inside it, which would capture the line), and on stderr: on stdout, inside
+# rawwrite's progress $(grep …), this line became the "number" and stopped every install (2026-12-18, iMac2).
+trap 'rc=$?; [ "$BASH_SUBSHELL" = 0 ] && echo "STOP: the check could not finish (line $LINENO: ${BASH_COMMAND%% *} failed, code $rc)" >&2' ERR
+# Read one key (a.b.0.c) from a plist on stdin. PlistBuddy, not "plutil -extract … raw" (that needs macOS 12;
+# the installer must run on Catalina 10.15, the newest macOS a 2012 iMac gets). An array key gives its length.
+pl() {
+    local f out rc
+    f=$(mktemp -t reviveos) || return 1
+    cat > "$f"
+    out=$(/usr/libexec/PlistBuddy -c "Print :${1//./:}" "$f" 2>/dev/null); rc=$?
+    rm -f "$f"
+    [ $rc = 0 ] || return 1
+    case "$out" in
+        "Array {"*) printf '%s\n' "$out" | grep -cE '^    (Dict \{|[^ }])' ;;
+        *) printf '%s\n' "$out" ;;
+    esac
+}
+ids() { diskutil list -plist "$DISK" | plutil -convert xml1 -o - - | grep -o "<string>${DISK}s[0-9]*</string>" | sed "s/<[^>]*>//g" | sort -u || true; }
+# New partitions are found by their own IDs, not by their numbers: with another partition behind macOS (Windows, a data
+# partition) the numbers of the old ones can shift when one is added.
+uuids() { local id; for id in $(ids); do echo "$(diskutil info -plist "$id" 2>/dev/null | pl DiskUUID || echo "none-$id") $id"; done; }
+newids() { local u id; uuids | while read -r u id; do echo "$BEFORE" | grep -qx "$u" || echo "$id"; done; }
+
+# Raw access to the drive. macOS may refuse it, even to root ("Operation not permitted": its privacy protection). What
+# is allowed differs between macOS versions and Macs, so there are four ways; the first that works is used:
+#   root     this script opens the drive itself
+#   auth     this script through Apple's authopen
+#   app      the installer app opens it as the logged-in user, after this script has handed the device to that user.
+#            macOS counts that as the app's own access and can ask the user about it (a root script in the background
+#            can't be asked: three sticks failed like that on macOS 12.7.2, 2026-12-23)
+#   appauth  the app through authopen (macOS asks for the password once more)
+# An external drive is tried BEFORE it is erased: if no way works, nothing on it has changed.
+CU=$(stat -f %u /dev/console 2>/dev/null || echo 0)
+ASKN=0; WAY=""
+WAYS="root auth app appauth"
+[ -n "$TR" ] && [ -n "${REVIVEOS_TEST_WAYS:-}" ] && WAYS=$REVIVEOS_TEST_WAYS      # tests only: which ways exist
+askapp() {      # askapp <verb> <rest>: the app does it and answers OK or FAIL … in <payload>/reply-<n>
+    [ "$APPW" = 1 ] || return 1
+    ASKN=$((ASKN + 1))
+    local n=$ASKN i a
+    rm -f "$PAY/reply-$n"
+    echo "ASK $n $*" >> "$STATUS"
+    for ((i = 0; i < 7200; i++)); do            # up to an hour: a slow stick takes long
+        if [ -s "$PAY/reply-$n" ]; then
+            a=$(head -c 300 "$PAY/reply-$n" | head -n 1 | tr -cd '[:print:]')
+            echo "app, $1: $a"
+            [ "${a%% *}" = OK ]; return
+        fi
+        sleep 0.5
+    done
+    echo "app, $1: no answer"; return 1
+}
+canwrite() {    # canwrite <way> <raw device>: opens it for writing; writes nothing
+    case "$1" in
+        root) : 2>/dev/null >>"$2" ;;
+        auth) : | /usr/libexec/authopen -w "$2" 2>/dev/null ;;
+        app)  [ "$CU" -gt 0 ] && chown "$CU" "$2" 2>/dev/null && askapp CHECK open "$2" ;;
+        appauth) askapp CHECK authopen "$2" ;;
+        *) return 1 ;;
+    esac
+}
+pickway() {     # pickway <raw device>: WAY = the first way that may write to it
+    local w
+    for w in $WAYS; do
+        if canwrite "$w" "$1"; then WAY=$w; echo "raw access to $1: works as \"$w\""; return 0; fi
+        echo "raw access to $1: not as \"$w\""
+    done
+    return 1
+}
+writeby() {     # writeby <way> <image> <raw device>: with progress from 40 to 85 %
+    local w=$1 img=$2 dev=$3 size pid done pc err rc=0
+    case "$w" in
+        # the app writes, shows the progress and compares the first 256 MB itself
+        app)     [ "$CU" -gt 0 ] && chown "$CU" "$dev" 2>/dev/null || return 1
+                 askapp WRITE open "$dev" || rc=1; chown root "$dev" 2>/dev/null || true; return $rc ;;
+        appauth) askapp WRITE authopen "$dev"; return ;;
+    esac
+    canwrite "$w" "$dev" || return 1
+    size=$(stat -f %z "$img")
+    err=$(mktemp -t reviveos)
+    if [ "$w" = root ]; then
+        dd if="$img" of="$dev" bs=4m 2>"$err" & pid=$!
+    else
+        { dd if="$img" bs=4m 2>"$err" | /usr/libexec/authopen -w "$dev"; } & pid=$!
+    fi
+    while kill -0 "$pid" 2>/dev/null; do
+        sleep 2
+        pkill -INFO -f "^dd if=$img" 2>/dev/null || true
+        done=$(grep -o '^[0-9]* bytes' "$err" 2>/dev/null | tail -1 | cut -d' ' -f1 || true)
+        case "$done" in ''|*[!0-9]*) continue ;; esac            # nothing reported yet
+        pc=$(( 40 + 45 * done / size )); status "STEP $pc writing"
+    done
+    wait "$pid" || { cat "$err"; rm -f "$err"; return 1; }
+    rm -f "$err"
+}
+rawwrite() {    # rawwrite <image> <raw device>: the way found before first, then every other one
+    local w tried=" "
+    for w in $WAY $WAYS; do
+        case "$tried" in *" $w "*) continue ;; esac
+        tried="$tried$w "
+        if writeby "$w" "$1" "$2"; then WAY=$w; echo "written as \"$w\""; return 0; fi
+        echo "writing as \"$w\" didn't work"
+    done
+    return 1
+}
+rawhead() {     # the first 256 MB of a raw device
+    if dd if="$1" bs=4m count=64 2>/dev/null; then return 0; fi
+    /usr/libexec/authopen "$1" | head -c 268435456
+}
+
+# Which start-up entry fits this iMac (the same list as revive-model on the iMac). Not on an iMac (a drive made on
+# another Mac): the drive keeps both entries and the stick's choice (each iMac picks its own on its first start).
+MODEL=$(sysctl -n hw.model 2>/dev/null || echo unknown)
+case "$MODEL" in
+    iMac15,1|iMac17,1|iMac18,3|iMac19,1|iMac20,1|iMac20,2) IMAC=5k ;;
+    iMac*) IMAC=standard ;;
+    *) IMAC="" ;;
+esac
+# Radeon R9 M290X (1002:6810): the old graphics driver, as in revive-model --driver
+if [ "$MODEL" = iMac15,1 ] && ioreg -rc IOPCIDevice -w0 2>/dev/null | grep -q '"device-id" = <10680000>'; then IMAC=5k-old; fi
+echo "this Mac: $MODEL (${IMAC:-not an iMac})"
+
+# What installers up to 0.67 put into macOS under their old names (docs/rename-migration.md)
+old_names() {
+    # their ID isn't written here: found by its ending
+    local u h f id
+    u=$(stat -f %u /dev/console)
+    for f in "${TR:-}"/Library/LaunchAgents/*.wolfos.menu.plist; do
+        [ -e "$f" ] || continue
+        id=${f##*/}; id=${id%.plist}
+        if [ -z "${TR:-}" ] && [ "$u" -gt 0 ]; then launchctl bootout gui/"$u"/"$id" 2>/dev/null || true; fi
+        rm -f "$f"
+    done
+    rm -f "$P/uninstall-wolfos"
+    for h in "${TR:-}"/Users/*; do
+        [ -d "$h/Library" ] || continue
+        for id in wolfos.menu wolfos.installer; do
+            rm -f "$h"/Library/Preferences/*."$id".plist "$h"/Library/HTTPStorages/*."$id".binarycookies
+            rm -rf "$h"/Library/Caches/*."$id" "$h"/Library/HTTPStorages/*."$id" "$h/Library/Saved Application State/"*."$id".savedState
+        done
+    done
+    if [ -z "${TR:-}" ]; then
+        for id in $(pkgutil --pkgs 2>/dev/null | grep '\.wolfos\.pkg$' || true); do pkgutil --forget "$id" >/dev/null 2>&1 || true; done
+    fi
+}
+
+# The menu app in macOS, its login item and the remover
+install_menu() {
+    install -m 0755 "${UNINST:-$PAY/uninstall-reviveos}" "$P/uninstall-reviveos"
+    mkdir -p "$APPS" "$AGENTS"
+    rm -rf "$APPS/Revive Display for iMac.app"
+    cp -R "$PAY/Revive Display for iMac.app" "$APPS/"
+    cp "$PAY/com.revivedisplay.osmenu.plist" "$AGENTS/"
+    [ -n "$TR" ] || chown root:wheel "$AGENTS/com.revivedisplay.osmenu.plist"
+    chmod 0644 "$AGENTS/com.revivedisplay.osmenu.plist"
+}
+
+[ "$CHECK" = 1 ] || [ -n "$TR" ] || [ "$(id -u)" = 0 ] || die "must run as root"
+# --target menu: Revive Display is on this iMac already (and gets its updates from the Mac app); only its menu and
+# remover in macOS are brought up to this version. No disk is touched.
+if [ "$TARGET" = menu ] && [ "$CHECK" = 0 ]; then
+    [ -d "$PAY/Revive Display for iMac.app" ] || die "installer payload missing"
+    status "STEP 50 app"
+    [ -n "$TR" ] || pkill -f "Revive Display for iMac.app/Contents/MacOS" 2>/dev/null || true
+    install_menu; old_names
+    U=$(stat -f %u /dev/console)
+    if [ -z "$TR" ] && [ "$U" -gt 0 ]; then
+        launchctl bootout gui/"$U"/com.revivedisplay.osmenu 2>/dev/null || true
+        for _ in 1 2 3 4 5; do launchctl bootstrap gui/"$U" /Library/LaunchAgents/com.revivedisplay.osmenu.plist 2>/dev/null && break; sleep 1; done
+    fi
+    DONE=1; status "STEP 100 done"; echo DONE >> "$STATUS"; exit 0
+fi
+if [ "$CHECK" = 0 ]; then
+    [ -n "$PAY" ] && [ -f "$PAY/root.img" ] && [ -d "$PAY/boot/EFI/BOOT" ] || die "installer payload missing"
+fi
+status "STEP 2 checking"
+
+# 1. Checks.
+if [ "$TARGET" = internal ]; then
+    [ -n "$IMAC" ] || die "this Mac is not an iMac: Revive Display can only go onto an external drive here"
+    [ -n "$TR" ] || sysctl -n machdep.cpu.brand_string 2>/dev/null | grep -q Intel || die "this is not an Intel Mac"
+    # macOS is either on APFS (10.13+; a container, shrunk with resizeContainer) or on HFS+ (Sierra, and
+    # hard-disk iMacs even on High Sierra; one partition, shrunk with resizeVolume). Core Storage (Fusion Drive or
+    # FileVault on HFS+) and APFS Fusion Drives: not supported yet.
+    INFO=$(diskutil info -plist /)
+    if CONT=$(echo "$INFO" | pl APFSContainerReference); then
+        KIND=apfs
+        NSTORES=$(echo "$INFO" | pl APFSPhysicalStores) || die "can't read the container's disks"
+        [ "$NSTORES" = 1 ] || die "macOS's container spans $NSTORES disks (Fusion Drive): not supported yet"
+        STORE=$(echo "$INFO" | pl APFSPhysicalStores.0.APFSPhysicalStore)
+    else
+        KIND=hfs
+        [ "$(echo "$INFO" | pl FilesystemType || true)" = hfs ] || die "macOS is neither on APFS nor on HFS+"
+        if echo "$INFO" | pl CoreStorageLVUUID >/dev/null 2>&1 || echo "$INFO" | pl CoreStorageLogicalVolumeUUID >/dev/null 2>&1; then
+            die "macOS is on Core Storage (Fusion Drive or FileVault on HFS+): not supported yet"
+        fi
+        STORE=$(echo "$INFO" | pl DeviceIdentifier)
+        CONT=$STORE
+    fi
+    DISK=$(diskutil info -plist "$STORE" | pl ParentWholeDisk)
+    DINFO=$(diskutil info -plist "$DISK")
+    [ "$(echo "$DINFO" | pl Internal)" = true ] || die "$DISK is not an internal disk"
+    [ "$(echo "$DINFO" | pl Content)" = GUID_partition_scheme ] || die "$DISK has no GPT partition map"
+    if diskutil list "$DISK" | grep -qE "REVIVE OS|WOLFBOOT|Linux Filesystem"; then die "Revive Display is already on this iMac"; fi
+    CINFO=$(diskutil info -plist "$CONT")
+    # The free space: newer macOS versions don't always put it under the same key (2026-12-18, iMacTEST with
+    # OpenCore: "APFSContainerFree" missing, the check stopped). Several sources, the free space df sees as the last.
+    if [ "$KIND" = apfs ]; then
+        FREE=$(echo "$CINFO" | pl APFSContainerFree || echo "$CINFO" | pl ContainerFree || \
+               diskutil apfs list -plist "$CONT" 2>/dev/null | pl Containers.0.CapacityFree || true)
+    else
+        FREE=$(echo "$CINFO" | pl FreeSpace || echo "$CINFO" | pl VolumeFreeSpace || echo "$CINFO" | pl APFSContainerFree || true)
+    fi
+    case "$FREE" in ''|*[!0-9]*) FREE=$(( $(df -k / | awk 'NR==2 {print $4}') * 1024 )) ;; esac
+    SIZE=$(diskutil info -plist "$STORE" | pl TotalSize)
+    NEED=$(( (REVIVE_GB + LEFT_GB) * 1000000000 ))
+    [ "$FREE" -ge "$NEED" ] || die "only $((FREE / 1000000000)) GB free in macOS: need $((NEED / 1000000000)) GB"
+    NEWSIZE=$(( SIZE - REVIVE_GB * 1000000000 ))
+    echo "macOS: $KIND on $STORE ($DISK), $((SIZE / 1000000000)) GB, $((FREE / 1000000000)) GB free"
+    echo "plan:  macOS -> $((NEWSIZE / 1000000000)) GB; REVIVE OS 512 MB + Revive Display partition in the rest"
+else
+    DISK=${TARGET#/dev/}
+    case "$DISK" in disk[0-9]*) ;; *) die "unknown target $TARGET" ;; esac
+    DINFO=$(diskutil info -plist "$DISK") || die "$DISK is not there (unplugged?)"
+    [ "$(echo "$DINFO" | pl WholeDisk)" = true ] || die "$DISK is not a whole drive"
+    [ "$(echo "$DINFO" | pl Internal)" = false ] || die "$DISK is an internal disk"
+    ROOTDISK=$(diskutil info -plist / | pl ParentWholeDisk || true)
+    RSTORE=$(diskutil info -plist / | pl APFSPhysicalStores.0.APFSPhysicalStore 2>/dev/null || true)
+    [ -n "$RSTORE" ] && ROOTDISK=$(diskutil info -plist "$RSTORE" | pl ParentWholeDisk || echo "$ROOTDISK")
+    [ "$DISK" != "$ROOTDISK" ] || die "$DISK is the drive macOS is running from"
+    SIZE=$(echo "$DINFO" | pl TotalSize || echo "$DINFO" | pl Size)
+    [ "$SIZE" -ge $((EXT_MIN_GB * 1000000000)) ] || die "the drive has $((SIZE / 1000000000)) GB: Revive Display needs at least 16 GB"
+    DNAME=$(echo "$DINFO" | pl MediaName || true); [ -n "$DNAME" ] || DNAME=$DISK
+    # the drive the user chose in the app: a drive swapped in the meantime gets the same number (2026-12-23)
+    if [ -n "$XSIZE" ] && { [ "$SIZE" != "$XSIZE" ] || [ "$DNAME" != "$XNAME" ]; }; then
+        die "the drive at $DISK is not the one you chose any more ($DNAME, $((SIZE / 1000000000)) GB). Nothing was changed. Choose the drive again"
+    fi
+    echo "external drive: $DISK, $DNAME, $((SIZE / 1000000000)) GB"
+    echo "plan:  erase it: REVIVE OS 512 MB + Revive Display partition in the rest"
+fi
+if [ "$CHECK" = 1 ]; then echo "checks OK"; DONE=1; trap - EXIT; exit 0; fi
+ISIZE=$(stat -f %z "$PAY/root.img")
+
+# 2. The layout before (for the record and for undo by hand).
+STAMP=$(date +%Y%m%d-%H%M%S)
+BK="$P/backup-$STAMP"
+mkdir -p "$BK"
+diskutil list > "$BK/diskutil-list.txt"
+diskutil list -plist "$DISK" > "$BK/diskutil-list-$DISK.plist"
+gpt -r show "/dev/$DISK" > "$BK/gpt-show-$DISK.txt" 2>&1 || true
+BEFORE=$(uuids | cut -d" " -f1)
+echo "saved the layout before: $BK"
+status "STEP 5 partitioning"
+
+# 3. Make the space.
+if [ "$TARGET" = internal ]; then
+    # Apple's diskutil shrinks the container safely while macOS runs.
+    RESIZED=1
+    findboot() {    # BOOTID = the new partition named REVIVE OS (its number can change when it is erased: found by its name)
+        local id; BOOTID=""
+        for id in $(newids); do
+            if [ "$(diskutil info -plist "$id" | pl VolumeName || true)" = "REVIVE OS" ]; then BOOTID=$id; fi
+        done
+    }
+    # "diskutil addPartition" came with macOS 11. Catalina and older don't have it (Late 2013 iMac on 10.15.7,
+    # 2027-01-01: "did not recognize verb addPartition", the install stopped after the shrink), and the shrink of an APFS
+    # container refuses a partition without a file system ("%noformat% is not supported for this operation").
+    OLDWAY=1; case "$(diskutil 2>&1 || true)" in *addPartition*) OLDWAY=0 ;; esac
+    [ -z "${REVIVEOS_OLD_DISKUTIL:-}" ] || OLDWAY=1        # tests only: the older way on a newer macOS
+    if [ "$OLDWAY" = 0 ]; then
+        if [ "$KIND" = apfs ]; then
+            diskutil apfs resizeContainer "$STORE" "${NEWSIZE}B" FAT32 "REVIVE OS" 512M "Free Space" gap 0
+        else
+            diskutil resizeVolume "$STORE" "${NEWSIZE}B" FAT32 "REVIVE OS" 512M "Free Space" gap 0
+        fi
+        findboot
+        [ -n "$BOOTID" ] || die "the REVIVE OS partition not found after resizing"
+        diskutil addPartition "$BOOTID" "%$LINUX_TYPE%" %noformat% 0
+    elif [ "$KIND" = apfs ]; then
+        # The older way, with commands Catalina has (run on a disk image first: test-old-diskutil.sh):
+        #   1. macOS shrinks; a placeholder takes all the freed space. HFS+, because only an HFS+ volume can be cut down
+        #      with a partition without a file system behind it. Named REVIVE OS, so the undo above finds it.
+        #   2. the placeholder shrinks to 512 MB; the Revive Display partition takes the rest.
+        #   3. the placeholder becomes REVIVE OS (FAT32).
+        echo "this macOS has no \"diskutil addPartition\": the partitions are made the older way"
+        diskutil apfs resizeContainer "$STORE" "${NEWSIZE}B" JHFS+ "REVIVE OS" 0
+        findboot
+        [ -n "$BOOTID" ] || die "the REVIVE OS partition not found after resizing"
+        # off the desktop: Spotlight looking into the new volume must not keep the next two steps from it
+        diskutil unmount force "$BOOTID" >/dev/null 2>&1 || true
+        diskutil resizeVolume "$BOOTID" 512M "%$LINUX_TYPE%" %noformat% 0
+        # known to the undo before the next step: the Revive Display partition and diskutil's helper partition
+        for id in $(newids); do
+            case "$(diskutil info -plist "$id" | pl Content || true)" in
+                "$LINUX_TYPE"|"Linux Filesystem") LINUXID=$id ;;
+                Apple_Boot) NEWBOOT=$id ;;
+            esac
+        done
+        findboot
+        [ -n "$BOOTID" ] || die "the REVIVE OS partition not found after the second step"
+        diskutil eraseVolume FAT32 "REVIVE OS" "$BOOTID"
+        findboot
+        [ -n "$BOOTID" ] || die "the REVIVE OS partition not found after the third step"
+    else
+        # macOS on HFS+: one command does it there (an HFS+ volume takes a partition without a file system behind it)
+        echo "this macOS has no \"diskutil addPartition\": the partitions are made the older way"
+        diskutil resizeVolume "$STORE" "${NEWSIZE}B" FAT32 "REVIVE OS" 512M "%$LINUX_TYPE%" %noformat% 0
+        findboot
+        [ -n "$BOOTID" ] || die "the REVIVE OS partition not found after resizing"
+    fi
+    NEWIDS=$(newids)
+else
+    diskutil unmountDisk force "$DISK" || die "the drive is in use: close what uses it and try again"
+    # May we write to it at all? Asked before anything is erased.
+    if ! pickway "/dev/r$DISK"; then
+        chown root "/dev/r$DISK" 2>/dev/null || true
+        diskutil mountDisk "$DISK" >/dev/null 2>&1 || true
+        die "macOS didn't let the installer write to this drive, so nothing on it was changed. If macOS asks whether Install Revive Display OS may use removable volumes, click OK and try again. If it doesn't ask, click Send the Log to the Developer"
+    fi
+    chown root "/dev/r$DISK" 2>/dev/null || true
+    diskutil partitionDisk "$DISK" GPT FAT32 "REVIVE OS" 512M "%$LINUX_TYPE%" %noformat% R
+    NEWIDS=$(ids)
+    for id in $NEWIDS; do
+        if [ "$(diskutil info -plist "$id" | pl VolumeName || true)" = "REVIVE OS" ]; then BOOTID=$id; fi
+    done
+    [ -n "$BOOTID" ] || die "the REVIVE OS partition not found after erasing the drive"
+fi
+for id in $NEWIDS; do
+    content=$(diskutil info -plist "$id" | pl Content || true)
+    case "$content" in
+        "$LINUX_TYPE"|"Linux Filesystem") LINUXID=$id ;;
+        Apple_Boot) NEWBOOT=$id ;;               # diskutil adds a small helper partition: not needed
+    esac
+done
+[ -n "$LINUXID" ] || die "the Revive Display partition was not created"
+if [ -n "$NEWBOOT" ]; then diskutil eraseVolume free none "$NEWBOOT"; NEWBOOT=""; fi
+LUUID=$(diskutil info -plist "$LINUXID" | pl DiskUUID | tr 'A-Z' 'a-z')
+BUUID=$(diskutil info -plist "$BOOTID" | pl DiskUUID | tr 'A-Z' 'a-z')
+LSIZE=$(diskutil info -plist "$LINUXID" | pl TotalSize)
+[ "$ISIZE" -le "$LSIZE" ] || die "Revive Display ($ISIZE bytes) doesn't fit its partition ($LSIZE bytes)"
+echo "created: $BOOTID (REVIVE OS, $BUUID) and $LINUXID (Revive Display, $LUUID)"
+status "STEP 40 writing"
+
+# 4. Revive Display into its partition (raw: macOS can't make Linux file systems), then check it.
+diskutil unmount "$LINUXID" >/dev/null 2>&1 || true
+rawwrite "$PAY/root.img" "/dev/r$LINUXID" || die "Revive Display could not be written"
+sync
+status "STEP 86 checking"
+if [ "$WAY" = app ] || [ "$WAY" = appauth ]; then
+    echo "wrote Revive Display ($((ISIZE / 1000000)) MB), checked by the app"
+else
+    A=$(head -c 268435456 "$PAY/root.img" | shasum -a 256 | cut -d' ' -f1)
+    B=$(rawhead "/dev/r$LINUXID" | shasum -a 256 | cut -d' ' -f1)
+    [ "$A" = "$B" ] || die "Revive Display was not written correctly (check failed)"
+    echo "wrote Revive Display ($((ISIZE / 1000000)) MB), check OK"
+fi
+status "STEP 90 startup"
+
+# Start-up files: boot menu, kernels, the Mac's boot-menu name and icon. Entries point at the new partition. They are
+# put together in the payload folder first and copied in one go: if macOS refuses this script the drive here too, the
+# app copies them (askapp).
+STAGE="$PAY/stage"
+rm -rf "$STAGE"; mkdir -p "$STAGE"
+cp -RX "$PAY/boot/." "$STAGE/"
+touch "$STAGE/.metadata_never_index"
+for f in "$STAGE"/loader/entries/*.conf; do
+    sed -i '' -E "s/root=PARTUUID=[0-9a-fA-F-]+/root=PARTUUID=$LUUID/" "$f"
+done
+# The first start: the entry for this model (5K: newer kernel + amdgpu display code; every other iMac: the
+# normal entry; the 5K settings split and stretch their picture). revive-firstboot then makes this iMac's own.
+case "$IMAC" in
+    5k) E=reviveos-5k.conf; [ -f "$STAGE/loader/entries/$E" ] || E=reviveos.conf ;;
+    standard|5k-old) E=reviveos.conf ;;
+    *) E="" ;;
+esac
+if [ -n "$E" ]; then
+    printf 'default %s\ntimeout 0\neditor no\n' "$E" > "$STAGE/loader/loader.conf"
+    echo "first start: $E (this iMac: $MODEL, $IMAC)"
+else
+    echo "first start: the stick's choice (made on $MODEL, not an iMac; each iMac picks its own entry)"
+fi
+mkdir -p "$STAGE/reviveos"
+echo "$STAMP" > "$STAGE/reviveos/firstboot"
+# 5. The settings typed into the installer (applied and the passwords deleted from here on the first start).
+for f in wifi.txt settings.txt; do
+    if [ -s "$PAY/$f" ]; then cp "$PAY/$f" "$STAGE/$f"; echo "settings: $f"; fi
+done
+find "$STAGE" -name '._*' -delete 2>/dev/null || true
+diskutil mount "$BOOTID" >/dev/null 2>&1 || true
+V=$(diskutil info -plist "$BOOTID" | pl MountPoint) || die "can't open REVIVE OS"
+[ -d "$V" ] || die "can't open REVIVE OS"
+mdutil -i off "$V" >/dev/null 2>&1 || true
+if cp -RX "$STAGE/." "$V/" 2>"$STAGE.err"; then
+    echo "start-up files copied"
+else
+    echo "(this script may not copy onto REVIVE OS: $(head -n 1 "$STAGE.err"); the app does it)"
+    askapp COPY "$V" || die "the start-up files could not be copied onto the drive"
+fi
+rm -f "$STAGE.err"
+[ -f "$V/EFI/BOOT/BOOTX64.EFI" ] && [ -f "$V/reviveos/firstboot" ] || die "the start-up files are not on the drive"
+find "$V" -name '._*' -delete 2>/dev/null || true
+rm -rf "$V/.fseventsd" "$V/.Spotlight-V100" 2>/dev/null || true
+rm -rf "$STAGE"
+sync
+status "STEP 95 app"
+
+# 6. The Revive Display menu app, its login item and the remover.
+# Only on an iMac: a MacBook or Mac mini that just makes a stick gets no iMac menu, no login item, and its own
+# start-up isn't touched (until 0.72 it got all of that, and an Intel Mac started from the stick at its next restart).
+if [ -n "$IMAC" ]; then install_menu; old_names; APPDONE=1; else echo "not an iMac: no Revive Display menu here, start-up settings untouched"; fi
+
+# The record for "Remove Revive Display…" (uninstall-reviveos). A stick made on an iMac that has Revive Display on its
+# own disk leaves that install's record alone.
+if [ "$TARGET" != internal ] && grep -q '^TARGET=internal' "$P/install-record.txt" 2>/dev/null; then
+    echo "this iMac has Revive Display on its own disk: its record stays"
+else
+cat > "$P/install-record.txt" <<EOF
+STAMP=$STAMP
+TARGET=$( [ "$TARGET" = internal ] && echo internal || echo external )
+DISK=$DISK
+STORE=$STORE
+KIND=$KIND
+CONTAINER=${CONT:-}
+BOOT_UUID=$BUUID
+LINUX_UUID=$LUUID
+MODEL=$MODEL
+BACKUP="$BK"
+EOF
+fi
+
+# macOS shouldn't mount REVIVE OS of the internal disk on the desktop: one line in /etc/fstab (removed again by
+# uninstall-reviveos). An external drive is ejected, ready to unplug.
+if [ "$TARGET" = internal ]; then
+    VUUID=$(diskutil info -plist "$BOOTID" | pl VolumeUUID || true)
+    diskutil unmount "$BOOTID" || true
+    if [ -z "$TR" ] && [ -n "$VUUID" ] && ! grep -q "$VUUID" /etc/fstab 2>/dev/null; then
+        echo "UUID=$VUUID none msdos rw,noauto # Revive Display start-up files (REVIVE OS)" >> /etc/fstab
+        echo "VOLUME_UUID=$VUUID" >> "$P/install-record.txt"
+    fi
+else
+    diskutil eject "$DISK" || true
+fi
+U=$(stat -f %u /dev/console)
+[ -z "$TR" ] && [ "$APPDONE" = 1 ] && [ "$U" -gt 0 ] && launchctl bootstrap gui/"$U" /Library/LaunchAgents/com.revivedisplay.osmenu.plist 2>/dev/null || true
+
+# 8. The next start: Revive Display, so the first start needs no Option key. macOS's system protection may refuse
+#    this (it refuses "bless" for non-Apple systems); then the app tells the user to hold Option once. A start-up
+#    entry for REVIVE OS (EFI load option, short HD() device path) + BootNext, one time only; Revive Display then
+#    puts itself first in the start-up list on that start (revive-finish-install).
+GV=8BE4DF61-93CA-11D2-AA0D-00E098032B8C
+hexle() {   # hexle <value> <bytes>: little-endian as %xx
+    local v=$1 n=$2 i out=""
+    for ((i = 0; i < n; i++)); do out+=$(printf '%%%02x' $(( (v >> (8 * i)) & 255 ))); done
+    printf '%s' "$out"
+}
+utf16() { local s=$1 i out=""; for ((i = 0; i < ${#s}; i++)); do out+=$(printf '%%%02x%%00' "'${s:i:1}"); done; printf '%s%%00%%00' "$out"; }
+guidle() {  # partition GUID in EFI byte order
+    local g=${1//-/} out="" i
+    for i in 6 4 2 0 10 8 14 12; do out+="%${g:i:2}"; done
+    for ((i = 16; i < 32; i += 2)); do out+="%${g:i:2}"; done
+    printf '%s' "$out" | tr 'A-F' 'a-f'
+}
+nextboot() {
+    [ -n "$TR" ] && return 1
+    local num off size gpath fpath dp opt
+    num=${BOOTID##*s}
+    off=$(( $(diskutil info -plist "$BOOTID" | pl PartitionMapPartitionOffset) / 512 ))
+    size=$(( $(diskutil info -plist "$BOOTID" | pl TotalSize) / 512 ))
+    gpath="%04%01%2a%00$(hexle "$num" 4)$(hexle "$off" 8)$(hexle "$size" 8)$(guidle "$BUUID")%02%02"
+    fpath=$(utf16 '\EFI\BOOT\BOOTX64.EFI')
+    fpath="%04%04$(hexle $(( 4 + 2 * 22 )) 2)$fpath"     # 21 characters + the final 0
+    dp="$gpath$fpath%7f%ff%04%00"
+    opt="$(hexle 1 4)$(hexle $(( 42 + 4 + 2 * 22 + 4 )) 2)$(utf16 'Revive Display')$dp"
+    nvram "$GV:Boot0D57=$opt" 2>&1 && nvram "$GV:BootNext=%57%0d" 2>&1
+}
+if [ -n "$IMAC" ] && nextboot; then echo "next start: Revive Display (BootNext)"; echo "AUTOSTART yes" >> "$STATUS"
+else echo "next start: not settable from macOS (hold Option once)"; echo "AUTOSTART no" >> "$STATUS"; fi
+
+DONE=1
+status "STEP 100 done"
+echo "DONE" >> "$STATUS"
+echo "done: Revive Display is installed on $DISK. First start: hold Option at start-up and pick \"Revive Display\" (once)."

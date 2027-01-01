@@ -1,0 +1,172 @@
+#!/bin/bash
+# revive-finish-install: the part of installing Revive Display on the iMac's internal disk that is the same for both ways in:
+#   - revive-install (from the USB stick): the new system is mounted at --root, its boot partition at --boot;
+#   - the macOS installer (Install Revive Display): Revive Display runs it itself on its first start (revive-firstboot),
+#     with --root / --boot /setup.
+# It points the system at its own partitions, copies the boot package (all drivers) and makes the start file with the revive
+# picture, and makes Revive Display the default start-up (the settings before are saved on REVIVE OS for revive-uninstall).
+#
+#   revive-finish-install --root DIR --boot DIR --disk DEV --rootpart DEV --bootpart DEV [--stamp S]
+set -euo pipefail
+
+T=""; B=""; DISK=""; ROOTP=""; BOOTP=""; STAMP=$(date +%Y%m%d-%H%M%S)
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --root) T=$2; shift ;; --boot) B=$2; shift ;; --disk) DISK=$2; shift ;;
+        --rootpart) ROOTP=$2; shift ;; --bootpart) BOOTP=$2; shift ;; --stamp) STAMP=$2; shift ;;
+        *) echo "revive-finish-install: unknown option $1" >&2; exit 2 ;;
+    esac
+    shift
+done
+die() { echo "revive-finish-install: $*" >&2; exit 1; }
+[ -d "$T" ] && [ -d "$B" ] && [ -b "$ROOTP" ] && [ -b "$BOOTP" ] && [ -b "$DISK" ] || die "missing or wrong options"
+ROOTUUID=$(blkid -o value -s PARTUUID "$ROOTP")
+BOOTUUID=$(blkid -o value -s PARTUUID "$BOOTP")
+[ -n "$ROOTUUID" ] && [ -n "$BOOTUUID" ] || die "no partition IDs for $ROOTP / $BOOTP"
+
+# 1. Point the system at its own partitions.
+cat > "$T/etc/fstab" <<EOF
+PARTUUID=$ROOTUUID / ext4 defaults,noatime 0 1
+PARTUUID=$BOOTUUID /setup vfat rw,nofail,umask=022,x-systemd.device-timeout=5s 0 0
+EOF
+
+# 2. The boot package keeps ALL drivers and graphics files, the same one the system image comes with (MODULES=most).
+#    Until 0.72 a slim one was made here for this iMac only (MODULES=dep + a trim of the graphics files): it left out a
+#    file the Radeon R9 M290X needs (black from the second start on), and a stick trimmed on one iMac lacked the
+#    drivers of the next. Nothing is left out any more (Mike, 2026-12-23). Only a kernel without a package gets one.
+sed -i 's/^MODULES=.*/MODULES=most/' "$T/etc/initramfs-tools/initramfs.conf"
+rm -f "$T/etc/initramfs-tools/hooks/zz-reviveos-trim"      # the old trim, should a copy be left
+full() {      # a package made by the slim way of 0.72 and older (an update keeps the system image's own, which are full)
+    [ -e "$T/boot/initrd.img-$1" ] && [ "$(stat -c %s "$T/boot/initrd.img-$1")" -ge 60000000 ]
+}
+if [ "$T" = / ]; then
+    for k in $(ls /lib/modules); do [ -e "/boot/vmlinuz-$k" ] && ! full "$k" && { update-initramfs -c -k "$k" >/dev/null 2>&1 || update-initramfs -u -k "$k" >/dev/null 2>&1 || true; }; done
+else
+    for m in proc sys dev; do mount --bind /$m "$T/$m"; done
+    for k in $(ls "$T/lib/modules"); do [ -e "$T/boot/vmlinuz-$k" ] && ! full "$k" && { chroot "$T" update-initramfs -c -k "$k" >/dev/null 2>&1 || chroot "$T" update-initramfs -u -k "$k" >/dev/null 2>&1 || true; }; done
+    for m in dev sys proc; do umount "$T/$m"; done
+fi
+# newest and oldest kernel, each with its own boot package
+NEWV=$(ls "$T"/boot/vmlinuz-* | sort -V | tail -1); OLDV=$(ls "$T"/boot/vmlinuz-* | sort -V | head -1)
+NEWK="$T/boot/initrd.img-${NEWV##*/vmlinuz-}"; OLDK="$T/boot/initrd.img-${OLDV##*/vmlinuz-}"
+[ -f "$NEWK" ] && [ -f "$OLDK" ] || die "boot package missing for ${NEWV##*/vmlinuz-} / ${OLDV##*/vmlinuz-}"
+mkdir -p "$B/reviveos"
+# Each file is written next to the old one and then swapped in: a power cut in the middle of an update leaves the old
+# file whole, not a cut-off one that can't start (until 0.72 they were overwritten in place).
+put() { cp "$1" "$2.part" && sync "$2.part" && mv -f "$2.part" "$2"; }
+rm -f "$B"/reviveos/*.part "$B"/EFI/Linux/*.part 2>/dev/null || true
+put "$NEWV" "$B/reviveos/vmlinuz-new"; put "$OLDV" "$B/reviveos/vmlinuz"
+put "$NEWK" "$B/reviveos/initrd-new.img"; put "$OLDK" "$B/reviveos/initrd.img"
+
+# intel_iommu=off: with the IOMMU on (newer Debian kernels' default), the iMac's Broadcom Wi-Fi chip (BCM43602)
+# is blocked reading memory right after joining a network (DMAR faults) and its firmware hangs: no Wi-Fi.
+# panic=15: after a kernel crash (or when the start-up can't find the system) the iMac restarts by itself after 15 s.
+# Without it iMac3 stayed on the crash text until its power button was held (2026-12-22). Not in the debugging entry:
+# there the text stays to be read.
+# 3. A clean start-up for an installed system: no menu (hold Space for it), no text, three entries. The default
+#    depends on the iMac model (revive-model): the 5K iMacs need the newer kernel with the amdgpu display code (A);
+#    every other iMac the normal entry, as on the stick (the 5K settings split and stretch their picture).
+Q="root=PARTUUID=$ROOTUUID rw quiet splash loglevel=0 rd.udev.log_level=0 udev.log_level=0 systemd.show_status=false rd.systemd.show_status=false vt.global_cursor_default=0 video=efifb:off intel_iommu=off panic=15"
+A="radeon.si_support=0 amdgpu.si_support=1 radeon.cik_support=0 amdgpu.cik_support=1 amdgpu.dc=1"
+# Backlight through its own controller (revive-brightness): Linux's firmware brightness must stay off, or it locks
+# the SMBus (revive-model --backlight).
+[ "$("$T/usr/lib/reviveos/revive-model" --backlight 2>/dev/null)" = smbus ] && Q="$Q acpi_backlight=none"
+# The 2012-2013 iMacs with NVIDIA graphics have no brightness control of their own, only the firmware's, and Linux uses
+# that only with this option (revive-backlight adds it to the entries, but an installed iMac starts the one start file
+# made below, so the slider did nothing there).
+if grep -qs 0x10de /sys/bus/pci/devices/*/vendor && grep -qa "_BCM" /sys/firmware/acpi/tables/DSDT /sys/firmware/acpi/tables/SSDT* 2>/dev/null; then
+    for d in /sys/bus/pci/devices/*; do
+        [ "$(cat "$d/vendor" 2>/dev/null)" = 0x10de ] && case "$(cat "$d/class" 2>/dev/null)" in 0x03*) Q="$Q acpi_backlight=video"; break ;; esac
+    done || true
+fi
+KIND=$("$T/usr/lib/reviveos/revive-model" 2>/dev/null || echo standard)
+echo "   iMac model: $(cat /sys/class/dmi/id/product_name 2>/dev/null) ($KIND)"
+mkdir -p "$B/loader/entries"
+rm -f "$B"/loader/entries/*.conf
+DRIVER=$("$T/usr/lib/reviveos/revive-model" --driver 2>/dev/null || echo new)
+[ "$KIND" = 5k ] && [ "$DRIVER" = old ] && KIND=5k-old && echo "   this graphics chip starts with the old driver (4K)"
+if [ "$KIND" = 5k-old ]; then
+    DEFV=$OLDV; DEFK=$OLDK; DEFL=/reviveos/vmlinuz; DEFI=/reviveos/initrd.img; DEFO="$Q"
+    printf 'title   Revive Display\nlinux   %s\ninitrd  %s\noptions %s\n' "$DEFL" "$DEFI" "$DEFO" > "$B/loader/entries/reviveos.conf"
+    # the name the USB stick may have left in the firmware (see below): the same working start under it
+    printf 'title   Revive Display (4K)\nlinux   %s\ninitrd  %s\noptions %s\n' "$DEFL" "$DEFI" "$DEFO" > "$B/loader/entries/reviveos-5k.conf"
+    printf 'title   Revive Display (5K, new driver, test)\nlinux   /reviveos/vmlinuz-new\ninitrd  /reviveos/initrd-new.img\noptions %s\n' "$Q $A" > "$B/loader/entries/reviveos-new.conf"
+elif [ "$KIND" = 5k ]; then
+    DEFV=$NEWV; DEFK=$NEWK; DEFL=/reviveos/vmlinuz-new; DEFI=/reviveos/initrd-new.img; DEFO="$Q $A"
+    printf 'title   Revive Display\nlinux   %s\ninitrd  %s\noptions %s\n' "$DEFL" "$DEFI" "$DEFO" > "$B/loader/entries/reviveos.conf"
+    printf 'title   Revive Display (4K, old driver)\nlinux   /reviveos/vmlinuz\ninitrd  /reviveos/initrd.img\noptions %s\n' "$Q" > "$B/loader/entries/reviveos-4k.conf"
+    # The USB stick leaves "start reviveos-5k.conf" in the firmware (revive-boot-entry) on 5K iMacs; without an entry of
+    # that name here, this install's start menu stopped and waited (Home, 2026-12-17). Same entry under that name.
+    printf 'title   Revive Display (5K)\nlinux   %s\ninitrd  %s\noptions %s\n' "$DEFL" "$DEFI" "$DEFO" > "$B/loader/entries/reviveos-5k.conf"
+else
+    DEFV=$OLDV; DEFK=$OLDK; DEFL=/reviveos/vmlinuz; DEFI=/reviveos/initrd.img; DEFO="$Q"
+    printf 'title   Revive Display\nlinux   %s\ninitrd  %s\noptions %s\n' "$DEFL" "$DEFI" "$DEFO" > "$B/loader/entries/reviveos.conf"
+    printf 'title   Revive Display (newer kernel)\nlinux   /reviveos/vmlinuz-new\ninitrd  /reviveos/initrd-new.img\noptions %s\n' "$Q" > "$B/loader/entries/reviveos-new.conf"
+fi
+D=""; [ "$KIND" = 5k ] && D=$A
+printf 'title   Revive Display (with messages, for debugging)\nlinux   %s\ninitrd  %s\noptions root=PARTUUID=%s rw loglevel=7 systemd.show_status=true intel_iommu=off %s sysctl.kernel.printk="7 4 1 7"\n' "$DEFL" "$DEFI" "$ROOTUUID" "$D" > "$B/loader/entries/reviveos-debug.conf"
+printf 'default reviveos.conf\ntimeout 0\neditor no\n' > "$B/loader/loader.conf"
+# The name and icon in the Mac's boot menu (Option key): "Revive Display" and the revive. Installs from before the
+# rename kept the old name there, as updates didn't touch it (Home, 2026-12-17).
+BM="$T/usr/share/reviveos/boot-menu"
+if [ -f "$BM/.disk_label" ]; then
+    mkdir -p "$B/EFI/BOOT"
+    cp "$BM/.disk_label" "$BM/.disk_label_2x" "$B/EFI/BOOT/" && cp "$BM/VolumeIcon.icns" "$B/.VolumeIcon.icns" \
+        && echo "   boot menu name and icon: Revive Display"
+fi
+# One start file (kernel + boot package + settings + the revive head as start picture), made the default:
+# the revive shows from the first moment Linux loads, until the Revive Display screen takes over. The entries above
+# stay as fallbacks (hold Space at start-up for the menu). Without ukify, the plain entry stays the default.
+SPLASH="$T/usr/share/reviveos/splash-4k.bmp"
+printf 'NAME="Revive Display"\nPRETTY_NAME="Revive Display"\nID=reviveos\n' > /tmp/reviveos-os-release
+mkdir -p "$B/EFI/Linux"
+if command -v ukify >/dev/null && [ -f "$SPLASH" ] && \
+   ukify build --linux "$DEFV" --initrd "$DEFK" --cmdline "$DEFO" --os-release @/tmp/reviveos-os-release \
+     --splash "$SPLASH" --output "$B/EFI/Linux/reviveos.efi.part" >/dev/null 2>&1 \
+   && sync "$B/EFI/Linux/reviveos.efi.part" && mv -f "$B/EFI/Linux/reviveos.efi.part" "$B/EFI/Linux/reviveos.efi"; then
+    sed -i 's/^title   Revive Display$/title   Revive Display (without start picture)/' "$B/loader/entries/reviveos.conf"
+    printf 'default reviveos.efi\ntimeout 0\neditor no\n' > "$B/loader/loader.conf"
+    echo "   start file with the revive picture: done"
+else
+    rm -f "$B/EFI/Linux/reviveos.efi" "$B/EFI/Linux/reviveos.efi.part"
+    echo "   (no start file with picture: plain start-up)"
+fi
+# Which iMac these start files are for. A stick or external drive that is later plugged into another kind of iMac makes
+# its start files again there (revive-firstboot).
+"$T/usr/lib/reviveos/revive-model" --made-for > "$B/reviveos/made-for" 2>/dev/null || rm -f "$B/reviveos/made-for"
+sync
+
+# 4. Start Revive Display by default: first in the firmware's start-up list. The settings before are saved, and
+#    revive-uninstall (or: efibootmgr -b <n> -B; efibootmgr -o <old order>) puts them back.
+case "$DISK" in /dev/loop*) echo "(test disk: firmware start-up list left alone)"; exit 0 ;; esac
+# Matched by this partition's ID, not by the name: after a reinstall the firmware still had "Revive Display" (and
+# an older one) pointing at the removed partition, the check said "already there", and the iMac started macOS
+# (2026-12-19, iMac3).
+MYUUID=$(lsblk -no PARTUUID "$BOOTP" 2>/dev/null | tr 'A-Z' 'a-z')
+if [ -n "$MYUUID" ] && efibootmgr -v 2>/dev/null | tr 'A-Z' 'a-z' | grep -E '^boot[0-9a-f]{4}\*? revive display' | grep -qF "$MYUUID"; then
+    echo "Revive Display is already in the firmware's start-up list."
+    exit 0
+fi
+FW="$B/firmware-backup-$STAMP"
+mkdir -p "$FW"
+efibootmgr -v > "$FW/efibootmgr.txt" 2>&1 || true
+# entries of ours that point at a partition that no longer exists (an earlier install) go; the list is saved above
+efibootmgr -v 2>/dev/null | grep -iE '^Boot[0-9A-Fa-f]{4}\*? Revive Display' | while read -r line; do
+    num=$(echo "$line" | cut -c5-8)
+    guid=$(echo "$line" | grep -oiE 'GPT,[0-9a-f-]{36}' | cut -d, -f2 | tr 'A-Z' 'a-z')
+    if [ -n "$guid" ] && [ ! -e "/dev/disk/by-partuuid/$guid" ]; then
+        efibootmgr -b "$num" -B >/dev/null 2>&1 && echo "removed the old start-up entry $num (its partition is gone)"
+    fi
+done || true   # no entry of ours yet: grep finds nothing, and with pipefail that stopped the whole install here
+               # (iMac1 2026-12-21: no start-up entry, so it started macOS, and the first start ran at every start)
+OLDORDER=$(efibootmgr 2>/dev/null | sed -n 's/^BootOrder: //p')
+echo "$OLDORDER" > "$FW/BootOrder.txt"
+PARTNUM=$(echo "$BOOTP" | grep -o '[0-9]*$')
+if efibootmgr -c -d "$DISK" -p "$PARTNUM" -L "Revive Display" -l '\EFI\BOOT\BOOTX64.EFI' >/dev/null 2>&1; then
+    NEW=$(efibootmgr | sed -n 's/^Boot\([0-9A-Fa-f]\{4\}\)\* Revive Display\([[:space:]].*\)\{0,1\}$/\1/p' | tail -1)
+    echo "$NEW" > "$FW/ReviveOS-entry.txt"
+    echo "Revive Display now starts by default (firmware entry $NEW; old order $OLDORDER saved in $FW)."
+else
+    echo "Couldn't set the default start-up (hold Option to pick Revive Display); nothing else changed."
+fi
+sync

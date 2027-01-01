@@ -1,0 +1,32 @@
+#!/usr/bin/python3
+# revive-wifi-scan: the Wi-Fi networks the iMac can see, strongest first, one per line:
+#   <name as hex>\t<open|psk|8021x|wep>\t<signal in dBm>\t<1 if connected now>
+# (iwd over D-Bus: scan, wait, ordered list). Used by revive-control "wifiscan" (Revive Display: "iMac Wi-Fi…").
+import time
+from gi.repository import Gio
+
+bus = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
+def objects():
+    om = Gio.DBusProxy.new_sync(bus, 0, None, "net.connman.iwd", "/", "org.freedesktop.DBus.ObjectManager", None)
+    return om.call_sync("GetManagedObjects", None, 0, -1, None).unpack()[0]
+
+objs = objects()
+stations = [p for p, i in objs.items() if "net.connman.iwd.Station" in i]
+if not stations:
+    raise SystemExit(0)
+station = Gio.DBusProxy.new_sync(bus, 0, None, "net.connman.iwd", stations[0], "net.connman.iwd.Station", None)
+try:
+    station.call_sync("Scan", None, 0, -1, None)
+except Exception:
+    pass                                   # already scanning, or busy connecting: the last results still count
+time.sleep(4)
+nets = station.call_sync("GetOrderedNetworks", None, 0, -1, None).unpack()[0]
+objs = objects()
+seen = set()
+for path, signal in nets:
+    n = objs.get(path, {}).get("net.connman.iwd.Network", {})
+    name = n.get("Name")
+    if not name or name in seen:
+        continue
+    seen.add(name)
+    print("%s\t%s\t%d\t%d" % (name.encode().hex(), n.get("Type", "psk"), signal // 100, 1 if n.get("Connected") else 0))

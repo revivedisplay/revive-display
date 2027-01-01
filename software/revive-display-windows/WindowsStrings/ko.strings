@@ -1,0 +1,184 @@
+/* Revive Display for Windows: 한국어. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "이 PC에서 iMac의 드라이브 열기";
+
+/* App.cs */
+"Show in Taskbar" = "작업 표시줄에 표시";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "덮개를 닫아도 이 노트북이 계속 작동하며 iMac 화면에 표시됩니다(iMac의 키보드와 마우스 사용).";
+
+/* App.cs */
+"Screen Shown on the iMac" = "iMac에 표시할 화면";
+
+/* App.cs */
+"Connect to Address…" = "주소로 연결…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "이 PC의 사운드를 iMac에서 재생";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "모두 iMac으로(화면을 보지 않아도 작동)";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "같은 기능, Win+Alt+F1이 이미 사용 중일 때";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "디스플레이 복제 또는 확장(Windows)";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "Revive Display 드라이브 만들기…";
+
+/* App.cs */
+"(main)" = "(주 화면)";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "대기 · Win+Alt+F1로 연결";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "Revive Display가 꺼져 있습니다. 다시 연결하려면 Windows Alt F1을 누르세요.";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "%@의 암호가 틀렸습니다. 다시 시도하세요:";
+
+/* App.cs */
+"%@ needs its password:" = "%@의 암호가 필요합니다:";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "다른 컴퓨터에서 %@을(를) 사용하려면 이 암호가 필요합니다. 이 PC는 암호를 Windows 계정용으로 암호화하여 보관합니다.";
+
+/* App.cs */
+"Check for updates to see what's new." = "새로운 기능을 보려면 업데이트를 확인하세요.";
+
+/* App.cs */
+"No release published yet." = "아직 게시된 릴리스가 없습니다.";
+
+/* App.cs */
+"Couldn't check for updates." = "업데이트를 확인할 수 없습니다.";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "현재 %@을(를) 사용하고 있습니다. 직접 선택하지 않으면 아무것도 설치되지 않습니다.";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "%@의 새 암호(비워 두면 암호 없음):";
+
+/* App.cs */
+"Type it again:" = "다시 입력:";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "%@의 AirPlay 암호(비워 두면 없음). iPhone, iPad, Mac에서 한 번 묻습니다.";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "%@의 4자리 AirPlay 코드(비워 두면 없음):";
+
+/* App.cs */
+"The code is 4 digits." = "코드는 4자리 숫자입니다.";
+
+/* App.cs */
+"Network" = "네트워크";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "iMac의 주소(비워 두면 자동으로 찾기):";
+
+/* App.cs */
+"OK" = "확인";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "Revive Display 드라이브 만들기";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "Revive Display 드라이브로 iMac을 디스플레이로 시동할 수 있습니다. 드라이브를 iMac에 연결하고 시동할 때 Option 키를 길게 누르세요.";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "드라이브(USB 메모리, SD 카드, 외장 드라이브). 모든 내용이 지워집니다:";
+
+/* DriveMaker.cs */
+"Refresh" = "새로 고침";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Revive Display 이미지(.img):";
+
+/* DriveMaker.cs */
+"Choose…" = "선택…";
+
+/* DriveMaker.cs */
+"Name" = "이름";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Wi-Fi 네트워크";
+
+/* DriveMaker.cs */
+"Display password" = "디스플레이 암호";
+
+/* DriveMaker.cs */
+"AirPlay password" = "AirPlay 암호";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "이 기기의 데이터를 백업했으며, 데이터 손실에 대한 책임이 본인에게 있음에 동의합니다.";
+
+/* DriveMaker.cs */
+"Make Drive" = "드라이브 만들기";
+
+/* DriveMaker.cs */
+"Erase Drive" = "드라이브 지우기";
+
+/* DriveMaker.cs */
+"Close" = "닫기";
+
+/* DriveMaker.cs */
+"Cancelled." = "취소되었습니다.";
+
+/* DriveMaker.cs */
+"Done." = "완료되었습니다.";
+
+/* DriveMaker.cs */
+"Stopped." = "중지되었습니다.";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "먼저 Revive Display 이미지(.img)를 선택하세요.";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "%@의 모든 내용이 지워집니다.";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "드라이브를 iMac에 연결하고, iMac을 켜면서 Option 키를 길게 누른 다음 Revive Display를 선택하세요.";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "Revive Display 드라이브가 준비되었습니다";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "%@이(가) 지워져 빈 드라이브(이름: Untitled)로 돌아갑니다. 드라이브의 모든 내용이 삭제됩니다.";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "드라이브 지우는 중…";
+
+/* DriveMaker.cs */
+"Preparing…" = "준비 중…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "Revive Display 기록 중…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "설정 추가 중…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "설정을 추가할 수 없습니다(iMac에서 입력하세요).";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "Revive Display가 올바르게 기록되지 않았습니다(검사 실패).";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "로그가 개발자에게 전송됩니다. 메모를 추가할 수 있습니다(무슨 일이 있었는지, 무엇을 기대했는지):";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "지난 한 시간 동안 너무 많이 보냈습니다. 나중에 다시 시도해 주세요.";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "Revive Display와 설정, 저장된 암호, 로그가 이 PC에서 제거됩니다. 그 밖의 항목은 건드리지 않습니다.";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "Revive Display가 이 PC에서 제거되었습니다.";

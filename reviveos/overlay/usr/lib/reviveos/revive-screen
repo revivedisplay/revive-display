@@ -1,0 +1,102 @@
+#!/bin/sh
+# revive-screen off|on: the iMac's screen to sleep / awake.
+# Used by revive-control ("sleep" / "wake" from the Revive Display app: menu, or the Mac going to sleep), by revive-input
+# (a key on the iMac's keyboard wakes it) and by revive-power (the power button, and any key or click while asleep).
+# /run/reviveos/screen-off is the one switch. Waking must be instant (Mike, 2026-12-17), so sleep is "black, backlight
+# lowest" first, with everything kept running:
+#   - while a stream shows, revive-kms-present watches the switch (signals only wake it up to look at once);
+#   - without a stream, a black window covers the picture session (capture, Ready): waking just takes it away.
+# Only after 10 minutes asleep the panel is switched fully off (no stream: "deep": the session stops and "revive-blank"
+# holds the screen off); waking from that takes a few seconds.
+F=/run/reviveos/screen-off
+BL=/run/reviveos/backlight/brightness   # revive-brightness (0-100, 0 = off)
+SAVED=/run/reviveos/saved-bl
+BLACK_AFTER=600
+
+save_bl() {      # remember the brightness (once), then lowest
+    [ -r "$BL" ] || return
+    v=$(cat "$BL")
+    [ "$v" -gt 0 ] 2>/dev/null && echo "$v" > "$SAVED"
+    echo 0 > "$BL"
+}
+restore_bl() {
+    [ -r "$BL" ] && [ -s "$SAVED" ] || return
+    [ -e /run/reviveos/bl-user-off ] && return       # 0 on the slider: stays off
+    [ "$(cat "$BL")" -eq 0 ] 2>/dev/null && cat "$SAVED" > "$BL"
+}
+# The old graphics driver (radeon) can't switch the panel off our way: revive-blank ended at once there, and with the
+# picture session stopped nothing brought the picture back (Late 2014 iMac, 2026-12-22: distorted picture after sleep, the
+# power button dead). There the screen just stays black with the backlight at its lowest.
+can_blank() { /usr/local/bin/revive-kms-present --check 2>/dev/null; }
+blank() {        # panel off with no stream: session stopped, revive-blank holds the screen
+    can_blank || { save_bl; return; }
+    systemctl reset-failed revive-blank.service 2>/dev/null       # a crashed one blocks its name
+    systemctl stop revive-cover.service 2>/dev/null
+    systemctl stop revive-display.service
+    systemd-run --quiet --unit=revive-blank /usr/local/bin/revive-kms-present --blank
+}
+cover() {        # a black window on top of the picture session (as user revive, inside cage)
+    uid=$(id -u revive)
+    sock=$(basename "$(ls /run/user/$uid/wayland-* 2>/dev/null | grep -v '\.lock$' | head -n1)")
+    [ -n "$sock" ] || return 1
+    systemctl reset-failed revive-cover.service 2>/dev/null
+    systemd-run --quiet --unit=revive-cover --uid=revive \
+        -E XDG_RUNTIME_DIR=/run/user/$uid -E WAYLAND_DISPLAY="$sock" \
+        mpv --no-osc --no-input-default-bindings --really-quiet --vo=gpu --gpu-context=wayland --no-audio \
+            --profile=low-latency --untimed "av://lavfi:color=c=black:s=64x64:r=5" || return 1
+    # on screen before the backlight goes down (a few tenths of a second)
+    for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+        systemctl is-active -q revive-cover.service && break; sleep 0.1
+    done
+    sleep 0.4
+    return 0
+}
+
+case "$1" in
+    off)
+        [ -e "$F" ] && exit 0
+        mkdir -p /run/reviveos && touch "$F"
+        if pidof revive-kms-present >/dev/null; then pkill -USR1 -f "^/usr/local/bin/revive-kms-present"
+        elif systemctl is-active -q revive-display.service && cover; then
+            # Woken again in the meantime (the black window takes about half a second): the backlight stays on. It went
+            # out after the wake before, and the screen stayed dark (found 2026-12-22, sleep and wake 1 s apart).
+            [ -e "$F" ] || { systemctl stop revive-cover.service 2>/dev/null; exit 0; }
+            save_bl
+            [ -e "$F" ] || { restore_bl; exit 0; }
+            systemctl stop revive-screen-deep.timer 2>/dev/null; systemctl reset-failed revive-screen-deep.timer revive-screen-deep.service 2>/dev/null
+            systemd-run --quiet --unit=revive-screen-deep --on-active=$BLACK_AFTER /usr/lib/reviveos/revive-screen deep
+        elif [ -e "$F" ]; then
+            blank
+        fi
+        echo "screen asleep" ;;
+    deep)    # ten minutes asleep behind the black window: the panel off
+        [ -e "$F" ] || exit 0
+        pidof revive-kms-present >/dev/null && exit 0          # a stream is showing: revive-kms-present does it itself
+        systemctl is-active -q revive-cover.service && blank ;;
+    on)
+        [ -e "$F" ] || exit 0
+        rm -f "$F"
+        systemctl stop revive-screen-deep.timer revive-screen-deep.service 2>/dev/null
+        systemctl reset-failed revive-screen-deep.timer revive-screen-deep.service 2>/dev/null
+        restore_bl                                                 # first: the picture is still there
+        systemctl stop revive-cover.service 2>/dev/null
+        # a key on the iMac's keyboard also wakes the Mac if it sleeps (Wake-on-LAN; harmless if it's awake)
+        # (not the Mac of an old lock screen when another Mac is on the Thunderbolt cable: revive-lock-valid)
+        /usr/lib/reviveos/revive-lock-valid && /usr/lib/reviveos/revive-wake-mac >/dev/null 2>&1 &
+        pkill -USR2 -f "^/usr/local/bin/revive-kms-present"
+        # nothing at all has the screen (revive-blank crashed): the picture session must come back too
+        nobody=1
+        for u in revive-display.service revive-capture.service revive-blank.service; do systemctl is-active -q $u && nobody=0; done
+        pgrep -f "revive-display-rx|^/usr/local/bin/revive-kms-present" >/dev/null && nobody=0
+        if [ $nobody = 1 ] || systemctl is-active -q revive-blank; then
+            systemctl stop revive-blank 2>/dev/null
+            systemctl start --no-block revive-display.service
+            # with an HDMI stick plugged in: its picture again, not the Ready screen (2026-12-18, TEST stayed on Ready
+            # after a stream ended while asleep). revive-capture does nothing without a stick or with a stream.
+            systemctl start --no-block revive-capture.service
+        fi
+        # the stream's own quick wake writes the backlight too; make sure it ends up restored
+        ( sleep 1; restore_bl ) &
+        echo "screen awake" ;;
+    *) echo "usage: revive-screen off|on" >&2; exit 2 ;;
+esac

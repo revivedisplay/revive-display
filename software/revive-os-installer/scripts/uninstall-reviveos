@@ -1,0 +1,266 @@
+#!/bin/bash
+# uninstall-reviveos: the removal tool. Takes Revive Display off this Mac completely and cleans up everything it put
+# there. Run as root (the installer's "Remove" page, or "Remove Revive Display…" in the Revive Display for iMac menu;
+# both ask for the administrator password once).
+#
+#   uninstall-reviveos [--status FILE]                 Revive Display on this iMac's own disk, and everything else
+#   uninstall-reviveos --erase diskN [--status FILE]   an external drive with Revive Display on it, erased back to an
+#                                                    empty drive (exFAT, "Untitled"), and everything else
+#   uninstall-reviveos --check                         what there is to remove (no root needed): "internal yes|no",
+#                                                    then "drive <diskN> <size> <name>" per external Revive Display drive
+#
+# Internal disk: the two partitions the installer made (REVIVE OS and the Revive Display partition) are deleted and
+# macOS's container grows back to its full size. Found by the install record's IDs; without a record (an older
+# installer, or installed from the USB stick) by their names on the internal disk: a REVIVE OS partition and a Linux
+# partition next to it, and nothing else.
+# Everything else, always: the Revive Display for iMac menu app, its login item and settings, the /etc/fstab line,
+# the "Revive Display" start-up entries in the firmware (where macOS allows it), the install record, the saved
+# layouts, the package receipt, and at the very end this tool and its log. macOS, its apps and your files: untouched.
+# --status FILE: progress for the installer app, "STEP <percent> <what>", then "DONE" or "FAILED <reason>".
+set -euo pipefail
+# REVIVEOS_TEST_ROOT=DIR (tests only, test-uninstall.sh): every macOS path below lives under DIR and no root is needed
+TR=${REVIVEOS_TEST_ROOT:-}
+P="$TR/Library/Application Support/Revive Display"
+REC="$P/install-record.txt"
+LOG="$TR/Library/Logs/Revive Display Installer.log"
+LINUX_TYPE=0FC63DAF-8483-4772-8E79-3D69D8477DE4
+ERASE=""; STATUS=/dev/null; CHECK=0
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --erase) ERASE=${2#/dev/}; shift ;;
+        --status) STATUS=$2; shift ;;
+        --check) CHECK=1 ;;
+        *) echo "unknown option $1"; exit 2 ;;
+    esac
+    shift
+done
+DONE=0
+status() { echo "$*" >> "$STATUS"; echo "-- $*"; }
+die() { echo "STOP: $*"; [ "$CHECK" = 1 ] || echo "FAILED $*" >> "$STATUS"; exit 1; }
+trap '[ "$DONE" = 1 ] || [ "$CHECK" = 1 ] || grep -q "^FAILED" "$STATUS" 2>/dev/null || echo "FAILED see $LOG" >> "$STATUS"' EXIT
+# What installers up to 0.67 put into macOS under their old names (docs/rename-migration.md)
+old_names() {
+    # their ID isn't written here: found by its ending
+    local u h f id
+    u=$(stat -f %u /dev/console)
+    for f in "${TR:-}"/Library/LaunchAgents/*.wolfos.menu.plist; do
+        [ -e "$f" ] || continue
+        id=${f##*/}; id=${id%.plist}
+        if [ -z "${TR:-}" ] && [ "$u" -gt 0 ]; then launchctl bootout gui/"$u"/"$id" 2>/dev/null || true; fi
+        rm -f "$f"
+    done
+    rm -f "$P/uninstall-wolfos"
+    for h in "${TR:-}"/Users/*; do
+        [ -d "$h/Library" ] || continue
+        for id in wolfos.menu wolfos.installer; do
+            rm -f "$h"/Library/Preferences/*."$id".plist "$h"/Library/HTTPStorages/*."$id".binarycookies
+            rm -rf "$h"/Library/Caches/*."$id" "$h"/Library/HTTPStorages/*."$id" "$h/Library/Saved Application State/"*."$id".savedState
+        done
+    done
+    if [ -z "${TR:-}" ]; then
+        for id in $(pkgutil --pkgs 2>/dev/null | grep '\.wolfos\.pkg$' || true); do pkgutil --forget "$id" >/dev/null 2>&1 || true; done
+    fi
+}
+# Read one key (a.b.0.c) from a plist on stdin. PlistBuddy, not "plutil -extract … raw" (that needs macOS 12;
+# the installer must run on Catalina 10.15, the newest macOS a 2012 iMac gets). An array key gives its length.
+pl() {
+    local f out rc
+    f=$(mktemp -t reviveos) || return 1
+    cat > "$f"
+    out=$(/usr/libexec/PlistBuddy -c "Print :${1//./:}" "$f" 2>/dev/null); rc=$?
+    rm -f "$f"
+    [ $rc = 0 ] || return 1
+    case "$out" in
+        "Array {"*) printf '%s\n' "$out" | grep -cE '^    (Dict \{|[^ }])' ;;
+        *) printf '%s\n' "$out" ;;
+    esac
+}
+parts() { diskutil list -plist "$1" | plutil -convert xml1 -o - - | grep -o "<string>${1}s[0-9]*</string>" | sed 's/<[^>]*>//g' | sort -u || true; }
+content() { diskutil info -plist "$1" 2>/dev/null | pl Content || true; }
+volname() { diskutil info -plist "$1" 2>/dev/null | pl VolumeName || true; }
+islinux() { case "$(content "$1")" in "$LINUX_TYPE"|"Linux Filesystem") return 0 ;; esac; return 1; }
+
+# The internal disk's Revive Display partitions without a record: REVIVE OS + a Linux partition, on the disk macOS runs from.
+find_internal() {
+    local info store disk p b="" l=""
+    info=$(diskutil info -plist /)
+    store=$(echo "$info" | pl APFSPhysicalStores.0.APFSPhysicalStore 2>/dev/null || echo "$info" | pl DeviceIdentifier)
+    disk=$(diskutil info -plist "$store" | pl ParentWholeDisk)
+    [ "$(diskutil info -plist "$disk" | pl Internal)" = true ] || return 1
+    for p in $(parts "$disk"); do
+        case "$(volname "$p")" in "REVIVE OS"|WOLFBOOT) b=$p ;; esac
+        islinux "$p" && l=$p
+    done
+    [ -n "$b" ] && [ -n "$l" ] || return 1
+    echo "$disk $store $b $l"
+}
+# External drives with Revive Display: a REVIVE OS (older: WOLFBOOT / WOLFOS) partition and a Linux partition.
+external_drives() {
+    local d p f l
+    for d in $(diskutil list -plist external physical | plutil -convert xml1 -o - - | sed -n '/<key>WholeDisks<\/key>/,/<\/array>/p' | grep -o 'disk[0-9]*' | sort -u); do
+        f=0; l=0
+        for p in $(parts "$d"); do
+            case "$(volname "$p")" in "REVIVE OS"|WOLFBOOT|WOLFOS) f=1 ;; esac
+            islinux "$p" && l=1
+        done
+        [ $f = 1 ] && [ $l = 1 ] && echo "$d"
+    done
+}
+
+if [ "$CHECK" = 1 ]; then
+    if [ -f "$REC" ] && grep -q '^TARGET=internal' "$REC"; then echo "internal yes"
+    elif find_internal >/dev/null 2>&1; then echo "internal yes"
+    else echo "internal no"; fi
+    for d in $(external_drives); do
+        echo "drive $d $(diskutil info -plist "$d" | pl TotalSize) $(diskutil info -plist "$d" | pl MediaName || echo "$d")"
+    done
+    exit 0
+fi
+
+[ -n "$TR" ] || [ "$(id -u)" = 0 ] || die "must run as root"
+mkdir -p "$(dirname "$LOG")"
+exec > >(tee -a "$LOG") 2>&1
+echo
+echo "=== uninstall-reviveos $(date) ${ERASE:+erase $ERASE}"
+status "STEP 5 checking"
+REC_TARGET=""; DISK=""; STORE=""; KIND=""; BOOT_UUID=""; LINUX_UUID=""; VOLUME_UUID=""
+if [ -f "$REC" ]; then
+    # Read line by line, not sourced: a value with spaces (BACKUP=/Library/Application Support/…) stopped the
+    # uninstaller ("Support/Revive: No such file or directory", 2026-12-18, iMac2). Known keys only.
+    while IFS= read -r line || [ -n "$line" ]; do
+        k=${line%%=*}; v=${line#*=}
+        v=${v#\"}; v=${v%\"}
+        case "$k" in
+            STAMP|TARGET|DISK|STORE|KIND|CONTAINER|BOOT_UUID|LINUX_UUID|MODEL|BACKUP|VOLUME_UUID) printf -v "$k" '%s' "$v" ;;
+        esac
+    done < "$REC"
+    REC_TARGET=${TARGET:-internal}
+fi
+
+if [ -n "$ERASE" ]; then
+    # 1a. An external Revive Display drive, back to an empty drive.
+    external_drives | grep -qx "$ERASE" || die "$ERASE is not an external drive with Revive Display on it"
+    status "STEP 30 erasing"
+    diskutil unmountDisk force "$ERASE" || true
+    diskutil eraseDisk ExFAT Untitled GPT "$ERASE"
+    echo "erased $ERASE: an empty drive called Untitled"
+else
+    # 1b. This iMac's own disk.
+    B=""; L=""
+    idof() { diskutil info -plist "$1" 2>/dev/null | pl DeviceIdentifier || true; }
+    offset() { diskutil info -plist "$1" 2>/dev/null | pl PartitionMapPartitionOffset || true; }
+    # macOS's partition: the APFS or HFS+ one closest before the given partitions on their disk (by position, not by
+    # number: with Windows on the disk too, the numbers don't have to be in order)
+    macos_before() {
+        local d=$1 p o c first="" best="" besto=-1; shift
+        for p in "$@"; do o=$(offset "$p"); [ -n "$o" ] || return 1; { [ -z "$first" ] || [ "$o" -lt "$first" ]; } && first=$o; done
+        for p in $(parts "$d"); do
+            c=$(content "$p"); case "$c" in Apple_APFS|Apple_HFS|"Apple APFS"|"Apple HFS+") ;; *) continue ;; esac
+            o=$(offset "$p"); [ -n "$o" ] || continue
+            if [ "$o" -lt "$first" ] && [ "$o" -gt "$besto" ]; then best=$p; besto=$o; fi
+        done
+        [ -n "$best" ] && echo "$best"
+    }
+    if [ "$REC_TARGET" = internal ] && [ -n "$BOOT_UUID" ]; then
+        # Found by their own IDs, which never change. macOS numbers the disks anew at every start: the record's "disk0"
+        # can be another disk today (iMac2 2026-12-21, iMac3 2026-12-22: SSD and hard drive had swapped; the remover
+        # refused, and the space would have gone to the wrong disk). Nothing here goes by the recorded numbers.
+        B=$(idof "$BOOT_UUID"); [ -z "$LINUX_UUID" ] || L=$(idof "$LINUX_UUID")
+    elif r=$(find_internal); then
+        set -- $r; B=$3; L=$4
+        echo "no install record: found REVIVE OS ($B) and the Revive Display partition ($L) on $1"
+    fi
+    if [ -n "$B$L" ]; then
+        DISK=$(diskutil info -plist "${B:-$L}" | pl ParentWholeDisk)
+        for id in $B $L; do
+            [ "$(diskutil info -plist "$id" | pl ParentWholeDisk)" = "$DISK" ] || die "$id is not on $DISK: not touching it"
+        done
+        STORE=$(macos_before "$DISK" $B $L) || die "no macOS partition before Revive Display on $DISK: not touching anything"
+        echo "on $DISK: REVIVE OS ${B:-(gone already)}, Revive Display ${L:-(gone already)}; the space goes back to $STORE"
+        status "STEP 30 partitions"
+        for id in $B $L; do
+            diskutil unmount force "$id" >/dev/null 2>&1 || true
+            for try in 1 2 3; do diskutil eraseVolume free none "$id" && break; [ $try = 3 ] && die "macOS couldn't delete $id"; sleep 3; done
+        done
+        echo "deleted the Revive Display partitions"
+    elif [ "$REC_TARGET" = internal ]; then
+        # an earlier try deleted them and then stopped: macOS's own partition may still be waiting for its space
+        info=$(diskutil info -plist /)
+        STORE=$(echo "$info" | pl APFSPhysicalStores.0.APFSPhysicalStore || echo "$info" | pl DeviceIdentifier || true)
+        echo "the Revive Display partitions are gone already"
+    else
+        STORE=""
+        echo "no Revive Display partitions on this iMac's disk"
+    fi
+    if [ -n "$STORE" ]; then
+        status "STEP 60 space"
+        giveback() { case "$(content "$STORE")" in Apple_HFS|"Apple HFS+") diskutil resizeVolume "$STORE" R ;; *) diskutil apfs resizeContainer "$STORE" 0 ;; esac; }
+        # (nothing to give back is an error for diskutil too: only counts when we just deleted something)
+        if giveback; then echo "macOS has its space back"
+        elif [ -n "$B$L" ]; then sleep 5; giveback || die "the partitions are deleted, but macOS couldn't take the space back. Try once more"; fi
+    fi
+fi
+
+# An external drive was erased on an iMac that has Revive Display on its own disk: that install keeps its menu, its
+# start-up entry and its record (until 0.72 erasing a stick took them all away and the iMac started macOS).
+if [ -n "$ERASE" ] && { [ "$REC_TARGET" = internal ] || find_internal >/dev/null 2>&1; }; then
+    echo "this iMac has Revive Display on its own disk: only the drive was erased"
+    DONE=1
+    status "STEP 100 done"
+    echo "DONE" >> "$STATUS"
+    exit 0
+fi
+
+# 2. Everything else.
+status "STEP 80 cleanup"
+# the fstab line that kept REVIVE OS off the desktop (by the record, or any line the installer wrote)
+if [ -f "$TR/etc/fstab" ] && grep -q "Revive Display start-up files" "$TR/etc/fstab"; then
+    grep -v "Revive Display start-up files" "$TR/etc/fstab" > "$TR/etc/fstab.reviveos-tmp" || true
+    if [ -s "$TR/etc/fstab.reviveos-tmp" ]; then cat "$TR/etc/fstab.reviveos-tmp" > "$TR/etc/fstab"; else rm -f "$TR/etc/fstab"; fi
+    rm -f "$TR/etc/fstab.reviveos-tmp"
+    echo "removed the fstab line"
+fi
+# firmware start-up entries called "Revive Display" (macOS may refuse; the firmware skips entries whose disk is gone)
+GV=8BE4DF61-93CA-11D2-AA0D-00E098032B8C
+hexof() {   # an nvram value (%xx for unprintable bytes) as plain hex
+    local v=$1 out="" i c
+    for ((i = 0; i < ${#v}; i++)); do
+        c=${v:i:1}
+        if [ "$c" = % ]; then out+=${v:i+1:2}; i=$((i + 2)); else out+=$(printf '%02x' "'$c"); fi
+    done
+    echo "$out"
+}
+ENTRIES=""
+if o=$(nvram "$GV:BootOrder" 2>/dev/null); then
+    h=$(hexof "$(printf '%s' "$o" | cut -f2-)")
+    for ((i = 0; i + 4 <= ${#h}; i += 4)); do ENTRIES+=" Boot$(echo "${h:i+2:2}${h:i:2}" | tr 'a-f' 'A-F')"; done
+fi
+for n in $ENTRIES Boot0D57; do
+    v=$(nvram "$GV:$n" 2>/dev/null || true)
+    if printf '%s' "$v" | sed 's/%00//g' | grep -q "Revive Display"; then
+        nvram -d "$GV:$n" 2>/dev/null && echo "removed the firmware start-up entry $n" || echo "(firmware entry $n left: macOS doesn't allow removing it; it is skipped)"
+    fi
+done
+nvram -d "$GV:BootNext" 2>/dev/null || true
+bless --mount / --setBoot >/dev/null 2>&1 && echo "macOS is the start-up disk" || true
+# the menu app, its login item and its settings (every user)
+U=$(stat -f %u /dev/console)
+[ -z "$TR" ] && [ "$U" -gt 0 ] && launchctl bootout gui/"$U"/com.revivedisplay.osmenu 2>/dev/null || true
+[ -n "$TR" ] || pkill -f "Revive Display for iMac.app/Contents/MacOS" 2>/dev/null || true
+rm -f "$TR"/Library/LaunchAgents/com.revivedisplay.osmenu.plist
+rm -rf "$TR/Applications/Revive Display for iMac.app"
+for h in "$TR"/Users/*; do
+    [ -d "$h/Library" ] || continue
+    rm -f "$h/Library/Preferences/com.revivedisplay.osmenu.plist" "$h/Library/HTTPStorages/com.revivedisplay.osmenu.binarycookies"
+    rm -rf "$h/Library/Caches/com.revivedisplay.osmenu" "$h/Library/HTTPStorages/com.revivedisplay.osmenu" \
+           "$h/Library/Saved Application State/com.revivedisplay.osmenu.savedState"
+done
+old_names
+[ -n "$TR" ] || pkgutil --forget com.revivedisplay.os.pkg >/dev/null 2>&1 || true
+# the record, the saved layouts and this tool; the log last
+rm -rf "$P"
+DONE=1
+status "STEP 100 done"
+echo "DONE" >> "$STATUS"
+echo "done: Revive Display is removed and everything it added is cleaned up."
+rm -f "$LOG"

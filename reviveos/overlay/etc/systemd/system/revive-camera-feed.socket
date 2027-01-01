@@ -1,0 +1,13 @@
+[Unit]
+Description=FaceTime camera feed for the Mac camera driver (MJPEG over TCP 47820)
+
+[Socket]
+ListenStream=47820
+Accept=yes
+MaxConnections=2
+NoDelay=true
+# a small send buffer (~1 frame; Linux doubles it): queued frames are lag
+SendBuffer=65536
+
+[Install]
+WantedBy=sockets.target

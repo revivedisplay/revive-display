@@ -1,0 +1,18 @@
+# Thunderbolt networking (same protocol as the Mac's "Thunderbolt Bridge").
+# The iMac is 10.47.0.1 on the cable and hands the Mac an address (DHCP), so the Mac gets a route that
+# goes over the cable, not over Wi-Fi. No router and no DNS are offered: the Mac's internet stays as it is.
+[Match]
+Name=thunderbolt*
+
+[Network]
+Address=10.47.0.1/24
+LinkLocalAddressing=yes
+DHCPServer=yes
+IPv6AcceptRA=no
+
+[DHCPServer]
+PoolOffset=10
+PoolSize=20
+EmitRouter=no
+EmitDNS=no
+EmitNTP=no

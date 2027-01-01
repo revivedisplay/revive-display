@@ -1,0 +1,16 @@
+[Unit]
+Description=Revive Display: this iMac's own key for encrypted connections (made once, at the first start)
+# No default dependencies: the encrypted sockets need this service before they listen, and they are part of sockets.target,
+# which the default dependencies would put after it (an ordering cycle drops the socket, see revive-settings.service).
+DefaultDependencies=no
+After=local-fs.target
+Before=sockets.target revive-announce.service shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/reviveos/revive-tls-keys
+
+[Install]
+WantedBy=sockets.target

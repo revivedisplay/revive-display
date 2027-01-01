@@ -1,0 +1,14 @@
+[Unit]
+Description=Pass drive %i through to the Mac (drive sharing)
+BindsTo=dev-%i.device
+After=dev-%i.device
+
+[Service]
+ExecStart=/usr/lib/reviveos/revive-disk %i
+KillMode=mixed
+# Tidy up even when nbdfuse was killed: no stale mount point, no duplicate name next time.
+ExecStopPost=/usr/lib/reviveos/revive-disk-cleanup
+TimeoutStopSec=4
+# a failed share (e.g. a stale mount point after a Mac vanished) comes back by itself; unplugging still ends it
+Restart=on-failure
+RestartSec=5

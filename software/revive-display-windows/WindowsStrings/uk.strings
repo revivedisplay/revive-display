@@ -1,0 +1,184 @@
+/* Revive Display for Windows: Українська. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "Відкрити диски iMac на цьому ПК";
+
+/* App.cs */
+"Show in Taskbar" = "Показувати на панелі завдань";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "Цей ноутбук працює далі із закритою кришкою, на екрані iMac (з клавіатурою й мишею iMac).";
+
+/* App.cs */
+"Screen Shown on the iMac" = "Екран, показаний на iMac";
+
+/* App.cs */
+"Connect to Address…" = "Під’єднатися за адресою…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "Звук цього ПК на iMac";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "Усе на iMac (працює, навіть якщо екрана не видно)";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "Те саме, якщо Win+Alt+F1 зайнято";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "Дублювати або розширити дисплеї (Windows)";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "Створити диск Revive Display…";
+
+/* App.cs */
+"(main)" = "(основний)";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "Очікування · Win+Alt+F1 під’єднує";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "Revive Display вимкнено. Натисніть Windows Alt F1, щоб під’єднатися знову.";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "Неправильний пароль для %@. Спробуйте ще раз:";
+
+/* App.cs */
+"%@ needs its password:" = "Для %@ потрібен пароль:";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "Він потрібен іншим комп’ютерам, щоб використовувати %@. Цей ПК зберігає його в зашифрованому вигляді для вашого облікового запису Windows.";
+
+/* App.cs */
+"Check for updates to see what's new." = "Перевірте оновлення, щоб дізнатися, що нового.";
+
+/* App.cs */
+"No release published yet." = "Випусків ще не опубліковано.";
+
+/* App.cs */
+"Couldn't check for updates." = "Не вдалося перевірити оновлення.";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "У вас %@. Нічого не встановлюється без вашого вибору.";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "Новий пароль для %@ (порожньо — без пароля):";
+
+/* App.cs */
+"Type it again:" = "Введіть ще раз:";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "Пароль AirPlay для %@ (порожньо — без пароля). iPhone, iPad і Mac запитують його один раз.";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "4-значний код AirPlay для %@ (порожньо — без коду):";
+
+/* App.cs */
+"The code is 4 digits." = "Код складається з 4 цифр.";
+
+/* App.cs */
+"Network" = "Мережа";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "Адреса iMac (порожньо — знайти автоматично):";
+
+/* App.cs */
+"OK" = "OK";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "Створити диск Revive Display";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "Диск Revive Display запускає iMac як дисплей: під’єднайте його до iMac і утримуйте Option під час запуску.";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "Диск (USB-флешка, SD-картка, зовнішній диск). Усе на ньому буде стерто:";
+
+/* DriveMaker.cs */
+"Refresh" = "Оновити";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Образ Revive Display (.img):";
+
+/* DriveMaker.cs */
+"Choose…" = "Вибрати…";
+
+/* DriveMaker.cs */
+"Name" = "Назва";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Мережа Wi-Fi";
+
+/* DriveMaker.cs */
+"Display password" = "Пароль дисплея";
+
+/* DriveMaker.cs */
+"AirPlay password" = "Пароль AirPlay";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Резервну копію даних на цьому пристрої створено, і я погоджуюся, що відповідальність за будь-яку втрату даних лежить на мені.";
+
+/* DriveMaker.cs */
+"Make Drive" = "Створити диск";
+
+/* DriveMaker.cs */
+"Erase Drive" = "Стерти диск";
+
+/* DriveMaker.cs */
+"Close" = "Закрити";
+
+/* DriveMaker.cs */
+"Cancelled." = "Скасовано.";
+
+/* DriveMaker.cs */
+"Done." = "Готово.";
+
+/* DriveMaker.cs */
+"Stopped." = "Зупинено.";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "Спершу виберіть образ Revive Display (.img).";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "Усе на %@ буде стерто.";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "Під’єднайте диск до iMac, увімкніть iMac, утримуючи клавішу Option, і виберіть Revive Display.";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "Диск Revive Display готовий";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "%@ буде стерто, і він стане порожнім диском (з назвою «Untitled»). Усе на ньому буде видалено.";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "Стирання диска…";
+
+/* DriveMaker.cs */
+"Preparing…" = "Підготовка…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "Записування Revive Display…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "Додавання ваших налаштувань…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "Не вдалося додати налаштування (введіть їх на iMac).";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "Revive Display записано неправильно (перевірка не пройшла).";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "Ваші журнали буде надіслано розробнику. Можна додати коментар (що сталося і чого ви очікували):";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "За останню годину надіслано забагато. Будь ласка, спробуйте пізніше.";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "Revive Display, його налаштування, збережені паролі й журнал буде видалено з цього ПК. Більше нічого не змінюється.";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "Revive Display видалено з цього ПК.";

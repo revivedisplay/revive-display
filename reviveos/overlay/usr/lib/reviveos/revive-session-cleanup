@@ -1,0 +1,25 @@
+#!/bin/sh
+# Kills whatever is left of the picture session (revive-display.service) in the "revive" user's login session scopes.
+#
+# Why: the session runs through PAM (PAMName=login), so cage and everything it starts (revive-session, the capture
+# player, uxplay, alsaloop) live in /user.slice/user-<uid>.slice/session-N.scope, not in the service's own cgroup.
+# systemd stopping the service only kills cage; the rest lives on. A leftover capture player keeps the capture card
+# open and spins at 100%+ CPU on a dead Wayland connection, and the next session can't use the card: black screen
+# until someone kills it by hand (TEST, 2026-12-17: the screen stayed black after the Mac's stream ended).
+#
+# Only processes in a session scope are killed. Services that also run as revive (revive-audiod, the camera feed) live in
+# system.slice and the user's pipewire in user@<uid>.service: those stay.
+#   revive-session-cleanup        kill
+#   revive-session-cleanup -n     only list what would be killed
+uid=$(id -u revive 2>/dev/null) || exit 0
+for d in /proc/[0-9]*; do
+    pid=${d#/proc/}
+    [ "$pid" = "$$" ] && continue
+    grep -q "^0::/user.slice/user-$uid.slice/session-" "$d/cgroup" 2>/dev/null || continue
+    if [ "$1" = "-n" ]; then
+        echo "$pid $(tr '\0' ' ' < "$d/cmdline" 2>/dev/null | cut -c1-100)"
+    else
+        kill -KILL "$pid" 2>/dev/null
+    fi
+done
+exit 0

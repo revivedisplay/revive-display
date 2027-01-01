@@ -1,0 +1,71 @@
+# The iMac's FaceTime camera (on Revive Display) as a webcam on the Mac: a Camera Extension (system extension, CoreMediaIO)
+# named after the iMac ("Shop 2 Camera"). It lives inside Revive Display.app (Contents/Library/SystemExtensions).
+# The app target here is only a shell with Revive Display's own ID: Xcode needs it to get the provisioning profile and to
+# sign the extension. build.sh keeps those two (build/part); ../revive-display/build-app.sh puts them into the real app.
+name: ReviveCamera
+options:
+  bundleIdPrefix: com.revivedisplay.os
+  deploymentTarget:
+    macOS: "12.3"
+settings:
+  base:
+    DEVELOPMENT_TEAM: 5J73UL97J2
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "${REVIVE_VERSION}"
+    CURRENT_PROJECT_VERSION: "${REVIVE_VERSION}"
+    ARCHS: "arm64 x86_64"
+    ONLY_ACTIVE_ARCH: NO
+targets:
+  ReviveCamera:
+    type: application
+    platform: macOS
+    sources: [App]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Revive Display Camera
+        CFBundleName: Revive Display Camera
+        CFBundlePackageType: APPL
+        LSMinimumSystemVersion: "12.3"
+        NSHumanReadableCopyright: "Revive Display. Designed and built by Mike Wolf in Berlin."
+        NSSystemExtensionUsageDescription: "Adds the iMac's camera (Revive Display) as a camera on this Mac."
+    entitlements:
+      path: App/ReviveCamera.entitlements
+      properties:
+        com.apple.developer.system-extension.install: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.revivedisplay.app
+        PRODUCT_NAME: Revive Display Camera
+    dependencies:
+      - target: ReviveCameraExtension
+        embed: true
+  ReviveCameraExtension:
+    type: system-extension
+    platform: macOS
+    sources: [Extension, ../revive-display/Sources/revive-display/IMacBrowser.swift]
+    info:
+      path: Extension/Info.plist
+      properties:
+        CFBundleDisplayName: Revive Display Camera
+        CFBundlePackageType: SYSX
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSSystemExtensionUsageDescription: "Shows the camera of a Revive Display iMac as a camera on this Mac."
+        CMIOExtension:
+          CMIOExtensionMachServiceName: "$(TeamIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)"
+        NSBonjourServices: [_revivecamera._tcp, _wolfcamera._tcp]
+        NSLocalNetworkUsageDescription: "Finds the Revive Display iMac whose camera this is."
+        NSHumanReadableCopyright: "Revive Display. Designed and built by Mike Wolf in Berlin."
+    entitlements:
+      path: Extension/ReviveCameraExtension.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups: ["$(TeamIdentifierPrefix)com.revivedisplay.app.camera"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.revivedisplay.app.camera
+        PRODUCT_NAME: com.revivedisplay.app.camera

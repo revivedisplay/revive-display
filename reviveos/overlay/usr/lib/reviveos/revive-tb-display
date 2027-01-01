@@ -1,0 +1,14 @@
+#!/bin/sh
+# revive-tb-display: starts tb-display.py ("display only": this iMac as a Mac's plain Thunderbolt screen) with the driver
+# built for the kernel that runs. Started by revive-tb-display.service, only while the switch is on (revive-tb-option).
+# Ends at once, without touching the chip, where it is not offered (other chip, other kernel).
+O=/usr/lib/reviveos/revive-tb-option
+D=/usr/lib/reviveos/tb
+# Right after the start the chip may not be listed yet (revive-thunderbolt-power switches it on): wait up to 30 s for it.
+n=0; while [ -e /etc/reviveos/tb-display ] && [ "$($O status)" = none ] && [ $n -lt 15 ]; do sleep 2; n=$((n + 1)); done
+$O announce                           # the Bonjour announcement follows the switch (also after an update)
+if [ "$($O status)" != on ]; then echo "revive-tb-display: not started: $($O why)"; exit 0; fi
+export TEST_DRIVER="$($O driver)" TB_SHOW="$D/tb-show"
+export KEEP_PICTURE=0                  # no picture recordings on an installed system (about 200 MB a try); text logs only
+mkdir -p /var/log/revive-tb
+exec /usr/bin/python3 "$D/tb-display.py"

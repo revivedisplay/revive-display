@@ -1,0 +1,184 @@
+/* Revive Display for Windows: 繁體中文. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "在這部電腦上打開 iMac 的磁碟";
+
+/* App.cs */
+"Show in Taskbar" = "在工作列中顯示";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "闔上螢幕後，這台筆電仍會繼續運作，並顯示在 iMac 的螢幕上（使用 iMac 的鍵盤和滑鼠）。";
+
+/* App.cs */
+"Screen Shown on the iMac" = "在 iMac 上顯示的螢幕";
+
+/* App.cs */
+"Connect to Address…" = "連線到位址…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "在 iMac 上播放這部電腦的聲音";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "所有內容都顯示到 iMac 上（看不到螢幕也能操作）";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "相同功能，適用於 Win+Alt+F1 已被佔用時";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "複製或延伸顯示器（Windows）";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "製作 Revive Display 磁碟…";
+
+/* App.cs */
+"(main)" = "（主要）";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "待機 · 按 Win+Alt+F1 連線";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "Revive Display 已關閉。按 Windows Alt F1 即可重新連線。";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "%@ 的密碼不正確。請再試一次：";
+
+/* App.cs */
+"%@ needs its password:" = "%@ 需要它的密碼：";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "其他電腦需要這個密碼才能使用 %@。這部電腦會以你的 Windows 帳戶加密保存它。";
+
+/* App.cs */
+"Check for updates to see what's new." = "檢查更新以查看新功能。";
+
+/* App.cs */
+"No release published yet." = "尚未發佈任何版本。";
+
+/* App.cs */
+"Couldn't check for updates." = "無法檢查更新。";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "你目前使用 %@。除非你選擇安裝，否則不會安裝任何東西。";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "%@ 的新密碼（留空：不設密碼）：";
+
+/* App.cs */
+"Type it again:" = "再輸入一次：";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "%@ 的 AirPlay 密碼（留空：無）。iPhone、iPad 和 Mac 會詢問一次。";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "%@ 的 4 位數 AirPlay 代碼（留空：無）：";
+
+/* App.cs */
+"The code is 4 digits." = "代碼是 4 位數字。";
+
+/* App.cs */
+"Network" = "網路";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "iMac 的位址（留空：自動尋找）：";
+
+/* App.cs */
+"OK" = "確定";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "製作 Revive Display 磁碟";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "Revive Display 磁碟能讓 iMac 以顯示器模式啟動：把它插到 iMac 上，開機時按住 Option 鍵。";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "磁碟（USB 隨身碟、SD 卡、外接磁碟）。上面的所有內容都會被清除：";
+
+/* DriveMaker.cs */
+"Refresh" = "重新整理";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Revive Display 映像檔（.img）：";
+
+/* DriveMaker.cs */
+"Choose…" = "選擇…";
+
+/* DriveMaker.cs */
+"Name" = "名稱";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Wi-Fi 網路";
+
+/* DriveMaker.cs */
+"Display password" = "顯示器密碼";
+
+/* DriveMaker.cs */
+"AirPlay password" = "AirPlay 密碼";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "我已備份此裝置上的資料，並同意任何資料遺失均由我自行負責。";
+
+/* DriveMaker.cs */
+"Make Drive" = "製作磁碟";
+
+/* DriveMaker.cs */
+"Erase Drive" = "清除磁碟";
+
+/* DriveMaker.cs */
+"Close" = "關閉";
+
+/* DriveMaker.cs */
+"Cancelled." = "已取消。";
+
+/* DriveMaker.cs */
+"Done." = "完成。";
+
+/* DriveMaker.cs */
+"Stopped." = "已停止。";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "請先選擇 Revive Display 映像檔（.img）。";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "%@ 上的所有內容都會被清除。";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "把磁碟插到 iMac 上，啟動 iMac 並按住 Option 鍵，然後選擇 Revive Display。";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "Revive Display 磁碟已準備就緒";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "%@ 會被清除，回到空白磁碟（名稱為 Untitled）。上面的所有內容都會被刪除。";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "正在清除磁碟…";
+
+/* DriveMaker.cs */
+"Preparing…" = "正在準備…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "正在寫入 Revive Display…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "正在加入你的設定…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "無法加入設定（請在 iMac 上輸入）。";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "Revive Display 沒有正確寫入（檢查失敗）。";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "你的記錄檔會傳送給開發者。你可以加上說明（發生了什麼事、你原本預期的結果）：";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "過去一小時內傳送次數過多。請稍後再試。";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "Revive Display、它的設定、已儲存的密碼和記錄檔都會從這部電腦移除。其他任何內容都不會被更動。";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "Revive Display 已從這部電腦移除。";

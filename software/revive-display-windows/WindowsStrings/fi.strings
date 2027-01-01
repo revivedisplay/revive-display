@@ -1,0 +1,184 @@
+/* Revive Display for Windows: Suomi. PC-only sentences (the rest comes from the Mac app's Localizable.strings). Keys = English. %@ = a name or text filled in. */
+
+/* App.cs */
+"Open the iMac's Drives on This PC" = "Avaa iMacin asemat tässä PC:ssä";
+
+/* App.cs */
+"Show in Taskbar" = "Näytä tehtäväpalkissa";
+
+/* App.cs */
+"This laptop keeps running with its lid closed, on the iMac's screen (with the iMac's keyboard and mouse)." = "Tämä kannettava pysyy käynnissä kansi suljettuna iMacin näytöllä (iMacin näppäimistöllä ja hiirellä).";
+
+/* App.cs */
+"Screen Shown on the iMac" = "Näyttö, joka näkyy iMacissa";
+
+/* App.cs */
+"Connect to Address…" = "Yhdistä osoitteeseen…";
+
+/* App.cs */
+"This PC's Sound on the iMac" = "Tämän PC:n ääni iMacissa";
+
+/* App.cs */
+"Everything onto the iMac (works without seeing the screen)" = "Kaikki iMaciin (toimii näkemättä näyttöä)";
+
+/* App.cs */
+"The same, if Win+Alt+F1 is taken" = "Sama, jos Win+Alt+F1 on varattu";
+
+/* App.cs */
+"Duplicate or extend displays (Windows)" = "Monista tai laajenna näytöt (Windows)";
+
+/* App.cs */
+"Make a Revive Display Drive…" = "Luo Revive Display -asema…";
+
+/* App.cs */
+"(main)" = "(pää)";
+
+/* App.cs */
+"Standby · Win+Alt+F1 connects" = "Valmiustila · Win+Alt+F1 yhdistää";
+
+/* App.cs */
+"Revive Display is off. Press Windows Alt F1 to connect again." = "Revive Display on pois päältä. Paina Windows Alt F1 yhdistääksesi uudelleen.";
+
+/* App.cs */
+"Wrong password for %@. Try again:" = "Väärä salasana kohteelle %@. Yritä uudelleen:";
+
+/* App.cs */
+"%@ needs its password:" = "%@ tarvitsee salasanansa:";
+
+/* App.cs */
+"Other computers need it to use %@. This PC keeps it, encrypted for your Windows account." = "Muut tietokoneet tarvitsevat sen käyttääkseen kohdetta %@. Tämä PC säilyttää sen salattuna Windows-tilillesi.";
+
+/* App.cs */
+"Check for updates to see what's new." = "Etsi päivityksiä nähdäksesi, mitä uutta on.";
+
+/* App.cs */
+"No release published yet." = "Versiota ei ole vielä julkaistu.";
+
+/* App.cs */
+"Couldn't check for updates." = "Päivityksiä ei voitu tarkistaa.";
+
+/* App.cs */
+"You have %@. Nothing is installed unless you choose to." = "Sinulla on %@. Mitään ei asenneta, ellet itse valitse niin.";
+
+/* App.cs */
+"Revive Display %@" = "Revive Display %@";
+
+/* App.cs */
+"New password for %@ (empty: no password):" = "Uusi salasana kohteelle %@ (tyhjä: ei salasanaa):";
+
+/* App.cs */
+"Type it again:" = "Kirjoita se uudelleen:";
+
+/* App.cs */
+"AirPlay password for %@ (empty: none). iPhones, iPads and Macs ask for it once." = "AirPlay-salasana kohteelle %@ (tyhjä: ei salasanaa). iPhonet, iPadit ja Macit kysyvät sitä kerran.";
+
+/* App.cs */
+"A 4-digit AirPlay code for %@ (empty: none):" = "4-numeroinen AirPlay-koodi kohteelle %@ (tyhjä: ei koodia):";
+
+/* App.cs */
+"The code is 4 digits." = "Koodi on 4 numeroa.";
+
+/* App.cs */
+"Network" = "Verkko";
+
+/* App.cs */
+"The iMac's address (empty: find it by itself):" = "iMacin osoite (tyhjä: etsi se automaattisesti):";
+
+/* App.cs */
+"OK" = "OK";
+
+/* DriveMaker.cs */
+"Make a Revive Display Drive" = "Luo Revive Display -asema";
+
+/* DriveMaker.cs */
+"A Revive Display drive starts an iMac as a display: plug it into the iMac and hold Option at start-up." = "Revive Display -asema käynnistää iMacin näyttönä: liitä se iMaciin ja pidä Optio-näppäintä (Option) painettuna käynnistyksen aikana.";
+
+/* DriveMaker.cs */
+"Drive (USB stick, SD card, external drive). Everything on it is erased:" = "Asema (USB-tikku, SD-kortti, ulkoinen asema). Kaikki sen sisältö tyhjennetään:";
+
+/* DriveMaker.cs */
+"Refresh" = "Päivitä";
+
+/* DriveMaker.cs */
+"Revive Display image (.img):" = "Revive Display -levykuva (.img):";
+
+/* DriveMaker.cs */
+"Choose…" = "Valitse…";
+
+/* DriveMaker.cs */
+"Name" = "Nimi";
+
+/* DriveMaker.cs */
+"Wi-Fi network" = "Wi-Fi-verkko";
+
+/* DriveMaker.cs */
+"Display password" = "Näytön salasana";
+
+/* DriveMaker.cs */
+"AirPlay password" = "AirPlay-salasana";
+
+/* DriveMaker.cs */
+"I have backed up the data on this device and I agree that any data loss is my own responsibility." = "Olen varmuuskopioinut tämän laitteen tiedot ja hyväksyn, että mahdollinen tietojen menetys on omalla vastuullani.";
+
+/* DriveMaker.cs */
+"Make Drive" = "Luo asema";
+
+/* DriveMaker.cs */
+"Erase Drive" = "Tyhjennä asema";
+
+/* DriveMaker.cs */
+"Close" = "Sulje";
+
+/* DriveMaker.cs */
+"Cancelled." = "Peruttu.";
+
+/* DriveMaker.cs */
+"Done." = "Valmis.";
+
+/* DriveMaker.cs */
+"Stopped." = "Pysäytetty.";
+
+/* DriveMaker.cs */
+"Choose the Revive Display image (.img) first." = "Valitse ensin Revive Display -levykuva (.img).";
+
+/* DriveMaker.cs */
+"Everything on %@ is erased." = "Kaikki kohteen %@ sisältö tyhjennetään.";
+
+/* DriveMaker.cs */
+"Plug the drive into the iMac, start the iMac and hold the Option key, then pick Revive Display." = "Liitä asema iMaciin, käynnistä iMac, pidä Optio-näppäintä (Option) painettuna ja valitse sitten Revive Display.";
+
+/* DriveMaker.cs */
+"The Revive Display drive is ready" = "Revive Display -asema on valmis";
+
+/* DriveMaker.cs */
+"%@ is erased back to an empty drive (called Untitled). Everything on it is deleted." = "%@ tyhjennetään takaisin tyhjäksi asemaksi (nimeltä Untitled). Kaikki sen sisältö poistetaan.";
+
+/* DriveMaker.cs */
+"Erasing the drive…" = "Tyhjennetään asemaa…";
+
+/* DriveMaker.cs */
+"Preparing…" = "Valmistellaan…";
+
+/* DriveMaker.cs */
+"Writing Revive Display…" = "Kirjoitetaan Revive Displayta…";
+
+/* DriveMaker.cs */
+"Adding your settings…" = "Lisätään asetuksiasi…";
+
+/* DriveMaker.cs */
+"The settings could not be added (type them in on the iMac)." = "Asetuksia ei voitu lisätä (syötä ne iMacissa).";
+
+/* DriveMaker.cs */
+"Revive Display was not written correctly (check failed)." = "Revive Displayta ei kirjoitettu oikein (tarkistus epäonnistui).";
+
+/* Extras.cs */
+"Your logs are sent to the developer. You can add a note (what happened, what you expected):" = "Lokisi lähetetään kehittäjälle. Voit lisätä huomautuksen (mitä tapahtui, mitä odotit):";
+
+/* Extras.cs */
+"Too many sent in the last hour. Please try again later." = "Liian monta lähetystä viimeisen tunnin aikana. Yritä myöhemmin uudelleen.";
+
+/* Extras.cs */
+"Revive Display, its settings, its saved passwords and its log are removed from this PC. Nothing else is touched." = "Revive Display, sen asetukset, tallennetut salasanat ja loki poistetaan tästä PC:stä. Muuhun ei kosketa.";
+
+/* Extras.cs */
+"Revive Display is removed from this PC." = "Revive Display on poistettu tästä PC:stä.";

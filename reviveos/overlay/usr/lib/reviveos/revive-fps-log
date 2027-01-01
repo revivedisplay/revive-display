@@ -1,0 +1,24 @@
+#!/bin/sh
+# Revive Display: frames shown per second, for the logs (Mike, 2026-12-24: Jason's iMac showed 1-2 frames a second and
+# nothing in the logs said how many frames the iMac really showed).
+# Reads "gst-launch-1.0 -v" output on stdin (revive-display-rx, the compositor window path). What gst-launch prints on its
+# own passes through unchanged, so the journal keeps what it had. The "-v" property and caps lines are dropped, except
+# fpsdisplaysink's "last-message = rendered: N, dropped: M, current: X, average: Y", every 5 s. That becomes one line in
+# /run/reviveos/fps/fps.log:  21:15:25 shown 30 fps, 0 dropped late (window)
+# The direct path (revive-kms-present) writes its own lines, same file, same words. "Send Logs To Dev" has a section.
+LOG=${REVIVE_FPS_LOG:-/run/reviveos/fps/fps.log}   # the folder belongs to the user revive (revive-display-rx)
+while IFS= read -r line; do
+    case "$line" in
+        *"last-message = rendered:"*)
+            cur=${line##*current: }; cur=${cur%%,*}
+            dropped=${line##*dropped: }; dropped=${dropped%%,*}
+            fps=$(printf '%s\n' "$cur" | awk '{ printf "%.0f", $1 }')
+            [ -n "$fps" ] || continue
+            # two files of up to 64 KB each (about 1 hour of lines)
+            [ -f "$LOG" ] && [ "$(wc -c < "$LOG")" -gt 65536 ] && mv -f "$LOG" "$LOG.1"
+            printf '%s shown %s fps, %s dropped late (window)\n' "$(date +%H:%M:%S)" "$fps" "${dropped:-0}" >> "$LOG" 2>/dev/null
+            ;;
+        /GstPipeline*) ;;
+        *) printf '%s\n' "$line" ;;
+    esac
+done
